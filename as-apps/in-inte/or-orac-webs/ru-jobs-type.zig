@@ -9,7 +9,7 @@ pub const Risk = enum { w, x };
 pub const Host = enum { app, www, docs };
 pub const Arg = enum { none, text, to, url, title, price, desc, group, photo, opt, date, time, user, pass, tena };
 pub const T = struct { op: flow.Op, role: []const u8 = "", key: []const u8 = "", larg: Arg = .none, arg: Arg = .none, lit: []const u8 = "", commit: bool = false };
-pub const Job = struct { name: []const u8, kind: pace.Kind, risk: Risk, host: Host, path: []const u8, need: []const Arg, steps: []const T, hint: []const u8, auth: bool = false, once: bool = false };
+pub const Job = struct { name: []const u8, kind: pace.Kind, risk: Risk, host: Host, path: []const u8, need: []const Arg, steps: []const T, hint: []const u8, auth: bool = false, once: bool = false, hand: bool = false };
 pub fn g() T { return .{ .op = .goto }; }
 pub fn c(key: []const u8) T { return .{ .op = .click, .key = key }; }
 pub fn cm(key: []const u8) T { return .{ .op = .click, .key = key, .commit = true }; }
