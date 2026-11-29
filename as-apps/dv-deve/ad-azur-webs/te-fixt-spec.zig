@@ -14,7 +14,7 @@ pub const Spec = struct { path: []const u8, pre: bool = true, title: []const u8,
 pub const SPECS = [_]Spec{
 .{ .path = "/_signin", .pre = false, .title = "Sign in to Azure DevOps", .boxes = &.{ .{ .lab = "Email, phone, or Skype" }, .{ .lab = "Password" } }, .btns = &.{ "Next", "Sign in=>Projects Home", "Yes" } },
 .{ .path = "/_signout", .pre = false, .title = "Sign out", .btns = &.{"Sign out=>Sign in to Azure DevOps"} },
-.{ .path = "/", .pre = false, .title = "Projects Home Azure DevOps Docs Documentation", .btns = &.{ "Profile", "Sign out=>Sign in to Azure DevOps" }, .boxes = &.{ .{ .lab = "Search" }, .{ .lab = "Search Azure DevOps Docs" } }, .links = &.{ .{ .href = "/ci-org/_settings/billing", .lab = "Billing page", .text = "Billing" }, .{ .href = "/ci-org/_settings/billing?x=1", .lab = "Billing again", .text = "Again" }, .{ .href = "/_signout", .lab = "Exit page", .text = "Exit" }, .{ .href = "https://other.example/x", .lab = "Outside", .text = "Outside" } } },
+.{ .path = "/", .pre = false, .title = "Projects Home Azure DevOps Docs Documentation", .btns = &.{ "Profile", "Sign out=>Sign in to Azure DevOps" }, .boxes = &.{ .{ .lab = "Search" }, .{ .lab = "Search Azure DevOps Docs" } }, .links = &.{ .{ .href = "/ci-org/_settings/billing", .lab = "Billing page", .text = "Billing" }, .{ .href = "/ci-org/_settings/users", .lab = "Users page", .text = "Users" }, .{ .href = "/_signout", .lab = "Exit page", .text = "Exit" }, .{ .href = "https://other.example/x", .lab = "Outside", .text = "Outside" } } },
 .{ .path = "/dashboard", .title = "Dashboard Welcome" },
 .{ .path = "/me", .pre = false, .title = "Profile Personal info Azure DevOps Organizations", .btns = &.{"New organization=>Get started with Azure DevOps"} },
 .{ .path = "/ci-org/_usersSettings/preferences", .pre = false, .title = "Preferences User settings", .combos = &.{.{ .lab = "Theme", .opts = &.{ "Light", "Dark" } }}, .btns = &.{"Save=>Preferences saved"} },
@@ -62,6 +62,7 @@ pub const SPECS = [_]Spec{
 .{ .path = "/ci-org/_search", .pre = false, .title = "Search Results" },
 .{ .path = "/azure/devops/", .pre = false, .title = "Azure DevOps documentation Docs", .boxes = &.{.{ .lab = "Search" }} },
 .{ .path = "/report", .pre = false, .title = "Report a problem", .boxes = &.{ .{ .lab = "Title" }, .{ .lab = "Description" } }, .btns = &.{"Submit=>Thank you: submitted"} },
+.{ .path = "/ci-org/_upload", .pre = false, .title = "Upload", .file = true },
 .{ .path = "/popup/", .title = "Popup page", .btns = &.{"Do thing"}, .popup = true },
 .{ .path = "/toggle/", .title = "Toggles", .togs = &.{ "Notifications", "Sounds" } },
 };
