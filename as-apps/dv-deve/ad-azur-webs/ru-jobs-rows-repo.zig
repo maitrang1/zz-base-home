@@ -6,7 +6,7 @@
 // ===================================================================
 const t = @import("ru-jobs-type.zig"); const Job = t.Job; const g = t.g; const c = t.c; const cm = t.cm; const cf = t.cf; const ty = t.ty; const cka = t.cka; const ek = t.ek; const sl = t.sl;
 pub const ROWS = [_]Job{
-.{ .name = "repo-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_mine", .need = &.{}, .hint = "list your repositories (needs user_name_main in the config)", .steps = &.{ g(), ek("repo_head") } },
+.{ .name = "repo-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_mine", .need = &.{}, .hint = "list your repositories (needs orgz_name_main in the config)", .steps = &.{ g(), ek("repo_head") } },
 .{ .name = "repo-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_nrep", .need = &.{ .title, .opt }, .hint = "create a repository (--title name, --opt Public or Private, --desc description)", .steps = &.{ g(), ty("repo_name", .title), ty("repo_desc", .desc), sl("repo_visi", .opt), cm("repo_crea"), ek("repo_done") } },
 .{ .name = "repo-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_rhom", .need = &.{.title}, .hint = "open a repository (--title owner/name)", .steps = &.{ g(), ek("rhom_head") } },
 .{ .name = "repo-star", .kind = .prod, .risk = .w, .host = .app, .path = "p_rhom", .need = &.{.title}, .hint = "star a repository (--title owner/name)", .steps = &.{ g(), cm("repo_star"), ek("star_done") } },
@@ -45,7 +45,7 @@ pub const ROWS = [_]Job{
 .{ .name = "notif-view", .kind = .data, .risk = .w, .host = .app, .path = "p_inbx", .need = &.{}, .hint = "show your notification inbox", .steps = &.{ g(), ek("noti_head") } },
 .{ .name = "notif-readall", .kind = .data, .risk = .w, .host = .app, .path = "p_inbx", .need = &.{}, .hint = "mark every notification as read", .steps = &.{ g(), cm("noti_read"), ek("noti_rdon") } },
 .{ .name = "search-run", .kind = .data, .risk = .w, .host = .app, .path = "p_srch", .need = &.{.text}, .hint = "search Azure DevOps (--text words)", .steps = &.{ g(), ek("srch_head") } },
-.{ .name = "stars-view", .kind = .data, .risk = .w, .host = .app, .path = "p_star", .need = &.{}, .hint = "list the repositories you starred (needs user_name_main)", .steps = &.{ g(), ek("star_head") } },
+.{ .name = "stars-view", .kind = .data, .risk = .w, .host = .app, .path = "p_star", .need = &.{}, .hint = "list the repositories you starred (needs orgz_name_main)", .steps = &.{ g(), ek("star_head") } },
 .{ .name = "commits-view", .kind = .data, .risk = .w, .host = .app, .path = "p_rcom", .need = &.{.title}, .hint = "show the commit list (--title owner/name)", .steps = &.{ g(), ek("comm_head") } },
 .{ .name = "actions-view", .kind = .data, .risk = .w, .host = .app, .path = "p_ract", .need = &.{.title}, .hint = "show the workflow runs (--title owner/name)", .steps = &.{ g(), ek("acti_head") } },
 .{ .name = "traffic-view", .kind = .data, .risk = .w, .host = .app, .path = "p_rtrf", .need = &.{.title}, .hint = "show visitors and clones (--title owner/name)", .steps = &.{ g(), ek("trfc_head") } },
