@@ -46,6 +46,7 @@
 "path_over": {},
 "flow_list": [
 { "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "limits-view" }, { "job": "usage-view" }, { "job": "plan-view" } ] },
+{ "name": "vm-check", "jobs": [ { "job": "login" }, { "job": "inst-list" }, { "job": "bvol-list" }, { "job": "vol-list" }, { "job": "limits-view" } ] },
 { "name": "free-guard", "jobs": [ { "job": "login" }, { "job": "budget-list" }, { "job": "inst-list" }, { "job": "secl-view", "title": "default" } ] }
 ]
 }

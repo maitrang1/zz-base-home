@@ -30,7 +30,8 @@ The login stays in the app's own browser profile, so later runs need no login un
 - Default is a preview. Add `--live` to act. Add `--force` too for risky acts.
 - It stops and tells you when it needs you (captcha, MFA, email link, card).
 - It never bypasses a captcha or MFA, and never types a card number, private key or token.
-- It has not been checked against the live Oracle console yet. Run `or-orac-webs map` first; it lists anything that does not match.
+- Jobs are class A (ok), G (needs your OK) or H (you click the last button). Proof levels: mock, fixture, live.
+- It has not been fully checked against the live Oracle console yet. Run `or-orac-webs map` first; it lists anything that does not match.
 
 ## Next
 [HOW-TO](HOW-TO.md) · [CONFIG](CONFIG.md) · [UPDATE](UPDATE.md)

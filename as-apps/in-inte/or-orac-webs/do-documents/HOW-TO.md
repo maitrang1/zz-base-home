@@ -49,6 +49,27 @@ Only the plain form steps. Save your login first (`printf 'you@example.com\nyour
 | Create (risky) | `or-orac-webs run inst-create --title my-box --opt VM.Standard.A1.Flex --text "<your public key>" --live --force` |
 "Out of host capacity" means Oracle has no free server right now. Run the same command later. It does not retry by itself.
 
+## More for your Oracle VM
+| Want | Command |
+|---|---|
+| Public IP | `or-orac-webs run inst-ip --title my-box --live` |
+| Network cards | `or-orac-webs run inst-vnic --title my-box --live` |
+| Boot volume | `or-orac-webs run inst-boot --title my-box --live` |
+| Rename | `or-orac-webs run inst-rename --title my-box --opt new-name --live` |
+| Resize A1 (restarts, risky) | `or-orac-webs run inst-shape --title my-box --opt 2 --price 12 --live --force` |
+| Console connection (risky) | `or-orac-webs run inst-console --title my-box --text "<your public key>" --live --force` |
+| Attach a disk (risky) | `or-orac-webs run vol-attach --title my-box --opt my-disk --live --force` |
+| Save as image (risky) | `or-orac-webs run image-create --title my-box --opt my-image --live --force` |
+| Images, boot volumes | `or-orac-webs run image-list --live` · `or-orac-webs run bvol-list --live` |
+Plain words work too: `or-orac-webs ask "show ip of my-box"`.
+Free tier A1 total: 4 OCPU and 24 GB. Keep the box busy: Oracle can reclaim an idle one.
+
+## Jobs you finish yourself (class H)
+Delete, pay and detach jobs (`inst-drop`, `vol-detach`, `bill-pay`, `tenancy-close` and more) open the dialog and stop. You click the last button. `or-orac-webs jobs` shows A (ok), G (needs your OK), H (you finish).
+
+## What is proven
+`or-orac-webs jobs` shows a proof level per job: mock (fake console only), fixture (checked on a saved real page), live (ran on the real console). After you check one on the real console: `or-orac-webs verify inst-list live`. `or-orac-webs gaps` compares the last `map` with the jobs. `or-orac-webs alive --live` tells you if you are still logged in.
+
 ## Make an API key
 1. Run: `C:\zz\or-orac-webs.exe run key-create --text "<your public key text>" --live`
 The app never makes or reads your private key.

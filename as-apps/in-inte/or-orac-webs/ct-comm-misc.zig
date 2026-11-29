@@ -5,7 +5,7 @@
 // I/O: Ctx (caller) > files under <data>/stat/{report,backup,export}; no cookies, passwords or private text
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin"); const task = @import("ru-task-runn.zig"); const priv = @import("ru-safe-priv.zig");
-pub const VERS = "0.1.0";
+pub const VERS = "0.2.0";
 const CF = .{ .dbfi = "or-state.db", .nlog = 50, .nala = 20, .maxz = 1 << 20 };
 const Safe = struct { base_urlz_main: []const u8, base_appz_main: []const u8, capz_acct_dayz: u32, capz_prod_dayz: u32, capz_data_dayz: u32, capz_mone_dayz: u32, capz_acce_dayz: u32, capz_sett_dayz: u32, capz_help_dayz: u32, quie_hour_rang: [2]u8, quie_zone_minu: i32, warm_dayz_coun: u32, retr_coun_maxz: u32, lang_main_code: []const u8, brow_vers_minz: u32, msgs_keep_days: u32, wait_maxx_minu: u32, noti_chai_orde: []const []const u8 };
 fn put(ctx: *task.Ctx, dir: []const u8, name: []const u8, data: []const u8) !void { const path = try std.fs.path.join(ctx.aren, &.{ dir, name }); try std.Io.Dir.cwd().writeFile(ctx.iozz, .{ .sub_path = path, .data = data }); }

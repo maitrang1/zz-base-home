@@ -1,5 +1,13 @@
 # Updates
 
+## 2026-11-29 (0.2.0)
+Added: Oracle VM jobs: `inst-ip`, `inst-vnic`, `inst-boot`, `inst-rename`, `inst-shape`, `inst-console`, `vol-attach`, `vol-detach`, `image-list`, `image-create`, `bvol-list`. Plain words: "show ip of", "show network cards of", "show boot volume of", "show images".
+Added: routine `vm-check`.
+Added: job classes A, G and H. Delete, pay and detach jobs now stop before the last click (H).
+Added: proof levels per job (mock, fixture, live) and the commands `verify`, `gaps` (with `matrix`) and `alive`.
+Added: hub chain `or-aday` (off by default).
+Changed: `jobs` shows class instead of risk.
+
 ## 2026-11-29
 Added: `jobs` now shows the proof level of each job (mock or live-label).
 Added: Claude skill folder `or-orac-webs` in `sk-skil-tool`.

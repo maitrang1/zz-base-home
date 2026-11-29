@@ -55,7 +55,7 @@
 | lang_main_code | Language | en | en |
 | labl_over | Your own button names | {} | key: list of names |
 | path_over | Your own page paths | {} | key: path |
-| flow_list | Routines | daily-check, free-guard | name + jobs |
+| flow_list | Routines | daily-check, free-guard, vm-check | name + jobs |
 
 ## Input
 Commands and flags: run `or-orac-webs help`. Flags: `--text --to --url --title --price --desc --group --photo --opt --date --time --max --conf --head --yes --live --force --read --json`.
