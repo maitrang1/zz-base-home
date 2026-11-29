@@ -8,6 +8,7 @@
 dirz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); R=$(cd "$dirz/.." && pwd); WOZ=$R/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode; SCRA=$R/as-apps/ws-webs/sc-scra/zig-out/bin/sc-scra; FBZ=$R/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs; ZAZ=$R/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs; SEED=$HOME/.zz-base-home-tena/as-apps/ws-webs/sc-scra/seeds.txt;SSS=$R/as-apps/os-syst/ss-star-shut
 GLZ=$R/as-apps/dv-deve/gl-gitl-webs/zig-out/bin/gl-gitl-webs
 GHZ=$R/as-apps/dv-deve/gh-gith-webs/zig-out/bin/gh-gith-webs
+GCZ=$R/as-apps/in-inte/gc-ggcr-webs/zig-out/bin/gc-ggcr-webs
 if [[ -r $dirz/aa-conf-main.env ]]; then while IFS='=' read -r key val; do case $key in CMDS_MISE) [[ -n ${CMDS_MISE-} ]] || CMDS_MISE=$val ;; WO_DEVI_NAME) [[ -n ${WO_DEVI_NAME-} ]] || WO_DEVI_NAME=$val ;; esac; done < "$dirz/aa-conf-main.env"; fi
 [[ -n ${CMDS_MISE-} ]] || { command -v mise >/dev/null 2>&1 && CMDS_MISE=mise || CMDS_MISE=$HOME/.local/bin/mise; }
 [[ -z ${WO_DEVI_NAME-} ]] || export WO_DEVI_NAME
@@ -38,6 +39,8 @@ gl-watc) exec "$CMDS_MISE" exec -- "$GLZ" alive ;;
 gl-doct) exec "$CMDS_MISE" exec -- "$GLZ" doctor ;;
 gh-watc) exec "$CMDS_MISE" exec -- "$GHZ" alive --live ;;
 gh-doct) exec "$CMDS_MISE" exec -- "$GHZ" doctor ;;
+gc-watc) exec "$CMDS_MISE" exec -- "$GCZ" alive --live ;;
+gc-doct) exec "$CMDS_MISE" exec -- "$GCZ" doctor ;;
 za-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
 face-scra) exec "$CMDS_MISE" exec -- "$FBZ" read feed --live --acct all ;;
 zalo-scra) "$CMDS_MISE" exec -- "$ZAZ" run read --live --acct all; rc1=$?; "$CMDS_MISE" exec -- "$ZAZ" feed --live --acct all; rc2=$?; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
