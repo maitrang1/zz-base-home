@@ -46,7 +46,7 @@
 "labl_over": {},
 "path_over": {},
 "flow_list": [
-{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "limits-view" }, { "job": "usage-view" }, { "job": "plan-view" } ] },
-{ "name": "free-guard", "jobs": [ { "job": "login" }, { "job": "budget-list" }, { "job": "inst-list" }, { "job": "secl-view", "title": "default" } ] }
+{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "todo-list" }, { "job": "my-issues" }, { "job": "my-mrs" } ] },
+{ "name": "weekly-look", "jobs": [ { "job": "login" }, { "job": "pat-list" }, { "job": "session-list" }, { "job": "usage-view" } ] }
 ]
 }
