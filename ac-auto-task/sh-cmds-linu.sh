@@ -10,6 +10,7 @@ GLZ=$R/as-apps/dv-deve/gl-gitl-webs/zig-out/bin/gl-gitl-webs
 GHZ=$R/as-apps/dv-deve/gh-gith-webs/zig-out/bin/gh-gith-webs
 GCZ=$R/as-apps/in-inte/gc-ggcr-webs/zig-out/bin/gc-ggcr-webs
 ORZ=$R/as-apps/in-inte/or-orac-webs/zig-out/bin/or-orac-webs
+RDZ=$R/as-apps/in-inte/rd-rend-webs/zig-out/bin/rd-rend-webs
 ADZ=$R/as-apps/dv-deve/ad-azur-webs/zig-out/bin/ad-azur-webs
 if [[ -r $dirz/aa-conf-main.env ]]; then while IFS='=' read -r key val; do case $key in CMDS_MISE) [[ -n ${CMDS_MISE-} ]] || CMDS_MISE=$val ;; WO_DEVI_NAME) [[ -n ${WO_DEVI_NAME-} ]] || WO_DEVI_NAME=$val ;; esac; done < "$dirz/aa-conf-main.env"; fi
 [[ -n ${CMDS_MISE-} ]] || { command -v mise >/dev/null 2>&1 && CMDS_MISE=mise || CMDS_MISE=$HOME/.local/bin/mise; }
@@ -43,6 +44,8 @@ gh-watc) exec "$CMDS_MISE" exec -- "$GHZ" alive --live ;;
 gh-doct) exec "$CMDS_MISE" exec -- "$GHZ" doctor ;;
 gc-watc) exec "$CMDS_MISE" exec -- "$GCZ" alive --live ;;
 gc-doct) exec "$CMDS_MISE" exec -- "$GCZ" doctor ;;
+rd-watc) exec "$CMDS_MISE" exec -- "$RDZ" alive --live ;;
+rd-doct) exec "$CMDS_MISE" exec -- "$RDZ" doctor ;;
 or-watc) exec "$CMDS_MISE" exec -- "$ORZ" alive --live ;;
 or-doct) exec "$CMDS_MISE" exec -- "$ORZ" doctor ;;
 ad-watc) exec "$CMDS_MISE" exec -- "$ADZ" alive --live ;;

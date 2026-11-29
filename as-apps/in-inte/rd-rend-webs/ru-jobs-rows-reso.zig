@@ -1,0 +1,38 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Job rows: services, deploys, cron jobs, databases, domains, groups
+// Flo: one row per dashboard action > steps name a label key (ut-loca-pack) and an argument slot
+// I/O: none (constants) > []Job (joined in ru-jobs-tabl)
+// ===================================================================
+const t = @import("ru-jobs-type.zig"); const Job = t.Job; const g = t.g; const c = t.c; const cm = t.cm; const cf = t.cf; const cl = t.cl; const ty = t.ty; const ek = t.ek; const sl = t.sl; const tg = t.tg;
+pub const ROWS = [_]Job{
+.{ .name = "svc-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{}, .hint = "list your services", .steps = &.{ g(), ek("svcs_head") } },
+.{ .name = "svc-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "open one service: URL, region, last deploy (--title service)", .steps = &.{ g(), cl(.title), ek("svcz_dtal") } },
+.{ .name = "svc-deploy", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{ .title, .text }, .hint = "create a FREE web service from a public Git repo (--title name, --text repo URL, --opt region); paid plans stay yours", .steps = &.{ g(), c("svcz_newz"), c("svcz_webz"), ty("svcz_repo", .text), ty("svcz_name", .title), sl("svcz_regi", .opt), c("svcz_free"), cm("svcz_crea"), ek("svcz_prov") } },
+.{ .name = "svc-redeploy", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "deploy the latest commit again (--title service)", .steps = &.{ g(), cl(.title), c("depl_menu"), cm("depl_late"), ek("depl_done") } },
+.{ .name = "svc-rebuild", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "clear the build cache and deploy again (--title service)", .steps = &.{ g(), cl(.title), c("depl_menu"), cm("depl_clea"), ek("depl_done") } },
+.{ .name = "svc-restart", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "restart a service without a new build (--title service)", .steps = &.{ g(), cl(.title), c("depl_menu"), cm("depl_rest"), ek("rest_done") } },
+.{ .name = "svc-suspend", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "suspend a service: it goes offline and stops billing (--title service)", .steps = &.{ g(), cl(.title), c("sett_tabz"), c("susp_butt"), cf("susp_conf"), ek("susp_done") } },
+.{ .name = "svc-resume", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "resume a suspended service: billing starts again (--title service)", .steps = &.{ g(), cl(.title), c("sett_tabz"), cm("resu_butt"), ek("resu_done") } },
+.{ .name = "svc-scale", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{ .title, .price }, .hint = "set the number of instances, which sets the cost (--title service, --price number)", .steps = &.{ g(), cl(.title), c("scal_tabz"), ty("scal_coun", .price), cm("scal_save"), ek("scal_done") } },
+.{ .name = "svc-auto-on", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "turn auto-deploy on: every Git push deploys (--title service)", .steps = &.{ g(), cl(.title), c("sett_tabz"), tg("auto_togg", "on"), cm("auto_save"), ek("auto_done") } },
+.{ .name = "svc-auto-off", .kind = .prod, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "turn auto-deploy off (--title service)", .steps = &.{ g(), cl(.title), c("sett_tabz"), tg("auto_togg", "off"), cm("auto_save"), ek("auto_done") } },
+.{ .name = "svc-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .hand = true, .need = &.{.title}, .hint = "HAND: opens the delete dialog of a service (--title); you click the last delete button", .steps = &.{ g(), cl(.title), c("sett_tabz"), c("svcz_dele"), ek("dele_dial") } },
+.{ .name = "svc-events", .kind = .data, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "show the deploy and event history of a service (--title service)", .steps = &.{ g(), cl(.title), c("evnt_tabz"), ek("evnt_head") } },
+.{ .name = "svc-logs", .kind = .data, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "show the logs of a service (--title service)", .steps = &.{ g(), cl(.title), c("logs_tabz"), ek("logs_head") } },
+.{ .name = "svc-metrics", .kind = .data, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "show CPU, memory and request charts of a service (--title service)", .steps = &.{ g(), cl(.title), c("metr_tabz"), ek("metr_head") } },
+.{ .name = "svc-env-list", .kind = .data, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "open the environment tab of a service; values are never read (--title service)", .steps = &.{ g(), cl(.title), c("envv_tabz"), ek("envv_head") } },
+.{ .name = "cron-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{}, .hint = "show the cron jobs among your services", .steps = &.{ g(), ek("cron_head") } },
+.{ .name = "cron-run", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "trigger a cron job once now (--title cron job); it may cost money", .steps = &.{ g(), cl(.title), cm("cron_trig"), ek("cron_done") } },
+.{ .name = "db-list", .kind = .data, .risk = .w, .host = .app, .path = "p_dbsz", .need = &.{}, .hint = "list the Postgres databases", .steps = &.{ g(), ek("dbsz_head") } },
+.{ .name = "db-view", .kind = .data, .risk = .w, .host = .app, .path = "p_dbsz", .need = &.{.title}, .hint = "open one database: status and plan, never the passwords (--title database)", .steps = &.{ g(), cl(.title), ek("dbsz_dtal") } },
+.{ .name = "db-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_dbsz", .hand = true, .need = &.{.title}, .hint = "HAND: opens the delete dialog of a database (--title); you click the last delete button", .steps = &.{ g(), cl(.title), c("sett_tabz"), c("dbsz_dele"), ek("dele_dial") } },
+.{ .name = "kv-list", .kind = .data, .risk = .w, .host = .app, .path = "p_kvlz", .need = &.{}, .hint = "list the Key Value (Redis) instances", .steps = &.{ g(), ek("kvlz_head") } },
+.{ .name = "domain-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_svcs", .need = &.{.title}, .hint = "list the custom domains of a service (--title service)", .steps = &.{ g(), cl(.title), c("sett_tabz"), ek("domn_head") } },
+.{ .name = "domain-add", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{ .title, .opt }, .hint = "add a custom domain to a service (--title service, --opt domain); you then set the DNS records", .steps = &.{ g(), cl(.title), c("sett_tabz"), c("domn_newz"), ty("domn_name", .opt), cm("domn_save"), ek("domn_done") } },
+.{ .name = "domain-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_svcs", .need = &.{ .title, .opt }, .hint = "remove a custom domain (--title service, --opt domain)", .steps = &.{ g(), cl(.title), c("sett_tabz"), cl(.opt), c("domn_dele"), cf("domn_conf"), ek("dele_done") } },
+.{ .name = "envg-list", .kind = .data, .risk = .w, .host = .app, .path = "p_envg", .need = &.{}, .hint = "list the environment groups (names only)", .steps = &.{ g(), ek("envg_head") } },
+.{ .name = "blue-list", .kind = .data, .risk = .w, .host = .app, .path = "p_blue", .need = &.{}, .hint = "list the blueprints (render.yaml setups)", .steps = &.{ g(), ek("blue_head") } },
+};
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
