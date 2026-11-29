@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-11-29 (proof level)
+Added: `za-zalo-webs verify <Jnn> <L2-L5>` notes a job you proved live by hand; `za-zalo-webs matrix` shows the best level per job, per account (file `za-proof.txt`, never lowered).
+Fixed (tests only): two quiet-hours tests assumed the old quiet window and now set it themselves.
+
 ## 2026-11-26 (login watch)
 Changed: `za-zalo-webs run read` with no chat name now reads every chat in `feed_chat_list` (a chat this account does not have is skipped); with an empty list it reads unread chats as before. A successful `read` also saves the login state as ok.
 Fixed: a chat name with a no-break space (for example "Nhóm Doctorfarm" as Zalo shows it) is now found.

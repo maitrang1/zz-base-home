@@ -113,6 +113,9 @@ fb-face-webs ask "mark Red bike sold" --live
 ## Map the site
 `fb-face-webs map` visits a short list of Facebook pages (settings, Accounts Center, activity log and more), slowly, and saves the names of their buttons and boxes in your data folder (`stat/map/<date>/`). It never clicks or types. `fb-face-webs gaps` then compares that map with the jobs.
 
+## What is proven
+`fb-face-webs status` ends with one line: how many jobs are only tested on the fake site (mock), checked against a real page (fixture) or worked on the real Facebook (live). `fb-face-webs jobs` shows the level of each job. A job becomes live by itself after a good `--live` run on facebook.com (or a good `--read` run of a look-only job); it never goes down. To note what you proved by hand: `fb-face-webs verify <job> fixture` or `fb-face-webs verify <job> live`. Each account has its own levels.
+
 ## Check things
 ```
 fb-face-webs status

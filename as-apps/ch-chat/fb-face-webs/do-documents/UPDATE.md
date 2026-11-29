@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-11-29 (proof level)
+Added: every job now has a proof level: mock (tested on the fake site), fixture (checked against a real page) or live (worked on the real Facebook). `fb-face-webs status` shows the totals, `fb-face-webs jobs` shows each job. A good `--live` run on facebook.com lifts a job to live by itself; the levels never go down. New command `fb-face-webs verify <job> fixture|live` notes what you proved by hand.
+Tested on the fake site only: nothing counts as live until you run it on your own account.
+
 ## 2026-11-26 (login watch)
 Changed: a successful `fb-face-webs read` also saves the login state as ok, so the login watch rarely needs its own page load.
 Added: `fb-face-webs alive`: tells you if each account is still logged in. It reads the saved state (no network). When the last look is older than `aliv_look_hour` (8 hours) it also makes one read-only look at ONE account per run, so a 15-minute schedule never opens two accounts together. `--live` looks now. A dead login exits 3 and shows one alert per 6 hours with the exact `fb-face-webs login --acct <id>` to run. Quiet hours skip the look. `fb-face-webs login` saves ok; a run that hits a login wall saves needs-login.

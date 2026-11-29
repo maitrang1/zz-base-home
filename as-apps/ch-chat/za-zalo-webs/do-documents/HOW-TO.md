@@ -53,6 +53,9 @@ Put your reply in `aa-conf-main.json` as `reci_pric_text` (`{name}` becomes the 
 ## Feed for scra
 `za-zalo-webs feed` takes the messages `za` already stored (it opens no browser and reads nothing from Zalo) for the chats you list in `feed_chat_list`, and with `--live` writes them as one `za-<time>.jsonl` file in scra's `social-in` folder. `scra cars --live` loads it (same cloud copy, purge and privacy as every other source). Without `--live` it only counts. It remembers the last message per chat, so the next file holds only new ones. Chats you do not list never leave `za`.
 
+## What is proven
+`za-zalo-webs matrix` shows each job's level: L1 = works on the fake page, L2 to L5 = you proved it live. To note it: `za-zalo-webs verify J05 L3` (the level never goes down). It is kept per account in `za-proof.txt` in the state folder.
+
 ## Look after it
 `za-zalo-webs status` · `za-zalo-webs caps` · `za-zalo-webs log` · `za-zalo-webs matrix` (every job and its quality level) · `za-zalo-webs flows` (every Zalo Web action: built, gap, hand = yours, out) · `za-zalo-webs run devices --read` · `za-zalo-webs run notify on --live` · `za-zalo-webs run lang en --live` · `za-zalo-webs run logout --live --force` · `za-zalo-webs export` · `za-zalo-webs backup` · `za-zalo-webs purge` · `za-zalo-webs report` (a safe bundle for support, no chat text) · `za-zalo-webs stop` (stops at the next action) · `za-zalo-webs resume`.
 
