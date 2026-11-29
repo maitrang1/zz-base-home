@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-11-29
+Added: `jobs` now shows the proof level of each job (mock or live-label).
+Added: Claude skill folder `or-orac-webs` in `sk-skil-tool`.
+
 ## 2026-11-27
 Added: first release of `or-orac-webs`. 74 jobs for account, access, money, budgets, servers, networks, disks, buckets, databases, cost, limits and help.
 Added: plain-word mode (`or-orac-webs ask "show instances"`).
