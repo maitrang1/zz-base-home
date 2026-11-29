@@ -1,0 +1,8 @@
+.{
+.name = .gitl,
+.version = "0.1.0",
+.fingerprint = 0xcfe47188a930ff40,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

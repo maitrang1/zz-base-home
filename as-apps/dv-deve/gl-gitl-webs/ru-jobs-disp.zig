@@ -7,7 +7,7 @@
 const std = @import("std"); const task = @import("ru-task-runn.zig"); const jobs = @import("ru-jobs-tabl.zig"); const jrun = @import("ru-jobs-main.zig");
 pub const Row = struct { name: []const u8, risk: u8, cls: u8, kind: []const u8, hint: []const u8, proof: []const u8 };
 const LIVE = [_][]const u8{};
-const HAND = [_][]const u8{ "acct-close", "proj-drop", "group-drop", "card-add", "plan-buy", "sub-cancel", "bill-pay", "namespace-drop" };
+pub const HAND = [_][]const u8{ "acct-close", "proj-drop", "group-drop", "card-add", "plan-buy", "sub-cancel", "var-add", "trial-start" };
 fn inList(list: []const []const u8, name: []const u8) bool { for (list) |lv| { if (std.mem.eql(u8, lv, name)) return true; } return false; }
 fn proofOf(name: []const u8) []const u8 { if (inList(&LIVE, name)) return "live"; return "mock"; }
 pub fn classOf(name: []const u8, risk: jobs.Risk) u8 { if (inList(&HAND, name)) return 'H'; return if (risk == .x) 'G' else 'A'; }
