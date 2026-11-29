@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const pace = @import("ru-huma-pace.zig"); const flow = @import("ru-flow-runz.zig");
 pub const Risk = enum { w, x };
-pub const Host = enum { app, www, docs, supp };
+pub const Host = enum { app, www, acct, docs, supp };
 pub const Arg = enum { none, text, to, url, title, price, desc, group, photo, opt, date, time, user, pass };
 pub const T = struct { op: flow.Op, role: []const u8 = "", key: []const u8 = "", larg: Arg = .none, arg: Arg = .none, lit: []const u8 = "", commit: bool = false };
 pub const Job = struct { name: []const u8, kind: pace.Kind, risk: Risk, host: Host, path: []const u8, need: []const Arg, steps: []const T, hint: []const u8, auth: bool = false, once: bool = false, hand: bool = false };

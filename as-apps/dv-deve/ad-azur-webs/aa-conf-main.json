@@ -1,17 +1,19 @@
 {
 "base_urlz_main": "https://dev.azure.com",
 "orgz_name_main": "",
+"proj_name_main": "",
 "repo_main_name": "",
 "base_appz_main": "https://dev.azure.com",
-"base_docz_main": "https://docs.dev.azure.com",
-"base_supp_main": "https://support.dev.azure.com",
+"base_acct_main": "https://aex.dev.azure.com",
+"base_docz_main": "https://learn.microsoft.com",
+"base_supp_main": "https://developercommunity.visualstudio.com",
 "data_loca_wind": "E:\\.zz-base-home-tena\\as-apps\\dv-deve\\ad-azur-webs",
 "data_loca_unix": "~/.zz-base-home-tena/as-apps/dv-deve/ad-azur-webs",
 "secr_loca_main": "~/.zz-base-home-secr/as-apps/dv-deve/ad-azur-webs",
 "brow_exec_path": "",
 "brow_head_mode": false,
 "sess_keep_dayz": 7,
-"sess_keep_host": ["dev.azure.com"],
+"sess_keep_host": ["dev.azure.com", "visualstudio.com", "microsoftonline.com", "live.com", "microsoft.com"],
 "brow_wind_widt": 400,
 "brow_wind_high": 900,
 "brow_wind_scal": 1.0,
@@ -47,7 +49,7 @@
 "labl_over": {},
 "path_over": {},
 "flow_list": [
-{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "notif-view" }, { "job": "session-list" }, { "job": "token-list" } ] },
-{ "name": "access-check", "jobs": [ { "job": "login" }, { "job": "key-list" }, { "job": "app-list" }, { "job": "plan-view" } ] }
+{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "pipe-list" }, { "job": "wi-list" }, { "job": "board-view" } ] },
+{ "name": "access-check", "jobs": [ { "job": "login" }, { "job": "pat-list" }, { "job": "key-list" }, { "job": "auth-list" }, { "job": "bill-view" } ] }
 ]
 }
