@@ -15,6 +15,7 @@ set "FBZ=%R%\as-apps\ch-chat\fb-face-webs\zig-out\bin\fb-face-webs.exe"
 set "GLZ=%R%\as-apps\dv-deve\gl-gitl-webs\zig-out\bin\gl-gitl-webs.exe"
 set "GHZ=%R%\as-apps\dv-deve\gh-gith-webs\zig-out\bin\gh-gith-webs.exe"
 set "GCZ=%R%\as-apps\in-inte\gc-ggcr-webs\zig-out\bin\gc-ggcr-webs.exe"
+set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
 set "ZAZ=%R%\as-apps\ch-chat\za-zalo-webs\zig-out\bin\za-zalo-webs.exe"
 set "SEED=%R%\..\.zz-base-home-tena\as-apps\ws-webs\sc-scra\seeds.txt"
 call :conf
@@ -47,6 +48,8 @@ if "%~1"=="gh-watc" call "%CMDS_MISE%" exec -- "%GHZ%" alive --live & call exit 
 if "%~1"=="gh-doct" call "%CMDS_MISE%" exec -- "%GHZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="gc-watc" call "%CMDS_MISE%" exec -- "%GCZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="gc-doct" call "%CMDS_MISE%" exec -- "%GCZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="za-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
 if "%~1"=="skil-sync" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%

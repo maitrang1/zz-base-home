@@ -13,5 +13,7 @@
 {"type":"cron","sche":"[00..59] [08..10] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"gh-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["gh-watc","gh-doct"]}
 ,
 {"type":"cron","sche":"[00..59] [08..10] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"gc-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["gc-watc","gc-doct"]}
+,
+{"type":"cron","sche":"[00..59] [08..10] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"ad-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["ad-watc","ad-doct"]}
 
 ]

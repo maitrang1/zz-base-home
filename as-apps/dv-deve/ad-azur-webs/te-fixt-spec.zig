@@ -45,6 +45,7 @@ pub const SPECS = [_]Spec{
 .{ .path = "/ci-org/ci-proj/_git/demo/pullrequest/7", .pre = false, .title = "Overview Updates", .boxes = &.{.{ .lab = "Write a comment" }}, .btns = &.{ "Comment=>Comment added", "Approve=>You approved", "Complete", "Complete merge=>Pull request completed: merged", "Abandon", "Abandon pull request=>Pull request abandoned" } },
 .{ .path = "/ci-org/ci-proj/_workitems/recentlyupdated", .pre = false, .title = "Work Items Recently updated" },
 .{ .path = "/ci-org/ci-proj/_workitems/create/Task", .pre = false, .title = "New Task", .boxes = &.{ .{ .lab = "Enter title" }, .{ .lab = "Description" } }, .btns = &.{"Save=>Work item saved"} },
+.{ .path = "/ci-org/ci-proj/_workitems/create/7", .pre = false, .title = "New Task", .boxes = &.{ .{ .lab = "Enter title" }, .{ .lab = "Description" } }, .btns = &.{"Save=>Work item saved"} },
 .{ .path = "/ci-org/ci-proj/_workitems/edit/7", .pre = false, .title = "Discussion Related Work", .boxes = &.{.{ .lab = "Add a comment" }}, .combos = &.{.{ .lab = "State", .opts = &.{ "New", "Active", "Done" } }}, .btns = &.{ "Save=>Saved: work item saved", "Add comment=>Comment posted" } },
 .{ .path = "/ci-org/ci-proj/_boards", .pre = false, .title = "Boards" },
 .{ .path = "/ci-org/ci-proj/_backlogs", .pre = false, .title = "Backlogs" },
