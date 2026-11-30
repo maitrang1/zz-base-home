@@ -11,6 +11,9 @@ GHZ=$R/as-apps/dv-deve/gh-gith-webs/zig-out/bin/gh-gith-webs
 GCZ=$R/as-apps/in-inte/gc-ggcr-webs/zig-out/bin/gc-ggcr-webs
 ORZ=$R/as-apps/in-inte/or-orac-webs/zig-out/bin/or-orac-webs
 RDZ=$R/as-apps/in-inte/rd-rend-webs/zig-out/bin/rd-rend-webs
+CFZ=$R/as-apps/in-inte/cf-cron-webs/zig-out/bin/cf-cron-webs
+CJZ=$R/as-apps/in-inte/cj-cjob-webs/zig-out/bin/cj-cjob-webs
+EBZ=$R/as-apps/in-inte/eb-ebri-webs/zig-out/bin/eb-ebri-webs
 ADZ=$R/as-apps/dv-deve/ad-azur-webs/zig-out/bin/ad-azur-webs
 if [[ -r $dirz/aa-conf-main.env ]]; then while IFS='=' read -r key val; do case $key in CMDS_MISE) [[ -n ${CMDS_MISE-} ]] || CMDS_MISE=$val ;; WO_DEVI_NAME) [[ -n ${WO_DEVI_NAME-} ]] || WO_DEVI_NAME=$val ;; esac; done < "$dirz/aa-conf-main.env"; fi
 [[ -n ${CMDS_MISE-} ]] || { command -v mise >/dev/null 2>&1 && CMDS_MISE=mise || CMDS_MISE=$HOME/.local/bin/mise; }
@@ -46,14 +49,20 @@ gc-watc) exec "$CMDS_MISE" exec -- "$GCZ" alive --live ;;
 gc-doct) exec "$CMDS_MISE" exec -- "$GCZ" doctor ;;
 rd-watc) exec "$CMDS_MISE" exec -- "$RDZ" alive --live ;;
 rd-doct) exec "$CMDS_MISE" exec -- "$RDZ" doctor ;;
+cf-watc) exec "$CMDS_MISE" exec -- "$CFZ" alive --live ;;
+cf-doct) exec "$CMDS_MISE" exec -- "$CFZ" doctor ;;
+cj-watc) exec "$CMDS_MISE" exec -- "$CJZ" alive --live ;;
+cj-doct) exec "$CMDS_MISE" exec -- "$CJZ" doctor ;;
+eb-watc) exec "$CMDS_MISE" exec -- "$EBZ" alive --live ;;
+eb-doct) exec "$CMDS_MISE" exec -- "$EBZ" doctor ;;
 or-watc) exec "$CMDS_MISE" exec -- "$ORZ" alive --live ;;
 or-doct) exec "$CMDS_MISE" exec -- "$ORZ" doctor ;;
 ad-watc) exec "$CMDS_MISE" exec -- "$ADZ" alive --live ;;
 ad-doct) exec "$CMDS_MISE" exec -- "$ADZ" doctor ;;
 za-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
 face-scra) exec "$CMDS_MISE" exec -- "$FBZ" read feed --live --acct all ;;
-zalo-scra) "$CMDS_MISE" exec -- "$ZAZ" run read --live --acct all; rc1=$?; "$CMDS_MISE" exec -- "$ZAZ" feed --live --acct all; rc2=$?; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
-skil-sync) exec bash "$R/as-apps/ai-mind/sk-skil-tool/sh-bins-inst.sh" ;;
+zalo-scra) "$CMDS_MISE" exec -- "$ZAZ" run read --live --acct all; rc1=$?; "$CMDS_MISE" exec -- "$ZAZ" feed --live --acct all; rc2=$?; [ "$rc2" = 3 ] && rc2=0; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
+skil-copy) exec bash "$R/as-apps/ai-mind/sk-skil-tool/sh-bins-inst.sh" ;;
 linu-shut-nigh) exec bash "$SSS/ru-shut-guar.sh" tick ;;
 *) echo "sh-cmds-linu.sh: unknown task id: $1" >&2; exit 2 ;;
 esac

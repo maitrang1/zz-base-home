@@ -13,7 +13,7 @@ bad() { echo "FAIL  $1"; fail=$((fail + 1)); }
 chk() { local name=$1; shift; if "$@"; then ok "$name"; else bad "$name"; fi; }
 mkdir -p "$tmpz/ac-auto-task" "$tmpz/as-apps/os-syst/wo-work-mode/zig-out/bin" "$tmpz/as-apps/os-syst/ss-star-shut" "$tmpz/home/.local/bin"
 cp "$dirz/sh-cmds-linu.sh" "$tmpz/ac-auto-task/"; logz="$tmpz/calls.log"; wo="$tmpz/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode"
-printf '#!/usr/bin/env bash\necho "mise $*" >> "%s"\necho "dev=${WO_DEVI_NAME:-}" >> "%s"\necho "cwd=$PWD" >> "%s"\nexit "${FAKE_RC:-0}"\n' "$logz" "$logz" "$logz" > "$tmpz/mise"; chmod +x "$tmpz/mise"; cp "$tmpz/mise" "$tmpz/home/.local/bin/mise"
+printf '#!/usr/bin/env bash\necho "mise $*" >> "%s"\necho "dev=${WO_DEVI_NAME:-}" >> "%s"\necho "cwd=$PWD" >> "%s"\ncase "$*" in *" feed "*) exit "${FAKE_RC_FEED:-${FAKE_RC:-0}}";; esac\nexit "${FAKE_RC:-0}"\n' "$logz" "$logz" "$logz" > "$tmpz/mise"; chmod +x "$tmpz/mise"; cp "$tmpz/mise" "$tmpz/home/.local/bin/mise"
 printf 'echo "guar $*" >> "%s"\n' "$logz" > "$tmpz/as-apps/os-syst/ss-star-shut/ru-shut-guar.sh"
 run() { : > "$logz"; env -u WO_DEVI_NAME -u CMDS_MISE CMDS_MISE="$tmpz/mise" bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" "$@"; }
 echo "-- cmds-linu"
@@ -29,8 +29,10 @@ run za-watc; chk "za-watc runs za alive" grep -q -x "mise exec -- $zax alive --a
 run face-scra; chk "face-scra runs fb read feed" grep -q -x "mise exec -- $fbx read feed --live --acct all" "$logz"
 run zalo-scra; chk "zalo-scra reads first" grep -q -x "mise exec -- $zax run read --live --acct all" "$logz"; chk "zalo-scra then feeds" grep -q -x "mise exec -- $zax feed --live --acct all" "$logz"
 FAKE_RC=5 run zalo-scra; chk "zalo-scra exits with the read failure" test $? -eq 5
+FAKE_RC_FEED=3 run zalo-scra; chk "zalo-scra: feed with nothing new (3) is ok" test $? -eq 0
+FAKE_RC_FEED=1 run zalo-scra; chk "zalo-scra: a feed failure (1) still fails" test $? -eq 1
 run linu-shut-nigh; chk "linu-shut-nigh runs the guard tick" grep -q -x "guar tick" "$logz"
-mkdir -p "$tmpz/as-apps/ai-mind/sk-skil-tool"; printf 'echo skil >> "%s"\nexit 3\n' "$logz" > "$tmpz/as-apps/ai-mind/sk-skil-tool/sh-bins-inst.sh"; run skil-sync; rc=$?; chk "skil-sync runs the skill installer" grep -q -x "skil" "$logz"; chk "skil-sync exit code passes through" test $rc -eq 3
+mkdir -p "$tmpz/as-apps/ai-mind/sk-skil-tool"; printf 'echo skil >> "%s"\nexit 3\n' "$logz" > "$tmpz/as-apps/ai-mind/sk-skil-tool/sh-bins-inst.sh"; run skil-copy; rc=$?; chk "skil-copy runs the skill installer" grep -q -x "skil" "$logz"; chk "skil-copy exit code passes through" test $rc -eq 3
 run home-wipz; chk "task runs from the repo root" grep -q -x "cwd=$tmpz" "$logz"
 run nope-nope 2>"$tmpz/err.txt"; rc=$?; chk "unknown id exits 2" test $rc -eq 2
 chk "unknown id says so" grep -q "unknown task id: nope-nope" "$tmpz/err.txt"

@@ -1,0 +1,6 @@
+zig-out
+.zig-cache
+do-docs-deve
+do-documents
+CLAUDE.md
+*-test.zig

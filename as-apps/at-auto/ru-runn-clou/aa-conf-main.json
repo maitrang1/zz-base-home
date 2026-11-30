@@ -1,0 +1,13 @@
+{
+"bind_host": "0.0.0.0",
+"port_defa": 10000,
+"port_envz": "PORT",
+"toke_envz": "RUNN_TOKEN",
+"toke_minz": 32,
+"conn_maxz": 8,
+"head_dead_msec": 10000,
+"outp_maxz": 16384,
+"jobs": [
+{ "name": "ping" }
+]
+}

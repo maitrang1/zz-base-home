@@ -1,5 +1,9 @@
 # What changed
 
+## 2026-11-30
+Fixed: wo now finds `aa-conf-main.json` next to the program first, so it works from any folder (the hub runs it from its own folder, where another app's file of the same name used to be read).
+Changed: `wo ci stat` says "no GitLab compute minutes left" (exit 4, blocked) when GitLab's pipeline never started for that reason, instead of a plain failure.
+
 ## 2026-11-21
 Changed: wo's own files moved out of `~/.wo-work-mode` to the tena root: `as-apps/os-syst/wo-work-mode` under Windows `E:\.zz-base-home-tena` / other systems `~/.zz-base-home-tena`. New settings `tena_loca_wind` and `tena_loca_unix`; `apps_data_loca` is now relative to that root. The backup list `bk-stat-list.txt` is now relative to the tena root too, so the Windows scheduler state is backed up. To keep your history, copy the old folder to the new place.
 

@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-11-30
+Fixed: the config file is now found two folders above the exe (the app folder), so it also works when the hub starts `za-zalo-webs` from its own folder. Before, `feed` there saw an empty `feed_chat_list` and every scheduled `zalo-scra` ended red.
+
 ## 2026-11-29 (proof level)
 Added: `za-zalo-webs verify <Jnn> <L2-L5>` notes a job you proved live by hand; `za-zalo-webs matrix` shows the best level per job, per account (file `za-proof.txt`, never lowered).
 Fixed (tests only): two quiet-hours tests assumed the old quiet window and now set it themselves.

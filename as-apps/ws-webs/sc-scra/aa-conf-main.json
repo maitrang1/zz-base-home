@@ -4,7 +4,7 @@
 "social": { "rate_host_seco": 6, "rate_jitt_pctz": 300, "tier_maxz": 4, "foll_maxz": 0, "judg_bloc_list": ["log into facebook", "log in to facebook", "you must log in", "đăng nhập vào facebook", "bạn phải đăng nhập"] }
 },
 "site_rule_list": [
-{ "name": "otofun-net-vn", "host": ["otofun.net.vn", "*.otofun.net.vn"], "grup": "cars", "foll_maxz": 10, "foll_excl_list": ["/find-threads/*"], "note": "forum, not in the daily run" },
+{ "name": "otofun-net-vn", "host": ["otofun.net.vn", "*.otofun.net.vn"], "grup": "cars", "foll_maxz": 10, "foll_incl_list": ["/threads/*"], "foll_excl_list": ["/find-threads/*", "/members/*", "/goto/*"], "path_rule_list": [ { "path": "/threads/*", "foll_incl_list": ["/-none-"] } ], "note": "forum, old domain: same rule as otofun-net (member and goto pages always fail and trip the breaker)" },
 { "name": "carpla-vn", "host": ["carpla.vn", "*.carpla.vn"], "grup": "cars", "foll_maxz": 10, "foll_incl_list": ["/xe/*"], "path_rule_list": [ { "path": "/xe/*", "foll_incl_list": ["/-none-"] } ], "note": "plain GET works, big pages; listing ?page=N" },
 { "name": "carmudi-vn", "host": ["carmudi.vn", "*.carmudi.vn"], "grup": "cars", "foll_maxz": 15, "foll_incl_list": ["/ban-xe-*"], "path_rule_list": [ { "path": "/ban-xe-*", "foll_incl_list": ["/-none-"] } ], "note": "Next.js, data in __NEXT_DATA__; no working page 2 found" },
 { "name": "oto-com-vn", "host": ["oto.com.vn", "*.oto.com.vn"], "grup": "cars", "foll_maxz": 40, "foll_nofo_enab": true, "foll_incl_list": ["/mua-ban-xe-*/*aid*"], "path_rule_list": [ { "path": "/mua-ban-xe-*/*aid*", "foll_incl_list": ["/-none-"] } ], "note": "plain GET works but slow (3s); listing /pN" },

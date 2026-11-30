@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Turn plain words into a job and its arguments
+// Flo: lowercase the words > match a phrase prefix > put the rest in the right slot (url, text, title, to, opt)
+// I/O: words (caller) > job name + Args, or null when not understood
+// ===================================================================
+const std = @import("std"); const task = @import("ru-task-runn.zig"); const fld = @import("ut-text-fold.zig");
+pub const Slot = enum { none, url, text, title, to, opt };
+pub const Rule = struct { pref: []const u8, job: []const u8, slot: Slot };
+pub const Cmd = struct { job: []const u8, args: task.Args };
+pub const RULES = [_]Rule{ .{ .pref = "open ", .job = "page-open", .slot = .url }, .{ .pref = "sign up", .job = "signup", .slot = .none }, .{ .pref = "log in", .job = "login", .slot = .none }, .{ .pref = "login", .job = "login", .slot = .none }, .{ .pref = "log out", .job = "logout", .slot = .none }, .{ .pref = "show jobs", .job = "job-list", .slot = .none }, .{ .pref = "show job ", .job = "job-view", .slot = .title }, .{ .pref = "show history ", .job = "job-history", .slot = .title }, .{ .pref = "show next ", .job = "job-next", .slot = .title }, .{ .pref = "run job ", .job = "job-run", .slot = .title }, .{ .pref = "turn on ", .job = "job-enable", .slot = .title }, .{ .pref = "turn off ", .job = "job-disable", .slot = .title }, .{ .pref = "show folders", .job = "folder-list", .slot = .none }, .{ .pref = "show status", .job = "stat-list", .slot = .none }, .{ .pref = "show keys", .job = "key-list", .slot = .none }, .{ .pref = "show notifications", .job = "noti-view", .slot = .none }, .{ .pref = "show settings", .job = "prefs-view", .slot = .none }, .{ .pref = "show account", .job = "acct-view", .slot = .none }, .{ .pref = "show docs", .job = "docs-open", .slot = .none }, .{ .pref = "show api docs", .job = "api-docs-open", .slot = .none }, .{ .pref = "show faq", .job = "faq-open", .slot = .none }, .{ .pref = "docs ", .job = "docs-search", .slot = .text } };
+pub fn parse(aren: std.mem.Allocator, text: []const u8) !?Cmd { const trimmed = std.mem.trim(u8, text, " \t\r\n"); const low = try fld.foldAlloc(aren, trimmed); for (RULES) |rul| { if (!std.mem.startsWith(u8, low, rul.pref)) continue; const rest = std.mem.trim(u8, trimmed[rul.pref.len..], " "); var cmd: Cmd = .{ .job = rul.job, .args = .{} }; switch (rul.slot) { .none => {}, .url => cmd.args.url = rest, .text => cmd.args.text = rest, .title => cmd.args.title = rest, .to => cmd.args.to = rest, .opt => cmd.args.opt = rest } return cmd; } return null; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

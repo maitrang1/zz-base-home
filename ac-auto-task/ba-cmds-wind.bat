@@ -17,10 +17,17 @@ set "GHZ=%R%\as-apps\dv-deve\gh-gith-webs\zig-out\bin\gh-gith-webs.exe"
 set "GCZ=%R%\as-apps\in-inte\gc-ggcr-webs\zig-out\bin\gc-ggcr-webs.exe"
 set "ORZ=%R%\as-apps\in-inte\or-orac-webs\zig-out\bin\or-orac-webs.exe"
 set "RDZ=%R%\as-apps\in-inte\rd-rend-webs\zig-out\bin\rd-rend-webs.exe"
+set "CFZ=%R%\as-apps\in-inte\cf-cron-webs\zig-out\bin\cf-cron-webs.exe"
+set "CJZ=%R%\as-apps\in-inte\cj-cjob-webs\zig-out\bin\cj-cjob-webs.exe"
+set "EBZ=%R%\as-apps\in-inte\eb-ebri-webs\zig-out\bin\eb-ebri-webs.exe"
 set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
 set "ZAZ=%R%\as-apps\ch-chat\za-zalo-webs\zig-out\bin\za-zalo-webs.exe"
 set "SEED=%R%\..\.zz-base-home-tena\as-apps\ws-webs\sc-scra\seeds.txt"
-call :conf
+rem no labels in this file: an LF-only copy makes cmd lose them (garbled lines, "unknown task id")
+if exist "%~dp0aa-conf-main.env" for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%~dp0aa-conf-main.env") do (
+if /i "%%a"=="CMDS_MISE" if not defined CMDS_MISE set "CMDS_MISE=%%b"
+if /i "%%a"=="WO_DEVI_NAME" if not defined WO_DEVI_NAME set "WO_DEVI_NAME=%%b"
+)
 if not defined CMDS_MISE set "CMDS_MISE=mise"
 cd /d "%R%"
 if "%~1"=="home-wipz" call "%CMDS_MISE%" exec -- "%WOZ%" wipz --live & call exit /b %%errorlevel%%
@@ -52,30 +59,31 @@ if "%~1"=="gc-watc" call "%CMDS_MISE%" exec -- "%GCZ%" alive --live & call exit 
 if "%~1"=="gc-doct" call "%CMDS_MISE%" exec -- "%GCZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="rd-watc" call "%CMDS_MISE%" exec -- "%RDZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="rd-doct" call "%CMDS_MISE%" exec -- "%RDZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="cf-watc" call "%CMDS_MISE%" exec -- "%CFZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="cf-doct" call "%CMDS_MISE%" exec -- "%CFZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="cj-watc" call "%CMDS_MISE%" exec -- "%CJZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="cj-doct" call "%CMDS_MISE%" exec -- "%CJZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="eb-watc" call "%CMDS_MISE%" exec -- "%EBZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="eb-doct" call "%CMDS_MISE%" exec -- "%EBZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="or-watc" call "%CMDS_MISE%" exec -- "%ORZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="za-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
-if "%~1"=="skil-sync" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
-if "%~1"=="zalo-scra" goto :zalo_scra
+if "%~1"=="skil-copy" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
+if "%~1"=="zalo-scra" (
+rem the feed step runs even when one account failed to read; the exit code is the first failure; feed exit 3 = nothing new, not a failure
+setlocal EnableDelayedExpansion
+call "%CMDS_MISE%" exec -- "%ZAZ%" run read --live --acct all
+set "RC1=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%ZAZ%" feed --live --acct all
+set "RC2=!errorlevel!"
+if "!RC2!"=="3" set "RC2=0"
+if not "!RC1!"=="0" exit /b !RC1!
+exit /b !RC2!
+)
 echo ba-cmds-wind.bat: unknown task id: %~1 1>&2
 exit /b 2
-:zalo_scra
-rem the feed step runs even when one account failed to read; the exit code is the first failure
-call "%CMDS_MISE%" exec -- "%ZAZ%" run read --live --acct all
-set "RC1=%errorlevel%"
-call "%CMDS_MISE%" exec -- "%ZAZ%" feed --live --acct all
-set "RC2=%errorlevel%"
-if not "%RC1%"=="0" exit /b %RC1%
-exit /b %RC2%
-:conf
-if not exist "%~dp0aa-conf-main.env" exit /b 0
-for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%~dp0aa-conf-main.env") do (
-if /i "%%a"=="CMDS_MISE" if not defined CMDS_MISE set "CMDS_MISE=%%b"
-if /i "%%a"=="WO_DEVI_NAME" if not defined WO_DEVI_NAME set "WO_DEVI_NAME=%%b"
-)
-exit /b 0
 @rem =======================___THIS_IS_THE_END___=======================
 @rem ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

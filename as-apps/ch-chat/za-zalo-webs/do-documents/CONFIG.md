@@ -1,6 +1,6 @@
 # za settings
 
-Program: `za` · settings file: `aa-conf-main.json` (next to the exe, or `--conf <file>`) · built with Zig.
+Program: `za` · settings file: `aa-conf-main.json` (next to the exe, or in the app folder two levels above it, or `--conf <file>`; the working folder is not used when one of those exists) · built with Zig.
 Missing keys use the defaults below. A name this program does not know (a typo) or a bad value stops it with "bad config" (exit 2) and the unknown name is printed. Times are in milliseconds (msec) or seconds (secs).
 
 ## Settings

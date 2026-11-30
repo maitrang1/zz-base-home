@@ -77,6 +77,7 @@ Add `--json` to any command: `wo doct --json`
 | `tool absent: gitleaks` (or restic, sqlite3, gh) | Install that tool, then run again. |
 | `wipz_remo_list is empty` | Add your private remotes to `aa-conf-main.json`. |
 | `LEAK found: git push skipped` | A secret is in your work. Remove it, then run again. The copy is in restic (label `wipz-held`). |
+| `ci stat`: `no GitLab compute minutes left` (exit 4) | GitLab's free minutes are used up, so its pipeline never started. Wait for the reset or add minutes. GitHub is the source of truth. |
 | `wo: config unreadable` | The `--conf` path is wrong or the file is not valid JSON. |
 | `no upstream` | Set an upstream branch for your repo. |
 

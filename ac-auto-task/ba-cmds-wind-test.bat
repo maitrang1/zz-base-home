@@ -16,6 +16,7 @@ set "LOGZ=%T%\calls.log" & set "WOX=%T%\as-apps\os-syst\wo-work-mode\zig-out\bin
 >> "%T%\fake-mise.bat" echo ^>^>"%LOGZ%" echo mise %%*
 >> "%T%\fake-mise.bat" echo ^>^>"%LOGZ%" echo dev=%%WO_DEVI_NAME%%
 >> "%T%\fake-mise.bat" echo ^>^>"%LOGZ%" echo cwd=%%CD%%
+>> "%T%\fake-mise.bat" echo echo %%* ^| findstr /c:" feed " ^>nul ^&^& if defined FAKE_RC_FEED exit /b %%FAKE_RC_FEED%%
 >> "%T%\fake-mise.bat" echo exit /b %%FAKE_RC%%
 set "FAKE_RC=0"
 echo -- cmds-wind
@@ -37,6 +38,13 @@ call :runapp za-watc "%ZAX%" "alive --acct all"
 call :runapp face-scra "%FBX%" "read feed --live --acct all"
 call :runapp zalo-scra "%ZAX%" "run read --live --acct all"
 call :runapp zalo-scra "%ZAX%" "feed --live --acct all"
+set "FAKE_RC_FEED=3"
+call "%DISP%" zalo-scra
+if "%errorlevel%"=="0" (call :ok "zalo-scra: feed with nothing new (3) is ok") else (call :bad "zalo-scra: feed with nothing new (3) is ok")
+set "FAKE_RC_FEED=1"
+call "%DISP%" zalo-scra
+if "%errorlevel%"=="1" (call :ok "zalo-scra: a feed failure (1) still fails") else (call :bad "zalo-scra: a feed failure (1) still fails")
+set "FAKE_RC_FEED="
 set "WO_DEVI_NAME=" & set "CMDS_MISE=%T%\fake-mise.bat"
 call "%DISP%" home-wipz
 findstr /b /c:"cwd=%T%" "%LOGZ%" >nul && call :ok "task runs from the repo root" || call :bad "task runs from the repo root"
@@ -61,10 +69,10 @@ call "%DISP%" home-wipz
 findstr /x /c:"dev=envwins" "%LOGZ%" >nul && call :ok "env var beats the file" || call :bad "env var beats the file"
 mkdir "%T%\as-apps\ai-mind\sk-skil-tool" >nul
 > "%T%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" echo Set-Content "%T%\skil.log" 'ran'; exit 3
-call "%DISP%" skil-sync
+call "%DISP%" skil-copy
 set "RCS=%errorlevel%"
-if "%RCS%"=="3" (call :ok "skil-sync exit code passes through") else (call :bad "skil-sync exit code passes through")
-findstr /c:"ran" "%T%\skil.log" >nul && call :ok "skil-sync runs the skill installer" || call :bad "skil-sync runs the skill installer"
+if "%RCS%"=="3" (call :ok "skil-copy exit code passes through") else (call :bad "skil-copy exit code passes through")
+findstr /c:"ran" "%T%\skil.log" >nul && call :ok "skil-copy runs the skill installer" || call :bad "skil-copy runs the skill installer"
 echo.
 echo %PASSZ% passed, %FAILZ% failed
 endlocal & exit /b %FAILZ%

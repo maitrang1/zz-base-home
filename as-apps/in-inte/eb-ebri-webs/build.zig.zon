@@ -1,0 +1,8 @@
+.{
+.name = .ebri,
+.version = "0.1.0",
+.fingerprint = 0x4f8805eb551a92a6,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
