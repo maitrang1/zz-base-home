@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Load aa-conf-main.json into typed settings with built-in defaults
-// Flo: pick path (flag > ./ > ./as-apps/os-syst/wo-work-mode/) > read > parse JSON > fill missing keys with defaults
+// Flo: pick path (flag > beside the exe > two folders above it > ./ > ./as-apps/os-syst/wo-work-mode/) > read > parse JSON > fill missing keys with defaults
 // I/O: optional path > Conf struct; an explicit bad path is an error, a missing default file is not
 // ===================================================================
 const std = @import("std");
@@ -65,12 +65,25 @@ if (path) |explicit| {
 const data = try std.Io.Dir.cwd().readFileAlloc(iozz, explicit, allo, .limited(CF.maxz));
 return confParse(allo, data);
 }
+if (exeConf(allo, iozz)) |data| return confParse(allo, data);
 const cand = [_][]const u8{ CF.name, CF.nest };
 for (cand) |item| {
 const data = std.Io.Dir.cwd().readFileAlloc(iozz, item, allo, .limited(CF.maxz)) catch continue;
 return confParse(allo, data);
 }
 return .{};
+}
+fn exeConf(allo: std.mem.Allocator, iozz: std.Io) ?[]u8 {
+const dirz = std.process.executableDirPathAlloc(iozz, allo) catch return null;
+return exeConfIn(allo, iozz, dirz);
+}
+pub fn exeConfIn(allo: std.mem.Allocator, iozz: std.Io, dirz: []const u8) ?[]u8 {
+const rels = [_][]const u8{ CF.name, "../../" ++ CF.name };
+for (rels) |rel| {
+const path = std.fs.path.join(allo, &.{ dirz, rel }) catch continue;
+return std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(CF.maxz)) catch continue;
+}
+return null;
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

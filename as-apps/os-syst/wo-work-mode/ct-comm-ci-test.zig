@@ -74,6 +74,9 @@ try std.testing.expectEqual(exit.Code.fail, try runCi(allo, redg, home, "stat", 
 const redl: []const mock.Rule = &.{ .{ .pref = &.{"gh"}, .outz = "in_progress \n" }, .{ .pref = &.{"curl"}, .outz = "[{\"status\":\"failed\"}]" }, .{ .pref = &.{"git"}, .outz = same } };
 try std.testing.expectEqual(exit.Code.fail, try runCi(allo, redl, home, "stat", &buff, &mck));
 try std.testing.expectEqual(exit.Code.bloc, try runCi(allo, &.{}, home, "stat", &buff, &mck));
+const quot: []const mock.Rule = &.{ .{ .pref = &.{"gh"}, .outz = "completed success\n" }, .{ .pref = &.{ "curl", "-fsS", "-m", "15", "--retry", "2", "https://gitlab.com/api/v4/projects/dinhthimaitrang1%2Fzz-base-home/pipelines/7/jobs" }, .outz = "[{\"status\":\"failed\",\"failure_reason\":\"ci_quota_exceeded\"}]" }, .{ .pref = &.{"curl"}, .outz = "[{\"id\":7,\"status\":\"failed\"}]" }, .{ .pref = &.{"git"}, .outz = same } };
+try std.testing.expectEqual(exit.Code.bloc, try runCi(allo, quot, home, "stat", &buff, &mck));
+try std.testing.expect(hasCall(&mck, "pipelines/7/jobs"));
 }
 test "stat: mirror differs, inside the grace passes, past the grace fails, a match resets" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);

@@ -50,6 +50,20 @@ var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 try std.testing.expectError(error.FileNotFound, cfgz.confLoad(arna.allocator(), std.testing.io, ".zig-cache/no-such-conf.json"));
 }
+test "the config is found from the exe folder, whatever the working folder" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const root = try std.fmt.allocPrint(allo, ".zig-cache/tmp/{s}", .{tmp.sub_path});
+try tmp.dir.createDirPath(std.testing.io, "zig-out/bin");
+try tmp.dir.writeFile(std.testing.io, .{ .sub_path = "aa-conf-main.json", .data = "{\"doct_acpt_list\": [\"esus\"]}" });
+const data = cfgz.exeConfIn(allo, std.testing.io, try std.fmt.allocPrint(allo, "{s}/zig-out/bin", .{root})) orelse return error.TestUnexpectedResult;
+const cfgv = try cfgz.confParse(allo, data);
+try std.testing.expectEqualStrings("esus", cfgv.doct_acpt_list[0]);
+try std.testing.expect(cfgz.exeConfIn(allo, std.testing.io, try std.fmt.allocPrint(allo, "{s}/no-such", .{root})) == null);
+}
 test "the shipped aa-conf-main.json equals the built-in defaults" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();

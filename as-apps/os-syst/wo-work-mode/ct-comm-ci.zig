@@ -22,6 +22,17 @@ var tokn = std.mem.tokenizeAny(u8, outp.outz, " \t\r\n");
 const sha1 = tokn.next() orelse { try facts.append(ctxz.allo, cx.mkfa(name, .fail, "no main branch answer")); return null; };
 return sha1;
 }
+fn gitlQuota(ctxz: *const cx.Ctxz, body: []const u8) !bool {
+const key = "\"id\":";
+const pos = std.mem.indexOf(u8, body, key) orelse return false;
+const rest = body[pos + key.len ..];
+var end: usize = 0;
+while (end < rest.len and rest[end] >= '0' and rest[end] <= '9') end += 1;
+if (end == 0) return false;
+const urlz = try std.fmt.allocPrint(ctxz.allo, "https://gitlab.com/api/v4/projects/{s}/pipelines/{s}/jobs", .{ ctxz.conf.ci_gitl_proj, rest[0..end] });
+const outp = (try ctxz.tool(&.{ "curl", "-fsS", "-m", "15", "--retry", "2", urlz }, &.{})) orelse return false;
+return outp.code == 0 and std.mem.indexOf(u8, outp.outz, "\"failure_reason\":\"ci_quota_exceeded\"") != null;
+}
 fn doStat(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !void {
 if (try ctxz.tool(&.{ "gh", "run", "list", "--branch", ctxz.conf.ci_bran_main, "--limit", "1", "--json", "conclusion,status", "--jq", ".[0] | (.status + \" \" + .conclusion)" }, &.{})) |outp| {
 const line = cx.trim(outp.outz);
@@ -33,7 +44,7 @@ if (outp.code != 0) try facts.append(ctxz.allo, cx.mkfa("gitl", .fail, cx.clip(c
 const key = "\"status\":\"";
 const pos = std.mem.indexOf(u8, outp.outz, key);
 const stav = if (pos) |at| outp.outz[at + key.len ..][0 .. std.mem.indexOfScalar(u8, outp.outz[at + key.len ..], '"') orelse 0] else "";
-if (stav.len == 0) try facts.append(ctxz.allo, cx.mkfa("gitl", .fail, "no pipeline status in the answer")) else if (std.mem.eql(u8, stav, "success") or std.mem.eql(u8, stav, "running") or std.mem.eql(u8, stav, "pending")) try facts.append(ctxz.allo, cx.mkfa("gitl", .okay, stav)) else try facts.append(ctxz.allo, cx.mkfa("gitl", .fail, try std.fmt.allocPrint(ctxz.allo, "last pipeline on {s}: {s}", .{ ctxz.conf.ci_bran_main, stav })));
+if (stav.len == 0) try facts.append(ctxz.allo, cx.mkfa("gitl", .fail, "no pipeline status in the answer")) else if (std.mem.eql(u8, stav, "success") or std.mem.eql(u8, stav, "running") or std.mem.eql(u8, stav, "pending")) try facts.append(ctxz.allo, cx.mkfa("gitl", .okay, stav)) else if (try gitlQuota(ctxz, outp.outz)) try facts.append(ctxz.allo, cx.mkfa("gitl", .bloc, "no GitLab compute minutes left (pipeline never started)")) else try facts.append(ctxz.allo, cx.mkfa("gitl", .fail, try std.fmt.allocPrint(ctxz.allo, "last pipeline on {s}: {s}", .{ ctxz.conf.ci_bran_main, stav })));
 }
 } else try facts.append(ctxz.allo, cx.mkfa("gitl", .bloc, "tool absent: curl"));
 var mine: std.ArrayList(fcts.Fact) = .empty;
