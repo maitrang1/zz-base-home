@@ -8,6 +8,6 @@
 
 {"type":"cron","sche":"[00..59] [07..11],[13..17],[19..23] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"thri-aday","on":true,"tmo":5400,"kind":"shell","catc":1,"ids":["face-scra","zalo-scra","scra-inge"]},
 
-{"type":"cron","sche":"00,15,30,45 23,00,01,02 * * *","id":"linu-shut-nigh","on":true}
+{"type":"cron","sche":"00,15,30,45 01,02,03,04 * * *","id":"linu-shut-nigh","on":false}
 
 ]
