@@ -18,8 +18,10 @@ set "GCZ=%R%\as-apps\in-inte\gc-ggcr-webs\zig-out\bin\gc-ggcr-webs.exe"
 set "ORZ=%R%\as-apps\in-inte\or-orac-webs\zig-out\bin\or-orac-webs.exe"
 set "RDZ=%R%\as-apps\in-inte\rd-rend-webs\zig-out\bin\rd-rend-webs.exe"
 set "CFZ=%R%\as-apps\in-inte\cf-cron-webs\zig-out\bin\cf-cron-webs.exe"
+set "R2Z=%R%\as-apps\in-inte\cf-cfr2-webs\zig-out\bin\cf-cfr2-webs.exe"
 set "CJZ=%R%\as-apps\in-inte\cj-cjob-webs\zig-out\bin\cj-cjob-webs.exe"
 set "EBZ=%R%\as-apps\in-inte\eb-ebri-webs\zig-out\bin\eb-ebri-webs.exe"
+set "BBZ=%R%\as-apps\in-inte\bb-bbb2-webs\zig-out\bin\bb-bbb2-webs.exe"
 set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
 set "ZAZ=%R%\as-apps\ch-chat\za-zalo-webs\zig-out\bin\za-zalo-webs.exe"
 set "SEED=%R%\..\.zz-base-home-tena\as-apps\ws-webs\sc-scra\seeds.txt"
@@ -61,10 +63,14 @@ if "%~1"=="rd-watc" call "%CMDS_MISE%" exec -- "%RDZ%" alive --live & call exit 
 if "%~1"=="rd-doct" call "%CMDS_MISE%" exec -- "%RDZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="cf-watc" call "%CMDS_MISE%" exec -- "%CFZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="cf-doct" call "%CMDS_MISE%" exec -- "%CFZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="r2-watc" call "%CMDS_MISE%" exec -- "%R2Z%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="r2-doct" call "%CMDS_MISE%" exec -- "%R2Z%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="cj-watc" call "%CMDS_MISE%" exec -- "%CJZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="cj-doct" call "%CMDS_MISE%" exec -- "%CJZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="eb-watc" call "%CMDS_MISE%" exec -- "%EBZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="eb-doct" call "%CMDS_MISE%" exec -- "%EBZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="bb-watc" call "%CMDS_MISE%" exec -- "%BBZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="bb-doct" call "%CMDS_MISE%" exec -- "%BBZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="or-watc" call "%CMDS_MISE%" exec -- "%ORZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%

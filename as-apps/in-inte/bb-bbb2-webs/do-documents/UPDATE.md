@@ -1,9 +1,9 @@
 # Updates
 
 ## 2026-11-30
-Added: first release of `bb-bbb2-webs` (version 0.1.0). 50 jobs (35 run by themselves, 8 need your OK, 7 you finish): account (list, switch, rename), Workers (list, view, create, rollback, delete), cron triggers (list, add, remove), Workers Logs on/off, domains, deploy, log, metric and variable views, KV, D1, R2 and Queues lists, billing and usage, members, API token names, settings, audit log and help.
-Added: plain-word mode (`bb-bbb2-webs ask "show workers"`).
-Added: `map` crawls the real dashboard; `gaps` compares it with the jobs; `doctor` checks each job's first button; `gaps matrix` lists every job.
+Added: first release of `bb-bbb2-webs` (version 0.1.0). 51 jobs (35 run by themselves, 9 need your OK, 7 you finish): account (login, logout, rename), buckets (list, view, create, public, private, delete), lifecycle (view, set, clear), default encryption, files and folders, bucket info, Object Lock, CORS and snapshot views, event and replication lists, billing, usage, invoices, daily caps, group members, application key names, settings, audit log and help.
+Added: plain-word mode (`bb-bbb2-webs ask "show buckets"`).
+Added: `map` crawls the real console; `gaps` compares it with the jobs; `doctor` checks each job's first button; `gaps matrix` lists every job.
 Added: proof level per job (mock, fixture, live) in `jobs` and `status`; `verify <job> fixture|live`.
 Added: `alive` watches your login; routines `daily-check` and `cost-guard`.
 Added: Windows and Linux builds.

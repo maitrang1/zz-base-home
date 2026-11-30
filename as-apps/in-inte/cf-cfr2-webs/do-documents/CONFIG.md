@@ -15,13 +15,13 @@
 | base_appz_main | Console site | https://dash.cloudflare.com | http(s) URL |
 | base_docz_main | Cloudflare docs site | https://developers.cloudflare.com | http(s) URL |
 | base_supp_main | Site host kept for the shared code (support and changelog use the docs site) | https://www.cloudflare.com | http(s) URL |
-| svce_main_name | One Worker you own, for `doctor`, `map`, `gaps` | empty | Worker name |
+| svce_main_name | One throw-away bucket you own, for `doctor`, `map`, `gaps` | empty | bucket name |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
 | secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/cf-cfr2-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your Cloudflare login after the window closes (0 = off) | 7 | 0 to 365 |
-| sess_keep_host | Sites whose login cookies are kept | ["cloudflare.com", "workers.dev"] | list of site names |
+| sess_keep_host | Sites whose login cookies are kept | ["cloudflare.com"] | list of site names |
 | brow_wind_widt / brow_wind_high | Window size in pixels (0 and 0 = Chrome default) | 400 / 900 | both 0, or both 1 to 10000 |
 | brow_wind_scal | Page zoom | 1.0 | 0.25 to 4, or 0 |
 | brow_wind_left | Window distance from the left screen edge | 0 | -100 to 10000 |
@@ -35,10 +35,10 @@
 | acct_maxx_coun | Most accounts in `user-acct.json` | 1 | 1 to 20 |
 | acct_gap_secs | Wait between accounts with `--acct all` (min, max seconds) | [300, 1200] | numbers |
 | capz_acct_dayz | Account acts per day | 10 | number |
-| capz_prod_dayz | Worker, cron trigger and domain acts per day | 60 | number |
+| capz_prod_dayz | Bucket, object, public access and domain acts per day | 60 | number |
 | capz_data_dayz | Data views per day | 300 | number |
 | capz_mone_dayz | Money views and acts per day | 5 | number |
-| capz_acce_dayz | Member and API token acts per day | 30 | number |
+| capz_acce_dayz | Member and R2 API token acts per day | 30 | number |
 | capz_sett_dayz | Settings acts per day | 30 | number |
 | capz_help_dayz | Help acts per day | 30 | number |
 | quie_hour_rang | Quiet hours, start and end | [0, 0] (off) | 0 to 23 |

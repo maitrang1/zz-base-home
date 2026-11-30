@@ -1,7 +1,7 @@
 .{
-.name = .cfcr,
+.name = .bbb2,
 .version = "0.1.0",
-.fingerprint = 0xb456181764bc9d1e,
+.fingerprint = 0x6424a77f0888fc37,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},
 .paths = .{""},
