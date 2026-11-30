@@ -1,0 +1,8 @@
+.{
+.name = .ggcr,
+.version = "0.1.0",
+.fingerprint = 0x3af6e577c41179ba,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

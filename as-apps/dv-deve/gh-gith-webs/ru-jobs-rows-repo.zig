@@ -1,0 +1,55 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Job rows: repositories, issues, pull requests, releases, reads
+// Flo: one row per GitHub action > --title is the repo (owner/name) unless the hint says otherwise
+// I/O: none (constants) > []Job (joined in ru-jobs-tabl)
+// ===================================================================
+const t = @import("ru-jobs-type.zig"); const Job = t.Job; const g = t.g; const c = t.c; const cm = t.cm; const cf = t.cf; const ty = t.ty; const cka = t.cka; const ek = t.ek; const sl = t.sl;
+pub const ROWS = [_]Job{
+.{ .name = "repo-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_mine", .need = &.{}, .hint = "list your repositories (needs user_name_main in the config)", .steps = &.{ g(), ek("repo_head") } },
+.{ .name = "repo-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_nrep", .need = &.{ .title, .opt }, .hint = "create a repository (--title name, --opt Public or Private, --desc description)", .steps = &.{ g(), ty("repo_name", .title), ty("repo_desc", .desc), sl("repo_visi", .opt), cm("repo_crea"), ek("repo_done") } },
+.{ .name = "repo-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_rhom", .need = &.{.title}, .hint = "open a repository (--title owner/name)", .steps = &.{ g(), ek("rhom_head") } },
+.{ .name = "repo-star", .kind = .prod, .risk = .w, .host = .app, .path = "p_rhom", .need = &.{.title}, .hint = "star a repository (--title owner/name)", .steps = &.{ g(), cm("repo_star"), ek("star_done") } },
+.{ .name = "repo-unstar", .kind = .prod, .risk = .w, .host = .app, .path = "p_rhom", .need = &.{.title}, .hint = "remove your star (--title owner/name)", .steps = &.{ g(), cm("repo_unst"), ek("unst_done") } },
+.{ .name = "repo-fork", .kind = .prod, .risk = .w, .host = .app, .path = "p_rfrk", .need = &.{.title}, .hint = "fork a repository to your account (--title owner/name)", .steps = &.{ g(), cm("fork_crea"), ek("fork_done") } },
+.{ .name = "repo-rename", .kind = .prod, .risk = .x, .host = .app, .path = "p_rset", .need = &.{ .title, .desc }, .hint = "rename a repository (--title owner/name, --desc new name); old links break", .steps = &.{ g(), cka("sett_name", .desc), ty("sett_name", .desc), cm("sett_rena"), ek("rena_done") } },
+.{ .name = "repo-private", .kind = .prod, .risk = .x, .host = .app, .path = "p_rset", .need = &.{.title}, .hint = "make a repository private (--title owner/name)", .steps = &.{ g(), c("sett_visi"), c("visi_priv"), cf("visi_okay"), ek("visi_done") } },
+.{ .name = "repo-public", .kind = .prod, .risk = .x, .host = .app, .path = "p_rset", .need = &.{.title}, .hint = "make a repository public: everyone can read it (--title owner/name)", .steps = &.{ g(), c("sett_visi"), c("visi_publ"), cf("visi_okay"), ek("visi_done") } },
+.{ .name = "repo-archive", .kind = .prod, .risk = .x, .host = .app, .path = "p_rset", .need = &.{.title}, .hint = "archive a repository: read-only from then on (--title owner/name)", .steps = &.{ g(), c("sett_arch"), cf("arch_okay"), ek("arch_done") } },
+.{ .name = "repo-transfer", .kind = .prod, .risk = .x, .host = .app, .path = "p_rset", .once = true, .hand = true, .need = &.{ .title, .to }, .hint = "HAND: types the new owner (--to); you check it and click the last button", .steps = &.{ g(), c("sett_trns"), ty("trns_name", .to), ek("trns_dial") } },
+.{ .name = "repo-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_rset", .once = true, .hand = true, .need = &.{.title}, .hint = "HAND: types the repository name; you click the last delete button", .steps = &.{ g(), c("sett_dele"), ty("dele_name", .title), ek("dele_dial") } },
+.{ .name = "repo-settings", .kind = .sett, .risk = .w, .host = .app, .path = "p_rset", .need = &.{.title}, .hint = "show a repository's settings page (--title owner/name)", .steps = &.{ g(), ek("rset_head") } },
+.{ .name = "webhook-list", .kind = .sett, .risk = .w, .host = .app, .path = "p_rweb", .need = &.{.title}, .hint = "list a repository's webhooks (--title owner/name)", .steps = &.{ g(), ek("hook_head") } },
+.{ .name = "branch-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_rbrn", .need = &.{.title}, .hint = "list the branches (--title owner/name)", .steps = &.{ g(), ek("brch_head") } },
+.{ .name = "collab-list", .kind = .acce, .risk = .w, .host = .app, .path = "p_rcol", .need = &.{.title}, .hint = "list who can access a repository (--title owner/name)", .steps = &.{ g(), ek("coll_head") } },
+.{ .name = "collab-add", .kind = .acce, .risk = .x, .host = .app, .path = "p_rcol", .need = &.{ .title, .to }, .hint = "invite a person (--title owner/name, --to username)", .steps = &.{ g(), c("coll_addz"), ty("coll_user", .to), cm("coll_send"), ek("coll_done") } },
+.{ .name = "secret-list", .kind = .acce, .risk = .w, .host = .app, .path = "p_rsec", .need = &.{.title}, .hint = "list a repository's Actions secrets (names only)", .steps = &.{ g(), ek("secr_head") } },
+.{ .name = "secret-open", .kind = .acce, .risk = .x, .host = .app, .path = "p_rsec", .hand = true, .need = &.{.title}, .hint = "HAND: opens the new-secret form; you paste the value", .steps = &.{ g(), c("secr_newz"), ek("secr_dial") } },
+.{ .name = "issue-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_riss", .need = &.{.title}, .hint = "list the issues (--title owner/name)", .steps = &.{ g(), ek("issu_head") } },
+.{ .name = "issue-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_rnis", .need = &.{ .title, .desc }, .hint = "open an issue (--title owner/name, --desc issue title, --text body)", .steps = &.{ g(), ty("issu_titl", .desc), ty("issu_body", .text), cm("issu_crea"), ek("issu_done") } },
+.{ .name = "issue-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_rids", .need = &.{ .title, .opt }, .hint = "open one issue (--title owner/name, --opt number)", .steps = &.{ g(), ek("issu_open") } },
+.{ .name = "issue-comment", .kind = .prod, .risk = .w, .host = .app, .path = "p_rids", .need = &.{ .title, .opt, .text }, .hint = "comment on an issue (--title owner/name, --opt number, --text words)", .steps = &.{ g(), ty("issu_cmtb", .text), cm("issu_post"), ek("cmnt_done") } },
+.{ .name = "issue-close", .kind = .prod, .risk = .w, .host = .app, .path = "p_rids", .need = &.{ .title, .opt }, .hint = "close an issue (--title owner/name, --opt number)", .steps = &.{ g(), cm("issu_clos"), ek("issu_cdon") } },
+.{ .name = "issue-reopen", .kind = .prod, .risk = .w, .host = .app, .path = "p_rids", .need = &.{ .title, .opt }, .hint = "reopen an issue (--title owner/name, --opt number)", .steps = &.{ g(), cm("issu_reop"), ek("issu_rdon") } },
+.{ .name = "pr-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_rprs", .need = &.{.title}, .hint = "list the pull requests (--title owner/name)", .steps = &.{ g(), ek("pull_head") } },
+.{ .name = "pr-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_rnpr", .need = &.{ .title, .opt, .desc }, .hint = "open a pull request (--title owner/name, --opt base...head, --desc pull request title, --text body)", .steps = &.{ g(), c("pull_open"), ty("pull_titl", .desc), ty("pull_body", .text), cm("pull_crea"), ek("pull_done") } },
+.{ .name = "pr-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_rpr", .need = &.{ .title, .opt }, .hint = "open one pull request (--title owner/name, --opt number)", .steps = &.{ g(), ek("pull_view") } },
+.{ .name = "pr-comment", .kind = .prod, .risk = .w, .host = .app, .path = "p_rpr", .need = &.{ .title, .opt, .text }, .hint = "comment on a pull request (--title owner/name, --opt number, --text words)", .steps = &.{ g(), ty("issu_cmtb", .text), cm("issu_post"), ek("cmnt_done") } },
+.{ .name = "pr-merge", .kind = .prod, .risk = .x, .host = .app, .path = "p_rpr", .need = &.{ .title, .opt }, .hint = "merge a pull request (--title owner/name, --opt number)", .steps = &.{ g(), c("pull_mrg1"), cf("pull_mrg2"), ek("pull_mdon") } },
+.{ .name = "pr-close", .kind = .prod, .risk = .w, .host = .app, .path = "p_rpr", .need = &.{ .title, .opt }, .hint = "close a pull request without merging (--title owner/name, --opt number)", .steps = &.{ g(), cm("pull_clos"), ek("pull_cdon") } },
+.{ .name = "release-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_rrel", .need = &.{.title}, .hint = "list the releases (--title owner/name)", .steps = &.{ g(), ek("rele_head") } },
+.{ .name = "release-create", .kind = .prod, .risk = .x, .host = .app, .path = "p_rnrl", .need = &.{ .title, .opt, .desc }, .hint = "publish a release (--title owner/name, --opt tag, --desc release name, --text notes)", .steps = &.{ g(), ty("rele_tagz", .opt), ty("rele_titl", .desc), ty("rele_body", .text), cm("rele_publ"), ek("rele_done") } },
+.{ .name = "discussion-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_rdis", .need = &.{.title}, .hint = "list the discussions (--title owner/name)", .steps = &.{ g(), ek("disc_head") } },
+.{ .name = "follow", .kind = .prod, .risk = .w, .host = .app, .path = "p_user", .need = &.{.to}, .hint = "follow a person (--to username)", .steps = &.{ g(), cm("foll_butt"), ek("foll_done") } },
+.{ .name = "unfollow", .kind = .prod, .risk = .w, .host = .app, .path = "p_user", .need = &.{.to}, .hint = "stop following a person (--to username)", .steps = &.{ g(), cm("unfo_butt"), ek("unfo_done") } },
+.{ .name = "notif-view", .kind = .data, .risk = .w, .host = .app, .path = "p_inbx", .need = &.{}, .hint = "show your notification inbox", .steps = &.{ g(), ek("noti_head") } },
+.{ .name = "notif-readall", .kind = .data, .risk = .w, .host = .app, .path = "p_inbx", .need = &.{}, .hint = "mark every notification as read", .steps = &.{ g(), cm("noti_read"), ek("noti_rdon") } },
+.{ .name = "search-run", .kind = .data, .risk = .w, .host = .app, .path = "p_srch", .need = &.{.text}, .hint = "search GitHub (--text words)", .steps = &.{ g(), ek("srch_head") } },
+.{ .name = "stars-view", .kind = .data, .risk = .w, .host = .app, .path = "p_star", .need = &.{}, .hint = "list the repositories you starred (needs user_name_main)", .steps = &.{ g(), ek("star_head") } },
+.{ .name = "commits-view", .kind = .data, .risk = .w, .host = .app, .path = "p_rcom", .need = &.{.title}, .hint = "show the commit list (--title owner/name)", .steps = &.{ g(), ek("comm_head") } },
+.{ .name = "actions-view", .kind = .data, .risk = .w, .host = .app, .path = "p_ract", .need = &.{.title}, .hint = "show the workflow runs (--title owner/name)", .steps = &.{ g(), ek("acti_head") } },
+.{ .name = "traffic-view", .kind = .data, .risk = .w, .host = .app, .path = "p_rtrf", .need = &.{.title}, .hint = "show visitors and clones (--title owner/name)", .steps = &.{ g(), ek("trfc_head") } },
+.{ .name = "deps-view", .kind = .data, .risk = .w, .host = .app, .path = "p_rdep", .need = &.{.title}, .hint = "show Dependabot alerts (--title owner/name)", .steps = &.{ g(), ek("depd_head") } },
+};
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,0 +1,51 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Job rows: projects, groups, repo, issues, merge requests
+// Flo: one row per GitLab action > steps name a label key (ut-loca-pak2) and an argument slot; --group (or proj_name_main) is the project path
+// I/O: none (constants) > []Job (joined in ru-jobs-tabl)
+// ===================================================================
+const t = @import("ru-jobs-type.zig"); const Job = t.Job; const g = t.g; const c = t.c; const cm = t.cm; const cf = t.cf; const cl = t.cl; const ty = t.ty; const ex = t.ex; const ek = t.ek; const sl = t.sl; const en = t.en;
+pub const ROWS = [_]Job{
+.{ .name = "proj-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_dash", .need = &.{}, .hint = "list your projects", .steps = &.{ g(), ek("proj_page") } },
+.{ .name = "proj-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_proj", .need = &.{.proj}, .hint = "open one project (--group acme/demo, or proj_name_main)", .steps = &.{ g(), ek("proj_view") } },
+.{ .name = "proj-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_pnew", .need = &.{.title}, .hint = "create a blank project (--title name, --opt visibility; default stays Private)", .steps = &.{ g(), c("proj_newz"), ty("proj_name", .title), sl("proj_visi", .opt), cm("proj_subm"), ek("proj_done") } },
+.{ .name = "proj-fork", .kind = .prod, .risk = .w, .host = .app, .path = "p_fork", .need = &.{.proj}, .hint = "fork a project into your account (--group source path)", .steps = &.{ g(), cm("fork_subm"), ek("fork_done") } },
+.{ .name = "proj-star", .kind = .prod, .risk = .w, .host = .app, .path = "p_proj", .need = &.{.proj}, .hint = "star a project", .steps = &.{ g(), cm("proj_star"), ek("star_done") } },
+.{ .name = "proj-unstar", .kind = .prod, .risk = .w, .host = .app, .path = "p_proj", .need = &.{.proj}, .hint = "remove your star", .steps = &.{ g(), cm("proj_unst"), ek("unst_done") } },
+.{ .name = "proj-edit", .kind = .prod, .risk = .w, .host = .app, .path = "p_pset", .need = &.{.proj}, .hint = "change name and description (--title name, --desc text)", .steps = &.{ g(), ty("proj_name", .title), ty("desc_boxz", .desc), cm("proj_save"), ek("save_done") } },
+.{ .name = "proj-visibility", .kind = .prod, .risk = .x, .host = .app, .path = "p_pset", .need = &.{ .proj, .opt }, .hint = "change who can see the project (--opt Private|Internal|Public); Public shows code to everyone", .steps = &.{ g(), sl("proj_visi", .opt), cm("proj_save"), ek("save_done") } },
+.{ .name = "proj-archive", .kind = .prod, .risk = .x, .host = .app, .path = "p_pset", .need = &.{.proj}, .hint = "archive a project (read-only from now)", .steps = &.{ g(), c("proj_arch"), cf("arch_conf"), ek("arch_done") } },
+.{ .name = "proj-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_pdel", .need = &.{.proj}, .hint = "HAND: opens Delete project and types its name; YOU click the final Delete", .steps = &.{ g(), c("dele_proj"), ty("dele_pnam", .proj) } },
+.{ .name = "group-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_gdsh", .need = &.{}, .hint = "list your groups", .steps = &.{ g(), ek("grup_page") } },
+.{ .name = "group-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_grup", .need = &.{.proj}, .hint = "open one group (--group path)", .steps = &.{ g(), ek("grup_view") } },
+.{ .name = "group-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_gnew", .need = &.{.title}, .hint = "create a group (--title name, --opt visibility)", .steps = &.{ g(), ty("grup_name", .title), sl("proj_visi", .opt), cm("grup_subm"), ek("grup_done") } },
+.{ .name = "group-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_gset", .need = &.{.proj}, .hint = "HAND: opens Delete group and types its name; YOU click the final Delete", .steps = &.{ g(), c("dele_grup"), ty("dele_gnam", .proj) } },
+.{ .name = "file-create", .kind = .prod, .risk = .x, .host = .app, .path = "p_fnew", .need = &.{ .proj, .title, .text }, .hint = "commit a new file to main (--title file name, --text contents, --desc commit message)", .steps = &.{ g(), ty("file_name", .title), ty("file_body", .text), ty("comm_mesg", .desc), cm("comm_subm"), ek("comm_done") } },
+.{ .name = "commit-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_comm", .need = &.{.proj}, .hint = "read the commit history of main", .steps = &.{ g(), ek("comm_page") } },
+.{ .name = "branch-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_bran", .need = &.{.proj}, .hint = "list branches", .steps = &.{ g(), ek("bran_page") } },
+.{ .name = "branch-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_bnew", .need = &.{ .proj, .title }, .hint = "create a branch (--title name, --opt create from)", .steps = &.{ g(), ty("bran_name", .title), ty("bran_from", .opt), cm("bran_subm"), ek("bran_done") } },
+.{ .name = "branch-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_bran", .need = &.{ .proj, .title }, .hint = "delete a branch (--title name)", .steps = &.{ g(), cl(.title), c("bran_delz"), cf("dele_conf"), ek("dele_done") } },
+.{ .name = "branch-protect", .kind = .acce, .risk = .x, .host = .app, .path = "p_dtok", .need = &.{ .proj, .title }, .hint = "protect a branch (--title name)", .steps = &.{ g(), ty("prot_bran", .title), cm("prot_subm"), ek("prot_done") } },
+.{ .name = "tag-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_tags", .need = &.{.proj}, .hint = "list tags", .steps = &.{ g(), ek("tagz_page") } },
+.{ .name = "tag-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_tnew", .need = &.{ .proj, .title }, .hint = "create a tag (--title name, --opt create from, --desc message)", .steps = &.{ g(), ty("tagz_name", .title), ty("bran_from", .opt), ty("tagz_mesg", .desc), cm("tagz_subm"), ek("tagz_done") } },
+.{ .name = "tag-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_tags", .need = &.{ .proj, .title }, .hint = "delete a tag (--title name)", .steps = &.{ g(), cl(.title), c("tagz_delz"), cf("dele_conf"), ek("dele_done") } },
+.{ .name = "issue-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_issu", .need = &.{.proj}, .hint = "list issues", .steps = &.{ g(), ek("issu_page") } },
+.{ .name = "issue-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_inew", .need = &.{ .proj, .title }, .hint = "open an issue (--title, --desc)", .steps = &.{ g(), ty("titl_boxz", .title), ty("desc_boxz", .desc), cm("issu_subm"), ek("issu_done") } },
+.{ .name = "issue-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_issu", .need = &.{ .proj, .title }, .hint = "open one issue (--title its title)", .steps = &.{ g(), cl(.title), ek("issu_dtal") } },
+.{ .name = "issue-comment", .kind = .prod, .risk = .w, .host = .app, .path = "p_issu", .need = &.{ .proj, .title, .text }, .hint = "comment on an issue (--title its title, --text words)", .steps = &.{ g(), cl(.title), ty("note_body", .text), cm("note_subm"), ek("note_done") } },
+.{ .name = "issue-close", .kind = .prod, .risk = .w, .host = .app, .path = "p_issu", .need = &.{ .proj, .title }, .hint = "close an issue (--title)", .steps = &.{ g(), cl(.title), cm("issu_clos"), ek("clos_done") } },
+.{ .name = "issue-reopen", .kind = .prod, .risk = .w, .host = .app, .path = "p_issu", .need = &.{ .proj, .title }, .hint = "reopen an issue (--title)", .steps = &.{ g(), cl(.title), cm("issu_reop"), ek("reop_done") } },
+.{ .name = "issue-assign", .kind = .prod, .risk = .w, .host = .app, .path = "p_issu", .need = &.{ .proj, .title, .to }, .hint = "assign an issue (--title, --to username)", .steps = &.{ g(), cl(.title), c("assi_edit"), cl(.to), ek("assi_done") } },
+.{ .name = "label-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_labl", .need = &.{ .proj, .title }, .hint = "create a label (--title name)", .steps = &.{ g(), ty("titl_boxz", .title), cm("labl_subm"), ek("labl_done") } },
+.{ .name = "milestone-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_mile", .need = &.{ .proj, .title }, .hint = "create a milestone (--title, --date due)", .steps = &.{ g(), ty("titl_boxz", .title), ty("mile_duez", .date), cm("mile_subm"), ek("mile_done") } },
+.{ .name = "board-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_boar", .need = &.{.proj}, .hint = "open the issue board", .steps = &.{ g(), ek("boar_page") } },
+.{ .name = "mr-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_mrzz", .need = &.{.proj}, .hint = "list merge requests", .steps = &.{ g(), ek("mrzz_page") } },
+.{ .name = "mr-create", .kind = .prod, .risk = .w, .host = .app, .path = "p_mnew", .need = &.{ .proj, .title, .opt }, .hint = "open a merge request (--opt source branch, --title, --desc)", .steps = &.{ g(), sl("mrzz_sour", .opt), ty("titl_boxz", .title), ty("desc_boxz", .desc), cm("mrzz_subm"), ek("mrzz_done") } },
+.{ .name = "mr-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_mrzz", .need = &.{ .proj, .title }, .hint = "open one merge request (--title)", .steps = &.{ g(), cl(.title), ek("mrzz_dtal") } },
+.{ .name = "mr-comment", .kind = .prod, .risk = .w, .host = .app, .path = "p_mrzz", .need = &.{ .proj, .title, .text }, .hint = "comment on a merge request (--title, --text)", .steps = &.{ g(), cl(.title), ty("note_body", .text), cm("note_subm"), ek("note_done") } },
+.{ .name = "mr-approve", .kind = .prod, .risk = .x, .host = .app, .path = "p_mrzz", .need = &.{ .proj, .title }, .hint = "approve a merge request (--title)", .steps = &.{ g(), cl(.title), cm("mrzz_appr"), ek("appr_done") } },
+.{ .name = "mr-merge", .kind = .prod, .risk = .x, .host = .app, .path = "p_mrzz", .need = &.{ .proj, .title }, .hint = "merge a merge request (--title); changes the target branch", .steps = &.{ g(), cl(.title), c("mrzz_merg"), cf("merg_conf"), ek("merg_done") } },
+.{ .name = "mr-close", .kind = .prod, .risk = .x, .host = .app, .path = "p_mrzz", .need = &.{ .proj, .title }, .hint = "close a merge request (--title)", .steps = &.{ g(), cl(.title), cm("mrzz_clos"), ek("clos_done") } },
+};
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,0 +1,8 @@
+.{
+.name = .gith,
+.version = "0.1.0",
+.fingerprint = 0xc889b591899c72c7,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

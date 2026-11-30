@@ -12,6 +12,12 @@ for %%I in ("%~dp0..") do set "R=%%~fI"
 set "WOZ=%R%\as-apps\os-syst\wo-work-mode\zig-out\bin\wo-work-mode.exe"
 set "SCRA=%R%\as-apps\ws-webs\sc-scra\zig-out\bin\sc-scra.exe"
 set "FBZ=%R%\as-apps\ch-chat\fb-face-webs\zig-out\bin\fb-face-webs.exe"
+set "GLZ=%R%\as-apps\dv-deve\gl-gitl-webs\zig-out\bin\gl-gitl-webs.exe"
+set "GHZ=%R%\as-apps\dv-deve\gh-gith-webs\zig-out\bin\gh-gith-webs.exe"
+set "GCZ=%R%\as-apps\in-inte\gc-ggcr-webs\zig-out\bin\gc-ggcr-webs.exe"
+set "ORZ=%R%\as-apps\in-inte\or-orac-webs\zig-out\bin\or-orac-webs.exe"
+set "RDZ=%R%\as-apps\in-inte\rd-rend-webs\zig-out\bin\rd-rend-webs.exe"
+set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
 set "ZAZ=%R%\as-apps\ch-chat\za-zalo-webs\zig-out\bin\za-zalo-webs.exe"
 set "SEED=%R%\..\.zz-base-home-tena\as-apps\ws-webs\sc-scra\seeds.txt"
 call :conf
@@ -33,11 +39,23 @@ if "%~1"=="cicd-lock" call "%CMDS_MISE%" exec -- "%WOZ%" ci lock & call exit /b 
 if "%~1"=="cicd-repr" call "%CMDS_MISE%" exec -- "%WOZ%" ci repr & call exit /b %%errorlevel%%
 if "%~1"=="cicd-deps" call "%CMDS_MISE%" exec -- "%WOZ%" ci deps & call exit /b %%errorlevel%%
 if "%~1"=="scra-raws" call "%CMDS_MISE%" exec -- "%SCRA%" run --seed-file "%SEED%" --follow 800 --live & call exit /b %%errorlevel%%
-if "%~1"=="scra-data" call "%CMDS_MISE%" exec -- "%SCRA%" cars --live & call exit /b %%errorlevel%%
+if "%~1"=="scra-cars" call "%CMDS_MISE%" exec -- "%SCRA%" cars --live & call exit /b %%errorlevel%%
 if "%~1"=="scra-inge" call "%CMDS_MISE%" exec -- "%SCRA%" ingest --live & call exit /b %%errorlevel%%
 if "%~1"=="scra-cont" call "%CMDS_MISE%" exec -- "%SCRA%" cont --live & call exit /b %%errorlevel%%
 if "%~1"=="scra-sync" call "%CMDS_MISE%" exec -- "%SCRA%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="fb-watc" call "%CMDS_MISE%" exec -- "%FBZ%" alive --acct all & call exit /b %%errorlevel%%
+if "%~1"=="gl-watc" call "%CMDS_MISE%" exec -- "%GLZ%" alive & call exit /b %%errorlevel%%
+if "%~1"=="gl-doct" call "%CMDS_MISE%" exec -- "%GLZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="gh-watc" call "%CMDS_MISE%" exec -- "%GHZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="gh-doct" call "%CMDS_MISE%" exec -- "%GHZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="gc-watc" call "%CMDS_MISE%" exec -- "%GCZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="gc-doct" call "%CMDS_MISE%" exec -- "%GCZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="rd-watc" call "%CMDS_MISE%" exec -- "%RDZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="rd-doct" call "%CMDS_MISE%" exec -- "%RDZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="or-watc" call "%CMDS_MISE%" exec -- "%ORZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="za-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
 if "%~1"=="skil-sync" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
