@@ -65,3 +65,20 @@ jobs:
               run: |
                   export PATH="$HOME/.local/bin:$PATH"
                   mise exec -- gitleaks git --redact --no-banner
+    zizmor:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: step-security/harden-runner@v2.22.4
+              with:
+                  egress-policy: audit
+            - uses: actions/checkout@v7.0.1
+              with:
+                  persist-credentials: false
+            - name: bootstrap
+              run: sh mo-modu/mo-core/bs-boot-modu/sh-boot-stra.sh
+            - name: workflows pass zizmor
+              run: |
+                  export PATH="$HOME/.local/bin:$PATH"
+                  mise exec -- zizmor --offline --no-progress .github/workflows
