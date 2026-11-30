@@ -1,0 +1,52 @@
+name: ci-scra-ggcr
+on:
+    push:
+        branches: [main]
+        paths: ['as-apps/ws-webs/sc-scra/**']
+permissions: {}
+cache-mode: none
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        cache-mode: none
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - uses: step-security/harden-runner@v2.22.4
+              with:
+                  egress-policy: audit
+            - uses: actions/checkout@v7.0.1
+              with:
+                  persist-credentials: false
+            - name: bootstrap
+              run: sh mo-modu/mo-core/bs-boot-modu/sh-boot-stra.sh
+            - name: mise on PATH
+              run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+            - name: build exe
+              run: mise exec -- zig build dist-dev --build-file as-apps/ws-webs/sc-scra/build.zig --prefix "$RUNNER_TEMP/out"
+            - id: auth
+              uses: google-github-actions/auth@v3.0.0
+              with:
+                  project_id: ac-auto-task
+                  workload_identity_provider: projects/405649496249/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+                  service_account: scra-deploy@ac-auto-task.iam.gserviceaccount.com
+            - uses: google-github-actions/setup-gcloud@v3.0.1
+            - name: build + push image
+              run: |
+                  cp "$RUNNER_TEMP/out/dist/linux-x86_64/sc-scra" as-apps/ws-webs/sc-scra/sc-scra
+                  cat > as-apps/ws-webs/sc-scra/Dockerfile <<'EOF'
+                  FROM gcr.io/distroless/static-debian12
+                  COPY sc-scra /sc-scra
+                  COPY aa-conf-main.json /aa-conf-main.json
+                  ENTRYPOINT ["/sc-scra"]
+                  EOF
+                  gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+                  docker build -t us-central1-docker.pkg.dev/ac-auto-task/scra-repo/sc-scra:"$GITHUB_SHA" as-apps/ws-webs/sc-scra
+                  docker push us-central1-docker.pkg.dev/ac-auto-task/scra-repo/sc-scra:"$GITHUB_SHA"
+            - name: deploy cloud run job
+              run: |
+                  gcloud run jobs deploy sc-scra \
+                      --image us-central1-docker.pkg.dev/ac-auto-task/scra-repo/sc-scra:"$GITHUB_SHA" \
+                      --region us-central1 \
+                      --project ac-auto-task
