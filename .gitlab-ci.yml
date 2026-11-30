@@ -6,7 +6,7 @@ workflow:
     auto_cancel:
         on_new_commit: interruptible
     rules:
-        - if: $CI_COMMIT_TITLE =~ /^auto\(/
+        - if: $CI_COMMIT_TITLE =~ /^(auto\(|Merge )/
           when: never
         - if: $CI_PIPELINE_SOURCE == "merge_request_event"
         - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
