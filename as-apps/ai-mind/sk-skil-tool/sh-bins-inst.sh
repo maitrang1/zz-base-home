@@ -10,7 +10,7 @@ CF_HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); CF_REPO=${SKIL_REPO:-$(cd
 dryz=0; ackz=0
 for argz in "$@"; do case $argz in --dry) dryz=1 ;; --ack) ackz=1 ;; *) echo "sh-bins-inst.sh: bad flag: $argz" >&2; exit 2 ;; esac; done
 hash_file() { sha256sum "$1" | cut -d' ' -f1; }
-help_hash() { local outz; outz=$(timeout "$CF_TIME" "$1" "$2" 2>&1 </dev/null); [[ $? -ne 124 ]] || return 1; printf %s "$outz" | tr -d '\r' | sha256sum | cut -d' ' -f1; }
+help_hash() { local outz; outz=$(cd "$CF_BINZ" && timeout "$CF_TIME" "$1" "$2" 2>&1 </dev/null); [[ $? -ne 124 ]] || return 1; printf %s "$outz" | tr -d '\r' | sha256sum | cut -d' ' -f1; }
 cntz_copy=0; cntz_link=0; cntz_dead=0; cntz_busy=0; cntz_miss=0; cntz_drif=0
 declare -A skil fold oldz newz; tool_list=()
 while IFS='"' read -r _ tool _ valu _; do [[ -n ${valu-} ]] && { tool_list+=("$tool"); skil[$tool]=${valu%%|*}; fold[$tool]=${valu#*|}; }; done < "$CF_MAPZ"

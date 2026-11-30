@@ -6,7 +6,7 @@
 - Output: lines on screen (or JSON with `--json`)
 - Built with: Zig 0.17.0
 
-## Settings (file `aa-conf-main.json`, found in the current folder or in `wo-work-mode`)
+## Settings (file `aa-conf-main.json`, found next to the program first, then in the current folder or in `wo-work-mode`)
 | Name | Does | Default | Allowed |
 |---|---|---|---|
 | apps_data_loca | Folder for wo's own files, under the tena root | as-apps/os-syst/wo-work-mode | relative folder |
