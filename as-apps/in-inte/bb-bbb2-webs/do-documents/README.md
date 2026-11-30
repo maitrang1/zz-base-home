@@ -1,6 +1,6 @@
-# bb-bbb2-webs: Cloudflare cron helper
+# bb-bbb2-webs: Backblaze cron helper
 
-`bb-bbb2-webs` does the clicking in the Cloudflare dashboard for you, at a human pace, in your own browser. You make your Cloudflare account and log in by hand once. Then it can add, list and remove cron triggers on your Workers, create and roll back Workers, check logs and usage, manage domains and show who is in your account.
+`bb-bbb2-webs` does the clicking in the Backblaze dashboard for you, at a human pace, in your own browser. You make your Backblaze account and log in by hand once. Then it can add, list and remove cron triggers on your Workers, create and roll back Workers, check logs and usage, manage domains and show who is in your account.
 
 ## What it does
 - Works in its own Chrome window with its own saved login. You do the login, the 2-step code and the card yourself.
@@ -14,10 +14,10 @@
 ## You need
 - Windows, Linux or macOS.
 - Google Chrome or Edge.
-- A Cloudflare account that you made yourself.
+- A Backblaze account that you made yourself.
 
 ## Quick start
-1. Log in by hand, once. A Chrome window opens on Cloudflare. Sign in there (you do the sign-in and the 2-step code yourself):
+1. Log in by hand, once. A Chrome window opens on Backblaze. Sign in there (you do the sign-in and the 2-step code yourself):
 `C:\zz\bb-bbb2-webs.exe login`
 2. Turn on real runs once, after you read the risk note:
 `C:\zz\bb-bbb2-webs.exe setup --yes`
@@ -32,7 +32,7 @@ The login stays in the app's own browser profile, so later runs need no login un
 - It stops and tells you when it needs you (check page, captcha, 2-step, email code).
 - It never bypasses a captcha, 2-step or check page, and never types a card number, token, variable value or secret.
 - It has not been checked against the live dashboard yet: every button name and page path is a guess. Run `bb-bbb2-webs map` first; it lists anything that does not match. `bb-bbb2-webs jobs` shows which jobs are proven.
-- Cloudflare's Self-Serve Subscription Agreement restricts automated agents and scripts that generate automated requests. You accept that risk at `setup --yes`. The app makes no new accounts and refuses mass actions.
+- Backblaze's Self-Serve Subscription Agreement restricts automated agents and scripts that generate automated requests. You accept that risk at `setup --yes`. The app makes no new accounts and refuses mass actions.
 
 ## License
 PolyForm Noncommercial 1.0.0 (see LICENSE): free for personal use, paid for commercial use.

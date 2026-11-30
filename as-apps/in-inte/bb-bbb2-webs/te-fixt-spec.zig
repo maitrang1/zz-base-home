@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Data-driven mock Cloudflare pages: spec rows become HTML
+// Des: Data-driven mock Backblaze pages: spec rows become HTML
 // Flo: Spec (path, buttons, boxes, combos, toggles) > render HTML with role + aria-label > clicks record to /_rec and show a result line (label=>result)
 // I/O: path string (caller) > Spec pointer or null; render(spec) > HTML bytes (caller frees)
 // ===================================================================
@@ -12,30 +12,30 @@ pub const Item = struct { name: []const u8, btns: []const []const u8 = &.{}, box
 pub const Link = struct { href: []const u8, lab: []const u8, text: []const u8 };
 pub const Spec = struct { path: []const u8, pre: bool = true, title: []const u8, btns: []const []const u8 = &.{}, boxes: []const Box = &.{}, combos: []const Combo = &.{}, togs: []const []const u8 = &.{}, hovs: []const Hov = &.{}, items: []const Item = &.{}, links: []const Link = &.{}, popup: bool = false, file: bool = false };
 pub const SPECS = [_]Spec{
-.{ .path = "/sign-up", .pre = false, .title = "Sign Up Create account Terms of Service", .btns = &.{"Sign Up=>Create account: Terms of Service, email"} },
-.{ .path = "/login", .pre = false, .title = "Log in Welcome back", .boxes = &.{ .{ .lab = "Email address" }, .{ .lab = "Password" } }, .btns = &.{ "Log in=>Account Home Websites", "Forgot your password?=>Reset your password Check your email" } },
-.{ .path = "/", .pre = false, .title = "Account Home Accounts Websites", .btns = &.{ "User menu", "Log Out=>Log in Welcome back", "Switch accounts", "ci-acct" }, .links = &.{ .{ .href = "/billing/billable-usage", .lab = "Usage page", .text = "Usage" }, .{ .href = "/billing/billing-history?x=1", .lab = "Invoices page", .text = "Invoices" }, .{ .href = "/logout", .lab = "Exit page", .text = "Exit" }, .{ .href = "https://other.example/x", .lab = "Outside", .text = "Outside" } } },
+.{ .path = "/sign-up/cloud-storage", .pre = false, .title = "Sign Up Create account Terms of Service", .btns = &.{"Sign Up=>Create account: Terms of Service, email"} },
+.{ .path = "/user_signin.htm", .pre = false, .title = "Sign In Welcome back", .boxes = &.{ .{ .lab = "Email address" }, .{ .lab = "Password" } }, .btns = &.{ "Sign In=>Buckets B2 Cloud Storage", "Forgot Password?=>Reset your password Check your email" } },
+.{ .path = "/", .pre = false, .title = "Buckets B2 Cloud Storage Accounts", .btns = &.{ "Account menu", "Sign Out=>Sign In Welcome back" }, .links = &.{ .{ .href = "/b2_reports.htm", .lab = "Usage page", .text = "Usage" }, .{ .href = "/b2_invoices.htm?x=1", .lab = "Invoices page", .text = "Invoices" }, .{ .href = "/logout", .lab = "Exit page", .text = "Exit" }, .{ .href = "https://other.example/x", .lab = "Outside", .text = "Outside" } } },
 .{ .path = "/dashboard", .title = "Dashboard Overview" },
-.{ .path = "/workers-and-pages", .pre = false, .title = "Workers & Pages Overview", .boxes = &.{ .{ .lab = "Worker name" }, .{ .lab = "Cron expression" }, .{ .lab = "Domain name" } }, .togs = &.{"Workers Logs"}, .btns = &.{ "Create application", "Start with Hello World!", "Deploy=>Success! Your Worker is deployed, Deployed", "ci-wkr", "ci-cron", "*/5 * * * *", "ci-dom.example.com", "Deployments=>Version History Active Deployment shown", "Rollback=>Rollback to this version? Choose Confirm rollback", "Confirm rollback=>Rolled back, Rollback complete", "Logs=>Observability Log entries shown", "Metrics=>Requests Errors CPU time shown", "Settings=>Domains & Routes Cron Triggers Variables and Secrets Observability shown", "Add Cron Trigger", "Add trigger=>Cron Trigger added, Trigger added", "Delete Cron Trigger=>Delete this cron trigger? Choose Delete Trigger", "Delete Trigger=>Cron Trigger deleted, removed", "Save settings=>Settings saved, Saved", "Add Custom Domain", "Add domain=>Custom domain added, DNS records", "Delete Domain=>Delete this domain? This cannot be undone. Are you sure", "Remove Domain=>Domain removed, deleted", "Delete Worker=>Delete Worker? This cannot be undone. Are you sure", "Delete=>Worker deleted, removed" } },
-.{ .path = "/members", .pre = false, .title = "Members Manage members", .boxes = &.{.{ .lab = "Email" }}, .combos = &.{.{ .lab = "Role", .opts = &.{ "Administrator", "Billing", "Read Only" } }}, .btns = &.{ "Invite", "Send invitation=>Invitation sent, Invited", "ann@example.com", "Remove Member=>Remove this member? Choose Remove", "Remove=>Member removed, removed" } },
-.{ .path = "/profile/api-tokens", .pre = false, .title = "API Tokens", .btns = &.{ "Create Token=>Create API Token: Token name", "ci-token", "Delete token=>Delete this token? This cannot be undone. Are you sure" } },
-.{ .path = "/profile", .pre = false, .title = "My Profile Profile" },
+.{ .path = "/b2_buckets.htm", .pre = false, .title = "Buckets B2 Cloud Storage Buckets", .boxes = &.{ .{ .lab = "Bucket Unique Name" }, .{ .lab = "Days until hidden" }, .{ .lab = "Folder name" } }, .togs = &.{"Default Encryption"}, .btns = &.{ "Create a Bucket", "Create Bucket=>Bucket created, Success", "ci-bkt", "Bucket Settings=>Bucket Info: Bucket ID Object Lock Default Retention Default Encryption CORS Rules Share everything in this bucket shown", "Public", "Private", "Update Bucket=>Bucket updated, Updated", "Delete Bucket=>Delete bucket? This cannot be undone. Are you sure", "Lifecycle Settings=>Lifecycle Rules: Keep all versions or custom shown", "Use custom lifecycle rules", "Keep all versions", "Save lifecycle=>Lifecycle updated, Lifecycle saved", "Snapshots=>Snapshot list: Snapshots of bucket shown", "Upload/Download=>Browse Files: Upload shown", "Create a Folder", "Create Folder=>Folder created, Created", "ci-folder", "Delete Folder=>Delete folder? Choose Remove Files", "Remove Files=>Files deleted, removed", "ci-file.txt", "Delete File=>Delete file? This cannot be undone. Are you sure", "File Information=>File Information: File ID size date shown", "Get Share Link=>Share link: Friendly URL shown" } },
+.{ .path = "/groups.htm", .pre = false, .title = "Members Groups", .boxes = &.{.{ .lab = "Email" }}, .combos = &.{.{ .lab = "Group", .opts = &.{ "Admins", "Billing", "Read Only" } }}, .btns = &.{ "Invite", "Send invitation=>Invitation sent, Invited", "ann@example.com", "Remove Member=>Remove this member? Choose Remove", "Remove=>Member removed, removed" } },
+.{ .path = "/app_keys.htm", .pre = false, .title = "App Keys Application Keys", .btns = &.{ "Add a New Application Key=>Add Application Key: Name of Key", "ci-key", "Delete key=>Delete this key? This cannot be undone. Are you sure" } },
+.{ .path = "/my_account.htm", .pre = false, .title = "Account details Plan" },
+.{ .path = "/user_settings.htm", .pre = false, .title = "My Settings Account settings", .boxes = &.{.{ .lab = "Display name" }}, .btns = &.{ "Edit name", "Save name=>Name updated, Saved" } },
 .{ .path = "/configurations", .pre = false, .title = "Configurations Account configurations", .boxes = &.{.{ .lab = "Account name" }}, .btns = &.{ "Edit account name", "Save name=>Account name updated, Saved" } },
-.{ .path = "/audit-log", .pre = false, .title = "Audit Log Audit logs" },
-.{ .path = "/billing", .pre = false, .title = "Billing Subscriptions" },
-.{ .path = "/billing/payment-info", .pre = false, .title = "Payment Info", .btns = &.{"Add payment method=>Add payment method: card number form"} },
-.{ .path = "/billing/billing-history", .pre = false, .title = "Billing history Invoices", .btns = &.{ "Download=>Download started", "Pay now=>Pay invoice: confirm amount, final pay button is yours" } },
-.{ .path = "/billing/billable-usage", .pre = false, .title = "Billable Usage Usage" },
-.{ .path = "/workers/plans", .pre = false, .title = "Workers plans", .btns = &.{"Upgrade=>Upgrade your plan: pick a plan and enter card details"} },
-.{ .path = "/workers/kv/namespaces", .pre = false, .title = "Workers KV KV namespaces" },
-.{ .path = "/workers/d1", .pre = false, .title = "D1 SQL Database D1", .btns = &.{ "ci-d1", "Delete database=>Delete database? This cannot be undone. Are you sure", "Delete=>Database deleted" } },
-.{ .path = "/r2/overview", .pre = false, .title = "R2 Object Storage R2 Overview" },
-.{ .path = "/queues", .pre = false, .title = "Queues" },
-.{ .path = "/workers/", .pre = false, .title = "Cloudflare Docs Documentation Search results" },
-.{ .path = "/search/", .pre = false, .title = "Cloudflare Docs Search results" },
-.{ .path = "/support/", .pre = false, .title = "Support Contact" },
-.{ .path = "/changelog/", .pre = false, .title = "Changelog" },
-.{ .path = "/contact", .pre = false, .title = "Contact Cloudflare Support", .boxes = &.{ .{ .lab = "Subject" }, .{ .lab = "Description" } }, .btns = &.{"Send request=>Request received, request sent"} },
+.{ .path = "/audit_log.htm", .pre = false, .title = "Audit Log Audit logs" },
+.{ .path = "/billing.htm", .pre = false, .title = "Billing Payment Method" },
+.{ .path = "/payment_methods.htm", .pre = false, .title = "Payment Info", .btns = &.{"Add payment method=>Add payment method: card number form"} },
+.{ .path = "/b2_invoices.htm", .pre = false, .title = "Invoices Billing history", .btns = &.{ "Download=>Download started", "Pay now=>Pay invoice: confirm amount, final pay button is yours" } },
+.{ .path = "/b2_reports.htm", .pre = false, .title = "Reports Usage" },
+.{ .path = "/b2_caps_alerts.htm", .pre = false, .title = "Caps & Alerts", .boxes = &.{.{ .lab = "Daily cap in USD" }}, .combos = &.{.{ .lab = "Cap type", .opts = &.{ "Storage", "Download", "Class B", "Class C" } }}, .btns = &.{ "Edit Caps", "Save caps=>Caps saved, Caps updated" } },
+.{ .path = "/enable_billing.htm", .pre = false, .title = "Enable billing", .btns = &.{"Enable Billing=>Add a card: pick a plan and enter card details"} },
+.{ .path = "/b2_event_notifications.htm", .pre = false, .title = "Event Notifications Notification Rules" },
+.{ .path = "/b2_replication.htm", .pre = false, .title = "Cloud Replication Replication Rules" },
+.{ .path = "/docs/cloud-storage", .pre = false, .title = "Backblaze Docs Documentation Search results" },
+.{ .path = "/docs/search", .pre = false, .title = "Backblaze Docs Search results" },
+.{ .path = "/docs/cloud-storage-support", .pre = false, .title = "Support Contact" },
+.{ .path = "/docs/cloud-storage-release-notes", .pre = false, .title = "Release Notes Changelog" },
+.{ .path = "/contact", .pre = false, .title = "Contact Backblaze Support", .boxes = &.{ .{ .lab = "Subject" }, .{ .lab = "Description" } }, .btns = &.{"Send request=>Request received, request sent"} },
 .{ .path = "/popup/", .title = "Popup page", .btns = &.{"Do thing"}, .popup = true },
 .{ .path = "/toggle/", .title = "Toggles", .togs = &.{ "Notifications", "Sounds" } },
 .{ .path = "/settings/profile", .pre = false, .title = "Public profile", .boxes = &.{ .{ .lab = "Name", .init = "Old Name" }, .{ .lab = "Bio" } }, .btns = &.{"Update profile=>Profile updated successfully"} },

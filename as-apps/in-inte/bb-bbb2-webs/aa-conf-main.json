@@ -1,16 +1,16 @@
 {
-"base_urlz_main": "https://dash.cloudflare.com",
+"base_urlz_main": "https://www.backblaze.com",
 "svce_main_name": "",
-"base_appz_main": "https://dash.cloudflare.com",
-"base_docz_main": "https://developers.cloudflare.com",
-"base_supp_main": "https://www.cloudflare.com",
+"base_appz_main": "https://secure.backblaze.com",
+"base_docz_main": "https://www.backblaze.com",
+"base_supp_main": "https://www.backblaze.com",
 "data_loca_wind": "E:\\.zz-base-home-tena\\as-apps\\in-inte\\bb-bbb2-webs",
 "data_loca_unix": "~/.zz-base-home-tena/as-apps/in-inte/bb-bbb2-webs",
 "secr_loca_main": "~/.zz-base-home-secr/as-apps/in-inte/bb-bbb2-webs",
 "brow_exec_path": "",
 "brow_head_mode": false,
 "sess_keep_dayz": 7,
-"sess_keep_host": ["cloudflare.com", "workers.dev"],
+"sess_keep_host": ["backblaze.com", "backblazeb2.com"],
 "brow_wind_widt": 400,
 "brow_wind_high": 900,
 "brow_wind_scal": 1.0,
@@ -46,7 +46,7 @@
 "labl_over": {},
 "path_over": {},
 "flow_list": [
-{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "worker-list" }, { "job": "usage-view" } ] },
-{ "name": "cost-guard", "jobs": [ { "job": "login" }, { "job": "billing-view" }, { "job": "usage-view" }, { "job": "invoice-list" } ] }
+{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "bucket-list" }, { "job": "usage-view" } ] },
+{ "name": "cost-guard", "jobs": [ { "job": "login" }, { "job": "caps-view" }, { "job": "billing-view" }, { "job": "usage-view" }, { "job": "invoice-list" } ] }
 ]
 }

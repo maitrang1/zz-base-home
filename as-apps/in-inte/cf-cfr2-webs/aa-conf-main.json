@@ -10,7 +10,7 @@
 "brow_exec_path": "",
 "brow_head_mode": false,
 "sess_keep_dayz": 7,
-"sess_keep_host": ["cloudflare.com", "workers.dev"],
+"sess_keep_host": ["cloudflare.com"],
 "brow_wind_widt": 400,
 "brow_wind_high": 900,
 "brow_wind_scal": 1.0,
@@ -46,7 +46,7 @@
 "labl_over": {},
 "path_over": {},
 "flow_list": [
-{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "worker-list" }, { "job": "usage-view" } ] },
+{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "bucket-list" }, { "job": "usage-view" } ] },
 { "name": "cost-guard", "jobs": [ { "job": "login" }, { "job": "billing-view" }, { "job": "usage-view" }, { "job": "invoice-list" } ] }
 ]
 }

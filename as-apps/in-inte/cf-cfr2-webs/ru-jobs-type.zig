@@ -24,6 +24,7 @@ pub fn ek(key: []const u8) T { return .{ .op = .expect, .key = key }; }
 pub fn sl(key: []const u8, arg: Arg) T { return .{ .op = .select, .key = key, .arg = arg }; }
 pub fn cml(arg: Arg) T { return .{ .op = .click, .larg = arg, .commit = true }; }
 pub fn tg(key: []const u8, lit: []const u8) T { return .{ .op = .toggle, .key = key, .lit = lit, .commit = true }; }
+pub fn tl(key: []const u8, lit: []const u8) T { return .{ .op = .typez, .key = key, .lit = lit }; }
 pub fn en() T { return .{ .op = .key, .lit = "Enter", .commit = true }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

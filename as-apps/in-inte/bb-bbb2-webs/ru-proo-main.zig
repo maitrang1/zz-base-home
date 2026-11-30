@@ -5,7 +5,7 @@
 // I/O: Ctx + job name (caller) > level 0 mock, 1 fixture, 2 live; counts; text name
 // ===================================================================
 const std = @import("std"); const task = @import("ru-task-runn.zig"); const jobs = @import("ru-jobs-tabl.zig");
-const CF = .{ .pref = "pf_", .real = "cloudflare.com", .maxz = 2 };
+const CF = .{ .pref = "pf_", .real = "backblaze.com", .maxz = 2 };
 pub const Cnt = struct { jobs: u32, mock: u32, fixture: u32, live: u32 };
 pub fn nameOf(lvl: i64) []const u8 { return switch (lvl) { 1 => "fixture", 2 => "live", else => "mock" }; }
 pub fn parse(txt: []const u8) ?i64 { if (std.mem.eql(u8, txt, "fixture")) return 1; if (std.mem.eql(u8, txt, "live")) return 2; return null; }

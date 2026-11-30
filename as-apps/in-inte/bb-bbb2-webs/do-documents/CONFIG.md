@@ -11,17 +11,17 @@
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| base_urlz_main | Sign-in site | https://dash.cloudflare.com | http(s) URL |
-| base_appz_main | Console site | https://dash.cloudflare.com | http(s) URL |
-| base_docz_main | Cloudflare docs site | https://developers.cloudflare.com | http(s) URL |
-| base_supp_main | Site host kept for the shared code (support and changelog use the docs site) | https://www.cloudflare.com | http(s) URL |
+| base_urlz_main | Sign-in site | https://secure.backblaze.com | http(s) URL |
+| base_appz_main | Console site | https://secure.backblaze.com | http(s) URL |
+| base_docz_main | Backblaze docs site | https://www.backblaze.com | http(s) URL |
+| base_supp_main | Site host kept for the shared code (support and changelog use the docs site) | https://www.backblaze.com | http(s) URL |
 | svce_main_name | One Worker you own, for `doctor`, `map`, `gaps` | empty | Worker name |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
 | secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/bb-bbb2-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
-| sess_keep_dayz | Days to keep your Cloudflare login after the window closes (0 = off) | 7 | 0 to 365 |
-| sess_keep_host | Sites whose login cookies are kept | ["cloudflare.com", "workers.dev"] | list of site names |
+| sess_keep_dayz | Days to keep your Backblaze login after the window closes (0 = off) | 7 | 0 to 365 |
+| sess_keep_host | Sites whose login cookies are kept | ["backblaze.com", "workers.dev"] | list of site names |
 | brow_wind_widt / brow_wind_high | Window size in pixels (0 and 0 = Chrome default) | 400 / 900 | both 0, or both 1 to 10000 |
 | brow_wind_scal | Page zoom | 1.0 | 0.25 to 4, or 0 |
 | brow_wind_left | Window distance from the left screen edge | 0 | -100 to 10000 |
@@ -72,4 +72,4 @@ Lines on screen. Exit code: 0 ok, 1 failed, 2 usage, 3 page changed, 4 blocked.
 | `<data>/acct/<id>/stat/alerts.txt` | Alerts to you |
 | `<data>/acct/<id>/stat/map-report.txt` | Last `map` report |
 | `<data>/acct/<id>/stat/report`, `backup`, `export`, `snaps` | Support, backup, export, page copies |
-| `<secret>/user-acct.json` | Your Cloudflare logins (one or many accounts) |
+| `<secret>/user-acct.json` | Your Backblaze logins (one or many accounts) |

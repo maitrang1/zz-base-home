@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Local fake Cloudflare site for tests (loopback, random port)
+// Des: Local fake Backblaze site for tests (loopback, random port)
 // Flo: listen 127.0.0.1:0 > per-connection thread > route path to a fixture page > /_rec stores what the page did > tests read records
 // I/O: HTTP GET (browser) > fixture HTML; records "kind|text" for assertions
 // ===================================================================
