@@ -3,6 +3,7 @@ on:
     push:
         branches: [main]
         paths: ['as-apps/ws-webs/sc-scra/**']
+    workflow_dispatch: {}
 permissions: {}
 cache-mode: none
 jobs:
