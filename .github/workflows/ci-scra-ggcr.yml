@@ -42,11 +42,11 @@ jobs:
                   ENTRYPOINT ["/sc-scra"]
                   EOF
                   gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
-                  docker build -t us-central1-docker.pkg.dev/ac-auto-task/scra-repo/sc-scra:"$GITHUB_SHA" as-apps/ws-webs/sc-scra
-                  docker push us-central1-docker.pkg.dev/ac-auto-task/scra-repo/sc-scra:"$GITHUB_SHA"
+                  docker build -t us-central1-docker.pkg.dev/ac-auto-task/arti-regi-webs-scra/sc-scra:"$GITHUB_SHA" as-apps/ws-webs/sc-scra
+                  docker push us-central1-docker.pkg.dev/ac-auto-task/arti-regi-webs-scra/sc-scra:"$GITHUB_SHA"
             - name: deploy cloud run job
               run: |
                   gcloud run jobs deploy sc-scra \
-                      --image us-central1-docker.pkg.dev/ac-auto-task/scra-repo/sc-scra:"$GITHUB_SHA" \
+                      --image us-central1-docker.pkg.dev/ac-auto-task/arti-regi-webs-scra/sc-scra:"$GITHUB_SHA" \
                       --region us-central1 \
                       --project ac-auto-task
