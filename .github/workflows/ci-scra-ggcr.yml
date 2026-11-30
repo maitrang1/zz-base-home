@@ -25,7 +25,8 @@ jobs:
             - name: mise on PATH
               run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
             - name: build exe
-              run: mise exec -- zig build dist-dev --build-file as-apps/ws-webs/sc-scra/build.zig --prefix "$RUNNER_TEMP/out"
+              working-directory: as-apps/ws-webs/sc-scra
+              run: mise exec -- zig build dist-dev --prefix "$RUNNER_TEMP/out"
             - id: auth
               uses: google-github-actions/auth@v3.0.0
               with:
