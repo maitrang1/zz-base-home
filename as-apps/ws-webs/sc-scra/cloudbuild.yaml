@@ -1,0 +1,10 @@
+steps:
+- name: gcr.io/cloud-builders/docker
+  args: ["build", "-f", "as-apps/ws-webs/sc-scra/Dockerfile", "-t", "us-central1-docker.pkg.dev/$PROJECT_ID/apps/sc-scra:$SHORT_SHA", "-t", "us-central1-docker.pkg.dev/$PROJECT_ID/apps/sc-scra:latest", "."]
+- name: gcr.io/cloud-builders/docker
+  args: ["push", "--all-tags", "us-central1-docker.pkg.dev/$PROJECT_ID/apps/sc-scra"]
+- name: gcr.io/google.com/cloudsdktool/cloud-sdk
+  entrypoint: gcloud
+  args: ["run", "jobs", "deploy", "sc-scra", "--image", "us-central1-docker.pkg.dev/$PROJECT_ID/apps/sc-scra:$SHORT_SHA", "--region", "us-central1", "--max-retries", "0", "--task-timeout", "600s"]
+options:
+  logging: CLOUD_LOGGING_ONLY
