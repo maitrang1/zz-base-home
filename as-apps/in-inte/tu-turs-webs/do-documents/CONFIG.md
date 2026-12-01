@@ -11,17 +11,17 @@
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| base_urlz_main | Sign-in site | https://app.turso.tech | http(s) URL |
-| base_appz_main | Console site | https://app.turso.tech | http(s) URL |
-| base_docz_main | Turso docs site | https://turso.tech | http(s) URL |
-| base_supp_main | Site host kept for the shared code (support and changelog use the docs site) | https://turso.tech | http(s) URL |
-| svce_main_name | One bucket you own, for `doctor`, `map`, `gaps` | empty | bucket name |
+| base_urlz_main | Public site (pricing, blog) | https://turso.tech | http(s) URL |
+| base_appz_main | Dashboard site | https://app.turso.tech | http(s) URL |
+| base_docz_main | Turso docs site | https://docs.turso.tech | http(s) URL |
+| base_supp_main | Contact page host | https://turso.tech | http(s) URL |
+| svce_main_name | Kept for the shared code; no Turso job needs it | empty | name |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
 | secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/tu-turs-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your Turso login after the window closes (0 = off) | 7 | 0 to 365 |
-| sess_keep_host | Sites whose login cookies are kept | ["turso.tech", "turso.io"] | list of site names |
+| sess_keep_host | Sites whose login cookies are kept | ["turso.tech"] | list of site names |
 | brow_wind_widt / brow_wind_high | Window size in pixels (0 and 0 = Chrome default) | 400 / 900 | both 0, or both 1 to 10000 |
 | brow_wind_scal | Page zoom | 1.0 | 0.25 to 4, or 0 |
 | brow_wind_left | Window distance from the left screen edge | 0 | -100 to 10000 |
@@ -35,10 +35,10 @@
 | acct_maxx_coun | Most accounts in `user-acct.json` | 1 | 1 to 20 |
 | acct_gap_secs | Wait between accounts with `--acct all` (min, max seconds) | [300, 1200] | numbers |
 | capz_acct_dayz | Account acts per day | 10 | number |
-| capz_prod_dayz | Bucket, lifecycle, folder and file acts per day | 60 | number |
+| capz_prod_dayz | Database and group acts per day | 60 | number |
 | capz_data_dayz | Data views per day | 300 | number |
 | capz_mone_dayz | Money views and acts per day | 5 | number |
-| capz_acce_dayz | Member and API token acts per day | 30 | number |
+| capz_acce_dayz | Member, API token and database token acts per day | 30 | number |
 | capz_sett_dayz | Settings acts per day | 30 | number |
 | capz_help_dayz | Help acts per day | 30 | number |
 | quie_hour_rang | Quiet hours, start and end | [0, 0] (off) | 0 to 23 |
@@ -72,4 +72,4 @@ Lines on screen. Exit code: 0 ok, 1 failed, 2 usage, 3 page changed, 4 blocked.
 | `<data>/acct/<id>/stat/alerts.txt` | Alerts to you |
 | `<data>/acct/<id>/stat/map-report.txt` | Last `map` report |
 | `<data>/acct/<id>/stat/report`, `backup`, `export`, `snaps` | Support, backup, export, page copies |
-| `<secret>/user-acct.json` | Your Turso logins (one or many accounts) |
+| `<secret>/user-acct.json` | Optional saved logins (Turso signs in without a password, so normally unused) |

@@ -1,9 +1,9 @@
 # Updates
 
-## 2026-11-30
-Added: first release of `tu-turs-webs` (version 0.1.0). 51 jobs (35 run by themselves, 9 need your OK, 7 you finish): account (login, logout, rename), buckets (list, view, create, public, private, delete), lifecycle (view, set, clear), default encryption, files and folders, bucket info, Object Lock, CORS and snapshot views, event and replication lists, billing, usage, invoices, daily caps, group members, application key names, settings, audit log and help.
-Added: plain-word mode (`tu-turs-webs ask "show buckets"`).
-Added: `map` crawls the real console; `gaps` compares it with the jobs; `doctor` checks each job's first button; `gaps matrix` lists every job.
+## 2026-12-01
+Added: first release of `tu-turs-webs` (version 0.1.0). 66 jobs (38 run by themselves, 15 need your OK, 13 you finish): account (sign-in page, sign-out, profile, organizations), databases (list, view, create, copy, info, usage, table browser, configuration, delete protection, IP rules, deleted list, restore, delete, tokens), groups (list, view, create, locations, update, delete, tokens, transfer), billing, plan, usage, invoices, overages, members, API token names, organization settings and rename, audit log and help.
+Added: plain-word mode (`tu-turs-webs ask "show databases"`).
+Added: `map` crawls the real dashboard; `gaps` compares it with the jobs; `doctor` checks each job's first button; `gaps matrix` lists every job.
 Added: proof level per job (mock, fixture, live) in `jobs` and `status`; `verify <job> fixture|live`.
 Added: `alive` watches your login; routines `daily-check` and `cost-guard`.
 Added: Windows and Linux builds.

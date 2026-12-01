@@ -3,68 +3,71 @@
 Commands below use `C:\zz\tu-turs-webs.exe`. Use your own path.
 
 ## First run
-1. Make your Turso account in your normal browser (email and password). The app does not create accounts and does not accept the terms or the email check for you. The first 10 GB are free and no card is needed.
+1. Make your Turso account in your normal browser (GitHub, Google or an email link). The app does not create accounts and does not accept the terms or the email check for you. The free plan needs no card.
 2. Run: `C:\zz\tu-turs-webs.exe login`
-3. A Chrome window opens on Turso. Sign in there, then the 2-step code if you use one. Do not use `--head`: it hides the window. If Turso shows a check page, finish it by hand; the app never works around it (see Errors).
-4. The terminal prints `logged in` and ends. The login stays in the app's own profile.
+3. A Chrome window opens on Turso. Sign in there with GitHub, Google or email, then any code you use. Do not use `--head`: it hides the window. If Turso shows a check page, finish it by hand; the app never works around it (see Errors).
+4. The terminal prints `logged in` and ends. The login stays in the app's own profile. There is no password to save.
 5. Run: `C:\zz\tu-turs-webs.exe setup`, read the risk note, then run `C:\zz\tu-turs-webs.exe setup --yes`.
-6. Put one bucket you own in `aa-conf-main.json` as `svce_main_name` (the name shown on the Buckets page). The checks below use it.
 
 ## Check the site still matches
-1. Run: `C:\zz\tu-turs-webs.exe map`
+1. Run: `C:\zz\tu-turs-webs.exe map` (read-only, it opens your own dashboard pages one by one; run it rarely)
 2. Run: `C:\zz\tu-turs-webs.exe gaps`
 3. Lines starting with `DRIFT` are buttons it could not find. Fix them in `aa-conf-main.json` under `labl_over` or `path_over`. Lines starting with `NEW` are buttons on the site that no job uses yet.
 4. Run: `C:\zz\tu-turs-webs.exe doctor` for a quick pass or fail per job.
 
 ## What is proven
-Every job starts at level `mock`: it works on a fake copy of the site. All names and page paths are still guesses until you run `map` on the real console. Run `C:\zz\tu-turs-webs.exe jobs` to see the level of each job. After a job worked on the real site, a real run raises it to `live` by itself. After you checked it by hand: `C:\zz\tu-turs-webs.exe verify bucket-list live`. `status` shows the totals.
+Every job starts at level `mock`: it works on a fake copy of the site. All names and page paths are still guesses until you run `map` on the real dashboard. Run `C:\zz\tu-turs-webs.exe jobs` to see the level of each job. After a job worked on the real site, a real run raises it to `live` by itself. After you checked it by hand: `C:\zz\tu-turs-webs.exe verify db-list live`. `status` shows the totals.
 
 ## Read your stuff
 | Want | Command |
 |---|---|
-| Your buckets | `tu-turs-webs run bucket-list --live` |
-| One bucket | `tu-turs-webs run bucket-view --title my-bucket --live` |
-| Its settings, lock, CORS, snapshots | `tu-turs-webs run bucket-info --title my-bucket --live` · `bucket-lock` · `bucket-cors` · `bucket-snaps` |
-| Its lifecycle rules | `tu-turs-webs run lifecycle-view --title my-bucket --live` |
-| Its files | `tu-turs-webs run file-list --title my-bucket --live` |
-| Usage and bills | `tu-turs-webs run usage-view --live` · `billing-view` · `invoice-list` · `caps-view` |
-| Who is in your groups | `tu-turs-webs run member-list --live` |
-| Your application key names | `tu-turs-webs run key-list --live` |
-| Event and replication rules | `tu-turs-webs run event-list --live` · `repl-list` |
+| Your databases | `tu-turs-webs run db-list --live` |
+| One database | `tu-turs-webs run db-view --title my-db --live` |
+| Its address, group, location | `tu-turs-webs run db-info --title my-db --live` |
+| Its usage | `tu-turs-webs run db-usage --title my-db --live` |
+| Its settings and IP rules | `tu-turs-webs run db-config --title my-db --live` · `allow-view` |
+| Deleted databases you can bring back | `tu-turs-webs run db-deleted --live` |
+| Your groups and locations | `tu-turs-webs run group-list --live` · `group-places --title my-group` · `location-list` |
+| Plan, usage, overages, invoices | `tu-turs-webs run plan-view --live` · `usage-view` · `overage-view` · `invoice-list` · `billing-view` |
+| Who is in your organization | `tu-turs-webs run member-list --live` |
+| Your API token names | `tu-turs-webs run token-list --live` |
+| Organizations you belong to | `tu-turs-webs run org-list --live` |
 
 ## Keep the bill small
-A cap stops spending for the day. Set one first.
-1. Preview: `C:\zz\tu-turs-webs.exe run caps-set --title Storage --opt 2`
-2. Do it: add `--live --force`. `--title` is `Storage`, `Download`, `Class B` or `Class C`; `--opt` is dollars a day.
-3. Look at it: `C:\zz\tu-turs-webs.exe run caps-view --live`
+Overages are off by default. Keep them off.
+1. Look: `C:\zz\tu-turs-webs.exe run overage-view --live`
+2. Turn off: `C:\zz\tu-turs-webs.exe run overage-off --live`
+3. Turn on (spend more than the plan): `run overage-on --live --force`. Preview first without `--live`.
 
-## Buckets and files
-1. Make a private bucket: `run bucket-create --title my-new-bucket --live --force`
-2. Make it public (anyone with a file link can read): `run bucket-public --title my-new-bucket --live --force`. Back to private: `run bucket-private --title my-new-bucket --live`.
-3. Encrypt new files: `run encrypt-on --title my-new-bucket --live` (off: `encrypt-off`).
-4. Hide old file versions after 30 days: `run lifecycle-set --title my-new-bucket --opt 30 --live --force`. Keep everything again: `run lifecycle-clear --title my-new-bucket --live --force`.
-5. A folder: `run folder-add --title my-new-bucket --opt photos --live`. Delete it with its files: `run folder-drop --title my-new-bucket --opt photos --live --force`.
-6. A file: `run file-info --title my-new-bucket --opt a.txt --live` · `run file-link --title my-new-bucket --opt a.txt --live --force`.
-7. People: `run member-invite --to friend@example.com --opt Billing --live --force` · `member-drop --to friend@example.com --live --force`.
-8. Change your name on the account: `run account-rename --title "My Team" --live`
-The app never uploads or downloads files.
+## Databases and groups
+1. Make an empty database: `run db-create --title my-new-db --live --force` (optional `--opt my-group`).
+2. Copy a database: `run db-fork --title my-db --opt my-copy --live --force`
+3. Stop accidental deletes: `run db-protect-on --title my-db --live` (off: `db-protect-off --live --force`).
+4. Only let one IP in: `run allow-set --title my-db --opt 203.0.113.7 --live --force`. A wrong IP locks your own apps out. Clear: `run allow-clear --title my-db --live --force`.
+5. Bring a deleted database back (paid plans, within 5 days): `run db-restore --title my-db --live --force`
+6. A group: `run group-create --title my-group --opt ams --live --force`. Add a place: `run group-loc-add --title my-group --opt iad --live --force`. Remove: `group-loc-drop`.
+7. Update a group to the latest Turso: `run group-update --title my-group --live --force`
+8. People: `run member-invite --to friend@example.com --opt Viewer --live --force` · `member-drop --to friend@example.com --live --force`.
+9. Change the organization name: `run org-rename --title "My Team" --live`
+The app never reads, types or copies table rows.
 
 ## Do a risky act
-Bucket create, public, lifecycle, folder delete, share link, caps, invites: add `--force`.
-1. Preview: `C:\zz\tu-turs-webs.exe run bucket-public --title my-bucket`
-2. Do it: `C:\zz\tu-turs-webs.exe run bucket-public --title my-bucket --live --force`
+Create, fork, protection off, IP rules, restore, groups, locations, invites, overages on: add `--force`.
+1. Preview: `C:\zz\tu-turs-webs.exe run db-create --title my-new-db`
+2. Do it: `C:\zz\tu-turs-webs.exe run db-create --title my-new-db --live --force`
 
 ## Jobs you finish yourself
 These stop before the last click. The window stays open on the page: you do the last step.
 | Job | You do |
 |---|---|
-| `bucket-drop` | Check the name, click the delete button |
-| `file-drop` | Check the file, click the delete button |
-| `key-create`, `key-drop` | Name the key, pick its rights, click create or delete, copy the key yourself (it shows once) |
-| `billing-start`, `payment-open`, `bill-pay` | Enter the card, click the last button |
+| `db-drop`, `group-drop`, `org-drop` | Check the name, click the delete button (a group delete also deletes its databases) |
+| `db-token-make`, `group-token-make`, `token-create` | Set it, click create, copy the token yourself (it shows once) |
+| `db-token-reset`, `group-token-reset`, `token-drop` | Read the warning (apps using old tokens stop), click the last button |
+| `group-transfer` | Pick the other organization, click the last button |
+| `plan-upgrade`, `payment-open`, `bill-pay` | Choose the plan, enter the card, click the last button |
 
 ## Several accounts
-The app is set up for one account (`acct_maxx_coun` is 1). Only raise it for accounts you own. Never use this to get free storage again. Save each login under its own name: `printf 'name\nPASS\n' | tu-turs-webs secret --acct other`, then `tu-turs-webs secret list`. Add `--acct other` to any command.
+The app is set up for one account (`acct_maxx_coun` is 1). Only raise it for accounts you own. Never use this to get free quota again. Turso signs in without a password, so `secret` is normally not needed.
 
 ## Run a routine
 1. List: `C:\zz\tu-turs-webs.exe jobs`
@@ -74,16 +77,16 @@ The app is set up for one account (`acct_maxx_coun` is 1). Only raise it for acc
 It pauses when it needs you and goes on by itself.
 
 ## Watch your login
-`C:\zz\tu-turs-webs.exe alive --live` looks at Turso and tells you if you must log in again. Without `--live` it shows the last answer.
+`C:\zz\tu-turs-webs.exe alive --live` looks at Turso and tells you if you must sign in again. Without `--live` it shows the last answer.
 
 ## Hand-tasks for you (in this order)
 1. Make the Turso account by hand (terms and email check are yours).
 2. `login`, then `setup --yes`.
-3. Fill `svce_main_name`.
-4. Run `map` and `snap` on the real console. Send the files in `<data>/acct/main/stat/` back for real-page checks.
-5. Try each read job once with `--live`, then `verify <job> live`.
-6. Set a cap with `caps-set`. Try `bucket-create` and `bucket-drop` on a throw-away bucket, then the other risky jobs one by one.
-7. Turn on the hub jobs `bb-watc` and `bb-doct` (chain `bb-aday`) when you want them.
+3. Run `map` and `snap` on the real dashboard (for example `snap /` then the pages `map` found). Send the files in `<data>/acct/main/stat/` back for real-page checks.
+4. Try each read job once with `--live`, then `verify <job> live`.
+5. Check the create-database dialog on a throw-away database: `db-create` then `db-drop` (you click the last button).
+6. Try the other risky jobs one by one.
+7. Turn on the hub jobs `tu-watc` and `tu-doct` (chain `tu-aday`) when you want them.
 
 ## Other tools
 | Task | Command |
@@ -96,11 +99,10 @@ It pauses when it needs you and goes on by itself.
 ## Errors
 | Message | Fix |
 |---|---|
-| no login on file | Only for the optional form-fill jobs: run `tu-turs-webs secret`. |
 | no consent on file | Run `tu-turs-webs setup --yes`. |
 | needs your approval | Add `--live --force`. |
 | button or box not found | Run `tu-turs-webs map`, then `gaps`, then fix `labl_over`. |
-| lifecycle or caps show no proof text | Turso may refuse (bad value). Look at the window. |
+| a save shows no proof text | Turso may refuse (bad value, plan limit). Look at the window. |
 | bad usage | The names must match the screen; run `tu-turs-webs help`. |
 | stopped by Turso (check page, captcha, 2-step) | Finish it in the window, then run again. |
 | stopped for safety | Wait 24 hours. |
