@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-01
+- Fixed: the Linux night guard never armed after its job moved to 01:00-04:45. On that PC it now arms at 01:00 and forces power-off at 04:00 (`GUAR_ARMH=1`, `GUAR_FORC=4`), and the job is on.
+
 ## 2026-11-20
 - Changed: the Windows login now starts the hub with this PC's job file: `auto-task 4000 aa-auto-task-wi01.json` (the constant `TR_JOBS` in `ru-star-wind.vbs`).
 - Changed: if `aa-conf-main.env` is missing, the Windows login now says so by name. It used to fall back silently and then report "VSCode not found". The `tr` and hub shortcuts stay quiet.
