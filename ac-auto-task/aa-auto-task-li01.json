@@ -8,13 +8,6 @@
 
 {"type":"cron","sche":"[00..59] [07..11],[13..17],[19..23] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"thri-aday","on":false,"tmo":5400,"kind":"shell","catc":1,"ids":["face-scra","zalo-scra","scra-inge"]},
 
-{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"cf-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["cf-watc","cf-doct"]},
-{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"r2-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["r2-watc","r2-doct"]},
-{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"gw-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["gw-watc","gw-doct"]},
-{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"cj-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["cj-watc","cj-doct"]},
-{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"eb-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["eb-watc","eb-doct"]},
-{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"bb-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["bb-watc","bb-doct"]},
-
 {"type":"cron","sche":"00,15,30,45 01,02,03,04 * * *","id":"linu-shut-nigh","on":false}
 
 ]
