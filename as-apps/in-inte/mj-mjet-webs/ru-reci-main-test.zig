@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for plain-word commands
+// Flo: parse phrases > check job + slot > unknown words > every rule names a real job
+// I/O: phrases (constants) > pass/fail
+// Run: cd E:\zz-base-home\as-apps\in-inte\mj-mjet-webs && mise exec -- zig build test -Dfile=ru-reci-main-test.zig
+// ===================================================================
+const std = @import("std"); const reci = @import("ru-reci-main.zig"); const jobs = @import("ru-jobs-tabl.zig");
+fn parse(aren: std.mem.Allocator, text: []const u8) !reci.Cmd { return (try reci.parse(aren, text)) orelse error.TestUnexpectedResult; }
+test "open takes a url or path in the url slot" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const pge = try parse(aren.allocator(), "Open /settings"); try std.testing.expectEqualStrings("page-open", pge.job); try std.testing.expectEqualStrings("/settings", pge.args.url); }
+test "account, data, settings and help phrases" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const al = aren.allocator(); try std.testing.expectEqualStrings("login", (try parse(al, "log in")).job); try std.testing.expectEqualStrings("logout", (try parse(al, "Log out")).job); try std.testing.expectEqualStrings("camp-list", (try parse(al, "show campaigns")).job); try std.testing.expectEqualStrings("list-list", (try parse(al, "show lists")).job); try std.testing.expectEqualStrings("key-list", (try parse(al, "show keys")).job); try std.testing.expectEqualStrings("noti-view", (try parse(al, "show notifications")).job); try std.testing.expectEqualStrings("faq-open", (try parse(al, "show faq")).job); const doc = try parse(al, "docs api keys"); try std.testing.expectEqualStrings("docs-search", doc.job); try std.testing.expectEqualStrings("api keys", doc.args.text); }
+test "job phrases carry the name in the title slot" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const al = aren.allocator(); const vws = try parse(al, "Show campaign ci-camp"); try std.testing.expectEqualStrings("camp-view", vws.job); try std.testing.expectEqualStrings("ci-camp", vws.args.title); try std.testing.expectEqualStrings("camp-stat", (try parse(al, "show stats ci-camp")).job); try std.testing.expectEqualStrings("camp-test", (try parse(al, "send test ci-camp")).job); const fnd = try parse(al, "find contact a@b.co"); try std.testing.expectEqualStrings("contact-find", fnd.job); try std.testing.expectEqualStrings("a@b.co", fnd.args.to); }
+test "unknown words are not understood; every rule names a real job" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); try std.testing.expect((try reci.parse(aren.allocator(), "tell me a joke")) == null); for (reci.RULES) |rul| try std.testing.expect(jobs.find(rul.job) != null); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

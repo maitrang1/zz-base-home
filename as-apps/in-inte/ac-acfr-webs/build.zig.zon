@@ -1,7 +1,7 @@
 .{
 .name = .acfr,
 .version = "0.1.0",
-.fingerprint = 0x4f8805eb551a92a6,
+.fingerprint = 0x65e3e632f9e02dd1,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},
 .paths = .{""},

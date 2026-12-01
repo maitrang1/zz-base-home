@@ -1,7 +1,7 @@
 .{
 .name = .neneon,
 .version = "0.1.0",
-.fingerprint = 0x82bfd15c38e2d605,
+.fingerprint = 0x0f64857890ff32b5,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},
 .paths = .{""},

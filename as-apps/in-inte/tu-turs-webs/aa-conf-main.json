@@ -2,7 +2,7 @@
 "base_urlz_main": "https://turso.tech",
 "svce_main_name": "",
 "base_appz_main": "https://app.turso.tech",
-"base_docz_main": "https://turso.tech",
+"base_docz_main": "https://docs.turso.tech",
 "base_supp_main": "https://turso.tech",
 "data_loca_wind": "E:\\.zz-base-home-tena\\as-apps\\in-inte\\tu-turs-webs",
 "data_loca_unix": "~/.zz-base-home-tena/as-apps/in-inte/tu-turs-webs",
@@ -10,7 +10,7 @@
 "brow_exec_path": "",
 "brow_head_mode": false,
 "sess_keep_dayz": 7,
-"sess_keep_host": ["turso.tech", "turso.io"],
+"sess_keep_host": ["turso.tech"],
 "brow_wind_widt": 400,
 "brow_wind_high": 900,
 "brow_wind_scal": 1.0,
@@ -46,7 +46,7 @@
 "labl_over": {},
 "path_over": {},
 "flow_list": [
-{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "db-list" }, { "job": "usage-view" } ] },
-{ "name": "cost-guard", "jobs": [ { "job": "login" }, { "job": "caps-view" }, { "job": "billing-view" }, { "job": "usage-view" }, { "job": "invoice-list" } ] }
+{ "name": "daily-check", "jobs": [ { "job": "db-list" }, { "job": "group-list" }, { "job": "usage-view" } ] },
+{ "name": "cost-guard", "jobs": [ { "job": "plan-view" }, { "job": "overage-view" }, { "job": "usage-view" }, { "job": "billing-view" }, { "job": "invoice-list" } ] }
 ]
 }

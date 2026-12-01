@@ -15,7 +15,7 @@
 | base_appz_main | Console site | https://console.aws.amazon.com | http(s) URL |
 | base_docz_main | AWS docs site | https://docs.aws.amazon.com | http(s) URL |
 | base_supp_main | Site for the free account, contact and what is new pages | https://aws.amazon.com | http(s) URL |
-| svce_main_name | One event bus, rule or schedule name you own, for `doctor`, `map`, `gaps` | empty | resource name |
+| svce_main_name | One distribution name you own, for `doctor`, `map`, `gaps` | empty | resource name |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
 | secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/ac-acfr-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
@@ -35,7 +35,7 @@
 | acct_maxx_coun | Most accounts in `user-acct.json` | 1 | 1 to 20 |
 | acct_gap_secs | Wait between accounts with `--acct all` (min, max seconds) | [300, 1200] | numbers |
 | capz_acct_dayz | Account, project and workspace acts per day | 10 | number |
-| capz_prod_dayz | Bus, rule, schedule, pipe acts per day (create, enable, disable, start, stop) | 60 | number |
+| capz_prod_dayz | Distribution and invalidation acts per day (create, enable, disable, clear cache) | 60 | number |
 | capz_data_dayz | Data views per day | 300 | number |
 | capz_mone_dayz | Money views and acts per day | 5 | number |
 | capz_acce_dayz | Member and API key acts per day | 30 | number |

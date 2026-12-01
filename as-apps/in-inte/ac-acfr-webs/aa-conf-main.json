@@ -46,7 +46,7 @@
 "labl_over": {},
 "path_over": {},
 "flow_list": [
-{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "bus-list" }, { "job": "rule-list" }, { "job": "sched-list" }, { "job": "usage-view" } ] },
+{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "dist-list" }, { "job": "mont-view" }, { "job": "repo-cach" }, { "job": "usage-view" } ] },
 { "name": "cost-guard", "jobs": [ { "job": "login" }, { "job": "billing-view" }, { "job": "usage-view" }, { "job": "invoice-list" } ] }
 ]
 }

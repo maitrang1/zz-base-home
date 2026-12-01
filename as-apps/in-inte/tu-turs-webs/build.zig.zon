@@ -1,7 +1,7 @@
 .{
 .name = .turs,
 .version = "0.1.0",
-.fingerprint = 0x0,
+.fingerprint = 0x4326799e32483ff9,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},
 .paths = .{""},

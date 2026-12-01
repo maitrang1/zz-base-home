@@ -13,6 +13,7 @@ ORZ=$R/as-apps/in-inte/or-orac-webs/zig-out/bin/or-orac-webs
 RDZ=$R/as-apps/in-inte/rd-rend-webs/zig-out/bin/rd-rend-webs
 CFZ=$R/as-apps/in-inte/cf-cron-webs/zig-out/bin/cf-cron-webs
 R2Z=$R/as-apps/in-inte/cf-cfr2-webs/zig-out/bin/cf-cfr2-webs
+GWZ=$R/as-apps/in-inte/cf-cfla-webs/zig-out/bin/cf-cfla-webs
 CJZ=$R/as-apps/in-inte/cj-cjob-webs/zig-out/bin/cj-cjob-webs
 EBZ=$R/as-apps/in-inte/eb-ebri-webs/zig-out/bin/eb-ebri-webs
 BBZ=$R/as-apps/in-inte/bb-bbb2-webs/zig-out/bin/bb-bbb2-webs
@@ -55,6 +56,8 @@ cf-watc) exec "$CMDS_MISE" exec -- "$CFZ" alive --live ;;
 cf-doct) exec "$CMDS_MISE" exec -- "$CFZ" doctor ;;
 r2-watc) exec "$CMDS_MISE" exec -- "$R2Z" alive --live ;;
 r2-doct) exec "$CMDS_MISE" exec -- "$R2Z" doctor ;;
+gw-watc) exec "$CMDS_MISE" exec -- "$GWZ" alive --live ;;
+gw-doct) exec "$CMDS_MISE" exec -- "$GWZ" doctor ;;
 cj-watc) exec "$CMDS_MISE" exec -- "$CJZ" alive --live ;;
 cj-doct) exec "$CMDS_MISE" exec -- "$CJZ" doctor ;;
 eb-watc) exec "$CMDS_MISE" exec -- "$EBZ" alive --live ;;

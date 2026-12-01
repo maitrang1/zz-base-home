@@ -1,14 +1,15 @@
 # ac-acfr-webs: Amazon CloudFront helper
 
-`ac-acfr-webs` does the clicking in the AWS console for Amazon CloudFront, at a human pace, in your own browser. You make your AWS account and log in by hand once. Then it can show your event buses, rules, schedules, pipes, archives and replays, turn rules, schedules and pipes on or off, send a test event, and check free-tier usage and bills.
+`ac-acfr-webs` does the clicking in the AWS console for Amazon CloudFront, at a human pace, in your own browser. You make your AWS account and log in by hand once. Then it can show your distributions, origins, behaviors, cache clears, policies, functions and reports, turn a distribution on or off, clear cached files, and check your plan, free-tier usage and bills.
 
 ## What it does
 - Works in its own Chrome window with its own saved login. You do the login, the MFA code and the card yourself.
-- Event buses: list, open, create, send a test event. Rules: list, open, targets, metrics, enable, disable.
-- Schedules (CloudFront Scheduler) and schedule groups, pipes (start, stop), archives, replays (cancel), API destinations, connections, global endpoints, schema registries, partner event sources, CloudWatch log groups and metrics.
-- Money and access: free-tier usage, bills, cost, budgets, invoices, IAM users and roles, access key page.
-- Risky acts wait for your OK. Creating a rule, schedule, pipe, archive or replay, and every delete, stop before the last click: you finish them.
-- Talks plain English: `ac-acfr-webs ask "show rules"`.
+- Distributions: list, open, origins, behaviors, error pages, logging, enable, disable. Cache clears (invalidations): list, create.
+- Origin access settings, cache and header policies, CloudFront Functions, key stores, public keys, key groups, VPC origins.
+- Reports: monitoring, cache statistics, popular objects, usage, viewers. Also certificates, web ACLs and CloudWatch logs and metrics.
+- Money and access: flat-rate plan, free-tier usage, bills, cost, budgets, invoices, IAM users and roles, access key page.
+- Risky acts wait for your OK. Creating a distribution, changing the plan, and every delete stop before the last click: you finish them.
+- Talks plain English: `ac-acfr-webs ask "show distributions"`.
 
 ## You need
 - Windows, Linux or macOS.
@@ -20,10 +21,10 @@
 `C:\zz\ac-acfr-webs.exe login`
 2. Turn on real runs once, after you read the risk note:
 `C:\zz\ac-acfr-webs.exe setup --yes`
-3. See what a job would do (nothing is sent yet):
-`C:\zz\ac-acfr-webs.exe run bus-list`
+3. See what a job would do (nothing is clicked yet):
+`C:\zz\ac-acfr-webs.exe run dist-list`
 4. Do it for real:
-`C:\zz\ac-acfr-webs.exe run bus-list --live`
+`C:\zz\ac-acfr-webs.exe run dist-list --live`
 The login stays in the app's own browser profile, so later runs need no login until the session ends.
 
 ## Key behavior

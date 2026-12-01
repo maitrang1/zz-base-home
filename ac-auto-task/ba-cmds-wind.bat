@@ -19,6 +19,7 @@ set "ORZ=%R%\as-apps\in-inte\or-orac-webs\zig-out\bin\or-orac-webs.exe"
 set "RDZ=%R%\as-apps\in-inte\rd-rend-webs\zig-out\bin\rd-rend-webs.exe"
 set "CFZ=%R%\as-apps\in-inte\cf-cron-webs\zig-out\bin\cf-cron-webs.exe"
 set "R2Z=%R%\as-apps\in-inte\cf-cfr2-webs\zig-out\bin\cf-cfr2-webs.exe"
+set "GWZ=%R%\as-apps\in-inte\cf-cfla-webs\zig-out\bin\cf-cfla-webs.exe"
 set "CJZ=%R%\as-apps\in-inte\cj-cjob-webs\zig-out\bin\cj-cjob-webs.exe"
 set "EBZ=%R%\as-apps\in-inte\eb-ebri-webs\zig-out\bin\eb-ebri-webs.exe"
 set "BBZ=%R%\as-apps\in-inte\bb-bbb2-webs\zig-out\bin\bb-bbb2-webs.exe"
@@ -65,6 +66,8 @@ if "%~1"=="cf-watc" call "%CMDS_MISE%" exec -- "%CFZ%" alive --live & call exit 
 if "%~1"=="cf-doct" call "%CMDS_MISE%" exec -- "%CFZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="r2-watc" call "%CMDS_MISE%" exec -- "%R2Z%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="r2-doct" call "%CMDS_MISE%" exec -- "%R2Z%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="gw-watc" call "%CMDS_MISE%" exec -- "%GWZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="gw-doct" call "%CMDS_MISE%" exec -- "%GWZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="cj-watc" call "%CMDS_MISE%" exec -- "%CJZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="cj-doct" call "%CMDS_MISE%" exec -- "%CJZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="eb-watc" call "%CMDS_MISE%" exec -- "%EBZ%" alive --live & call exit /b %%errorlevel%%

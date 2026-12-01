@@ -1,8 +1,8 @@
 # Updates
 
-## 2026-11-30
-Added: first release of `cf-cfla-webs` (version 0.1.0) for Cloudflare R2. 52 jobs (34 run by themselves, 6 need your OK, 12 you finish): account (list, switch, rename), R2 overview, buckets (list, view, create, settings, metrics), objects (list, find, upload, delete), public r2.dev access (off, on), custom domains, CORS, lifecycle rules, event notifications and bucket lock, R2 API token names, billing, usage, invoices, members, audit log and help.
-Added: plain-word mode (`cf-cfla-webs ask "show buckets"`).
+## 2026-12-01
+Added: first release of `cf-cfla-webs` (version 0.1.0) for the Cloudflare dashboard of your sites (the gateway: domains, DNS, SSL, cache, security). 56 jobs (36 run by themselves, 9 need your OK, 11 you finish): account (list, switch, rename), sites (list, view, name servers, add, remove), DNS (records, DNSSEC, add, edit, drop), SSL/TLS (mode, certificates, Always Use HTTPS), caching (view, purge all, purge one address, Development Mode), security (rules, events, rule add), rules and traffic views, registered domains, billing, usage, invoices, domain purchase, members, API token names, settings, notifications, help.
+Added: plain-word mode (`cf-cfla-webs ask "show sites"`).
 Added: `map` crawls the real dashboard; `gaps` compares it with the jobs; `doctor` checks each job's first button; `gaps matrix` lists every job.
 Added: proof level per job (mock, fixture, live) in `jobs` and `status`; `verify <job> fixture|live`.
 Added: `alive` watches your login; routines `daily-check` and `cost-guard`.

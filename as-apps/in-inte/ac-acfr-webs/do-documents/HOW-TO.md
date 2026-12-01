@@ -8,8 +8,8 @@ Commands below use `C:\zz\ac-acfr-webs.exe`. Use your own path.
 3. A Chrome window opens on the AWS sign-in page. Sign in there: root user or IAM user, then the MFA code. Do not use `--head`: it hides the window. If AWS shows a check page, finish it by hand; the app never works around it (see Errors).
 4. The terminal prints `logged in` and ends. The login stays in the app's own profile.
 5. Run: `C:\zz\ac-acfr-webs.exe setup`, read the risk note, then run `C:\zz\ac-acfr-webs.exe setup --yes`.
-6. Put one name you own in `aa-conf-main.json` as `svce_main_name` (an event bus, rule or schedule as shown in the console). The checks below use it.
-7. Pick your region once: `C:\zz\ac-acfr-webs.exe run region-pick --opt us-east-1 --live`. The console remembers it.
+6. Put one name you own in `aa-conf-main.json` as `svce_main_name` (a distribution name as shown in the console). The checks below use it.
+7. Pick your region once (CloudFront is global; certificates and logs use a region): `C:\zz\ac-acfr-webs.exe run region-pick --opt us-east-1 --live`. The console remembers it.
 
 ## Check the site still matches
 1. Run: `C:\zz\ac-acfr-webs.exe map`
@@ -23,36 +23,37 @@ Every job starts at level `mock`: it works on a fake copy of the site. All names
 ## Read your stuff
 | Want | Command |
 |---|---|
-| Event buses | `ac-acfr-webs run bus-list --live` · `bus-view --title default` |
-| Rules | `ac-acfr-webs run rule-list --live` · `rule-view --title my-rule` · `rule-targets` · `rule-metrics` |
-| Schedules | `ac-acfr-webs run sched-list --live` · `sched-view --title my-schedule` · `sgrp-list` |
-| Pipes | `ac-acfr-webs run pipe-list --live` · `pipe-view --title my-pipe` |
-| Archives and replays | `ac-acfr-webs run arch-list --live` · `repl-list` · `arch-view --title my-archive` |
-| Other lists | `apid-list` · `conn-list` · `endp-list` · `regs-list` · `part-list` · `log-list` · `metric-view` |
-| Free tier, bills, cost | `ac-acfr-webs run usage-view --live` · `billing-view` · `cost-view` · `budget-list` · `invoice-list` |
+| Distributions | `ac-acfr-webs run dist-list --live` · `dist-view --title my-site` · `dist-origins` · `dist-behav` · `dist-errors` · `dist-logs` (each with `--title`) |
+| Cache clears | `ac-acfr-webs run inva-list --title my-site --live` |
+| Origin access | `ac-acfr-webs run oac-list --live` |
+| Policies | `cach-list` · `oreq-list` · `resp-list` · `cdpo-list` |
+| Functions and keys | `func-list` · `func-view --title my-func` · `kvst-list` · `pubk-list` · `keyg-list` · `vpco-list` |
+| Reports | `mont-view` · `repo-cach` · `repo-popu` · `repo-usag` · `repo-view` |
+| Linked services | `cert-list` · `waf-list` · `log-list` · `metric-view` |
+| Plan, free tier, bills, cost | `ac-acfr-webs run plan-view --live` · `usage-view` · `billing-view` · `cost-view` · `budget-list` · `invoice-list` |
 | Who has access | `ac-acfr-webs run user-list --live` · `role-list` · `key-list` |
 
-## Turn things on or off
-These change what runs and what you pay, so they need `--force`.
-1. Preview: `C:\zz\ac-acfr-webs.exe run rule-disable --title my-rule`
-2. Do it: `C:\zz\ac-acfr-webs.exe run rule-disable --title my-rule --live --force`
-3. Back on: `run rule-enable --title my-rule --live --force`
-4. Schedules: `run sched-disable --title my-schedule --live --force` · `sched-enable`
-5. Pipes: `run pipe-stop --title my-pipe --live --force` · `pipe-start`
-6. Stop a replay: `run repl-cancel --title my-replay --live --force`
+## Turn a distribution on or off
+This changes who is served and what you pay, so it needs `--force`.
+1. Preview: `C:\zz\ac-acfr-webs.exe run dist-disable --title my-site`
+2. Do it: `C:\zz\ac-acfr-webs.exe run dist-disable --title my-site --live --force`
+3. Back on: `run dist-enable --title my-site --live --force`
 
-## Make a bus or send a test event
-1. A custom event bus costs nothing: `run bus-create --title my-bus --live`
-2. Send one test event (matching rules run for real): `run bus-send --opt my.app --desc order.created --text "{\"id\":1}" --live --force`
+## Clear cached files
+Paths past your free monthly count cost money, so this needs `--force`.
+1. Preview: `C:\zz\ac-acfr-webs.exe run inva-create --title my-site --text "/img/*"`
+2. Do it: `C:\zz\ac-acfr-webs.exe run inva-create --title my-site --text "/img/*" --live --force`
+
+## Make an origin access setting
+It is free and changes nothing until you attach it to an origin: `run oac-create --title my-oac --live`
 
 ## Jobs you finish yourself
 These stop before the last click. The window stays open on the page: you do the last step.
 | Job | You do |
 |---|---|
-| `rule-create`, `sched-create`, `pipe-create` | Pick pattern or time, target, role, click create |
-| `arch-create` | Check bus and days (storage costs money), click create |
-| `repl-start` | Set the time window, click start (targets run again) |
-| `bus-drop`, `rule-drop`, `sched-drop`, `pipe-drop`, `arch-drop` | Check the name, click the delete button |
+| `dist-create` | Pick origin, behaviors, certificate, click create |
+| `dist-drop`, `oac-drop` | Check the name, click the delete button |
+| `plan-change` | Pick the flat-rate plan, click the last button |
 | `key-create`, `key-drop` | Confirm, copy the key yourself |
 | `plan-upgrade`, `payment-open`, `bill-pay` | Pick the plan, enter the card, click the last button |
 
@@ -75,8 +76,8 @@ It pauses when it needs you and goes on by itself.
 3. Fill `svce_main_name`, pick the region.
 4. Run `map` and `snap` on the real console. Send the files in `<data>/acct/main/stat/` back for real-page checks.
 5. Try each read job once with `--live`, then `verify <job> live`.
-6. Try the risky jobs one by one on a scratch bus or rule.
-7. Turn on the hub jobs `ac-watc` and `ac-doct` (chain `ac-aday`) when you want them.
+6. Try the risky jobs one by one on a scratch distribution.
+7. Ask for hub jobs (login watch and doctor) after your first live run: none are set up yet.
 
 ## Other tools
 | Task | Command |
