@@ -1,6 +1,6 @@
 {
 "base_urlz_main": "https://accounts.google.com",
-"proj_main_name": "",
+"proj_main_name": "tran-base",
 "svce_main_name": "",
 "base_appz_main": "https://console.cloud.google.com",
 "base_docz_main": "https://cloud.google.com/run/docs",
