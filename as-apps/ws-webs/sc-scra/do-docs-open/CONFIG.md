@@ -173,9 +173,9 @@ The engines write into the input folder: `fb read feed --live` (feed_path_list i
 ## Files
 | File | Holds |
 |---|---|
-| <data folder>/scra-index.db | page list, log, queue, records, spend, upload queue |
+| <data folder>/scra-inde.db | page list, log, queue, records, spend, upload queue |
 | <data folder>/raw/ab/cd/<hash>.gz | stored pages, once per content |
-| <data folder>/scra-index.db tables carz, carp, carr | car rows, price changes, weekly market roll-ups |
+| <data folder>/scra-inde.db tables carz, carp, carr | car rows, price changes, weekly market roll-ups |
 | <data folder>/trash/<yyyymmdd>/... | raw files waiting to be deleted (purg_tras_days) |
 | ~/.zz-base-home-secr/as-apps/ws-webs/sc-scra/<name>.key | vendor and cloud keys, line 1 |
 
