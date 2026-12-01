@@ -77,7 +77,7 @@ It pauses when it needs you and goes on by itself. `daily-check` reads your site
 4. Run `map` and `snap` on the real dashboard. Send the files in `<data>/acct/main/stat/` back for real-page checks.
 5. Try each read job once with `--live`, then `verify <job> live`.
 6. Try `cache-purge-all`, `https-on` and `ssl-mode` on a test site, then the other risky jobs one by one.
-7. Turn on the hub jobs `gw-watc` and `gw-doct` (chain `gw-aday`) when you want them.
+7. When you want it, add a hub job that runs `gw-watc` and `gw-doct`.
 
 ## Other tools
 | Task | Command |
