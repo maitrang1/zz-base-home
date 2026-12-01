@@ -6,14 +6,14 @@
 // ===================================================================
 const Ent = struct { key: []const u8, labs: []const []const u8 };
 pub const PACK2 = [_]Ent{
-.{ .key = "r2zz_head", .labs = &.{ "R2 Object Storage", "R2 Overview" } }, .{ .key = "bkts_head", .labs = &.{ "Buckets", "Create bucket" } }, .{ .key = "bkt_dtal", .labs = &.{ "Objects", "Settings" } },
-.{ .key = "bkt_name", .labs = &.{ "Bucket name", "Name" } }, .{ .key = "bkt_save", .labs = &.{"Create bucket"} }, .{ .key = "bkt_done", .labs = &.{ "Bucket created", "Objects" } },
+.{ .key = "r2zz_head", .labs = &.{ "R2 Object Storage", "R2 Overview" } }, .{ .key = "bkts_head", .labs = &.{ "Buckets", "Create bucket" } }, .{ .key = "buck_dtal", .labs = &.{ "Objects", "Settings" } },
+.{ .key = "buck_name", .labs = &.{ "Bucket name", "Name" } }, .{ .key = "buck_save", .labs = &.{"Create bucket"} }, .{ .key = "buck_done", .labs = &.{ "Bucket created", "Objects" } },
 .{ .key = "sett_tabz", .labs = &.{"Settings"} }, .{ .key = "sett_head", .labs = &.{ "Bucket Details", "Public access", "Public Development URL" } },
 .{ .key = "metr_tabz", .labs = &.{"Metrics"} }, .{ .key = "metr_head", .labs = &.{ "Storage", "Operations", "Class A" } },
 .{ .key = "objs_tabz", .labs = &.{"Objects"} }, .{ .key = "objs_head", .labs = &.{ "Upload", "Add directory", "Objects" } }, .{ .key = "objs_srch", .labs = &.{ "Search objects by prefix", "Search by prefix" } },
 .{ .key = "upld_butt", .labs = &.{"Upload"} }, .{ .key = "upld_save", .labs = &.{ "Upload files", "Confirm upload" } }, .{ .key = "upld_done", .labs = &.{ "Upload complete", "Upload successful", "uploaded" } },
 .{ .key = "obje_dele", .labs = &.{ "Delete", "Delete object" } },
-.{ .key = "empt_butt", .labs = &.{ "Empty bucket", "Empty Bucket" } }, .{ .key = "empt_dial", .labs = &.{ "Empty bucket?", "cannot be recovered", "Are you sure" } }, .{ .key = "bkt_dele", .labs = &.{ "Delete bucket", "Delete Bucket" } },
+.{ .key = "empt_butt", .labs = &.{ "Empty bucket", "Empty Bucket" } }, .{ .key = "empt_dial", .labs = &.{ "Empty bucket?", "cannot be recovered", "Are you sure" } }, .{ .key = "buck_dele", .labs = &.{ "Delete bucket", "Delete Bucket" } },
 .{ .key = "pubd_enab", .labs = &.{ "Allow Access", "Allow access", "Enable r2.dev subdomain" } }, .{ .key = "pubd_dial", .labs = &.{ "Allow Public Access", "type allow", "allow" } },
 .{ .key = "pubd_disa", .labs = &.{"Disable"} }, .{ .key = "pubd_boxz", .labs = &.{ "Type disallow to confirm", "disallow" } }, .{ .key = "pubd_conf", .labs = &.{"Disallow"} }, .{ .key = "pubd_done", .labs = &.{ "Not allowed", "Disallowed" } },
 .{ .key = "domn_head", .labs = &.{ "Custom Domains", "Connect Domain" } }, .{ .key = "domn_newz", .labs = &.{ "Connect Domain", "Add" } }, .{ .key = "domn_name", .labs = &.{ "Domain", "Enter domain" } }, .{ .key = "domn_dial", .labs = &.{ "Add custom domain", "Domain name" } }, .{ .key = "domn_dele", .labs = &.{ "Delete Domain", "Disconnect" } }, .{ .key = "domn_conf", .labs = &.{ "Remove Domain", "Disconnect Domain" } },
