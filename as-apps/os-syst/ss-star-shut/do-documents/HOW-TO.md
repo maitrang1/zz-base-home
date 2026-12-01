@@ -17,7 +17,8 @@ Switch off: same command with `--remove`.
 Add `status` to any of the three commands.
 
 ## Linux: night auto power-off
-One hub job (`linu-shut-nigh`) runs every 15 minutes from 23:00 to 02:45 only: the first run of the 23:00 hour arms it (even if the hub ran it late), the later runs check. When no hub job is running, the PC closes everything and powers off (9s cancel key). At 02:00 it powers off even if a job is still running. If the hub is down, nothing happens.
+One hub job (`linu-shut-nigh`) runs every 15 minutes during a night window. The first run of the arm hour (`GUAR_ARMH`, default 23) arms it, even if the hub ran it late; the later runs check. When no hub job is running, the PC closes everything and powers off (9s cancel key). At the forced hour (`GUAR_FORC`, default 2) it powers off even if a job is still running. If the hub is down, nothing happens.
+The job's hours must include both. Example: job hours 01:00-04:45 need `GUAR_ARMH=1` and `GUAR_FORC=4` in `aa-conf-main.env`.
 - Status: `bash ~/zz-base-home/as-apps/os-syst/ss-star-shut/ru-shut-guar.sh status`
 - Delayed power-off (desktop buttons Shut_Down / Shut_01hr / Shut_02h): `bash ~/zz-base-home/as-apps/os-syst/ss-star-shut/ru-shut-guar.sh later 60` (minutes; waits until no hub job runs)
 - Cancel tonight: same command with `disarm`
