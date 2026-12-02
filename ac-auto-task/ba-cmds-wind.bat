@@ -59,7 +59,7 @@ if "%~1"=="scra-cars" call "%CMDS_MISE%" exec -- "%SCRA%" cars --live & call exi
 if "%~1"=="scra-inge" call "%CMDS_MISE%" exec -- "%SCRA%" ingest --live & call exit /b %%errorlevel%%
 if "%~1"=="scra-cont" call "%CMDS_MISE%" exec -- "%SCRA%" cont --live & call exit /b %%errorlevel%%
 if "%~1"=="scra-sync" call "%CMDS_MISE%" exec -- "%SCRA%" sync --live & call exit /b %%errorlevel%%
-if "%~1"=="fb-watc" call "%CMDS_MISE%" exec -- "%FBZ%" alive --acct all & call exit /b %%errorlevel%%
+if "%~1"=="face-watc" call "%CMDS_MISE%" exec -- "%FBZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="gl-watc" call "%CMDS_MISE%" exec -- "%GLZ%" alive & call exit /b %%errorlevel%%
 if "%~1"=="gl-doct" call "%CMDS_MISE%" exec -- "%GLZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="gh-watc" call "%CMDS_MISE%" exec -- "%GHZ%" alive --live & call exit /b %%errorlevel%%
@@ -92,9 +92,9 @@ if "%~1"=="or-watc" call "%CMDS_MISE%" exec -- "%ORZ%" alive --live & call exit 
 if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
-if "%~1"=="za-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
-if "%~1"=="zl-watc" call "%CMDS_MISE%" exec -- "%ZLZ%" watch & call exit /b %%errorlevel%%
-if "%~1"=="da-sync" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
+if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
+if "%~1"=="zalo-data" call "%CMDS_MISE%" exec -- "%ZLZ%" watch --max-checks 1 & call exit /b %%errorlevel%%
+if "%~1"=="loca-clou-sync" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
 if "%~1"=="skil-copy" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
 if "%~1"=="zalo-scra" (
