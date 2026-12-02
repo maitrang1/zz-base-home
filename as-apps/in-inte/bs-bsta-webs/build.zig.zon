@@ -1,0 +1,8 @@
+.{
+.name = .bsta,
+.version = "0.1.0",
+.fingerprint = 0x973adba18be0cf26,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

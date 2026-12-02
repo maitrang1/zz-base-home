@@ -42,7 +42,7 @@ It pings when the stamps in `beat_chek_list` are fresh, and pings `/fail` when t
 1. Commit or review anything you do not want published (the job commits every changed file that is not git-ignored and idle for 2 minutes).
 2. Practice run: `wo-work-mode sync` (shows how many files it would commit and how many are held).
 3. Real run once by hand: `wo-work-mode sync --live` on each device. Check both repos.
-4. The hub step `home-code` (inside the chain `puls-15mi`, every 15 minutes) then keeps going by itself.
+4. The hub step `code-sync` (inside the chain `puls-15mi`, every 15 minutes) then keeps going by itself.
 A clash on the same lines is settled by the newer edit; the older text is in `zz-dele-auto/_code-<time>/` and in git history. The run then exits 3 and lists the files, so you can look. Red result: a leak, a failed merge, too many files, or a busy git (a file over the size limit is only kept out and reported). Nothing is lost; fix it by hand. A file you are editing right now is never overwritten: its update waits for the next cycle. Per-device files (secrets, `aa-conf-main.env`) are never synced.
 
 ## Watch the CI from here

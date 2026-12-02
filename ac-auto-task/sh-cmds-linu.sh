@@ -28,8 +28,8 @@ if [[ -r $dirz/aa-conf-main.env ]]; then while IFS='=' read -r key val; do case 
 cd "$R" || exit 1
 case "$1" in
 home-wipz) exec "$CMDS_MISE" exec -- "$WOZ" wipz --live ;;
-home-docs) exec "$CMDS_MISE" exec -- "$WOZ" docs sync --live ;;
-home-code) exec "$CMDS_MISE" exec -- "$WOZ" sync --live ;;
+docs-sync) exec "$CMDS_MISE" exec -- "$WOZ" docs sync --live ;;
+code-sync) exec "$CMDS_MISE" exec -- "$WOZ" sync --live ;;
 home-beat) exec "$CMDS_MISE" exec -- "$WOZ" beat --live ;;
 home-bkup-stat) exec "$CMDS_MISE" exec -- "$WOZ" bkup stat --live ;;
 home-bkup-nigh) exec "$CMDS_MISE" exec -- "$WOZ" bkup nigh --live ;;
