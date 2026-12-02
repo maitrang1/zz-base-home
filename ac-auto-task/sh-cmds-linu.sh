@@ -18,6 +18,7 @@ CJZ=$R/as-apps/in-inte/cj-cjob-webs/zig-out/bin/cj-cjob-webs
 EBZ=$R/as-apps/in-inte/eb-ebri-webs/zig-out/bin/eb-ebri-webs
 BBZ=$R/as-apps/in-inte/bb-bbb2-webs/zig-out/bin/bb-bbb2-webs
 TUZ=$R/as-apps/in-inte/tu-turs-webs/zig-out/bin/tu-turs-webs
+URZ=$R/as-apps/in-inte/ur-urob-webs/zig-out/bin/ur-urob-webs
 PYZ=$R/as-apps/in-inte/po-payo-webs/zig-out/bin/po-payo-webs
 MJZ=$R/as-apps/in-inte/mj-mjet-webs/zig-out/bin/mj-mjet-webs
 BRZ=$R/as-apps/in-inte/br-brev-webs/zig-out/bin/br-brev-webs
@@ -70,6 +71,8 @@ bb-watc) exec "$CMDS_MISE" exec -- "$BBZ" alive --live ;;
 bb-doct) exec "$CMDS_MISE" exec -- "$BBZ" doctor ;;
 tu-watc) exec "$CMDS_MISE" exec -- "$TUZ" alive --live ;;
 tu-doct) exec "$CMDS_MISE" exec -- "$TUZ" doctor ;;
+ur-watc) exec "$CMDS_MISE" exec -- "$URZ" alive --live ;;
+ur-doct) exec "$CMDS_MISE" exec -- "$URZ" doctor ;;
 py-watc) exec "$CMDS_MISE" exec -- "$PYZ" alive --live ;;
 py-doct) exec "$CMDS_MISE" exec -- "$PYZ" doctor ;;
 mj-watc) exec "$CMDS_MISE" exec -- "$MJZ" alive --live ;;

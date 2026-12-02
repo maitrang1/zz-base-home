@@ -1,0 +1,34 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Job rows: monitors, heartbeats, maintenance, incidents
+// Flo: one row per dashboard action > steps name a label key (ut-loca-pack) and an argument slot
+// I/O: none (constants) > []Job (joined in ru-jobs-tabl)
+// ===================================================================
+const t = @import("ru-jobs-type.zig"); const Job = t.Job; const g = t.g; const c = t.c; const cn = t.cn; const cm = t.cm; const cl = t.cl; const ty = t.ty; const ek = t.ek; const sl = t.sl;
+pub const ROWS = [_]Job{
+.{ .name = "monitor-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_home", .need = &.{}, .hint = "list your monitors: name, status, check type", .steps = &.{ g(), cn("navi_mons"), ek("mont_newz") } },
+.{ .name = "monitor-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "open one monitor (--title monitor name)", .steps = &.{ g(), cn("navi_mons"), cl(.title), ek("mont_dtal") } },
+.{ .name = "monitor-create", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.opt}, .hint = "create a monitor for a website you own (--opt URL to watch); each monitor counts against your plan", .steps = &.{ g(), cn("navi_mons"), c("mont_newz"), ty("mont_urlz", .opt), cm("mont_make"), ek("mont_done") } },
+.{ .name = "monitor-pause", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "pause a monitor (--title name): it stops checking and stops alerting until you unpause", .steps = &.{ g(), cn("navi_mons"), cl(.title), cm("paus_butt"), ek("paus_done") } },
+.{ .name = "monitor-resume", .kind = .prod, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "unpause a monitor (--title name): checks and alerts start again", .steps = &.{ g(), cn("navi_mons"), cl(.title), cm("resu_butt"), ek("resu_done") } },
+.{ .name = "monitor-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .hand = true, .need = &.{.title}, .hint = "HAND: opens the delete dialog of a monitor (--title); you click the last delete button", .steps = &.{ g(), cn("navi_mons"), cl(.title), c("mont_conf"), c("mont_dele"), ek("dele_dial") } },
+.{ .name = "monitor-info", .kind = .data, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "show the current status and response time of a monitor (--title)", .steps = &.{ g(), cn("navi_mons"), cl(.title), ek("mont_info") } },
+.{ .name = "monitor-uptime", .kind = .data, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "show availability, total downtime and longest incident of a monitor (--title)", .steps = &.{ g(), cn("navi_mons"), cl(.title), c("mont_upti"), ek("mont_uphd") } },
+.{ .name = "monitor-checks", .kind = .data, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "show the response times of a monitor (--title)", .steps = &.{ g(), cn("navi_mons"), cl(.title), c("mont_chks"), ek("mont_chhd") } },
+.{ .name = "monitor-config", .kind = .data, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "show the configuration of a monitor: check interval, regions, alerts (--title)", .steps = &.{ g(), cn("navi_mons"), cl(.title), c("mont_conf"), ek("mont_cohd") } },
+.{ .name = "heartbeat-list", .kind = .prod, .risk = .w, .host = .app, .path = "p_home", .need = &.{}, .hint = "list your heartbeats: name, period, last ping", .steps = &.{ g(), cn("navi_hbts"), ek("hbea_newz") } },
+.{ .name = "heartbeat-view", .kind = .prod, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "open one heartbeat (--title name); its ping URL is never read or logged", .steps = &.{ g(), cn("navi_hbts"), cl(.title), ek("hbea_dtal") } },
+.{ .name = "heartbeat-create", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "create a heartbeat for a job you run (--title name, optional --opt period like 1 hour)", .steps = &.{ g(), cn("navi_hbts"), c("hbea_newz"), ty("hbea_name", .title), sl("hbea_peri", .opt), cm("hbea_make"), ek("hbea_done") } },
+.{ .name = "heartbeat-pause", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "pause a heartbeat (--title name): a missed ping no longer alerts", .steps = &.{ g(), cn("navi_hbts"), cl(.title), cm("paus_butt"), ek("paus_done") } },
+.{ .name = "heartbeat-resume", .kind = .prod, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "unpause a heartbeat (--title name): missed pings alert again", .steps = &.{ g(), cn("navi_hbts"), cl(.title), cm("resu_butt"), ek("resu_done") } },
+.{ .name = "heartbeat-drop", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .hand = true, .need = &.{.title}, .hint = "HAND: opens the delete dialog of a heartbeat (--title); you click the last delete button", .steps = &.{ g(), cn("navi_hbts"), cl(.title), c("hbea_dele"), ek("dele_dial") } },
+.{ .name = "maint-list", .kind = .data, .risk = .w, .host = .app, .path = "p_home", .need = &.{}, .hint = "list planned and running maintenance windows", .steps = &.{ g(), cn("navi_main"), ek("main_newz") } },
+.{ .name = "maint-create", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "schedule a maintenance window (--title name); alerts for the chosen monitors pause during it", .steps = &.{ g(), cn("navi_main"), c("main_newz"), ty("main_name", .title), cm("main_make"), ek("main_done") } },
+.{ .name = "maint-end", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "end a maintenance window now (--title name): alerts start again", .steps = &.{ g(), cn("navi_main"), cl(.title), cm("main_endz"), ek("main_edon") } },
+.{ .name = "incident-list", .kind = .data, .risk = .w, .host = .app, .path = "p_home", .need = &.{}, .hint = "list ongoing and past incidents", .steps = &.{ g(), cn("navi_incs"), ek("inci_head") } },
+.{ .name = "incident-view", .kind = .data, .risk = .w, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "open one incident and its timeline (--title incident name)", .steps = &.{ g(), cn("navi_incs"), cl(.title), ek("inci_dtal") } },
+.{ .name = "incident-ack", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "acknowledge an incident (--title name): the on-call escalation stops", .steps = &.{ g(), cn("navi_incs"), cl(.title), cm("inci_ackz"), ek("inci_adon") } },
+.{ .name = "incident-resolve", .kind = .prod, .risk = .x, .host = .app, .path = "p_home", .need = &.{.title}, .hint = "resolve an incident (--title name): you say the problem is over", .steps = &.{ g(), cn("navi_incs"), cl(.title), cm("inci_resv"), ek("inci_rdon") } },
+};
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
