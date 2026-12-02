@@ -40,7 +40,7 @@ In the data folder:
 | File | What it is |
 |---|---|
 | `dire.db` | The partner list and the history |
-| `users/<2 letters>/<id>.db` | One private file per partner |
+| `part/<2 letters>/<id>.db` | One private file per partner |
 | `part.lock` | Present while a write runs |
 | `import-<id>.ckpt` | Where a saved import stopped |
 | `import-<id>.errs.txt` | Rows the last import refused |
