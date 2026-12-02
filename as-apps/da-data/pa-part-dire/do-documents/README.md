@@ -23,7 +23,7 @@ pa-part-dire 0.1.0 | read-only | partners 0 | pending 0 active 0 suspended 0 del
 ```
 3. Practice an anew (nothing is saved):
 ```
-E:\zz-base-home\as-apps\da-data\pa-part-dire\zig-out\bin\pa-part-dire.exe anew --email foo@example.com --name "Foo Bar"
+E:\zz-base-home\as-apps\da-data\pa-part-dire\zig-out\bin\pa-part-dire.exe anew --mail foo@example.com --full_name "Foo Bar"
 ```
 Output ends with `dry-run (add --live to apply)`.
 4. Save it for real: run the same command with `--live` at the end.

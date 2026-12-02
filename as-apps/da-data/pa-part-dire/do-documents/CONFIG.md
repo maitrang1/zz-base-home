@@ -30,8 +30,8 @@ File `aa-conf-main.json`, next to the program or two folders up. Use `--conf <fi
 | fiel_list | Extra-data keys a partner may have, with the type of each value | the built-in list below | an object of `key: type`; a key is 4-letter words joined by `_`; a type is `text` `inte` `real` `bool` `date` `list` `obje` |
 
 ## Input
-- Email, name, host and `meta` (a small JSON object) on the command line. Every `meta` key must be on the field list (below); anything else is refused.
-- Import files: `.csv` (header row with `email`, and optionally `name`, `meta`, `host`) or `.jsonl` (one JSON object per line with the same names). One row per line.
+- Email, full_name, phon (international, like `+84901234567`; spaces and dashes are dropped; `--phon ""` clears it), host and `meta` (a small JSON object) on the command line. Every `meta` key must be on the field list (below); anything else is refused.
+- Import files: `.csv` (header row with `mail`, and optionally `full_name`, `phon`, `meta`, `host`) or `.jsonl` (one JSON object per line with the same names). One row per line.
 
 ## Output
 Lines on screen. With `--json`: one document with `ok`, `cmd`, `exit`, and for writes `dry_run`. A refusal adds `code` and `msg`.
@@ -45,7 +45,7 @@ The built-in list, used when `fiel_list` is not set. A key outside the list, or 
 | Legal | lega_form · regi_ctry · regi_numb · taxz_iden · vatz_iden · leiz_iden · duns_iden · foun_date (date) · indu_code · size_band · webs_urlz |
 | Person | firs_name · last_name · nick_name · birt_date (date) · gend · titl · role · empl_iden · lang · phot_urlz · docu_numb |
 | Address | addr_regi · addr_bill · addr_ship (all obje) |
-| Contact | phon · chat_iden · soci_urlz (list) · pref_chan · pers_list (list) |
+| Contact | chat_iden · soci_urlz (list) · pref_chan · pers_list (list) |
 | Hierarchy | pare_iden · root_iden · repo_iden · chil_list · bran_list · memb_list · owne_list (lists) |
 | Roles | role_list (list) · tier · cate · ownr_iden |
 | Finance | bank_ibaz · bank_swif · curr · payt_term · payt_meth · taxz_stat · cred_limi (real) · comm_rate (real) · with_rate (real) |

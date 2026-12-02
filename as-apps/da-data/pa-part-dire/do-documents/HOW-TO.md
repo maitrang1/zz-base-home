@@ -15,7 +15,7 @@ pa-part-dire 0.1.0 | read-only | partners 0 | pending 0 active 0 suspended 0 del
 ## Add a partner
 1. Practice first (nothing is saved):
 ```
-pa-part-dire anew --email foo@example.com --name "Foo Bar"
+pa-part-dire anew --mail foo@example.com --full_name "Foo Bar"
 ```
 ```
 created | pa_jteq07vhqnjgx54621r858hnc6nqvkt35 | foo@example.com | Foo Bar | pending | v1 | dry-run (add --live to apply)
@@ -23,7 +23,7 @@ created | pa_jteq07vhqnjgx54621r858hnc6nqvkt35 | foo@example.com | Foo Bar | pen
 The ID in a practice run is not kept. A real one is made when you save.
 2. Save it:
 ```
-pa-part-dire anew --email foo@example.com --name "Foo Bar" --live
+pa-part-dire anew --mail foo@example.com --full_name "Foo Bar" --live
 ```
 ```
 created | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live | file ready
@@ -33,7 +33,7 @@ Extra options: `--host eu1` and `--meta '{"tier":"pro"}'` (a small JSON object; 
 ## Add or update in one step
 `upse` creates the partner if the email is new, or changes only the fields you give. Run it twice and nothing changes the second time.
 ```
-pa-part-dire upse --email FOO@example.com --name "Foo Bar" --live
+pa-part-dire upse --mail FOO@example.com --full_name "Foo Bar" --live
 ```
 ```
 same | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live
@@ -58,9 +58,9 @@ Only one status: add `--stat active` (or `pending`, `suspended`, `deleted`).
 1. Run `view` and note the version (`v1` means `--ver 1`).
 2. Change it:
 ```
-pa-part-dire edit foo@example.com --ver 1 --name "Foo B. Bar" --live
+pa-part-dire edit foo@example.com --ver 1 --full_name "Foo B. Bar" --live
 ```
-You can also use `--host`, `--meta`, `--new-email` and `--stat active|suspended|deleted`.
+You can also use `--host`, `--meta`, `--new-mail` and `--stat active|suspended|deleted`.
 3. If the partner changed since you read it, you get a refusal. Run `view` again and repeat with the new version.
 
 ## Remove a partner
@@ -71,13 +71,13 @@ pa-part-dire edit foo@example.com --ver 1 --stat deleted --live
 The email stays reserved. To bring the partner back: `edit … --stat active` with the current version.
 
 ## Import a file
-1. Make a CSV file. The first row names the columns. `email` is required; `name`, `meta` and `host` are optional.
+1. Make a CSV file. The first row names the columns. `mail` is required; `full_name`, `phon`, `meta` and `host` are optional.
 ```
-email,name,host
-ann@example.com,Ann Lee,eu1
-bob@example.com,Bob Ray,
+mail,full_name,phon,host
+ann@example.com,Ann Lee,+84901234567,eu1
+bob@example.com,Bob Ray,,
 ```
-A JSONL file works too: one JSON object per line, for example `{"email":"ann@example.com","name":"Ann Lee"}`.
+A JSONL file works too: one JSON object per line, for example `{"mail":"ann@example.com","full_name":"Ann Lee","phon":"+84901234567"}`.
 2. Practice it:
 ```
 pa-part-dire impo E:\path\to\partners.csv

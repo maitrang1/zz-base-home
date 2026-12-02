@@ -11,7 +11,7 @@ const DFLT = [_]Pair{
 .{ "lega_form", "text" }, .{ "regi_ctry", "text" }, .{ "regi_numb", "text" }, .{ "taxz_iden", "text" }, .{ "vatz_iden", "text" }, .{ "leiz_iden", "text" }, .{ "duns_iden", "text" }, .{ "foun_date", "date" }, .{ "indu_code", "text" }, .{ "size_band", "text" }, .{ "webs_urlz", "text" },
 .{ "firs_name", "text" }, .{ "last_name", "text" }, .{ "nick_name", "text" }, .{ "birt_date", "date" }, .{ "gend", "text" }, .{ "titl", "text" }, .{ "role", "text" }, .{ "empl_iden", "text" }, .{ "lang", "text" }, .{ "phot_urlz", "text" }, .{ "docu_numb", "text" },
 .{ "addr_regi", "obje" }, .{ "addr_bill", "obje" }, .{ "addr_ship", "obje" },
-.{ "phon", "text" }, .{ "chat_iden", "text" }, .{ "soci_urlz", "list" }, .{ "pref_chan", "text" }, .{ "pers_list", "list" },
+.{ "chat_iden", "text" }, .{ "soci_urlz", "list" }, .{ "pref_chan", "text" }, .{ "pers_list", "list" },
 .{ "pare_iden", "text" }, .{ "root_iden", "text" }, .{ "chil_list", "list" }, .{ "bran_list", "list" }, .{ "memb_list", "list" }, .{ "owne_list", "list" }, .{ "repo_iden", "text" },
 .{ "role_list", "list" }, .{ "tier", "text" }, .{ "cate", "text" }, .{ "ownr_iden", "text" },
 .{ "bank_ibaz", "text" }, .{ "bank_swif", "text" }, .{ "curr", "text" }, .{ "payt_term", "text" }, .{ "payt_meth", "text" }, .{ "cred_limi", "real" }, .{ "taxz_stat", "text" }, .{ "comm_rate", "real" }, .{ "with_rate", "real" },
