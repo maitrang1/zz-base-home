@@ -11,7 +11,7 @@
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| base_urlz_main | Public site (pricing, blog) | https://betterstack.com | http(s) URL |
+| base_urlz_main | Public site (sign-in, pricing, community) | https://betterstack.com | http(s) URL |
 | base_appz_main | Dashboard site | https://uptime.betterstack.com | http(s) URL |
 | base_docz_main | Better Stack docs site | https://betterstack.com | http(s) URL |
 | base_supp_main | Contact page host | https://betterstack.com | http(s) URL |
@@ -35,10 +35,10 @@
 | acct_maxx_coun | Most accounts in `user-acct.json` | 1 | 1 to 20 |
 | acct_gap_secs | Wait between accounts with `--acct all` (min, max seconds) | [300, 1200] | numbers |
 | capz_acct_dayz | Account acts per day | 10 | number |
-| capz_prod_dayz | Database and group acts per day | 60 | number |
+| capz_prod_dayz | Monitor, heartbeat, maintenance, incident and status page acts per day | 60 | number |
 | capz_data_dayz | Data views per day | 300 | number |
 | capz_mone_dayz | Money views and acts per day | 5 | number |
-| capz_acce_dayz | Member, API token and database token acts per day | 30 | number |
+| capz_acce_dayz | Member, API token and integration acts per day | 30 | number |
 | capz_sett_dayz | Settings acts per day | 30 | number |
 | capz_help_dayz | Help acts per day | 30 | number |
 | quie_hour_rang | Quiet hours, start and end | [0, 0] (off) | 0 to 23 |
