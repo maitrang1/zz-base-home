@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Keep PayOS session cookies after the window closes
+// Des: Keep payOS session cookies after the window closes
 // Flo: read all cookies > pick session-only ones of our hosts > write them back with an expiry date > count
 // I/O: Ctx (page, conf) > number of cookies made persistent (best effort, values never printed or logged)
 // ===================================================================

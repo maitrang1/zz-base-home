@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests job catalog and runner on mock PayOS pages
+// Des: Tests job catalog and runner on mock payOS pages
 // Flo: paths > dry-run every job > live runs per job group > risky jobs need force > hand jobs stop early > once-only keys
 // I/O: none (mock site on loopback, scratch profile) > pass or fail (browser tests skip without Chrome)
 // Run: cd E:\zz-base-home\as-apps\in-inte\po-payo-webs && mise exec -- zig build test -Dfile=ru-jobs-main-test.zig

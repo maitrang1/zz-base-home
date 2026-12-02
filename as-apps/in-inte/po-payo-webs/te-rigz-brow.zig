@@ -1,8 +1,8 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test rig: fake PayOS site, headless Chrome, one tab
+// Des: Test rig: fake payOS site, headless Chrome, one tab
 // Flo: find Chrome (skip when absent) > start mock site > launch Chrome on a scratch profile > connect first tab > enable CDP domains
-// I/O: none > Rig with mock, page, env helpers (tests only; never touches a real profile or real PayOS)
+// I/O: none > Rig with mock, page, env helpers (tests only; never touches a real profile or real payOS)
 // ===================================================================
 const std = @import("std"); const mockm = @import("te-mock-page.zig"); const chro = @import("nt-brow-chro.zig"); const pg = @import("ru-page-snap.zig"); const pace = @import("ru-huma-pace.zig"); const inpu = @import("ru-huma-inpu.zig"); const cfgz = @import("cf-conf-load.zig"); const stat = @import("st-stat-main.zig"); const task = @import("ru-task-runn.zig");
 const CF = .{ .boot = 30000, .wsmx = 15000, .conn = 8000, .step = 40000 };

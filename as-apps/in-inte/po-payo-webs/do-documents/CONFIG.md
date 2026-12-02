@@ -13,14 +13,14 @@
 |---|---|---|---|
 | base_urlz_main | Public site (pricing, blog) | https://payos.vn | http(s) URL |
 | base_appz_main | Dashboard site | https://my.payos.vn | http(s) URL |
-| base_docz_main | PayOS docs site | https://payos.vn | http(s) URL |
+| base_docz_main | payOS docs site | https://payos.vn | http(s) URL |
 | base_supp_main | Contact page host | https://payos.vn | http(s) URL |
-| svce_main_name | Kept for the shared code; no PayOS job needs it | empty | name |
+| svce_main_name | Kept for the shared code; no payOS job needs it | empty | name |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
 | secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/po-payo-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
-| sess_keep_dayz | Days to keep your PayOS login after the window closes (0 = off) | 7 | 0 to 365 |
+| sess_keep_dayz | Days to keep your payOS login after the window closes (0 = off) | 7 | 0 to 365 |
 | sess_keep_host | Sites whose login cookies are kept | ["payos.vn"] | list of site names |
 | brow_wind_widt / brow_wind_high | Window size in pixels (0 and 0 = Chrome default) | 400 / 900 | both 0, or both 1 to 10000 |
 | brow_wind_scal | Page zoom | 1.0 | 0.25 to 4, or 0 |
@@ -35,10 +35,10 @@
 | acct_maxx_coun | Most accounts in `user-acct.json` | 1 | 1 to 20 |
 | acct_gap_secs | Wait between accounts with `--acct all` (min, max seconds) | [300, 1200] | numbers |
 | capz_acct_dayz | Account acts per day | 10 | number |
-| capz_prod_dayz | Database and group acts per day | 60 | number |
+| capz_prod_dayz | Channel, webhook and payment link acts per day | 60 | number |
 | capz_data_dayz | Data views per day | 300 | number |
 | capz_mone_dayz | Money views and acts per day | 5 | number |
-| capz_acce_dayz | Member, API token and database token acts per day | 30 | number |
+| capz_acce_dayz | Member and key acts per day | 30 | number |
 | capz_sett_dayz | Settings acts per day | 30 | number |
 | capz_help_dayz | Help acts per day | 30 | number |
 | quie_hour_rang | Quiet hours, start and end | [0, 0] (off) | 0 to 23 |
@@ -56,7 +56,7 @@
 | lang_main_code | Language | en | en |
 | labl_over | Your own button names | {} | key: list of names |
 | path_over | Your own page paths | {} | key: path |
-| flow_list | Routines | daily-check, cost-guard | name + jobs |
+| flow_list | Routines | daily-check, money-guard | name + jobs |
 
 ## Input
 Commands and flags: run `po-payo-webs help`. Flags: `--text --to --url --title --price --desc --group --photo --opt --date --time --max --conf --head --yes --live --force --read --json --acct`.
@@ -72,4 +72,4 @@ Lines on screen. Exit code: 0 ok, 1 failed, 2 usage, 3 page changed, 4 blocked.
 | `<data>/acct/<id>/stat/alerts.txt` | Alerts to you |
 | `<data>/acct/<id>/stat/map-report.txt` | Last `map` report |
 | `<data>/acct/<id>/stat/report`, `backup`, `export`, `snaps` | Support, backup, export, page copies |
-| `<secret>/user-acct.json` | Optional saved logins (PayOS signs in without a password, so normally unused) |
+| `<secret>/user-acct.json` | Optional saved logins (normally unused) |

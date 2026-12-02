@@ -46,7 +46,7 @@
 "labl_over": {},
 "path_over": {},
 "flow_list": [
-{ "name": "daily-check", "jobs": [ { "job": "db-list" }, { "job": "group-list" }, { "job": "usage-view" } ] },
-{ "name": "cost-guard", "jobs": [ { "job": "plan-view" }, { "job": "overage-view" }, { "job": "usage-view" }, { "job": "billing-view" }, { "job": "invoice-list" } ] }
+{ "name": "daily-check", "jobs": [ { "job": "login" }, { "job": "tx-list" }, { "job": "payout-balance" } ] },
+{ "name": "money-guard", "jobs": [ { "job": "login" }, { "job": "plan-view" }, { "job": "credit-view" }, { "job": "invoice-list" } ] }
 ]
 }

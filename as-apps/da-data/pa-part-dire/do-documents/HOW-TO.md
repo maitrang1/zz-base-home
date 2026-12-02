@@ -28,7 +28,7 @@ pa-part-dire add --email foo@example.com --name "Foo Bar" --live
 ```
 created | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live | file ready
 ```
-Extra options: `--host eu1` and `--meta '{"plan":"pro"}'` (a small JSON object).
+Extra options: `--host eu1` and `--meta '{"tier":"pro"}'` (a small JSON object; the keys are fixed, see CONFIG.md).
 
 ## Add or update in one step
 `upsert` creates the partner if the email is new, or changes only the fields you give. Run it twice and nothing changes the second time.
@@ -38,7 +38,7 @@ pa-part-dire upsert --email FOO@example.com --name "Foo Bar" --live
 ```
 same | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live
 ```
-For `--meta`: new keys are added, same keys replaced, and `null` removes a key. Example: `--meta '{"plan":null,"tier":2}'`.
+For `--meta`: new keys are added, same keys replaced, and `null` removes a key. Example: `--meta '{"tier":null,"note":"vip"}'`.
 
 ## Find a partner
 By email or by ID:

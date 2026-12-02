@@ -6,3 +6,4 @@ Added: `add`, `edit` and `upsert` for one partner, `get`, `list` and `status` to
 Added: `import` for CSV and JSONL files, in batches, with resume and a list of refused rows.
 Added: a random `pa_` ID with a typo check for every partner, and a private file per partner.
 Added: a history of every change that holds no names or emails in plain text.
+Added: a fixed list of extra-data keys with a type for each (`fiel_list`). A key or value outside the list is refused.

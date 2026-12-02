@@ -4,7 +4,7 @@
 // Flo: trim > check shape > email key lower-case ASCII > name UTF-8 > meta JSON object (shallow merge) > status word
 // I/O: raw text (CLI, import rows) > clean text or typed error
 // ===================================================================
-const std = @import("std"); const cfgz = @import("cf-conf-load.zig");
+const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const fiel = @import("cf-conf-fiel.zig");
 const CF = .{ .wsps = " \t\r\n", .loca = ".!#$%&'*+/=?^_`{|}~-", .emax = 254, .lmax = 64, .dmax = 253, .labl = 63, .deep = 16, .stat = @as([]const []const u8, &.{ "active", "suspended", "deleted" }), .host = 64 };
 pub const Emal = struct { raww: []const u8, keyz: []const u8 };
 fn isAlnu(chrz: u8) bool { return std.ascii.isAlphanumeric(chrz); }
@@ -16,7 +16,7 @@ pub fn hostChek(text: []const u8) ![]const u8 { const trim = std.mem.trim(u8, te
 pub fn statChek(text: []const u8) ![]const u8 { for (CF.stat) |item| { if (std.mem.eql(u8, item, text)) return item; } return error.BadStat; }
 fn deepOkay(valu: std.json.Value, deep: u32) bool { if (deep > CF.deep) return false; switch (valu) { .array => |arrz| { for (arrz.items) |item| { if (!deepOkay(item, deep + 1)) return false; } }, .object => |objz| { var iter = objz.iterator(); while (iter.next()) |item| { if (!deepOkay(item.value_ptr.*, deep + 1)) return false; } }, else => {} } return true; }
 fn metaPars(allo: std.mem.Allocator, conf: cfgz.Conf, text: []const u8) !std.json.Value { if (text.len > conf.meta_byte_maxz) return error.BadMeta; const valu = std.json.parseFromSliceLeaky(std.json.Value, allo, text, .{}) catch return error.BadMeta; if (valu != .object or !deepOkay(valu, 0)) return error.BadMeta; return valu; }
-pub fn metaChek(allo: std.mem.Allocator, conf: cfgz.Conf, text: []const u8) ![]const u8 { const valu = try metaPars(allo, conf, text); const outp = try std.json.Stringify.valueAlloc(allo, valu, .{}); if (outp.len > conf.meta_byte_maxz) return error.BadMeta; return outp; }
-pub fn metaMerg(allo: std.mem.Allocator, conf: cfgz.Conf, olds: []const u8, news: []const u8) ![]const u8 { var base = try metaPars(allo, conf, if (olds.len == 0) "{}" else olds); const incm = try metaPars(allo, conf, news); var iter = incm.object.iterator(); while (iter.next()) |item| { if (item.value_ptr.* == .null) { _ = base.object.orderedRemove(item.key_ptr.*); } else try base.object.put(allo, item.key_ptr.*, item.value_ptr.*); } const outp = try std.json.Stringify.valueAlloc(allo, base, .{}); if (outp.len > conf.meta_byte_maxz) return error.BadMeta; return outp; }
+pub fn metaChek(allo: std.mem.Allocator, conf: cfgz.Conf, text: []const u8) ![]const u8 { const valu = try metaPars(allo, conf, text); try fiel.fielChek(conf, valu); const outp = try std.json.Stringify.valueAlloc(allo, valu, .{}); if (outp.len > conf.meta_byte_maxz) return error.BadMeta; return outp; }
+pub fn metaMerg(allo: std.mem.Allocator, conf: cfgz.Conf, olds: []const u8, news: []const u8) ![]const u8 { var base = try metaPars(allo, conf, if (olds.len == 0) "{}" else olds); const incm = try metaPars(allo, conf, news); try fiel.fielChek(conf, incm); var iter = incm.object.iterator(); while (iter.next()) |item| { if (item.value_ptr.* == .null) { _ = base.object.orderedRemove(item.key_ptr.*); } else try base.object.put(allo, item.key_ptr.*, item.value_ptr.*); } const outp = try std.json.Stringify.valueAlloc(allo, base, .{}); if (outp.len > conf.meta_byte_maxz) return error.BadMeta; return outp; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

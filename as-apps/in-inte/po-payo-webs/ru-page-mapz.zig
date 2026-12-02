@@ -5,7 +5,7 @@
 // I/O: Ctx (caller) > rows in the state db (mapz), <stat>/map-report.txt, lines on stdout; counts of pages, controls, ok, gaps
 // ===================================================================
 const std = @import("std"); const task = @import("ru-task-runn.zig"); const jobs = @import("ru-jobs-tabl.zig"); const jrun = @import("ru-jobs-main.zig"); const pack = @import("ut-loca-pack.zig"); const priv = @import("ru-safe-priv.zig"); const fld = @import("ut-text-fold.zig");
-const CF = .{ .maxn = 800, .maxr = 40, .file = "map-report.txt", .skip = [_][]const u8{ "logout", "signout", "sign-out", "log-out", "delete", "cancel", "unsubscribe" }, .links = "Array.from(document.querySelectorAll('a[href]')).map(function(a){return a.getAttribute('href')+'\\t'+(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,40)})", .titl = "document.title" };
+const CF = .{ .maxn = 800, .maxr = 40, .file = "map-report.txt", .skip = [_][]const u8{ "logout", "signout", "sign-out", "log-out", "delete", "cancel", "unsubscribe", "key" }, .links = "Array.from(document.querySelectorAll('a[href]')).map(function(a){return a.getAttribute('href')+'\\t'+(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,40)})", .titl = "document.title" };
 pub const Sum = struct { pages: u32 = 0, controls: u32 = 0, okay: u32 = 0, gaps: u32 = 0, routes: u32 = 0 };
 const Row = struct { role: []const u8, name: []const u8 };
 fn valOf(valu: ?std.json.Value) []const u8 { const vv = valu orelse return ""; if (vv != .object) return ""; const inn = vv.object.get("value") orelse return ""; return if (inn == .string) inn.string else ""; }

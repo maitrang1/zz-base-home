@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests the step runner on the mock PayOS site
+// Des: Tests the step runner on the mock payOS site
 // Flo: build steps > run in the rig > check page effects, records, typed errors
 // I/O: none (mock site on loopback, scratch profile) > pass or fail (skips without Chrome)
 // Run: cd E:\zz-base-home\as-apps\in-inte\po-payo-webs && zig build test -Dfile=ru-flow-runz-test.zig

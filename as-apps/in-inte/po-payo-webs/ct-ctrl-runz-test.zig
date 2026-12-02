@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests the command dispatcher against the mock PayOS site
+// Des: Tests the command dispatcher against the mock payOS site
 // Flo: parse argv > dispatch in the rig > check output lines, records, exit codes, typed errors
 // I/O: none (mock site on loopback, scratch profile) > pass or fail (skips without Chrome)
 // Run: cd E:\zz-base-home\as-apps\in-inte\po-payo-webs && zig build test -Dfile=ct-ctrl-runz-test.zig
