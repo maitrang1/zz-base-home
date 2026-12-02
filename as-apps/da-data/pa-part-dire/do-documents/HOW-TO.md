@@ -1,0 +1,112 @@
+# HOW-TO
+In every command below, `pa-part-dire` means the full path:
+`E:\zz-base-home\as-apps\da-data\pa-part-dire\zig-out\bin\pa-part-dire.exe`
+
+Every command that writes is a practice run until you add `--live`. Output lines are shortened with `…` where a long folder path would go.
+
+## Check it runs
+```
+pa-part-dire status
+```
+```
+pa-part-dire 0.1.0 | read-only | partners 0 | pending 0 active 0 suspended 0 deleted 0 | data …\data
+```
+
+## Add a partner
+1. Practice first (nothing is saved):
+```
+pa-part-dire add --email foo@example.com --name "Foo Bar"
+```
+```
+created | pa_jteq07vhqnjgx54621r858hnc6nqvkt35 | foo@example.com | Foo Bar | pending | v1 | dry-run (add --live to apply)
+```
+The ID in a practice run is not kept. A real one is made when you save.
+2. Save it:
+```
+pa-part-dire add --email foo@example.com --name "Foo Bar" --live
+```
+```
+created | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live | file ready
+```
+Extra options: `--host eu1` and `--meta '{"plan":"pro"}'` (a small JSON object).
+
+## Add or update in one step
+`upsert` creates the partner if the email is new, or changes only the fields you give. Run it twice and nothing changes the second time.
+```
+pa-part-dire upsert --email FOO@example.com --name "Foo Bar" --live
+```
+```
+same | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live
+```
+For `--meta`: new keys are added, same keys replaced, and `null` removes a key. Example: `--meta '{"plan":null,"tier":2}'`.
+
+## Find a partner
+By email or by ID:
+```
+pa-part-dire get foo@example.com
+```
+```
+pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | meta {}
+```
+The last number (`v1`) is the version. List them all, a page at a time:
+```
+pa-part-dire list --limit 20 --skip 0
+```
+Only one status: add `--stat active` (or `pending`, `suspended`, `deleted`).
+
+## Change a partner
+1. Run `get` and note the version (`v1` means `--ver 1`).
+2. Change it:
+```
+pa-part-dire edit foo@example.com --ver 1 --name "Foo B. Bar" --live
+```
+You can also use `--host`, `--meta`, `--new-email` and `--stat active|suspended|deleted`.
+3. If the partner changed since you read it, you get a refusal. Run `get` again and repeat with the new version.
+
+## Remove a partner
+Nothing is deleted. Mark the partner:
+```
+pa-part-dire edit foo@example.com --ver 1 --stat deleted --live
+```
+The email stays reserved. To bring the partner back: `edit … --stat active` with the current version.
+
+## Import a file
+1. Make a CSV file. The first row names the columns. `email` is required; `name`, `meta` and `host` are optional.
+```
+email,name,host
+ann@example.com,Ann Lee,eu1
+bob@example.com,Bob Ray,
+```
+A JSONL file works too: one JSON object per line, for example `{"email":"ann@example.com","name":"Ann Lee"}`.
+2. Practice it:
+```
+pa-part-dire import E:\path\to\partners.csv
+```
+```
+import | …\partners.csv | rows 4 | created 2 updated 0 same 0 | errors 2 | files ready 0 | dry-run (add --live to apply)
+row 4: duplicate email in this file, first at row 2
+row 5: bad email - not a plain ASCII address (one @, a dot in the domain, no spaces)
+```
+Rows with a problem are listed and skipped. The rest still go in.
+3. Save it: add `--live`. The list of refused rows is saved in a file named `import-….errs.txt` in your data folder. The exit code is 3 when any row was refused.
+
+## Stop and resume an import
+Run the same command again. It carries on from the last saved batch. A finished import says:
+```
+already imported (done); add --again to run it again
+```
+`--again` runs the file once more. Partners that did not change stay as they are.
+
+## Get results for a script
+Add `--json` to any command. You get one JSON document with `ok`, `cmd` and `exit`.
+
+## Errors
+| Message | Fix |
+|---|---|
+| partner already exists - add never overwrites | Use `upsert` or `edit` |
+| stale version - the partner changed since you read it | Run `get`, repeat with the new `--ver` |
+| edit needs --ver - an edit must say which version it read | Add `--ver N` |
+| partner is deleted - a deleted partner keeps its email reserved | `edit … --ver N --stat active` |
+| bad email - not a plain ASCII address | Use a plain address like `name@example.com` |
+| another run is active | Wait for it to end, then run again |
+| unknown flag | Run `pa-part-dire help` |
