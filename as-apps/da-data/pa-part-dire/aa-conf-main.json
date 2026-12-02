@@ -1,0 +1,17 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\da-data\\pa-part-dire",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/da-data/pa-part-dire",
+"busy_msec": 5000,
+"sqli_sync_dire": "FULL",
+"sqli_sync_file": "NORMAL",
+"prov_enab": true,
+"impo_batc_rows": 1000,
+"impo_rows_maxz": 2000000,
+"impo_errs_maxz": 10000,
+"impo_file_maxz": 536870912,
+"meta_byte_maxz": 8192,
+"name_byte_maxz": 200,
+"keyz_retr_maxz": 8,
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000
+}

@@ -1,0 +1,8 @@
+# UPDATE
+
+## 2026-12-02
+Added: first release (0.1.0).
+Added: `add`, `edit` and `upsert` for one partner, `get`, `list` and `status` to read.
+Added: `import` for CSV and JSONL files, in batches, with resume and a list of refused rows.
+Added: a random `pa_` ID with a typo check for every partner, and a private file per partner.
+Added: a history of every change that holds no names or emails in plain text.

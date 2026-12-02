@@ -1,0 +1,13 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: import command: bulk upsert from a CSV or JSONL file
+// Flo: check flags > lock (live) > open db > stream the file in batches > print counts and sample errors
+// I/O: Ctxz (caller) > summary on stdout; exit 0, or 3 when some rows were refused
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const batc = @import("ru-impo-batc.zig"); const line = @import("ru-impo-line.zig"); const lock = @import("ru-lock-main.zig"); const erro = @import("er-erro-type.zig");
+pub fn runzImpo(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const allo = ctx2.allo; if (args.sele.len == 0) return erro.usag("import needs", "a CSV or JSONL file path"); const fmtz = line.fmtzFrom(args.fmtz, args.sele) catch return erro.usag("cannot tell the file format, use", "--format csv or --format jsonl"); const sizz = args.batc orelse ctx2.conf.impo_batc_rows; if (sizz == 0 or sizz > 100000) return erro.usag("--batch must be 1 to 100000:", "check the value"); var lckz: ?lock.Lock = null; defer if (lckz) |*lk| lk.release(); if (args.live) lckz = try lock.take(allo, ctx2.iozz, ctx2.dirz); var dbzz = try ctx3.dbOpen(ctx2, if (args.live) .live else .dry); defer dbzz.close();
+const pram: batc.Pram = .{ .gpaz = ctx2.init.gpa, .iozz = ctx2.iozz, .conf = ctx2.conf, .dirz = ctx2.dirz, .runz = ctx2.runz, .path = args.sele, .fmtz = fmtz, .batc = sizz, .live = args.live, .agai = args.agai }; const outc = try batc.impoRun(pram, &dbzz, &ctx2.gene, allo);
+var plan: std.ArrayList(u8) = .empty; if (outc.already_done) { try plan.appendSlice(allo, "already imported (done); add --again to run it again"); } else { try plan.appendSlice(allo, try std.fmt.allocPrint(allo, "import | {s} | rows {d} | created {d} updated {d} same {d} | errors {d} | files ready {d} | {s}", .{ outc.file, outc.rows, outc.created, outc.updated, outc.same, outc.errors, outc.provisioned, if (args.live) "live" else "dry-run (add --live to apply)" })); for (outc.sample) |item| { try plan.append(allo, '\n'); try plan.appendSlice(allo, item); } if (outc.errors_file.len > 0) { try plan.appendSlice(allo, try std.fmt.allocPrint(allo, "\nall errors: {s}", .{outc.errors_file})); } }
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outc, plan.items)); return if (outc.errors > 0) 3 else 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
