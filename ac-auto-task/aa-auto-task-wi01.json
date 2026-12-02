@@ -12,6 +12,10 @@
 
 {"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"mj-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["mj-watc","mj-doct"]},
 
-{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"br-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["br-watc","br-doct"]}
+{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"br-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["br-watc","br-doct"]},
+
+{"type":"puls","sche":"15m","plus":["y","m","d","h","m",[8]],"id":"zl-puls","on":false,"tmo":900,"kind":"shell","ids":["zl-watc"]},
+
+{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"da-aday","on":false,"tmo":1800,"kind":"shell","catc":1,"ids":["da-sync"]}
 
 ]

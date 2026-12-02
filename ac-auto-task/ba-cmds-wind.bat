@@ -28,6 +28,8 @@ set "MJZ=%R%\as-apps\in-inte\mj-mjet-webs\zig-out\bin\mj-mjet-webs.exe"
 set "BRZ=%R%\as-apps\in-inte\br-brev-webs\zig-out\bin\br-brev-webs.exe"
 set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
 set "ZAZ=%R%\as-apps\ch-chat\za-zalo-webs\zig-out\bin\za-zalo-webs.exe"
+set "ZLZ=%R%\as-apps\ch-chat\zl-zalo-mess-read\zig-out\bin\zl-zalo-mess-read.exe"
+set "DAZ=%R%\as-apps\da-data\da-data-clou-sync\zig-out\bin\da-data-clou-sync.exe"
 set "SEED=%R%\..\.zz-base-home-tena\as-apps\ws-webs\sc-scra\seeds.txt"
 rem no labels in this file: an LF-only copy makes cmd lose them (garbled lines, "unknown task id")
 if exist "%~dp0aa-conf-main.env" for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%~dp0aa-conf-main.env") do (
@@ -88,6 +90,8 @@ if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%e
 if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="za-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
+if "%~1"=="zl-watc" call "%CMDS_MISE%" exec -- "%ZLZ%" watch & call exit /b %%errorlevel%%
+if "%~1"=="da-sync" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
 if "%~1"=="skil-copy" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
 if "%~1"=="zalo-scra" (
