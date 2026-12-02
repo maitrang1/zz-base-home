@@ -10,6 +10,8 @@
 
 {"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"tu-aday","on":false,"tmo":1800,"kind":"shell","catc":1,"ids":["tu-watc","tu-doct"]},
 
+{"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"py-aday","on":false,"tmo":1800,"kind":"shell","catc":1,"ids":["py-watc","py-doct"]},
+
 {"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"mj-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["mj-watc","mj-doct"]},
 
 {"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"br-aday","on":false,"tmo":900,"kind":"shell","catc":1,"ids":["br-watc","br-doct"]},

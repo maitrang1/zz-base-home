@@ -24,6 +24,7 @@ set "CJZ=%R%\as-apps\in-inte\cj-cjob-webs\zig-out\bin\cj-cjob-webs.exe"
 set "EBZ=%R%\as-apps\in-inte\eb-ebri-webs\zig-out\bin\eb-ebri-webs.exe"
 set "BBZ=%R%\as-apps\in-inte\bb-bbb2-webs\zig-out\bin\bb-bbb2-webs.exe"
 set "TUZ=%R%\as-apps\in-inte\tu-turs-webs\zig-out\bin\tu-turs-webs.exe"
+set "PYZ=%R%\as-apps\in-inte\po-payo-webs\zig-out\bin\po-payo-webs.exe"
 set "MJZ=%R%\as-apps\in-inte\mj-mjet-webs\zig-out\bin\mj-mjet-webs.exe"
 set "BRZ=%R%\as-apps\in-inte\br-brev-webs\zig-out\bin\br-brev-webs.exe"
 set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
@@ -81,6 +82,8 @@ if "%~1"=="bb-watc" call "%CMDS_MISE%" exec -- "%BBZ%" alive --live & call exit 
 if "%~1"=="bb-doct" call "%CMDS_MISE%" exec -- "%BBZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="tu-watc" call "%CMDS_MISE%" exec -- "%TUZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="tu-doct" call "%CMDS_MISE%" exec -- "%TUZ%" doctor & call exit /b %%errorlevel%%
+if "%~1"=="py-watc" call "%CMDS_MISE%" exec -- "%PYZ%" alive --live & call exit /b %%errorlevel%%
+if "%~1"=="py-doct" call "%CMDS_MISE%" exec -- "%PYZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="mj-watc" call "%CMDS_MISE%" exec -- "%MJZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="mj-doct" call "%CMDS_MISE%" exec -- "%MJZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="br-watc" call "%CMDS_MISE%" exec -- "%BRZ%" alive --live & call exit /b %%errorlevel%%

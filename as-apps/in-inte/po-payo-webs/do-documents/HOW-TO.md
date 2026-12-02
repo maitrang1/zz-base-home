@@ -3,9 +3,9 @@
 Commands below use `C:\zz\po-payo-webs.exe`. Use your own path.
 
 ## First run
-1. Make your PayOS account in your normal browser (GitHub, Google or an email link). The app does not create accounts and does not accept the terms or the email check for you. The free plan needs no card.
+1. Make your payOS account in your normal browser at my.payos.vn. The app does not create accounts and does not accept the terms or the email check for you. Verifying your organization (tax code or ID, then a small bank transfer) is yours too.
 2. Run: `C:\zz\po-payo-webs.exe login`
-3. A Chrome window opens on PayOS. Sign in there with GitHub, Google or email, then any code you use. Do not use `--head`: it hides the window. If PayOS shows a check page, finish it by hand; the app never works around it (see Errors).
+3. A Chrome window opens on payOS. Sign in there, then any code you use. Do not use `--head`: it hides the window. If payOS shows a check page or an OTP, finish it by hand; the app never works around it (see Errors).
 4. The terminal prints `logged in` and ends. The login stays in the app's own profile. There is no password to save.
 5. Run: `C:\zz\po-payo-webs.exe setup`, read the risk note, then run `C:\zz\po-payo-webs.exe setup --yes`.
 
@@ -16,77 +16,68 @@ Commands below use `C:\zz\po-payo-webs.exe`. Use your own path.
 4. Run: `C:\zz\po-payo-webs.exe doctor` for a quick pass or fail per job.
 
 ## What is proven
-Every job starts at level `mock`: it works on a fake copy of the site. All names and page paths are still guesses until you run `map` on the real dashboard. Run `C:\zz\po-payo-webs.exe jobs` to see the level of each job. After a job worked on the real site, a real run raises it to `live` by itself. After you checked it by hand: `C:\zz\po-payo-webs.exe verify db-list live`. `status` shows the totals.
+Every job starts at level `mock`: it works on a fake copy of the site. All names (Vietnamese and English) and page paths are still guesses until you run `map` on the real dashboard. Run `C:\zz\po-payo-webs.exe jobs` to see the level of each job. After a job worked on the real site, a real run raises it to `live` by itself. After you checked it by hand: `C:\zz\po-payo-webs.exe verify channel-list live`. `status` shows the totals.
 
 ## Read your stuff
 | Want | Command |
 |---|---|
-| Your databases | `po-payo-webs run db-list --live` |
-| One database | `po-payo-webs run db-view --title my-db --live` |
-| Its address, group, location | `po-payo-webs run db-info --title my-db --live` |
-| Its usage | `po-payo-webs run db-usage --title my-db --live` |
-| Its settings and IP rules | `po-payo-webs run db-config --title my-db --live` · `allow-view` |
-| Deleted databases you can bring back | `po-payo-webs run db-deleted --live` |
-| Your groups and locations | `po-payo-webs run group-list --live` · `group-places --title my-group` · `location-list` |
-| Plan, usage, overages, invoices | `po-payo-webs run plan-view --live` · `usage-view` · `overage-view` · `invoice-list` · `billing-view` |
+| Today's overview | `po-payo-webs run dash-view --live` |
+| Your payment channels | `po-payo-webs run channel-list --live` · `channel-view --title my-shop` |
+| The bank of a channel | `po-payo-webs run channel-bank-view --title my-shop --live` |
+| The webhook address | `po-payo-webs run channel-hook-view --title my-shop --live` |
+| Latest transactions | `po-payo-webs run tx-list --live` |
+| One order | `po-payo-webs run tx-find --text ORD1001 --live` · `tx-view --title ORD1001` |
+| Only paid orders | `po-payo-webs run tx-filter --opt Paid --live` |
+| Payment links | `po-payo-webs run link-list --live` · `link-view --title my-link` |
+| Payout orders and balance | `po-payo-webs run payout-list --live` · `payout-balance` |
+| Linked banks | `po-payo-webs run bank-list --live` |
+| Reconciliation report | `po-payo-webs run report-view --live` |
+| Plan, fees, credit, invoices | `po-payo-webs run plan-view --live` · `usage-view` · `credit-view` · `invoice-list` · `billing-view` |
 | Who is in your organization | `po-payo-webs run member-list --live` |
-| Your API token names | `po-payo-webs run token-list --live` |
 | Organizations you belong to | `po-payo-webs run org-list --live` |
-
-## Keep the bill small
-Overages are off by default. Keep them off.
-1. Look: `C:\zz\po-payo-webs.exe run overage-view --live`
-2. Turn off: `C:\zz\po-payo-webs.exe run overage-off --live`
-3. Turn on (spend more than the plan): `run overage-on --live --force`. Preview first without `--live`.
-
-## Databases and groups
-1. Make an empty database: `run db-create --title my-new-db --live --force` (optional `--opt my-group`).
-2. Copy a database: `run db-fork --title my-db --opt my-copy --live --force`
-3. Stop accidental deletes: `run db-protect-on --title my-db --live` (off: `db-protect-off --live --force`).
-4. Only let one IP in: `run allow-set --title my-db --opt 203.0.113.7 --live --force`. A wrong IP locks your own apps out. Clear: `run allow-clear --title my-db --live --force`.
-5. Bring a deleted database back (paid plans, within 5 days): `run db-restore --title my-db --live --force`
-6. A group: `run group-create --title my-group --opt ams --live --force`. Add a place: `run group-loc-add --title my-group --opt iad --live --force`. Remove: `group-loc-drop`.
-7. Update a group to the latest PayOS: `run group-update --title my-group --live --force`
-8. People: `run member-invite --to friend@example.com --opt Viewer --live --force` · `member-drop --to friend@example.com --live --force`.
-9. Change the organization name: `run org-rename --title "My Team" --live`
-The app never reads, types or copies table rows.
+Or in plain words: `po-payo-webs ask "show transactions"`.
 
 ## Do a risky act
-Create, fork, protection off, IP rules, restore, groups, locations, invites, overages on: add `--force`.
-1. Preview: `C:\zz\po-payo-webs.exe run db-create --title my-new-db`
-2. Do it: `C:\zz\po-payo-webs.exe run db-create --title my-new-db --live --force`
+Create a channel, set or test a webhook, make or cancel a payment link, invite or remove a person: add `--force`.
+1. Preview: `C:\zz\po-payo-webs.exe run link-create --price 50000 --desc "Order 12"`
+2. Do it: `C:\zz\po-payo-webs.exe run link-create --price 50000 --desc "Order 12" --live --force`
+More: `run channel-create --title my-shop --opt "MB Bank" --live --force` · `run channel-hook-set --title my-shop --url https://example.com/hook --live --force` (payOS sends a sample to check it; a wrong address stops order alerts) · `run channel-hook-test --title my-shop --live --force` · `run link-cancel --title my-link --live --force` · `run member-invite --to friend@example.com --opt Viewer --live --force`.
+The app never reads keys, bank logins, OTP or buyer lists, and never makes a payout.
 
 ## Jobs you finish yourself
 These stop before the last click. The window stays open on the page: you do the last step.
 | Job | You do |
 |---|---|
-| `db-drop`, `group-drop`, `org-drop` | Check the name, click the delete button (a group delete also deletes its databases) |
-| `db-token-make`, `group-token-make`, `token-create` | Set it, click create, copy the token yourself (it shows once) |
-| `db-token-reset`, `group-token-reset`, `token-drop` | Read the warning (apps using old tokens stop), click the last button |
-| `group-transfer` | Pick the other organization, click the last button |
-| `plan-upgrade`, `payment-open`, `bill-pay` | Choose the plan, enter the card, click the last button |
+| `channel-key-open` | Read and copy Client ID, API Key and Checksum Key yourself. The app never reads them |
+| `channel-key-reset` | Read the warning (old keys stop at once), click the last button |
+| `channel-drop`, `org-drop` | Check the name, click the delete button |
+| `bank-link-open`, `bank-unlink` | Pick the bank, do the bank sign-in and OTP, click the last button |
+| `payout-create`, `payout-topup` | Pick the receiver, type the amount or scan the QR, click the last button |
+| `credit-topup`, `plan-upgrade`, `payment-open`, `bill-pay` | Choose the amount or plan, pay, click the last button |
+| `org-verify-open` | Enter tax code or ID and make the small transfer |
+| `report-export-open` | Pick the range, click download |
 
 ## Several accounts
-The app is set up for one account (`acct_maxx_coun` is 1). Only raise it for accounts you own. Never use this to get free quota again. PayOS signs in without a password, so `secret` is normally not needed.
+The app is set up for one account (`acct_maxx_coun` is 1). Only raise it for accounts you own. Never use this to get bonuses again.
 
 ## Run a routine
 1. List: `C:\zz\po-payo-webs.exe jobs`
-2. Plan: `C:\zz\po-payo-webs.exe plan cost-guard`
+2. Plan: `C:\zz\po-payo-webs.exe plan daily-check`
 3. Approve: `C:\zz\po-payo-webs.exe approve all`
-4. Run: `C:\zz\po-payo-webs.exe flow run cost-guard --live`
-It pauses when it needs you and goes on by itself.
+4. Run: `C:\zz\po-payo-webs.exe flow run daily-check --live`
+It pauses when it needs you and goes on by itself. Routines: `daily-check` (transactions, balance) and `money-guard` (plan, credit, invoices).
 
 ## Watch your login
-`C:\zz\po-payo-webs.exe alive --live` looks at PayOS and tells you if you must sign in again. Without `--live` it shows the last answer.
+`C:\zz\po-payo-webs.exe alive --live` looks at payOS and tells you if you must sign in again. Without `--live` it shows the last answer.
 
 ## Hand-tasks for you (in this order)
-1. Make the PayOS account by hand (terms and email check are yours).
+1. Make the payOS account and verify the organization by hand.
 2. `login`, then `setup --yes`.
-3. Run `map` and `snap` on the real dashboard (for example `snap /` then the pages `map` found). Send the files in `<data>/acct/main/stat/` back for real-page checks.
+3. Run `map` and `snap` on the real dashboard (for example `snap /` then the pages `map` found). Never snap a key page. Send the files in `<data>/acct/main/stat/` back for real-page checks.
 4. Try each read job once with `--live`, then `verify <job> live`.
-5. Check the create-database dialog on a throw-away database: `db-create` then `db-drop` (you click the last button).
+5. Try `channel-create` on a throw-away channel name; then `channel-drop` (you click the last button).
 6. Try the other risky jobs one by one.
-7. Turn on the hub jobs `tu-watc` and `tu-doct` (chain `tu-aday`) when you want them.
+7. Turn on the hub jobs `py-watc` and `py-doct` (chain `py-aday`) when you want them.
 
 ## Other tools
 | Task | Command |
@@ -102,8 +93,8 @@ It pauses when it needs you and goes on by itself.
 | no consent on file | Run `po-payo-webs setup --yes`. |
 | needs your approval | Add `--live --force`. |
 | button or box not found | Run `po-payo-webs map`, then `gaps`, then fix `labl_over`. |
-| a save shows no proof text | PayOS may refuse (bad value, plan limit). Look at the window. |
+| a save shows no proof text | payOS may refuse (bad value). Look at the window. |
 | bad usage | The names must match the screen; run `po-payo-webs help`. |
-| stopped by PayOS (check page, captcha, 2-step) | Finish it in the window, then run again. |
+| stopped by payOS (check page, captcha, OTP, 2-step) | Finish it in the window, then run again. |
 | stopped for safety | Wait 24 hours. |
 | daily limit reached | Wait, or raise the `capz_*` value. |
