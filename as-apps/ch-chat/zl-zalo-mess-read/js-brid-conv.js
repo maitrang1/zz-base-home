@@ -6,7 +6,7 @@
 // ===================================================================
 async function(){
 var R = window.__zlrd; if (!R || !R.ok) return '[]';
-var all = R.H.convs.getAllConvSync(); if (!Array.isArray(all)) all = Object.keys(all || {}).map(function(k) { return all[k]; });
+var all = await R.H.convs.getAllConvSync(); if (!Array.isArray(all)) all = Object.keys(all || {}).map(function(k) { return all[k]; });
 var out = [];
 for (var i = 0; i < all.length; i++) { var c = all[i]; if (!c) continue; var id = String(c.userId); var nm = ''; try { nm = String(R.H.names.getDName(id) || ''); } catch (e) {} out.push({ id: id, grp: !!c.isGroup, num: Number(c.numMsg) || 0, name: nm }); }
 return JSON.stringify(out);

@@ -21,6 +21,6 @@
 "seal_wait_mins": 30,
 "seal_file_maxz": 2000,
 "fail_strk_maxz": 3,
-"halt_word_list": ["bị khóa", "khóa tạm thời", "CAPTCHA", "đăng nhập ở nơi khác", "logged in elsewhere"],
+"halt_word_list": ["bị khóa", "khóa tạm thời", "CAPTCHA", "đăng nhập ở nơi khác", "logged in elsewhere", "Zalo trên một Tab khác"],
 "rand_seed_fixd": 0
 }
