@@ -26,7 +26,7 @@ run scra-sync; chk "scra-sync runs scra sync" grep -q -x "mise exec -- $scr sync
 fbx="$tmpz/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs"; zax="$tmpz/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs"
 run fb-watc; chk "fb-watc runs fb alive" grep -q -x "mise exec -- $fbx alive --acct all" "$logz"
 run za-watc; chk "za-watc runs za alive" grep -q -x "mise exec -- $zax alive --acct all" "$logz"
-zlx="$tmpz/as-apps/ch-chat/zl-zalo-mess-read/zig-out/bin/zl-zalo-mess-read"; dax="$tmpz/as-apps/da-data/da-data-clou-sync/zig-out/bin/da-data-clou-sync"
+zlx="$tmpz/as-apps/ch-chat/zl-zalo-mess-read/zig-out/bin/zl-zalo-mess-read"; dax="$tmpz/as-apps/da-data/da-loca-clou-sync/zig-out/bin/da-loca-clou-sync"
 run zl-watc; chk "zl-watc runs zl watch" grep -q -x "mise exec -- $zlx watch" "$logz"
 run da-sync; chk "da-sync runs da sync live" grep -q -x "mise exec -- $dax sync --live" "$logz"
 run face-scra; chk "face-scra runs fb read feed" grep -q -x "mise exec -- $fbx read feed --live --acct all" "$logz"

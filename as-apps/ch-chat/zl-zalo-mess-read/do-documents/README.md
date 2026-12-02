@@ -3,7 +3,7 @@
 Keeps a private copy of your own Zalo messages on your PC. It reads what Zalo Web already holds in your browser, so it never opens a chat, sends a message or marks anything as seen.
 
 ## What it does
-It opens its own Chrome window, you scan the Zalo QR once, and from then on it checks your chats every 20 to 60 seconds. New messages, edits and recalls go into a local database and then into sealed files in an "outbox" folder. A second tool (`da-data-clou-sync`) sends those files to your own cloud folder, encrypted.
+It opens its own Chrome window, you scan the Zalo QR once, and from then on it checks your chats every 20 to 60 seconds. New messages, edits and recalls go into a local database and then into sealed files in an "outbox" folder. A second tool (`da-loca-clou-sync`) sends those files to your own cloud folder, encrypted.
 
 ## Requirements
 - Windows or Linux with Chrome or Edge

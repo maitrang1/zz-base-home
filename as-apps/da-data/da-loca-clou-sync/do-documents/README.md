@@ -1,4 +1,4 @@
-# da-data-clou-sync
+# da-loca-clou-sync
 
 Sends your files to your own cloud folder (Google Drive, OneDrive or Dropbox), locked with your own key first. The cloud only sees scrambled files. No server of ours is involved.
 
@@ -13,12 +13,12 @@ Apps like `zl-zalo-mess-read` drop finished files into an "outbox" folder. This 
 ## Quick start
 1. Make your key and save the recovery code it shows:
 ```
-E:\zz-base-home\as-apps\da-data\da-data-clou-sync\zig-out\bin\da-data-clou-sync.exe key init
+E:\zz-base-home\as-apps\da-data\da-loca-clou-sync\zig-out\bin\da-loca-clou-sync.exe key init
 ```
 Output: `RECOVERY CODE (write it down or print it, keep it safe):` then your code.
 2. Check what would be sent (nothing is sent yet):
 ```
-E:\zz-base-home\as-apps\da-data\da-data-clou-sync\zig-out\bin\da-data-clou-sync.exe sync
+E:\zz-base-home\as-apps\da-data\da-loca-clou-sync\zig-out\bin\da-loca-clou-sync.exe sync
 ```
 Output: `dry-run: 0 seen · 0 sent · 0 already there · 0 skipped · 0 failed`
 3. Sign in and send for real: HOW-TO steps 3 to 5.

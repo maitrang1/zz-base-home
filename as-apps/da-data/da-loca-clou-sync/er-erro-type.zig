@@ -10,17 +10,17 @@ pub const Erro = error{ BadUsage, BadConfig, NoKey, KeyExists, BadKey, BadSegmen
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig => CF.usag, error.TooBig, error.Corrupt, error.BadSegment, error.NoSource => CF.find, error.NoKey, error.KeyExists, error.NoClient, error.NoToken, error.Denied, error.QuotaFull, error.AuthWait, error.HandTask => CF.bloc, else => CF.fail }; }
 pub fn mesgAny(erro: anyerror) Mesg { return switch (erro) {
-error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command or flag", .fixz = "run: da-data-clou-sync help" },
+error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command or flag", .fixz = "run: da-loca-clou-sync help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has an unknown key or a bad value", .fixz = "fix the key or remove the file for defaults" },
-error.NoKey => .{ .what = "no encryption key", .whyz = "files are encrypted before upload and no key exists", .fixz = "run: da-data-clou-sync key init (or key restore <code>)" },
+error.NoKey => .{ .what = "no encryption key", .whyz = "files are encrypted before upload and no key exists", .fixz = "run: da-loca-clou-sync key init (or key restore <code>)" },
 error.KeyExists => .{ .what = "key already exists", .whyz = "a key is never overwritten", .fixz = "keep it, or move the old key file aside by hand first" },
 error.BadKey => .{ .what = "bad recovery code", .whyz = "wrong length, wrong letters or the check failed", .fixz = "retype the code, groups may be split by dashes" },
 error.BadSegment => .{ .what = "not a segment", .whyz = "file is too short or has the wrong header", .fixz = "use a .seg file made by this tool" },
-error.Corrupt => .{ .what = "cannot decrypt", .whyz = "wrong key or damaged file", .fixz = "run: da-data-clou-sync key restore <code> on a clean device" },
+error.Corrupt => .{ .what = "cannot decrypt", .whyz = "wrong key or damaged file", .fixz = "run: da-loca-clou-sync key restore <code> on a clean device" },
 error.TooBig => .{ .what = "file too big", .whyz = "segment is over segm_maxx_byte", .fixz = "seal smaller segments in the source app" },
 error.NoClient => .{ .what = "no client id", .whyz = "the vendor app id is empty in the config", .fixz = "create the vendor app once and set its client id (see HOW-TO)" },
-error.NoToken => .{ .what = "not signed in", .whyz = "no saved login for this vendor", .fixz = "run: da-data-clou-sync auth" },
-error.Unauth => .{ .what = "login rejected", .whyz = "the vendor refused the token", .fixz = "run: da-data-clou-sync auth" },
+error.NoToken => .{ .what = "not signed in", .whyz = "no saved login for this vendor", .fixz = "run: da-loca-clou-sync auth" },
+error.Unauth => .{ .what = "login rejected", .whyz = "the vendor refused the token", .fixz = "run: da-loca-clou-sync auth" },
 error.Denied => .{ .what = "access denied", .whyz = "the vendor refused this call", .fixz = "check the app scopes and the account, then run auth again" },
 error.QuotaFull => .{ .what = "storage full", .whyz = "the vendor says no space is left", .fixz = "free space or pick another vendor in vend_pick_main" },
 error.AuthWait => .{ .what = "sign-in not finished", .whyz = "no answer from the browser in time", .fixz = "run auth again and finish the page within the time" },

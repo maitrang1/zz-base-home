@@ -1,6 +1,6 @@
-# How to use da-data-clou-sync
+# How to use da-loca-clou-sync
 
-Short name used here: `dacs` = `E:\zz-base-home\as-apps\da-data\da-data-clou-sync\zig-out\bin\da-data-clou-sync.exe`
+Short name used here: `dacs` = `E:\zz-base-home\as-apps\da-data\da-loca-clou-sync\zig-out\bin\da-loca-clou-sync.exe`
 
 ## 1. Make your key
 ```

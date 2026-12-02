@@ -1,14 +1,14 @@
 {
-"secr_loca_main": "~/.zz-base-home-secr/as-apps/da-data/da-data-clou-sync",
+"secr_loca_main": "~/.zz-base-home-secr/as-apps/da-data/da-loca-clou-sync",
 "srcs_list": [
-{ "namz": "zalo", "dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\ch-chat\\zl-zalo-mess-read\\outb", "dirz_unix": "~/.zz-base-home-tena/as-apps/ch-chat/zl-zalo-mess-read/outb" }
+{ "namz": "as-apps/ch-chat/zl-zalo-mess-read", "dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\ch-chat\\zl-zalo-mess-read\\outb", "dirz_unix": "~/.zz-base-home-tena/as-apps/ch-chat/zl-zalo-mess-read/outb" }
 ],
 "vend_pick_main": "gdri",
 "gdri_clie_idzz": "",
 "gdri_apiz_urlz": "https://www.googleapis.com",
 "gdri_auth_urlz": "https://accounts.google.com/o/oauth2/v2/auth",
 "gdri_toke_urlz": "https://oauth2.googleapis.com/token",
-"gdri_fold_namz": "zz-base-home",
+"gdri_fold_namz": "APPs-zzOWN.com",
 "oned_clie_idzz": "",
 "oned_apiz_urlz": "https://graph.microsoft.com/v1.0",
 "oned_auth_urlz": "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize",
