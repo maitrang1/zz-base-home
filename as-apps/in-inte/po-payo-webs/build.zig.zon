@@ -1,0 +1,8 @@
+.{
+.name = .payo,
+.version = "0.1.0",
+.fingerprint = 0x209e60e125b5a01b,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}
