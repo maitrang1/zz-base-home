@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Job row types and step builders shared by the catalog files
-// Flo: types (Job, T, Arg, Host, Risk) > one-line step builders (g, c, cm, cf, cl, cml, ty, ck, cka, up, ex, ek, sl, tg, en)
+// Flo: types (Job, T, Arg, Host, Risk) > one-line step builders (g, c, cn, cm, cf, cl, cml, ty, ck, cka, up, ex, ek, sl, tg, en)
 // I/O: none (types + pure builders) > used by ru-jobs-rows-* and ru-jobs-tabl
 // ===================================================================
 const std = @import("std"); const pace = @import("ru-huma-pace.zig"); const flow = @import("ru-flow-runz.zig");
@@ -12,6 +12,7 @@ pub const T = struct { op: flow.Op, role: []const u8 = "", key: []const u8 = "",
 pub const Job = struct { name: []const u8, kind: pace.Kind, risk: Risk, host: Host, path: []const u8, need: []const Arg, steps: []const T, hint: []const u8, auth: bool = false, once: bool = false, hand: bool = false };
 pub fn g() T { return .{ .op = .goto }; }
 pub fn c(key: []const u8) T { return .{ .op = .click, .key = key }; }
+pub fn cn(key: []const u8) T { return .{ .op = .click, .key = key, .role = "link" }; }
 pub fn cm(key: []const u8) T { return .{ .op = .click, .key = key, .commit = true }; }
 pub fn cf(key: []const u8) T { return .{ .op = .confirm, .key = key, .commit = true }; }
 pub fn cl(arg: Arg) T { return .{ .op = .click, .larg = arg }; }
