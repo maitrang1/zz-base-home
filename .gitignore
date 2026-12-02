@@ -271,3 +271,9 @@ playwright-report/
 *.tsbuildinfo
 .eslintcache
 .stylelintcache
+
+# ===== pa-part-dire expo files (personal data) =====
+export-*.csv
+export-*.jsonl
+export-*.csv.part
+export-*.jsonl.part

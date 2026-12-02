@@ -15,15 +15,15 @@ zig build
 ```
 2. See that it runs:
 ```
-E:\zz-base-home\as-apps\da-data\pa-part-dire\zig-out\bin\pa-part-dire.exe status
+E:\zz-base-home\as-apps\da-data\pa-part-dire\zig-out\bin\pa-part-dire.exe stat
 ```
 Output (empty directory):
 ```
 pa-part-dire 0.1.0 | read-only | partners 0 | pending 0 active 0 suspended 0 deleted 0 | data E:\.zz-base-home-tena\as-apps\da-data\pa-part-dire
 ```
-3. Practice an add (nothing is saved):
+3. Practice an anew (nothing is saved):
 ```
-E:\zz-base-home\as-apps\da-data\pa-part-dire\zig-out\bin\pa-part-dire.exe add --email foo@example.com --name "Foo Bar"
+E:\zz-base-home\as-apps\da-data\pa-part-dire\zig-out\bin\pa-part-dire.exe anew --email foo@example.com --name "Foo Bar"
 ```
 Output ends with `dry-run (add --live to apply)`.
 4. Save it for real: run the same command with `--live` at the end.

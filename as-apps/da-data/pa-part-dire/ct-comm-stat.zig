@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: status command: read-only counts, no writes, no network
+// Des: stat command: read-only counts, no writes, no network
 // Flo: check db file > open read-only > count rows by status > print line or JSON
 // I/O: Ctxz (caller) > one stdout document, exit 0
 // ===================================================================

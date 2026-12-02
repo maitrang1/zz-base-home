@@ -2,8 +2,10 @@
 
 ## 2026-12-02
 Added: first release (0.1.0).
-Added: `add`, `edit` and `upsert` for one partner, `get`, `list` and `status` to read.
-Added: `import` for CSV and JSONL files, in batches, with resume and a list of refused rows.
+Added: `anew`, `edit` and `upse` for one partner, `view`, `list` and `stat` to read.
+Added: `impo` for CSV and JSONL files, in batches, with resume and a list of refused rows.
 Added: a random `pa_` ID with a typo check for every partner, and a private file per partner.
 Added: a history of every change that holds no names or emails in plain text.
 Added: a fixed list of extra-data keys with a type for each (`fiel_list`). A key or value outside the list is refused.
+Added: `expo` saves every partner to a CSV or JSONL file, and the file can be imported again.
+Changed: command names are now 4 letters: `stat` `view` `list` `anew` `edit` `upse` `impo` `expo` `help`.
