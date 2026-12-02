@@ -1,0 +1,16 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Scan a source outbox, name the remote file, move sent files aside
+// Flo: list *.ndj sorted > name <app>/<yyyy>/<mm>/<thread>-<seq>-<hash8>.seg from file name + content hash > moveSent into ../sent (never deleted)
+// I/O: outbox dir (caller) > sorted file names; remote name; moved file; errors NoSource BadSegment
+// ===================================================================
+const std = @import("std");
+const CF = .{ .tail = ".ndj", .sent = "sent", .tokz = 13, .seqz = 6 };
+pub fn listSeg(allo: std.mem.Allocator, iozz: std.Io, dirz: []const u8) ![]const []const u8 { var dir = std.Io.Dir.cwd().openDir(iozz, dirz, .{ .iterate = true }) catch |err| { if (err == error.FileNotFound or err == error.NotDir) return error.NoSource; return err; }; defer dir.close(iozz); var out: std.ArrayList([]const u8) = .empty; var itr = dir.iterate(); while (try itr.next(iozz)) |item| { if (item.kind != .file or !std.mem.endsWith(u8, item.name, CF.tail)) continue; try out.append(allo, try allo.dupe(u8, item.name)); } std.mem.sort([]const u8, out.items, {}, lessz); return out.items; }
+fn lessz(_: void, one: []const u8, two: []const u8) bool { return std.mem.lessThan(u8, one, two); }
+fn digits(text: []const u8, lenz: usize) bool { if (text.len != lenz) return false; for (text) |chr| { if (!std.ascii.isDigit(chr)) return false; } return true; }
+pub fn leafOf(remote: []const u8) []const u8 { const idx = std.mem.findScalarLast(u8, remote, '/') orelse return remote; return remote[idx + 1 ..]; }
+pub fn remoteName(allo: std.mem.Allocator, srcn: []const u8, namz: []const u8, plain: []const u8) ![]u8 { if (!std.mem.endsWith(u8, namz, CF.tail)) return error.BadSegment; const stem = namz[0 .. namz.len - CF.tail.len]; var itr = std.mem.splitScalar(u8, stem, '-'); const ymz = itr.next() orelse return error.BadSegment; const thr = itr.next() orelse return error.BadSegment; const seq = itr.next() orelse return error.BadSegment; if (itr.next() != null or !digits(ymz, 6) or !digits(seq, CF.seqz) or thr.len != CF.tokz or thr[0] != 't') return error.BadSegment; for (thr[1..]) |chr| { if (!std.ascii.isHex(chr)) return error.BadSegment; } var dig: [32]u8 = undefined; std.crypto.hash.sha2.Sha256.hash(plain, &dig, .{}); const h8 = std.fmt.bytesToHex(dig[0..4].*, .lower); return std.fmt.allocPrint(allo, "{s}/{s}/{s}/{s}-{s}-{s}.seg", .{ srcn, ymz[0..4], ymz[4..6], thr, seq, &h8 }); }
+pub fn moveSent(allo: std.mem.Allocator, iozz: std.Io, dirz: []const u8, namz: []const u8, nowz: i64) !void { const par = std.fs.path.dirname(dirz) orelse return error.NoSource; const sentd = try std.fs.path.join(allo, &.{ par, CF.sent }); const cwdz = std.Io.Dir.cwd(); try cwdz.createDirPath(iozz, sentd); const from = try std.fs.path.join(allo, &.{ dirz, namz }); const to1 = try std.fs.path.join(allo, &.{ sentd, namz }); std.Io.Dir.renamePreserve(cwdz, from, cwdz, to1, iozz) catch |err| { if (err != error.PathAlreadyExists) return err; const to2 = try std.fmt.allocPrint(allo, "{s}_{d}", .{ to1, nowz }); try std.Io.Dir.renamePreserve(cwdz, from, cwdz, to2, iozz); }; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
