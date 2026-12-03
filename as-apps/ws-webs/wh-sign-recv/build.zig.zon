@@ -1,0 +1,8 @@
+.{
+    .name = .recv,
+    .fingerprint = 0x5c1e0b7a93d24f68,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}
