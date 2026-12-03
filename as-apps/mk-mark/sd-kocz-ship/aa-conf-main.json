@@ -1,0 +1,23 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\sd-kocz-ship",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/mk-mark/sd-kocz-ship",
+"busy_msec": 5000,
+"sqli_sync_mode": "FULL",
+"impo_batc_rows": 1000,
+"impo_rows_maxz": 2000000,
+"impo_errs_maxz": 10000,
+"impo_file_maxz": 536870912,
+"text_byte_maxz": 4096,
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000,
+"plat_list": ["tiktok", "facebook", "instagram", "youtube"],
+"carr_list": ["ghn", "ghtk", "vtp", "jnt", "spx", "best", "hand", "othr"],
+"cool_days": 90,
+"orde_dayz_maxz": 50,
+"qtyz_maxz": 5,
+"cost_maxz": 500000,
+"late_pack_days": 3,
+"late_ship_days": 7,
+"outb_dirz": "outbox",
+"outb_evnt_maxz": 1000
+}

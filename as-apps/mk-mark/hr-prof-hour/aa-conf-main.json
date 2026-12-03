@@ -1,0 +1,22 @@
+{
+"data_dirz_wind": "E:\.zz-base-home-tena\as-apps\mk-mark\hr-prof-hour",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/mk-mark/hr-prof-hour",
+"secr_loca_main": "~/.zz-base-home-secr/as-apps/mk-mark/hr-prof-hour",
+"vend_pick_main": "outb",
+"gbpz_apiz_urlz": "https://mybusinessbusinessinformation.googleapis.com",
+"gbpz_toke_urlz": "https://oauth2.googleapis.com/token",
+"loca_list": [],
+"hour_file_namz": "hours.json",
+"ledg_file_namz": "ledger.ndj",
+"outb_dire_namz": "outb",
+"zone_offs_mins": 420,
+"writ_dayz_maxz": 6,
+"writ_wekz_maxz": 14,
+"slot_dayz_maxz": 3,
+"spec_rows_maxz": 100,
+"spec_span_dayz_maxz": 31,
+"spec_ahed_dayz_maxz": 730,
+"attr_rows_maxz": 100,
+"time_secs": 30,
+"list_rows_dflt": 20
+}

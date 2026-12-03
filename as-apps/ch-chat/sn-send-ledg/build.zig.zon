@@ -1,0 +1,8 @@
+.{
+    .name = .send,
+    .fingerprint = 0xa7733acddf6d4fd0,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}
