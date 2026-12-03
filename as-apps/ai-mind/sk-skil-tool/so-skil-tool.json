@@ -31,10 +31,12 @@
 "ai-labe-stam":"ai-labe-stam|as-apps/se-secu/ai-labe-stam",
 "cn-cons-ledg":"cn-cons-ledg|as-apps/se-secu/cn-cons-ledg",
 "sn-send-ledg":"sn-send-ledg|as-apps/ch-chat/sn-send-ledg",
+"wh-sign-recv":"wh-sign-recv|as-apps/ws-webs/wh-sign-recv",
 "cm-welc-mess":"cm-welc-mess|as-apps/ch-chat/cm-welc-mess",
 "bp-busi-prof":"bp-busi-prof|as-apps/mk-mark/bp-busi-prof",
 "hr-prof-hour":"hr-prof-hour|as-apps/mk-mark/hr-prof-hour",
 "kf-kocz-find":"kf-kocz-find|as-apps/mk-mark/kf-kocz-find",
 "sd-kocz-ship":"sd-kocz-ship|as-apps/mk-mark/sd-kocz-ship",
-"rp-rule-matc":"rp-rule-matc|as-apps/ch-chat/rp-rule-matc"
+"rp-rule-matc":"rp-rule-matc|as-apps/ch-chat/rp-rule-matc",
+"cd-kocz-issu":"cd-kocz-issu|as-apps/mk-mark/cd-kocz-issu"
 }
