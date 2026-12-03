@@ -5,7 +5,7 @@
 // I/O: Vctx (caller) > Resu (name of the post, or code + short message, or halt flag)
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig");
-pub const Vctx = struct { allo: std.mem.Allocator, iozz: std.Io, conf: cfgz.Conf, dirz: []const u8, secr: []const u8 };
+pub const Vctx = struct { allo: std.mem.Allocator, gpaz: std.mem.Allocator, iozz: std.Io, conf: cfgz.Conf, dirz: []const u8, secr: []const u8 };
 pub const Kind = enum { okay, fail, unsu };
 pub const Resu = struct { kind: Kind, name: []const u8 = "", code: []const u8 = "", msgz: []const u8 = "", halt: bool = false };
 pub fn okayOf(name: []const u8) Resu { return .{ .kind = .okay, .name = name }; }

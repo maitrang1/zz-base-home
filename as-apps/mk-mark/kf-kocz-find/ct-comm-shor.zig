@@ -1,0 +1,13 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: shor and drop commands: shortlist the best clean creators, or drop one by hand
+// Flo: lock (live) > open db > begin > pick brief > run > commit (live) or roll back (dry) > print result
+// I/O: Ctxz (caller) > stdout; exit 0
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const erro = @import("er-erro-type.zig"); const pick = @import("ru-shor-pick.zig");
+pub fn runzShor(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const allo = ctx2.allo; if (args.sele.len > 0) return erro.usag("shor takes no word, got", args.sele); var lckz = try ctx3.lockTake(ctx2); defer if (lckz) |*lk| lk.release(); var dbzz = try ctx3.dbOpen(ctx2, if (args.live) .live else .dry); defer dbzz.close(); const brie = try ctx3.briePick(ctx2, &dbzz); try dbzz.begi(); errdefer dbzz.roll(); const outc = try pick.shorRun(allo, &dbzz, brie, ctx3.nowzMill(ctx2)); try ctx3.txnEnd(ctx2, &dbzz);
+var plai: std.ArrayList(u8) = .empty; try plai.appendSlice(allo, try std.fmt.allocPrint(allo, "shor | brief {s} | promoted {d} | shortlisted {d}/{d} (min score {d}) | {s}", .{ outc.brie, outc.promoted.len, outc.shortlisted, outc.shor_maxz, outc.shor_minz, ctx3.modeWord(ctx2) })); for (outc.promoted) |row| try plai.appendSlice(allo, try std.fmt.allocPrint(allo, "\n{s}:{s} | total {d}", .{ row.plat, row.hand, row.tota })); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outc, plai.items)); return 0; }
+pub fn runzDrop(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const allo = ctx2.allo; if (args.sele.len == 0) return erro.usag("drop needs", "plat:handle"); const pair = try ctx3.pairMake(ctx2, args.sele); var lckz = try ctx3.lockTake(ctx2); defer if (lckz) |*lk| lk.release(); var dbzz = try ctx3.dbOpen(ctx2, if (args.live) .live else .dry); defer dbzz.close(); const brie = try ctx3.briePick(ctx2, &dbzz); try dbzz.begi(); errdefer dbzz.roll(); const outc = try pick.dropRun(allo, &dbzz, pair.plat, pair.hand, brie, ctx3.nowzMill(ctx2)); try ctx3.txnEnd(ctx2, &dbzz);
+const plai = try std.fmt.allocPrint(allo, "drop | {s}:{s} | brief {s} | was {s} > rejc (hand) | event {s} | {s}", .{ outc.plat, outc.hand, outc.brie, outc.was, if (outc.event) "written" else "none", ctx3.modeWord(ctx2) }); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outc, plai)); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

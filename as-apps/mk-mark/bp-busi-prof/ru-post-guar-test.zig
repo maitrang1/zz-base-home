@@ -1,0 +1,18 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the post guards: bans, hours, caps, order
+// Flo: banned phrases (any case, Vietnamese) > hour edges > cap edges and zero cap > first failing guard wins
+// I/O: ru-post-guar.zig only
+// Run: zig build test -Dfile=ru-post-guar-test.zig
+// ===================================================================
+const std = @import("std"); const guar = @import("ru-post-guar.zig"); const cfgz = @import("cf-conf-load.zig"); const offz = @import("ru-offe-load.zig"); const ledg = @import("st-ledg-file.zig");
+const BASE: i64 = 1000000000000; const OPEN: i64 = BASE; const CONF: cfgz.Conf = .{};
+fn row(text: []const u8) offz.Offe { return .{ .idzz = "a", .loca = "m", .text = text }; }
+test "banned claims match in any case and in Vietnamese" { try std.testing.expect(guar.bansHit(CONF, row("a miracle CURE for all")) != null); try std.testing.expectEqualStrings("guaranteed", guar.bansHit(CONF, row("Results Guaranteed!")).?); try std.testing.expectEqualStrings("#1", guar.bansHit(CONF, row("We are #1 in town")).?); try std.testing.expect(guar.bansHit(CONF, row("cam kết 100% hài lòng")) != null); try std.testing.expect(guar.bansHit(CONF, row("fresh bread daily")) == null); }
+test "bans are read from title, terms and code too" { var one = row("fine"); one.titl = "Guaranteed deal"; try std.testing.expect(guar.bansHit(CONF, one) != null); var two = row("fine"); two.term = "this will cure"; try std.testing.expect(guar.bansHit(CONF, two) != null); var tre = row("fine"); tre.code = "NUMBER#1"; try std.testing.expect(guar.bansHit(CONF, tre) != null); }
+test "an empty ban list blocks nothing, a custom list is used" { const none: cfgz.Conf = .{ .bans_list = &.{} }; try std.testing.expect(guar.bansHit(none, row("cure guaranteed")) == null); const mine: cfgz.Conf = .{ .bans_list = &.{"sale"} }; try std.testing.expect(guar.bansHit(mine, row("Big SALE")) != null); try std.testing.expect(guar.bansHit(mine, row("cure")) == null); }
+test "the send window is 08:00 up to but not including 21:00 local" { try std.testing.expect(guar.hoursOpen(CONF, OPEN)); try std.testing.expect(!guar.hoursOpen(CONF, OPEN - 47 * 60000)); try std.testing.expect(guar.hoursOpen(CONF, OPEN + 43999000)); try std.testing.expect(!guar.hoursOpen(CONF, OPEN + 44000000)); try std.testing.expect(!guar.hoursOpen(CONF, OPEN + 14 * 3600000)); }
+test "caps: below passes, at the cap blocks, zero denies everything" { const z: ledg.Caps = .{}; try std.testing.expect(guar.check(CONF, row("ok"), OPEN, z).pass); const dayz = guar.check(CONF, row("ok"), OPEN, .{ .dayz = 1, .wekz = 1 }); try std.testing.expect(!dayz.pass); try std.testing.expectEqualStrings("capd", dayz.code); const lax: cfgz.Conf = .{ .posz_dayz_maxz = 5, .posz_wekz_maxz = 2 }; const wekz = guar.check(lax, row("ok"), OPEN, .{ .dayz = 1, .wekz = 2 }); try std.testing.expectEqualStrings("capw", wekz.code); try std.testing.expect(guar.check(lax, row("ok"), OPEN, .{ .dayz = 4, .wekz = 1 }).pass); const deny: cfgz.Conf = .{ .posz_dayz_maxz = 0 }; try std.testing.expectEqualStrings("capd", guar.check(deny, row("ok"), OPEN, z).code); }
+test "the first failing guard wins: bans, then hour, then caps" { const bad = row("guaranteed"); try std.testing.expectEqualStrings("bans", guar.check(CONF, bad, OPEN - 47 * 60000, .{ .dayz = 9, .wekz = 9 }).code); try std.testing.expectEqualStrings("hour", guar.check(CONF, row("ok"), OPEN - 47 * 60000, .{ .dayz = 9, .wekz = 9 }).code); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

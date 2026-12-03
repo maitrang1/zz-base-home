@@ -1,0 +1,18 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: list and view commands: read-only template pages
+// Flo: check args > open read-only > query a page or one row > print lines or JSON
+// I/O: Ctxz (caller) > stdout text or one JSON document, exit 0 (view of a missing row: NotFound)
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const tmpl = @import("st-welc-tmpl.zig"); const vali = @import("ru-welc-vali.zig"); const erro = @import("er-erro-type.zig");
+const CF = .{ .clip = 60 };
+pub const View = struct { tagz: []const u8, chan: []const u8, lang: []const u8, body: []const u8, repl: []const vali.Repl, stat: []const u8, verz: i64, keyz: i64, created_ms: i64, updated_ms: i64 };
+pub fn viewMake(allo: std.mem.Allocator, rowz: tmpl.Tmpl) !View { return .{ .tagz = rowz.tagz, .chan = rowz.chan, .lang = rowz.lang, .body = rowz.body, .repl = try vali.replRead(allo, rowz.repl), .stat = rowz.stat, .verz = rowz.verz, .keyz = rowz.keyz, .created_ms = rowz.cret, .updated_ms = rowz.updt }; }
+fn clipLine(allo: std.mem.Allocator, text: []const u8) ![]const u8 { var outp: std.ArrayList(u8) = .empty; for (text) |chrz| { if (outp.items.len >= CF.clip) { try outp.appendSlice(allo, "..."); break; } try outp.append(allo, if (chrz == '\n') ' ' else chrz); } return outp.items; }
+pub fn tmplLine(allo: std.mem.Allocator, rowz: tmpl.Tmpl) ![]const u8 { return std.fmt.allocPrint(allo, "{s} | {s} | {s} | {s} | v{d} | {s}", .{ rowz.tagz, rowz.chan, rowz.lang, rowz.stat, rowz.verz, try clipLine(allo, rowz.body) }); }
+pub fn runzList(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const chan = args.chan orelse ""; if (chan.len > 0) _ = try vali.chanFind(chan); const stat = args.stat orelse ""; if (stat.len > 0) try vali.statChek(stat); const limz: i64 = @min(args.limz orelse ctx2.conf.list_rows_dflt, ctx2.conf.list_rows_maxz); var rows: []tmpl.Tmpl = &.{}; if (ctx3.dbHave(ctx2)) { var dbzz = try ctx3.dbOpen(ctx2, .read); defer dbzz.close(); rows = try tmpl.listPage(&dbzz, ctx2.allo, chan, stat, args.skip, limz); }
+if (args.json) { var lisz: std.ArrayList(View) = .empty; for (rows) |rowz| try lisz.append(ctx2.allo, try viewMake(ctx2.allo, rowz)); try ctx3.outz(ctx2, try std.json.Stringify.valueAlloc(ctx2.allo, lisz.items, .{})); return 0; } for (rows) |rowz| try ctx3.outz(ctx2, try tmplLine(ctx2.allo, rowz)); try ctx3.outz(ctx2, try std.fmt.allocPrint(ctx2.allo, "{d} template(s)", .{rows.len})); return 0; }
+pub fn runzView(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const tagz = try ctx3.reqz(args.tagz, "--tag"); const chan = try ctx3.reqz(args.chan, "--chan"); const lang = try ctx3.reqz(args.lang, "--lang"); try vali.tagzChek(ctx2.conf, tagz); _ = try vali.chanFind(chan); try vali.langChek(lang); if (!ctx3.dbHave(ctx2)) return error.NotFound; var dbzz = try ctx3.dbOpen(ctx2, .read); defer dbzz.close(); const rowz = try tmpl.findOne(&dbzz, ctx2.allo, tagz, chan, lang) orelse return error.NotFound; const view = try viewMake(ctx2.allo, rowz);
+if (args.json) { try ctx3.outz(ctx2, try std.json.Stringify.valueAlloc(ctx2.allo, view, .{})); return 0; } try ctx3.outz(ctx2, try tmplLine(ctx2.allo, rowz)); try ctx3.outz(ctx2, view.body); for (view.repl, 0..) |one, indx| try ctx3.outz(ctx2, try std.fmt.allocPrint(ctx2.allo, "{d}. {s} ({s})", .{ indx + 1, one.title, one.payload })); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
