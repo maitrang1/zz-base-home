@@ -26,8 +26,10 @@ var iter = std.mem.splitScalar(u8, text, 0);
 while (iter.next()) |raww| {
 if (raww.len < 2) continue;
 const dirz = if (raww[raww.len - 1] == '/') raww[0 .. raww.len - 1] else raww;
-const base = std.fs.path.basename(dirz);
-for (names) |name| { if (std.mem.startsWith(u8, base, name)) { try outz.append(allo, try std.fs.path.join(allo, &.{ top, dirz })); break; } }
+var segs = std.mem.splitScalar(u8, dirz, '/');
+hit: while (segs.next()) |seg| {
+for (names) |name| { if (std.mem.startsWith(u8, seg, name)) { try outz.append(allo, try std.fs.path.join(allo, &.{ top, dirz })); break :hit; } }
+}
 }
 return outz.items;
 }
