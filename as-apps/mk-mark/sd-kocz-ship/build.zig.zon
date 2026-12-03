@@ -1,0 +1,8 @@
+.{
+    .name = .ship,
+    .version = "0.1.0",
+    .fingerprint = 0xfa30eb241a35b1c4,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

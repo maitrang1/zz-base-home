@@ -1,0 +1,12 @@
+{
+"data_dirz_wind":"E:\\.zz-base-home-tena\\as-apps\\ch-chat\\sn-send-ledg",
+"data_dirz_unix":"~/.zz-base-home-tena/as-apps/ch-chat/sn-send-ledg",
+"text_byte_maxz":8000,
+"ledg_byte_maxz":268435456,
+"cmdz_secs_maxz":30,
+"chan_list":[
+{"chan_name":"zalo_oa","kind_list":["mesg","post"],"cap_dayz":0,"gard_list":[["cn-cons-ledg","chek","--cont","{cont}","--chan","{chan}","--purp","{purp}"],["ai-labe-stam","chek","--chan","{chan}","--kind","{kind}","--text","{text}"]],"send_argv":[]},
+{"chan_name":"messenger","kind_list":["mesg"],"cap_dayz":0,"gard_list":[["cn-cons-ledg","chek","--cont","{cont}","--chan","{chan}","--purp","{purp}"],["ai-labe-stam","chek","--chan","{chan}","--kind","{kind}","--text","{text}"]],"send_argv":[]},
+{"chan_name":"email","kind_list":["mesg"],"cap_dayz":0,"gard_list":[["cn-cons-ledg","chek","--cont","{cont}","--chan","{chan}","--purp","{purp}"],["ai-labe-stam","chek","--chan","{chan}","--kind","{kind}","--text","{text}"]],"send_argv":[]}
+]
+}
