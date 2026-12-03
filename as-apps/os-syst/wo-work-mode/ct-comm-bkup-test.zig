@@ -91,6 +91,9 @@ const got = try bkup.docsPick(allo, "top", "do-x/\x00a/do-docs-deve/\x00a/CLAUDE
 try std.testing.expectEqual(@as(usize, 3), got.len);
 try std.testing.expect(std.mem.endsWith(u8, got[0], "do-x") and std.mem.indexOf(u8, got[1], "do-docs-deve") != null and std.mem.endsWith(u8, got[2], "CLAUDE.md"));
 try std.testing.expectEqual(@as(usize, 0), (try bkup.docsPick(allo, "top", "", &.{"do-"})).len);
+const sub = try bkup.docsPick(allo, "top", "as/sk-skil-tool/aa-anew-skil/\x00as/other/x/\x00", &.{"sk-skil-"});
+try std.testing.expectEqual(@as(usize, 1), sub.len);
+try std.testing.expect(std.mem.endsWith(u8, sub[0], "aa-anew-skil"));
 }
 test "docs: git absent or not a repo blocks, empty docs list skips git" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
