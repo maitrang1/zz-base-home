@@ -10,7 +10,7 @@ rem exit code: "call exit /b %%errorlevel%%" - a plain "exit /b" after a command
 setlocal
 for %%I in ("%~dp0..") do set "R=%%~fI"
 set "WOZ=%R%\as-apps\os-syst\wo-work-mode\zig-out\bin\wo-work-mode.exe"
-set "SCRA=%R%\as-apps\ws-webs\sc-scra\zig-out\bin\sc-scra.exe"
+set "SCRA=%R%\as-apps\ws-webs\sc-scra-webs\zig-out\bin\sc-scra-webs.exe"
 set "FBZ=%R%\as-apps\ch-chat\fb-face-webs\zig-out\bin\fb-face-webs.exe"
 set "GLZ=%R%\as-apps\dv-deve\gl-gitl-webs\zig-out\bin\gl-gitl-webs.exe"
 set "GHZ=%R%\as-apps\dv-deve\gh-gith-webs\zig-out\bin\gh-gith-webs.exe"

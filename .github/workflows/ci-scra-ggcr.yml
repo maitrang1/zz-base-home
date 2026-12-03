@@ -2,7 +2,7 @@ name: ci-scra-ggcr
 on:
     push:
         branches: [main]
-        paths: ['as-apps/ws-webs/sc-scra/**']
+        paths: ['as-apps/ws-webs/sc-scra-webs/**']
     workflow_dispatch: {}
 permissions: {}
 cache-mode: none
@@ -25,7 +25,7 @@ jobs:
             - name: mise on PATH
               run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
             - name: build exe
-              working-directory: as-apps/ws-webs/sc-scra
+              working-directory: as-apps/ws-webs/sc-scra-webs
               run: mise exec -- zig build dist-dev --prefix "$RUNNER_TEMP/out"
             - id: auth
               uses: google-github-actions/auth@v3.0.0
@@ -36,15 +36,15 @@ jobs:
             - uses: google-github-actions/setup-gcloud@v3.0.1
             - name: build + push image
               run: |
-                  cp "$RUNNER_TEMP/out/dist/linux-x86_64/sc-scra" as-apps/ws-webs/sc-scra/sc-scra
-                  cat > as-apps/ws-webs/sc-scra/Dockerfile <<'EOF'
+                  cp "$RUNNER_TEMP/out/dist/linux-x86_64/sc-scra-webs" as-apps/ws-webs/sc-scra-webs/sc-scra-webs
+                  cat > as-apps/ws-webs/sc-scra-webs/Dockerfile <<'EOF'
                   FROM gcr.io/distroless/static-debian12
-                  COPY sc-scra /sc-scra
+                  COPY sc-scra-webs /sc-scra-webs
                   COPY aa-conf-main.json /aa-conf-main.json
-                  ENTRYPOINT ["/sc-scra"]
+                  ENTRYPOINT ["/sc-scra-webs"]
                   EOF
                   gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
-                  docker build -t us-central1-docker.pkg.dev/ac-auto-task/arti-regi-webs-scra/sc-scra:"$GITHUB_SHA" as-apps/ws-webs/sc-scra
+                  docker build -t us-central1-docker.pkg.dev/ac-auto-task/arti-regi-webs-scra/sc-scra:"$GITHUB_SHA" as-apps/ws-webs/sc-scra-webs
                   docker push us-central1-docker.pkg.dev/ac-auto-task/arti-regi-webs-scra/sc-scra:"$GITHUB_SHA"
             - name: deploy cloud run job
               run: |

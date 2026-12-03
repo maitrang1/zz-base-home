@@ -9,7 +9,7 @@ RUN rm -rf zig-out dist .zig-cache && /opt/zig/zig build -Doptimize=ReleaseSafe 
 FROM alpine:3.20
 RUN adduser -D -u 10001 scra
 WORKDIR /app
-COPY --from=buil /out/bin/sc-scra /app/sc-scra
+COPY --from=buil /out/bin/sc-scra-webs /app/sc-scra-webs
 COPY as-apps/ws-webs/sc-scra/aa-conf-main.json /app/aa-conf-main.json
 COPY as-apps/ws-webs/sc-scra/cl-clou-entr.sh /app/cl-clou-entr.sh
 USER scra
