@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test fixture for the exe contract tests: scratch dirs, runner, snapshots
+// Des: Fixture for exe contract tests
 // Flo: scratch conf + data dir > run the built exe > snapshot files by hash
 // I/O: spawns zig-out/bin exe against .zig-cache/tmp only
 // Run: used by te-exez-cont-test.zig and te-exez-live-test.zig

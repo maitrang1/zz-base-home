@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Outbox adapter: save the post JSON in a file, no network
+// Des: Outbox adapter: save post JSON as file
 // Flo: make the outbox folder > file name from the post key > atomic write > result names the file
 // I/O: Vctx + post key + JSON body (caller) > Resu okay with outb/<file>, or fail
 // ===================================================================

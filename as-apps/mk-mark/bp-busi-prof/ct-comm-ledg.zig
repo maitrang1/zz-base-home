@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: ledg and sett: show the post ledger, settle an unsure post
+// Des: ledg and sett: show ledger, settle unsure posts
 // Flo: ledg: latest line per key, newest last, capped by --limit > sett: check state > dry-run says what would change > live appends one line
 // I/O: Ctxz (caller) > stdout text or JSON; sett --live appends to the ledger; exit 0, 2 or 4
 // ===================================================================

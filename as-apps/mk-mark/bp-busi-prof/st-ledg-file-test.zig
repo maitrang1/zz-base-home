@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests for the post ledger: append, latest line, caps, bad lines
+// Des: Tests for the append-only post ledger
 // Flo: append lines to a temp file > read back > latest per key > cap counts across days and zones
 // I/O: st-ledg-file.zig + temp dir
 // Run: zig build test -Dfile=st-ledg-file-test.zig

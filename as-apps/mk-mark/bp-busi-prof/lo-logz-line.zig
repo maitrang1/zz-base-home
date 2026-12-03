@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Log event on stderr: always 2 lines, one trace id per run
+// Des: Two-line log events with trace id
 // Flo: begin at entry (id + clock) > logz(module, level, what, why, fix) > 2 lines on stderr
 // I/O: text parts > line 1 "module | LEVEL | UTC time | trace_id", line 2 "what - why; fix: ..." (no dumps, long text clipped)
 // ===================================================================

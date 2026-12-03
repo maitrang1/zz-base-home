@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test fixture: temp folders, fake sign-in file, optional mock Google
+// Des: Fixture: temp dirs, fake sign-in, mock
 // Flo: temp dir > data + secrets folders > oauth.json with a fake token > mock server on a spare port > Conf pointing at it
 // I/O: tests only; every path is under .zig-cache/tmp
 // Run: zig build test -Dfile=te-fixt-send.zig

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: offers: list every offer row, its day state, and each problem
+// Des: offers: list rows, day state, problems
 // Flo: load offers file > pick the day (--day or today local) > one line per row: due, wait or ended > problems last > exit 3 if any
 // I/O: Ctxz (caller) > stdout text or one JSON object; exit 0 or 3
 // ===================================================================

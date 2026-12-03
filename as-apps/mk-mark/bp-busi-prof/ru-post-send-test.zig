@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests for the one send path: dry-run, once-only, guards, unsure
+// Des: Tests for the one send path
 // Flo: outbox adapter in a temp dir > dry-run writes nothing > live writes pend + sent > repeat is a no-op > each guard blocks > unsure blocks a resend
 // I/O: ru-post-send.zig + te-fixt-send.zig + te-mock-serv.zig
 // Run: zig build test -Dfile=ru-post-send-test.zig

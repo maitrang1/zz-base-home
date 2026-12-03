@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: One HTTP call with a hard deadline, status mapped to typed errors
+// Des: One HTTP call with a hard deadline
 // Flo: copy inputs > worker thread runs the call > main waits to the deadline > result or Timeout (worker cleans up alone)
 // I/O: method + url + headers + body (caller) > Resp (code, body owned by caller); classify maps code to Unauth Denied QuotaFull NotFound Conflict Throttle Server HttpFail
 // ===================================================================

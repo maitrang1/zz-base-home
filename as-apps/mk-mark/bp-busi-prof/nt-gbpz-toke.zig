@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Swap the saved refresh token for a short access token
+// Des: Refresh token to short access token
 // Flo: read oauth.json from the secrets folder > POST refresh grant > read access_token > return Bearer header value
 // I/O: Vctx (caller) > "Bearer <token>" (arena owned); typed NeedSecr, Unauth, Timeout; secrets never logged
 // ===================================================================

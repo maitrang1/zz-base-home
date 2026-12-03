@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Turn one offer row into a Google localPost JSON body
+// Des: Offer row to Google localPost JSON
 // Flo: pick topic type > add call-to-action, event dates, offer fields only when set > serialize without nulls
 // I/O: Offe (caller) > JSON bytes (caller frees); wire names mirror the Google API
 // ===================================================================

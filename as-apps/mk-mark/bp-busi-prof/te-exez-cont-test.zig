@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Contract tests on the real exe: usage, dry-run, guards, JSON, locks
+// Des: Contract tests on the real exe
 // Flo: scratch conf + data dir > run zig-out/bin exe with args > assert exit code, output, files untouched
 // I/O: spawns the built exe against scratch dirs only; never the live data dir
 // Run: zig build test -Dfile=te-exez-cont-test.zig

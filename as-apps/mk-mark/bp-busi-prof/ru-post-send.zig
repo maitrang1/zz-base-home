@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: The one send path: validate, guard, dry-run, pending, call once, result
+// Des: The one send path, call once
 // Flo: build body + hash > check ledger state > guards > dry-run stops > write pend > one vendor call > write sent, fail or unsu
 // I/O: Sctx + Offe (caller) > Outc; ledger file grows by 0 (dry) or 2 lines (live)
 // ===================================================================

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Contract tests on the real exe against the loopback mock Google
+// Des: Exe tests against the mock Google
 // Flo: scratch conf + mock server > run the exe live > assert sent, unsure, no resend, settle
 // I/O: spawns the built exe against scratch dirs and the mock only
 // Run: zig build test -Dfile=te-exez-live-test.zig

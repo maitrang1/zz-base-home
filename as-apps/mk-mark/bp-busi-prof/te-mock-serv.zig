@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Loopback mock of the Google token and localPosts endpoints, tests only
+// Des: Loopback mock of Google, tests only
 // Flo: listen on a spare port > one request at a time > check token and bearer > answer by mode (ok, 403, 429, 400, 503, hang) > count posts
 // I/O: HTTP request (test client) > canned JSON; keeps the post count and the last body
 // ===================================================================

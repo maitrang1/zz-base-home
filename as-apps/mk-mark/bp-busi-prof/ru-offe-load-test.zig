@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests for the offers file: row rules, due days, loading
+// Des: Tests for offers file rules and loading
 // Flo: one good row > break one field at a time > date edges > load a temp file with good and bad rows
 // I/O: ru-offe-load.zig + temp dir
 // Run: zig build test -Dfile=ru-offe-load-test.zig

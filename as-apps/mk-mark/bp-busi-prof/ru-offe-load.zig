@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Read the offers file, check every row, say who is due
+// Des: Read offers file, check rows, due test
 // Flo: read offers.json > parse rows > check each row against the rules > list problems by row > due test by day
 // I/O: file path + Conf (caller) > Load (rows + problems, arena owned) or null when the file is absent
 // ===================================================================
