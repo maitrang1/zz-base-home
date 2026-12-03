@@ -17,5 +17,6 @@ pub fn parse(text: []const u8) !Dayz { if (text.len != 10 or text[4] != '-' or t
 pub fn fmtz(buff: *[10]u8, dayz: Dayz) []const u8 { return std.fmt.bufPrint(buff, "{d:0>4}-{d:0>2}-{d:0>2}", .{ dayz.year, dayz.mont, dayz.dayz }) catch ""; }
 pub fn numOf(dayz: Dayz) i64 { const yeaz: i64 = @as(i64, dayz.year) - (if (dayz.mont <= 2) @as(i64, 1) else 0); const era = @divFloor(yeaz, 400); const yoe = yeaz - era * 400; const mpz: i64 = @mod(@as(i64, dayz.mont) + 9, 12); const doy = @divFloor(153 * mpz + 2, 5) + @as(i64, dayz.dayz) - 1; const doe = yoe * 365 + @divFloor(yoe, 4) - @divFloor(yoe, 100) + doy; return era * 146097 + doe - 719468; }
 pub fn weekOf(dayn: i64) u8 { return @intCast(@mod(dayn + 3, 7)); }
+pub fn fromNum(num: i64) Dayz { const eday: std.time.epoch.EpochDay = .{ .day = @intCast(@max(num, 0)) }; const yday = eday.calculateYearDay(); const mday = yday.calculateMonthDay(); return .{ .year = yday.year, .mont = mday.month.numeric(), .dayz = mday.day_index + 1 }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -17,6 +17,7 @@
 "spec_span_dayz_maxz": 31,
 "spec_ahed_dayz_maxz": 730,
 "attr_rows_maxz": 100,
+"spec_drop_extra": false,
 "time_secs": 30,
 "list_rows_dflt": 20
 }

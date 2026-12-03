@@ -1,8 +1,8 @@
 .{
-    .name = .hrph,
-    .version = "0.1.0",
-    .fingerprint = 0xe4f52c5233827112,
-    .minimum_zig_version = "0.17.0",
-    .dependencies = .{},
-    .paths = .{""},
+.name = .hrph,
+.version = "0.1.0",
+.fingerprint = 0xe4f52c5233827112,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
 }
