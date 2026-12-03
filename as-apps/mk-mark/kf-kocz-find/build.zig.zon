@@ -1,0 +1,8 @@
+.{
+    .name = .kocz,
+    .version = "0.1.0",
+    .fingerprint = 0x70e88345e2f87538,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

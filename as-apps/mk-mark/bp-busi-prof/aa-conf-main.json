@@ -1,0 +1,22 @@
+{
+"data_dirz_wind": "E:\.zz-base-home-tena\as-apps\mk-mark\bp-busi-prof",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/mk-mark/bp-busi-prof",
+"secr_loca_main": "~/.zz-base-home-secr/as-apps/mk-mark/bp-busi-prof",
+"vend_pick_main": "outb",
+"gbpz_apiz_urlz": "https://mybusiness.googleapis.com",
+"gbpz_toke_urlz": "https://oauth2.googleapis.com/token",
+"loca_list": [],
+"offe_file_namz": "offers.json",
+"ledg_file_namz": "ledger.ndj",
+"outb_dire_namz": "outb",
+"zone_offs_mins": 420,
+"wind_star_hour": 8,
+"wind_endz_hour": 21,
+"posz_dayz_maxz": 1,
+"posz_wekz_maxz": 3,
+"text_byte_maxz": 1500,
+"titl_byte_maxz": 58,
+"bans_list": ["cure", "guaranteed", "#1", "best in the world", "100% effective", "chữa khỏi", "cam kết 100%", "số 1"],
+"time_secs": 30,
+"list_rows_dflt": 20
+}

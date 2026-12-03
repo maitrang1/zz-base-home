@@ -1,0 +1,8 @@
+.{
+    .name = .cons,
+    .fingerprint = 0x792e6d43c3e8013a,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

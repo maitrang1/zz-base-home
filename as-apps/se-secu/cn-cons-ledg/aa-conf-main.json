@@ -1,0 +1,9 @@
+{
+"data_dirz_wind":"E:\\.zz-base-home-tena\\as-apps\\se-secu\\cn-cons-ledg",
+"data_dirz_unix":"~/.zz-base-home-tena/as-apps/se-secu/cn-cons-ledg",
+"word_byte_maxz":1000,
+"ledg_byte_maxz":268435456,
+"expi_dayz":0,
+"chan_list":["zalo_oa","zalo_zns","messenger","email","sms"],
+"purp_list":["mark","care","news"]
+}

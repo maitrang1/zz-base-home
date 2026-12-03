@@ -1,7 +1,7 @@
 .{
     .name = .welc,
     .version = "0.1.0",
-    .fingerprint = 0x1,
+    .fingerprint = 0x84435abb65833a80,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},
     .paths = .{""},
