@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Typed errors, exit codes, what-why-fix messages
+// Flo: error set > map error to exit code 0-4 > map error to 3-part message
+// I/O: anyerror (caller) > u8 exit code + Mesg (stderr text)
+// ===================================================================
+const logz = @import("lo-logz-line.zig");
+const CF = .{ .okay = 0, .fail = 1, .usag = 2, .bloc = 4 };
+pub const Erro = error{ BadUsage, BadConfig, BadText, BadLang, NoChan, NoKind, NoLabl, TooLong, Locked, AuditBad };
+pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
+pub fn usag(what: []const u8, toke: []const u8) error{BadUsage} { logz.logz("args", .erro, what, toke, "run: ai-labe-stam help"); return error.BadUsage; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.BadText, error.BadLang => CF.usag, error.NoChan, error.NoKind, error.NoLabl, error.TooLong, error.Locked => CF.bloc, else => CF.fail }; }
+pub fn mesg(erro: anyerror) Mesg { return switch (erro) { error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: ai-labe-stam help" }, error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" }, error.BadText => .{ .what = "bad text", .whyz = "empty, not UTF-8, or longer than text_byte_maxz", .fixz = "pass 1 to text_byte_maxz bytes of plain UTF-8 text" }, error.BadLang => .{ .what = "bad language", .whyz = "lang must be viet or engl", .fixz = "use --lang viet or --lang engl" }, error.NoChan => .{ .what = "channel not listed", .whyz = "no chan_list row has that channel name", .fixz = "run: ai-labe-stam chan, then use a listed name or add a row" }, error.NoKind => .{ .what = "kind not allowed here", .whyz = "that channel does not list this kind (mesg, post or adsz)", .fixz = "use a kind from the channel row, or add it to kind_list" }, error.NoLabl => .{ .what = "no label wording", .whyz = "no label text for this language on the channel or in the defaults", .fixz = "set botz_viet, both_viet, botz_engl, both_engl" }, error.TooLong => .{ .what = "text too long with the label", .whyz = "the labeled text is over the channel's limi_char", .fixz = "shorten the text; the label is never cut" }, error.Locked => .{ .what = "another run is active", .whyz = "stam.lock in the data folder is held by a live process", .fixz = "wait for that run to end, then run again" }, error.AuditBad => .{ .what = "audit log write failed", .whyz = "the data folder is not writable", .fixz = "check the data folder path and its rights" }, else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
