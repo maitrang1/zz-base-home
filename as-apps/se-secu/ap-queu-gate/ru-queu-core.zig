@@ -1,0 +1,39 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Approval ledger core (pure): rows, strict parse, fold into asks, state, the yes/no and take checks
+// Flo: rowzMake writes a row > rowOf parses one strictly > rowsAll checks seq = line number > itemsOf folds ask, yes/no, use > stOf gives the state > deciChek, takeChek fail closed
+// I/O: ledger bytes (caller) > rows and items (arena owned); a damaged or out-of-order row gives LedgerBad
+// ===================================================================
+const std = @import("std");
+const CF = .{ .pref = "ap-", .hexz = "0123456789abcdef", .idln = 15 };
+pub const Row = struct { seq: u64, ts_ms: i64, run: []const u8, act: []const u8, id: []const u8, kind: []const u8 = "", from: []const u8 = "", by: []const u8 = "", hash: []const u8 = "", size: u64 = 0, file: []const u8 = "", until_ms: i64 = 0, note: []const u8 = "", key: []const u8 = "" };
+pub const Item = struct { ask: Row, dec: ?Row = null, use: ?Row = null };
+fn eql(aaaa: []const u8, bbbb: []const u8) bool { return std.mem.eql(u8, aaaa, bbbb); }
+pub fn hashHex(byte: []const u8) [64]u8 { var dige: [32]u8 = undefined; std.crypto.hash.sha2.Sha256.hash(byte, &dige, .{}); return std.fmt.bytesToHex(dige, .lower); }
+pub fn hexOkay(text: []const u8) bool { for (text) |chrz| { if (std.mem.indexOfScalar(u8, CF.hexz, chrz) == null) return false; } return true; }
+pub fn hashOkay(text: []const u8) bool { return text.len == 64 and hexOkay(text); }
+pub fn idOkay(text: []const u8) bool { return text.len == CF.idln and std.mem.startsWith(u8, text, CF.pref) and hexOkay(text[CF.pref.len..]); }
+pub fn idMake(rnd: [6]u8) [15]u8 { var outz: [15]u8 = undefined; @memcpy(outz[0..3], CF.pref); const hexz = std.fmt.bytesToHex(rnd, .lower); @memcpy(outz[3..], &hexz); return outz; }
+pub fn keyOkay(text: []const u8) bool { if (text.len == 0 or text.len > 64) return false; for (text) |chrz| { if (!std.ascii.isAlphanumeric(chrz) and std.mem.indexOfScalar(u8, "_.:@+-", chrz) == null) return false; } return true; }
+pub fn rowzMake(allo: std.mem.Allocator, row: Row) ![]const u8 { const jsnz = try std.json.Stringify.valueAlloc(allo, row, .{}); return std.fmt.allocPrint(allo, "{s}\n", .{jsnz}); }
+pub fn rowOf(allo: std.mem.Allocator, line: []const u8) !Row { const row = std.json.parseFromSliceLeaky(Row, allo, line, .{ .allocate = .alloc_always }) catch return error.LedgerBad; if (row.seq == 0 or !idOkay(row.id)) return error.LedgerBad;
+if (eql(row.act, "ask")) { if (row.kind.len == 0 or row.from.len == 0 or !hashOkay(row.hash) or row.until_ms <= row.ts_ms) return error.LedgerBad; return row; }
+if (eql(row.act, "yes") or eql(row.act, "no")) { if (row.by.len == 0) return error.LedgerBad; return row; }
+if (eql(row.act, "use")) { if (!hashOkay(row.hash)) return error.LedgerBad; return row; } return error.LedgerBad; }
+pub fn rowsAll(allo: std.mem.Allocator, byte: []const u8) ![]const Row { var outz: std.ArrayList(Row) = .empty; var iter = std.mem.splitScalar(u8, byte, '\n'); while (iter.next()) |raw| { const line = std.mem.trim(u8, raw, " \t\r"); if (line.len == 0) continue; const row = try rowOf(allo, line); if (row.seq != outz.items.len + 1) return error.LedgerBad; try outz.append(allo, row); } return outz.items; }
+pub fn itemsOf(allo: std.mem.Allocator, rows: []const Row) ![]Item { var outz: std.ArrayList(Item) = .empty; var mapz: std.StringHashMapUnmanaged(usize) = .empty; for (rows) |row| { if (eql(row.act, "ask")) { const got = try mapz.getOrPut(allo, row.id); if (got.found_existing) return error.LedgerBad; got.value_ptr.* = outz.items.len; try outz.append(allo, .{ .ask = row }); continue; }
+const indx = mapz.get(row.id) orelse return error.LedgerBad; const item = &outz.items[indx]; if (item.use != null) return error.LedgerBad;
+if (eql(row.act, "use")) { const dec = item.dec orelse return error.LedgerBad; if (!eql(dec.act, "yes") or !eql(row.hash, item.ask.hash)) return error.LedgerBad; item.use = row; continue; }
+if (item.dec != null) return error.LedgerBad; item.dec = row; } return outz.items; }
+pub fn findId(items: []const Item, id: []const u8) ?Item { for (items) |item| { if (eql(item.ask.id, id)) return item; } return null; }
+pub fn findKey(items: []const Item, from: []const u8, key: []const u8) ?Item { if (key.len == 0) return null; for (items) |item| { if (eql(item.ask.from, from) and eql(item.ask.key, key)) return item; } return null; }
+pub fn takeEnd(item: Item, take_ms: i64) i64 { const dec = item.dec orelse return 0; if (!eql(dec.act, "yes")) return 0; return dec.ts_ms + take_ms; }
+pub fn stOf(item: Item, nowz: i64, take_ms: i64) []const u8 { if (item.use != null) return "used"; if (item.dec) |dec| { if (!eql(dec.act, "yes")) return "no"; return if (nowz > dec.ts_ms + take_ms) "expired" else "yes"; } return if (nowz > item.ask.until_ms) "expired" else "pending"; }
+pub fn deciChek(item: Item, nowz: i64, by: []const u8, hpre: []const u8) !void { if (eql(by, item.ask.from)) return error.SelfAppr; if (item.use != null or item.dec != null) return error.Done; if (nowz > item.ask.until_ms) return error.Expired; if (hpre.len > 0 and !std.mem.startsWith(u8, item.ask.hash, hpre)) return error.Changed; }
+pub fn takeChek(item: Item, nowz: i64, take_ms: i64, from: []const u8, hash: []const u8) !void { if (!eql(from, item.ask.from)) return error.WrongFrom; if (item.use != null) return error.Used; const dec = item.dec orelse { if (nowz > item.ask.until_ms) return error.Expired; return error.Pending; }; if (!eql(dec.act, "yes")) return error.Denied; if (nowz > dec.ts_ms + take_ms) return error.Expired; if (!eql(hash, item.ask.hash)) return error.Changed; }
+pub fn pageOf(allo: std.mem.Allocator, rows: []const Row, after: u64, kind: []const u8, limz: usize) ![]const Row { var kids: std.StringHashMapUnmanaged([]const u8) = .empty; var outz: std.ArrayList(Row) = .empty; for (rows) |row| { if (eql(row.act, "ask")) try kids.put(allo, row.id, row.kind); if (row.seq <= after) continue; if (kind.len > 0 and !eql(kids.get(row.id) orelse "", kind)) continue; if (outz.items.len >= limz) break; try outz.append(allo, row); } return outz.items; }
+pub fn isoOf(buff: []u8, mill: i64) []const u8 { const secs: u64 = @intCast(@max(@divFloor(mill, 1000), 0)); const epsz: std.time.epoch.EpochSeconds = .{ .secs = secs }; const yday = epsz.getEpochDay().calculateYearDay(); const mday = yday.calculateMonthDay(); const dsec = epsz.getDaySeconds(); return std.fmt.bufPrint(buff, "{d:0>4}-{d:0>2}-{d:0>2}T{d:0>2}:{d:0>2}:{d:0>2}Z", .{ yday.year, mday.month.numeric(), mday.day_index + 1, dsec.getHoursIntoDay(), dsec.getMinutesIntoHour(), dsec.getSecondsIntoMinute() }) catch buff[0..0]; }
+pub fn hideLen(text: []const u8, indx: usize) usize { const chrz = text[indx]; if (chrz == 0xE2 and indx + 2 < text.len and ((text[indx + 1] == 0x80 and ((text[indx + 2] >= 0xAA and text[indx + 2] <= 0xAE) or text[indx + 2] == 0x8E or text[indx + 2] == 0x8F)) or (text[indx + 1] == 0x81 and text[indx + 2] >= 0xA6 and text[indx + 2] <= 0xA9))) return 3; if (chrz == 0xC2 and indx + 1 < text.len and text[indx + 1] >= 0x80 and text[indx + 1] <= 0x9F) return 2; if ((chrz < 32 and chrz != '\n' and chrz != '\t') or chrz == 127) return 1; return 0; }
+pub fn showText(allo: std.mem.Allocator, body: []const u8) ![]const u8 { const outz = try allo.dupe(u8, body); const utf8 = std.unicode.utf8ValidateSlice(body); var indx: usize = 0; while (indx < outz.len) { const lenz = if (!utf8 and outz[indx] > 126) 1 else hideLen(outz, indx); if (lenz == 0) { indx += 1; continue; } @memset(outz[indx .. indx + lenz], '?'); indx += lenz; } return outz; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

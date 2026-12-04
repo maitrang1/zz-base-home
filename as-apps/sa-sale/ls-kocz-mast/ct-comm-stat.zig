@@ -1,0 +1,12 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: stat command: read-only counts of creators per status, deals, history, inbox and events
+// Flo: open db read-only (if there is one) > count > print one line or JSON
+// I/O: Ctxz (caller) > text or JSON on stdout, exit 0
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const ksto = @import("st-mast-kocz.zig"); const dsto = @import("st-mast-deal.zig"); const hsto = @import("st-mast-hist.zig"); const ssto = @import("st-mast-seen.zig"); const esto = @import("st-mast-evnt.zig");
+const Stat = struct { appz: []const u8, vers: []const u8, mode: []const u8, data_path: []const u8, db_have: bool, creators: i64 = 0, by_stat: ksto.Cnts = .{}, deals: i64 = 0, deals_open: i64 = 0, history_rows: i64 = 0, inbox_events: i64 = 0, inbox_files: i64 = 0, events_pending: i64 = 0, events_sent: i64 = 0 };
+pub fn runzStat(ctx2: *ctx3.Ctxz) !u8 { var stat: Stat = .{ .appz = "ls-kocz-mast", .vers = ctx3.VERS, .mode = "read-only", .data_path = ctx2.dirz, .db_have = false }; if (ctx3.dbHave(ctx2)) { var dbzz = try ctx3.dbOpen(ctx2, .read); defer dbzz.close(); stat.db_have = true; stat.creators = try ksto.countAll(&dbzz); stat.by_stat = try ksto.counts(&dbzz); stat.deals = try dsto.countAll(&dbzz); stat.deals_open = try dsto.countOpen(&dbzz); stat.history_rows = try hsto.countAll(&dbzz); stat.inbox_events = try ssto.countSeen(&dbzz); stat.inbox_files = try ssto.countFile(&dbzz); const evc = try esto.counts(&dbzz); stat.events_pending = evc.pend; stat.events_sent = evc.sent; }
+const cnt = stat.by_stat; const plai = try std.fmt.allocPrint(ctx2.allo, "ls-kocz-mast {s} | {s} | creators {d} | pros {d} shor {d} cont {d} nego {d} actv {d} paus {d} done {d} drop {d} bloc {d} | deals {d} open {d} | inbox events {d} files {d} | events pending {d} sent {d} | data {s}", .{ stat.vers, stat.mode, stat.creators, cnt.pros, cnt.shor, cnt.cont, cnt.nego, cnt.actv, cnt.paus, cnt.done, cnt.drop, cnt.bloc, stat.deals, stat.deals_open, stat.inbox_events, stat.inbox_files, stat.events_pending, stat.events_sent, stat.data_path }); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, stat, plai)); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -3,7 +3,7 @@
 // Des: Shared fixture for the real-exe tests: scratch conf, data dir, runner
 // Flo: scratch conf + data dir > run zig-out/bin exe with args > Resu (code, stdout, stderr)
 // I/O: spawns the built exe against scratch dirs only; never the live data dir
-// Run: used by te-exez-cont-test.zig and te-exez-matc-test.zig
+// Run: used by te-exez-cont-test.zig and te-exez-scan-test.zig
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin");
 pub const Resu = struct { code: u8, outp: []const u8, errz: []const u8 };
@@ -18,7 +18,10 @@ pub fn runRaw(self: *Fx, args: []const []const u8) !Resu { return self.exec(args
 pub fn have(self: *Fx) bool { _ = std.Io.Dir.cwd().statFile(std.testing.io, self.datr, .{}) catch return false; return true; }
 pub fn snap(self: *Fx) ![]const u8 { const aa = self.ar.allocator(); var dirz = std.Io.Dir.cwd().openDir(std.testing.io, self.datr, .{ .iterate = true }) catch return ""; defer dirz.close(std.testing.io); var wlkr = try dirz.walk(aa); defer wlkr.deinit(); var lisz: std.ArrayList([]const u8) = .empty; while (try wlkr.next(std.testing.io)) |item| { if (item.kind != .file or std.mem.endsWith(u8, item.path, "-wal") or std.mem.endsWith(u8, item.path, "-shm")) continue; const full = try std.fmt.allocPrint(aa, "{s}/{s}", .{ self.datr, item.path }); const byte = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, full, aa, .limited(1 << 24)); var hash: [32]u8 = undefined; std.crypto.hash.sha2.Sha256.hash(byte, &hash, .{}); try lisz.append(aa, try std.fmt.allocPrint(aa, "{s}:{d}:{x}", .{ item.path, byte.len, hash[0..8] })); } std.mem.sort([]const u8, lisz.items, {}, struct { fn lt(_: void, left: []const u8, righ: []const u8) bool { return std.mem.lessThan(u8, left, righ); } }.lt); return std.mem.join(aa, "|", lisz.items); }
 pub fn json(self: *Fx, text: []const u8) !std.json.Value { return std.json.parseFromSliceLeaky(std.json.Value, self.ar.allocator(), std.mem.trim(u8, text, " \r\n"), .{}); }
-pub fn seed(self: *Fx) !void { try std.testing.expectEqual(@as(u8, 0), (try self.run(&.{ "upse", "--rule", "price", "--chan", "msgr", "--kw", "giá", "--kw", "bao nhiêu", "--body", "Chào {name}, giá từ 100k", "--repl", "Địa chỉ|addr", "--repl", "Giờ mở cửa", "--live" })).code); try std.testing.expectEqual(@as(u8, 0), (try self.run(&.{ "upse", "--rule", "hours", "--chan", "msgr", "--kw", "mấy giờ", "--kw", "giờ mở cửa", "--body", "Mở 8h-21h", "--prio", "5", "--live" })).code); } };
+pub fn even(self: *Fx, chan: []const u8, cidz: []const u8, kind: []const u8, evid: []const u8, at: i64) !Resu { const aa = self.ar.allocator(); return self.run(&.{ "even", "--chan", chan, "--cid", cidz, "--kind", kind, "--evid", evid, "--at", try std.fmt.allocPrint(aa, "{d}", .{at}), "--live" }); }
+pub fn seed(self: *Fx) !void { const M: i64 = 60000; try std.testing.expectEqual(@as(u8, 0), (try self.even("msgr", "c1", "in", "s1", T0)).code); try std.testing.expectEqual(@as(u8, 0), (try self.even("zalo", "c2", "in", "s2", T0 + M)).code); try std.testing.expectEqual(@as(u8, 0), (try self.even("msgr", "c3", "in", "s3", T0)).code); try std.testing.expectEqual(@as(u8, 0), (try self.even("msgr", "c3", "out", "s4", T0 + 2 * M)).code); }
+pub fn file(self: *Fx, name: []const u8, text: []const u8) ![]const u8 { const aa = self.ar.allocator(); try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = try std.fmt.allocPrint(aa, ".zig-cache/tmp/{s}/{s}", .{ self.tmpz.sub_path, name }), .data = text }); const cwdz = try std.process.currentPathAlloc(std.testing.io, aa); return std.fs.path.join(aa, &.{ cwdz, ".zig-cache", "tmp", &self.tmpz.sub_path, name }); }
+pub fn ms(self: *Fx, valu: i64) ![]const u8 { return std.fmt.allocPrint(self.ar.allocator(), "{d}", .{valu}); } };
 pub fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, text, part) != null; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

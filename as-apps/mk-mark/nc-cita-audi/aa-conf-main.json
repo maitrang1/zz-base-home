@@ -1,0 +1,20 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\nc-cita-audi",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/mk-mark/nc-cita-audi",
+"fetc_pick_main": "file",
+"cite_file_namz": "cites.json",
+"page_dire_namz": "pages",
+"hist_file_namz": "audit.ndj",
+"user_agen_text": "Mozilla/5.0 (compatible; nc-cita-audi/0.1; NAP check)",
+"page_runz_maxz": 40,
+"cite_rows_maxz": 200,
+"pace_medi_mill": 6000,
+"pace_mill_minz": 3000,
+"pace_mill_maxz": 30000,
+"time_secs": 30,
+"name_simi_minz": 80,
+"addr_simi_minz": 80,
+"site_list": [],
+"zone_offs_mins": 420,
+"list_rows_dflt": 20
+}

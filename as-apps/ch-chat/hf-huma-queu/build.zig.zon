@@ -1,0 +1,8 @@
+.{
+    .name = .hfhq,
+    .version = "0.1.0",
+    .fingerprint = 0x19aa17671e110e72,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

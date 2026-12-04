@@ -8,7 +8,7 @@ const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const busi
 pub const CF = .{ .minz = 1767225600000, .skew = 300000 };
 pub const Line = struct { evid: []const u8, chan: []const u8, cid: []const u8, kind: []const u8, who: []const u8 = "", at: i64 };
 pub fn chanFind(text: []const u8) !busi.Chan { return std.meta.stringToEnum(busi.Chan, text) orelse error.BadChan; }
-pub fn kindChek(text: []const u8) !void { if (std.mem.eql(u8, text, "in") or std.mem.eql(u8, text, "out")) return; return error.BadKind; }
+pub fn kindChek(text: []const u8) !void { if (std.mem.eql(u8, text, "in") or std.mem.eql(u8, text, "out") or std.mem.eql(u8, text, "done")) return; return error.BadKind; }
 pub fn whozChek(kind: []const u8, whoz: []const u8) !void { if (whoz.len == 0) return; if (!std.mem.eql(u8, kind, "out")) return error.BadWhoz; if (std.mem.eql(u8, whoz, "bot") or std.mem.eql(u8, whoz, "human")) return; return error.BadWhoz; }
 fn idzzChar(chrz: u8) bool { return std.ascii.isAlphanumeric(chrz) or chrz == '.' or chrz == '_' or chrz == ':' or chrz == '-'; }
 fn idzzOkay(conf: cfgz.Conf, text: []const u8) bool { if (text.len == 0 or text.len > conf.idzz_byte_maxz) return false; for (text) |chrz| { if (!idzzChar(chrz)) return false; } return true; }

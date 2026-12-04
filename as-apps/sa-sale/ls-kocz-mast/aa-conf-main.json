@@ -1,0 +1,23 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\sa-sale\\ls-kocz-mast",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/sa-sale/ls-kocz-mast",
+"busy_msec": 5000,
+"sqli_sync_mode": "FULL",
+"impo_batc_rows": 1000,
+"impo_rows_maxz": 2000000,
+"impo_errs_maxz": 10000,
+"impo_file_maxz": 536870912,
+"text_byte_maxz": 4096,
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000,
+"plat_list": ["tiktok", "facebook", "instagram", "youtube", "xiaohongshu"],
+"tier_list": ["tiny", "nano", "micr", "midz", "macr", "mega"],
+"fee_maxz": 1000000000000,
+"dlvr_maxz": 1000,
+"dues_days_dflt": 30,
+"hist_rows_view": 20,
+"inbx_dirz_wind": ["E:\\.zz-base-home-tena\\as-apps\\mk-mark\\kf-kocz-find\\outbox", "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\sd-kocz-ship\\outbox", "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\cd-kocz-issu\\outbox"],
+"inbx_dirz_unix": ["~/.zz-base-home-tena/as-apps/mk-mark/kf-kocz-find/outbox", "~/.zz-base-home-tena/as-apps/mk-mark/sd-kocz-ship/outbox", "~/.zz-base-home-tena/as-apps/mk-mark/cd-kocz-issu/outbox"],
+"outb_dirz": "outbox",
+"outb_evnt_maxz": 1000
+}

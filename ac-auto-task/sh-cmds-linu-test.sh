@@ -29,6 +29,7 @@ run zalo-watc; chk "zalo-watc runs za alive" grep -q -x "mise exec -- $zax alive
 zlx="$tmpz/as-apps/ch-chat/zl-zalo-mess-read/zig-out/bin/zl-zalo-mess-read"; dax="$tmpz/as-apps/da-data/da-loca-clou-sync/zig-out/bin/da-loca-clou-sync"
 run zalo-data; chk "zalo-data runs zl watch" grep -q -x "mise exec -- $zlx watch --max-checks 1" "$logz"
 run loca-clou-sync; chk "loca-clou-sync runs da sync live" grep -q -x "mise exec -- $dax sync --live" "$logz"
+slx="$tmpz/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time"; run tick-scan; chk "tick-scan runs sl scan live" grep -q -x "mise exec -- $slx scan --live" "$logz"
 run face-scra; chk "face-scra runs fb read feed" grep -q -x "mise exec -- $fbx read feed --live --acct all" "$logz"
 run zalo-scra; chk "zalo-scra reads first" grep -q -x "mise exec -- $zax run read --live --acct all" "$logz"; chk "zalo-scra then feeds" grep -q -x "mise exec -- $zax feed --live --acct all" "$logz"
 FAKE_RC=5 run zalo-scra; chk "zalo-scra exits with the read failure" test $? -eq 5

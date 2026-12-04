@@ -1,0 +1,14 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\se-secu\\ap-queu-gate",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/se-secu/ap-queu-gate",
+"body_byte_maxz": 262144,
+"ledg_byte_maxz": 268435456,
+"take_secs_maxz": 3600,
+"appr_list": ["owner"],
+"kind_list": [
+{"kind_name": "money", "ttl_secs": 14400, "note": "spend, refund, payout"},
+{"kind_name": "publish", "ttl_secs": 86400, "note": "post or send to everyone"},
+{"kind_name": "ai_copy", "ttl_secs": 259200, "note": "QA of AI-written copy before use"},
+{"kind_name": "delete", "ttl_secs": 3600, "note": "remove data or content"}
+]
+}

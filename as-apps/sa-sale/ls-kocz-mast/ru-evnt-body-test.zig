@@ -1,0 +1,12 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for ru-evnt-body: unique ids and bodies without private text
+// Flo: rows > statMake / dealMake > parse JSON > assert keys
+// I/O: none
+// Run: zig build test -Dfile=ru-evnt-body-test.zig
+// ===================================================================
+const std = @import("std"); const ebod = @import("ru-evnt-body.zig");
+test "status event: id has creator and history seq; body has no name, note or link" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const aa = ar.allocator(); const evz = try ebod.statMake(aa, .{ .keyz = 3, .plat = "tiktok", .hand = "ann", .name = "Ann Secret", .link = "https://x.y", .note = "private" }, .{ .seqz = 9, .frmz = "pros", .toz = "shor", .whyz = "kocz.shor", .note = "private", .timz = 5 }); try std.testing.expectEqualStrings("kocz.mast.stat:3:9", evz.idkz); const doc = try std.json.parseFromSliceLeaky(std.json.Value, aa, evz.body, .{}); try std.testing.expectEqualStrings("shor", doc.object.get("toz").?.string); try std.testing.expectEqualStrings("kocz.mast.stat", doc.object.get("kind").?.string); try std.testing.expect(std.mem.indexOf(u8, evz.body, "Secret") == null); try std.testing.expect(std.mem.indexOf(u8, evz.body, "private") == null); try std.testing.expect(std.mem.indexOf(u8, evz.body, "x.y") == null); }
+test "deal event: id is deal + nth; body has the money and dates but no note" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const aa = ar.allocator(); const dea: @import("st-mast-type.zig").Deal = .{ .keyz = 4, .camp = "tet26", .kind = "amba", .star = 10, .endd = 20, .fee = 300, .dlvr = 2, .note = "private" }; try std.testing.expectEqualStrings("kocz.mast.deal:4:", try ebod.dealPref(aa, dea)); const evz = try ebod.dealMake(aa, .{ .keyz = 3, .plat = "tiktok", .hand = "ann" }, dea, 2, 7); try std.testing.expectEqualStrings("kocz.mast.deal:4:2", evz.idkz); const doc = try std.json.parseFromSliceLeaky(std.json.Value, aa, evz.body, .{}); try std.testing.expectEqual(@as(i64, 300), doc.object.get("fee").?.integer); try std.testing.expectEqualStrings("amba", doc.object.get("dkin").?.string); try std.testing.expect(std.mem.indexOf(u8, evz.body, "private") == null); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
