@@ -1,0 +1,8 @@
+.{
+.name = .driv,
+.version = "0.1.0",
+.fingerprint = 0xcf2c079174d865c8,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

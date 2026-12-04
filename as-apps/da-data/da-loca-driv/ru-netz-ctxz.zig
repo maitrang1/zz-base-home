@@ -1,0 +1,27 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Live run context: login, retry rules, Drive folder ids
+// Flo: provider from config > load token > refresh when stale > retry: one refresh on 401, backoff on 429/5xx/timeout > folder path to id (index, find, make)
+// I/O: Run (conf, dirs, flags) + index handle (caller) > Net (adapter context with a fresh token); folder ids cached in the index
+// ===================================================================
+const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const oaut = @import("nt-oaut-pkce.zig"); const base = @import("nt-driv-base.zig"); const dfil = @import("nt-driv-file.zig"); const sqli = @import("st-indx-sqli.zig"); const rows = @import("st-indx-rows.zig");
+const CF = .{ .jitt = 250, .scop = "https://www.googleapis.com/auth/drive.file", .vend = "gdri", .path = "#path", .root = "#root" };
+pub const Run = struct { gpaz: std.mem.Allocator, iozz: std.Io, cfg: cfgz.Conf, windows: bool, home: []const u8, vault: []const u8, data: []const u8, live: bool, yes: bool = false };
+pub const Net = struct { run: Run, allo: std.mem.Allocator, tok: oaut.Tok = .{}, prov: oaut.Prov, ctx: base.Ctx, spent: bool = false, dbzz: *sqli.Dbzz };
+pub fn secrOf(allo: std.mem.Allocator, iozz: std.Io, vault: []const u8) []const u8 { const path = std.fs.path.join(allo, &.{ vault, "clie-gdri.txt" }) catch return ""; const raw = std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(512)) catch return ""; return std.mem.trim(u8, raw, " \r\n\t"); }
+pub fn provOf(cfg: cfgz.Conf, secr: []const u8) !oaut.Prov { if (cfg.gdri_clie_idzz.len == 0) return error.NoClient; return .{ .auth = cfg.gdri_auth_urlz, .toke = cfg.gdri_toke_urlz, .clie = cfg.gdri_clie_idzz, .secr = secr, .scop = CF.scop, .extr = "access_type=offline&prompt=consent", .host = "127.0.0.1", .port = cfg.auth_port_main }; }
+pub fn vendTag() []const u8 { return CF.vend; }
+pub fn netUp(run: Run, allo: std.mem.Allocator, dbzz: *sqli.Dbzz) !Net { const prov = try provOf(run.cfg, secrOf(allo, run.iozz, run.vault)); const tok = (try oaut.tokLoad(allo, run.iozz, run.vault, CF.vend)) orelse return error.NoToken; var net: Net = .{ .run = run, .allo = allo, .tok = tok, .prov = prov, .dbzz = dbzz, .ctx = .{ .aren = allo, .iozz = run.iozz, .cfg = run.cfg, .acce = tok.acce, .mill = run.cfg.time_secs * 1000 } }; if (!oaut.fresh(tok, base.nowMs(run.iozz))) try refresh(&net); return net; }
+pub fn refresh(net: *Net) !void { const tok = try oaut.refresh(net.allo, net.run.iozz, net.prov, net.tok.refr, net.run.cfg.time_secs * 1000); net.tok = tok; net.ctx.acce = tok.acce; try oaut.tokSave(net.allo, net.run.iozz, net.run.vault, CF.vend, tok); }
+pub fn nap(run: Run, att: u32) void { var rnd: [2]u8 = undefined; run.iozz.random(&rnd); const jit: u32 = std.mem.readInt(u16, &rnd, .little) % CF.jitt; const wait: u64 = (@as(u64, run.cfg.retr_back_msec) << @intCast(@min(att, 6))) + jit; std.Io.sleep(run.iozz, .fromMilliseconds(@intCast(wait)), .awake) catch {}; }
+pub fn soft(err: anyerror) bool { return err == error.Throttle or err == error.Server or err == error.Timeout; }
+pub fn again(net: *Net, err: anyerror, att: u32) !void { if (err == error.Unauth and !net.spent) { net.spent = true; try refresh(net); return; } if (soft(err) and att + 1 < net.run.cfg.retr_coun_maxz) { nap(net.run, att); return; } return err; }
+fn Pay(comptime func: anytype) type { return @typeInfo(@typeInfo(@TypeOf(func)).@"fn".return_type.?).error_union.payload; }
+pub fn retr(net: *Net, comptime func: anytype, args: anytype) anyerror!Pay(func) { var att: u32 = 0; while (true) : (att += 1) { if (@call(.auto, func, args)) |val| return val else |err| try again(net, err, att); } }
+fn segOne(net: *Net, parent: []const u8, name: []const u8) ![]const u8 { var att: u32 = 0; while (true) : (att += 1) { const got = dfil.findFold(&net.ctx, parent, name) catch |err| { try again(net, err, att); continue; }; if (got) |fid| return fid; if (dfil.makeFold(&net.ctx, parent, name)) |fid| return fid else |err| try again(net, err, att); } }
+pub fn rootId(net: *Net) ![]const u8 { const name = net.run.cfg.gdri_fold_namz; if (try rows.foldGet(net.dbzz, net.allo, CF.root, name)) |fid| return fid; const fid = try segOne(net, "root", name); try rows.foldPut(net.dbzz, CF.root, name, fid); return fid; }
+pub fn pathId(net: *Net, path: []const u8) ![]const u8 { var parent = try rootId(net); if (path.len == 0) return parent; var itr = std.mem.splitScalar(u8, path, '/'); var cum: std.ArrayList(u8) = .empty; while (itr.next()) |seg| { if (seg.len == 0) continue; if (cum.items.len > 0) try cum.append(net.allo, '/'); try cum.appendSlice(net.allo, seg); const key = try std.fmt.allocPrint(net.allo, "{s}/{s}", .{ net.run.cfg.gdri_fold_namz, cum.items }); if (try rows.foldGet(net.dbzz, net.allo, CF.path, key)) |fid| { parent = fid; continue; } const fid = try segOne(net, parent, seg); try rows.foldPut(net.dbzz, CF.path, key, fid); parent = fid; } return parent; }
+pub fn dirOf(rel: []const u8) []const u8 { const sl = std.mem.lastIndexOfScalar(u8, rel, '/') orelse return ""; return rel[0..sl]; }
+pub fn joinPath(allo: std.mem.Allocator, a: []const u8, b: []const u8) ![]const u8 { if (a.len == 0) return b; if (b.len == 0) return a; return std.fmt.allocPrint(allo, "{s}/{s}", .{ a, b }); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

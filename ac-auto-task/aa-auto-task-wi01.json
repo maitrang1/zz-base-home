@@ -1,6 +1,6 @@
 [
 
-{"type":"puls","sche":"15m","plus":["y","m","d","h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"kind":"shell","ids":["code-sync","docs-sync","cicd-stat","cicd-rele","zalo-data","loca-clou-sync"]},
+{"type":"puls","sche":"15m","plus":["y","m","d","h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"kind":"shell","ids":["code-sync","docs-sync","cicd-stat","cicd-rele","zalo-data","loca-clou"]},
 
 {"type":"cron","sche":"[00..59] [07..11] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"once-aday","on":false,"tmo":3600,"kind":"shell","catc":1,"ids":["scra-raws","scra-cars","scra-cont","scra-sync","skil-copy","face-watc","zalo-watc"]},
 

@@ -1,0 +1,83 @@
+# How to use da-loca-driv
+
+Short name used here: `drv` = `E:\zz-base-home\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe` (Linux and macOS: `~/zz-base-home/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv`).
+Vault folder (your private keys): `%USERPROFILE%\.zz-base-home-secr\as-apps\da-data\da-loca-driv\` (Linux and macOS: `~/.zz-base-home-secr/as-apps/da-data/da-loca-driv/`).
+
+## 1. Make the Google app (once)
+1. Open Google Cloud console → make a new project.
+2. APIs & Services → Library: turn on **Google Drive API** and **Google Sheets API**.
+3. OAuth consent screen: type External. Add only the scope `.../auth/drive.file`. Publish it to "In production" (in "Testing", the login stops working after 7 days).
+4. Credentials → Create OAuth client ID → type **Desktop app**.
+
+## 2. Save the client id
+Put the client id alone in `clie-gdri-id.txt` in the vault folder. If Google also shows a client secret, put it alone in `clie-gdri.txt` in the same folder.
+Check:
+```
+drv check
+```
+Output includes `done: Google client id is set`.
+
+## 3. Sign in
+```
+drv auth
+```
+Your browser opens. Sign in and allow access. Output: `ok: signed in, login saved`.
+
+## 4. Pick your folders
+Open `aa-conf-main.json` beside the exe. In `srcs_list`, one entry per folder:
+- `namz`: the folder name in Drive (inside `zzOWN-share`).
+- `dirz_wind` / `dirz_unix`: the folder on this computer.
+- `shar_mode`: `priv` (only you), `link` (anyone with the link can view) or `mail` (only the emails in `mail_list`).
+- `conv_mode`: `auto` (tables → Sheets, office files → Google files) or `none` (all as they are).
+- `colz_text`: column names that always stay text, like `zip`.
+
+## 5. Send
+Preview, then send for real:
+```
+drv plan
+drv sync --live
+```
+Output ends like `live: 3 new · 0 updated · 0 moved · 0 replaced · 0 filed away · 0 held · 0 same · 0 busy · 0 failed`.
+If it says `held`, many files vanished at once. Check your folder, then run `drv sync --live --yes`.
+A run stops after 200 files or 2 GB (`stopped: batch`); run it again to send the rest.
+
+## 6. Share
+Sharing follows `shar_mode` on every `sync --live`. To apply it without sending files:
+```
+drv share
+drv share --live
+```
+Get the link to send people:
+```
+drv link shop
+drv link shop/stock/cars.csv
+```
+
+## 7. See where things stand
+```
+drv status
+drv check
+```
+
+## Check the 3 unknowns (first live run)
+Use a test folder with one CSV, one `.docx` and one `.md`.
+1. Run `drv sync --live`. The CSV must open as a Sheet. If it failed with `access denied`, the Sheets API refused the narrow access: tell the developer.
+2. Change the `.docx`, run again, and check its link still opens the new text. If the link changed, Google refused the update and made a new copy.
+3. Check the `.md` opened as a Google Doc.
+
+## Run it every day
+In the hub, turn on the job `loca-driv` after your first good live run.
+
+## When something goes wrong
+| Message | What to do |
+|---|---|
+| `no client id` | Do steps 1-2. |
+| `not signed in` | Run `drv auth`. |
+| `nothing synced yet` | Run `drv sync --live` first. |
+| `already running` | Wait for the other run to finish. |
+| `stopped: quota` or `Drive is full` | Free space in your Drive, then run again. |
+| `login rejected` or `sign-in refused` | Run `drv auth` again. |
+| `many files gone, removals held` | Check the folder, then `drv sync --live --yes`. |
+| `source folder missing` | Plug the drive in or fix `dirz_wind` / `dirz_unix`. |
+| `table sent as a plain file` | The CSV is not clean UTF-8 or too big for a Sheet. Save it as UTF-8 CSV. |
+| `config file not found` | Fix the path after `--conf`. |
