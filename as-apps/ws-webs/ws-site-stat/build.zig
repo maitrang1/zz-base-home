@@ -1,14 +1,14 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Build script: exe, dist targets, auto-found tests
-// Flo: root module + sqlite C > exe > run step > dist-dev 2 targets > one test run per *-test.zig > verify step
+// Flo: root module + sqlite C > exe > run step > dist-dev 3 targets > one test run per *-test.zig > verify step
 // I/O: sibling *.zig (project root) + -Doptimize (CLI) > zig-out/bin/ws-site-stat(.exe), zig-out/dist/<os>-<arch>/
 // Run: zig build | zig build test | zig build dist-dev | zig build verify
 // ===================================================================
 const std = @import("std");
 const zon = @import("build.zig.zon");
 const SQLI_DIR = "vendor/sqlite";
-const DIST = [_]struct { dirz: []const u8, quer: std.Target.Query }{ .{ .dirz = "dist/windows-x86_64", .quer = .{ .cpu_arch = .x86_64, .os_tag = .windows } }, .{ .dirz = "dist/linux-x86_64", .quer = .{ .cpu_arch = .x86_64, .os_tag = .linux, .abi = .musl } } };
+const DIST = [_]struct { dirz: []const u8, quer: std.Target.Query }{ .{ .dirz = "dist/windows-x86_64", .quer = .{ .cpu_arch = .x86_64, .os_tag = .windows } }, .{ .dirz = "dist/linux-x86_64", .quer = .{ .cpu_arch = .x86_64, .os_tag = .linux, .abi = .musl } }, .{ .dirz = "dist/macos-aarch64", .quer = .{ .cpu_arch = .aarch64, .os_tag = .macos } } };
 fn rootModule(b: *std.Build, target: std.Build.ResolvedTarget, opt: std.builtin.Optimize, opts: *std.Build.Step.Options, strip: ?bool, root: []const u8) *std.Build.Module {
 const m = b.createModule(.{ .root_source_file = b.path(root), .target = target, .optimize = opt, .link_libc = true, .strip = strip });
 m.addImport("build_options", opts.createModule());
@@ -32,7 +32,7 @@ run_cmd.step.dependOn(b.getInstallStep());
 run_cmd.addPassthruArgs();
 const run_step = b.step("run", "Run ws-site-stat");
 run_step.dependOn(&run_cmd.step);
-const step_dev = b.step("dist-dev", "Build windows-x86_64 + linux-x86_64 into zig-out/dist/");
+const step_dev = b.step("dist-dev", "Build windows-x86_64 + linux-x86_64 + macos-aarch64 into zig-out/dist/");
 for (DIST) |dist| {
 const exed = b.addExecutable(.{ .name = "ws-site-stat", .root_module = rootModule(b, b.resolveTargetQuery(dist.quer), .safe, opts, strip, "ru-main-root.zig") });
 step_dev.dependOn(&b.addInstallArtifact(exed, .{ .dest_dir = .{ .override = .{ .custom = dist.dirz } }, .pdb_dir = .disabled }).step);
