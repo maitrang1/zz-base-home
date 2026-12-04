@@ -13,7 +13,7 @@ em-repl-draf add --kind revi --chan gbiz --cid r77 --evid g-901 --star 2 --text 
 - `--at <ms>`: when it came in (UTC milliseconds). Leave it out to use now. Due = `--at` + 1 hour (chat) or 24 hours (review).
 Output:
 ```
-add | chat | zalo | cid u5 | evid z-12 | due 1796365603387 | recorded
+add | chat | zalo | cid u5 | evid z-12 | due 2026-12-04 06:26Z | recorded
 ```
 
 ## Add many from a file
@@ -36,8 +36,8 @@ em-repl-draf list --kind draf --chan gbiz
 `--kind`: `open` (default: new + draf), `new`, `draf`, `sent`, `drop`, `late` (open and past due). Soonest due first.
 Output:
 ```
-new | revi | gbiz | cid r77 | evid g-901 | star 2 | due 1796086400000 LATE | tries 0 | source -
-new | chat | zalo | cid u5 | evid z-12 | star - | due 1796365603387 | tries 0 | source -
+new | revi | gbiz | cid r77 | evid g-901 | star 2 | due 2026-12-01 00:53Z LATE | tries 0 | source -
+new | chat | zalo | cid u5 | evid z-12 | star - | due 2026-12-04 06:26Z | tries 0 | source -
 ```
 
 ## Let AI draft (only when AI is on)
@@ -49,8 +49,8 @@ em-repl-draf draf --evid g-901 --live
 The practice run lists what would be drafted and the prompt size. It never calls AI. `--live` drafts each new item, soonest due first, up to `--limit` (default 50). `--evid` redrafts one item (new or draf).
 Output:
 ```
-draf | revi | gbiz | cid r77 | evid g-901 | due 1796086400000 | drafted by clau | prompt 990 B
-draf | chat | zalo | cid u5 | evid z-12 | due 1796365603387 | drafted by clau | prompt 698 B
+draf | revi | gbiz | cid r77 | evid g-901 | due 2026-12-01 00:53Z | drafted by clau | prompt 990 B
+draf | chat | zalo | cid u5 | evid z-12 | due 2026-12-04 06:26Z | drafted by clau | prompt 698 B
 ```
 - `failed`: no AI tool gave a usable draft (exit 1). The item stays new and is tried again next run, up to `smar_tryz_maxz` times.
 - `capped`: today's AI attempts hit `smar_call_dayz` (exit 4). The item stays new.
@@ -63,7 +63,7 @@ em-repl-draf show --evid g-901
 ```
 Output:
 ```
-draf | revi | gbiz | cid r77 | evid g-901 | star 2 | due 1796086400000 LATE | tries 0 | source clau | ai yes | owner -
+draf | revi | gbiz | cid r77 | evid g-901 | star 2 | due 2026-12-01 00:53Z LATE | tries 0 | source clau | ai yes | owner -
 customer:
 Food was cold and slow
 draft:

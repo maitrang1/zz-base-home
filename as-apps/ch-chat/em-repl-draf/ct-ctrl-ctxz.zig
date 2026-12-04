@@ -20,5 +20,7 @@ pub fn dbOpen(ctx2: *const Ctxz, how: How) !sqli.Dbzz { if (how == .read) return
 pub fn jsonOrzz(ctx2: *const Ctxz, valu: anytype, plai: []const u8) ![]const u8 { if (ctx2.args.json) return std.json.Stringify.valueAlloc(ctx2.allo, valu, .{}); return plai; }
 pub fn reqz(txt: ?[]const u8, flag: []const u8) ![]const u8 { return txt orelse erro.usag("missing required flag", flag); }
 pub fn dash(text: []const u8) []const u8 { return if (text.len > 0) text else "-"; }
+// UTC ms > "2026-12-04 10:00Z" for plain output (JSON keeps ms)
+pub fn isoz(allo: std.mem.Allocator, mill: i64) ![]const u8 { const secs = std.time.epoch.EpochSeconds{ .secs = @intCast(@max(mill, 0) / 1000) }; const yday = secs.getEpochDay().calculateYearDay(); const mday = yday.calculateMonthDay(); const dsec = secs.getDaySeconds(); return std.fmt.allocPrint(allo, "{d}-{d:0>2}-{d:0>2} {d:0>2}:{d:0>2}Z", .{ yday.year, mday.month.numeric(), mday.day_index + 1, dsec.getHoursIntoDay(), dsec.getMinutesIntoHour() }); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

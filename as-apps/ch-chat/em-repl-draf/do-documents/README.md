@@ -27,7 +27,7 @@ E:\zz-base-home\as-apps\ch-chat\em-repl-draf\zig-out\bin\em-repl-draf.exe add --
 ```
 Output:
 ```
-add | revi | gbiz | cid r77 | evid g-901 | due 1796086400000 | recorded
+add | revi | gbiz | cid r77 | evid g-901 | due 2026-12-01 00:53Z | recorded
 ```
 4. Write the reply yourself (AI off), or turn AI on and run `draf --live`:
 ```
