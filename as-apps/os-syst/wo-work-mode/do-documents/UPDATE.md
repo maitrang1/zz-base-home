@@ -1,8 +1,9 @@
 # What changed
 
 ## 2026-12-04
-Added: a secrets vault. `wo secr init` now also sets up `~/.zz-base-home-encr` (a private git repo, remotes = your main repo names + `-encr`) and a post-quantum age key for this device. `wo secr sync` locks every file in `~/.zz-base-home-secr` into one age file and syncs it both ways with your other devices (newer edit wins; the older copy is kept in `secr/zz-dele-auto`). Also `secr pull`, `secr push` and `secr stat`. Logs, `*.db-wal`/`-shm`/`-journal` and files over 10 MB are never synced.
-Needs you once: create the private repo `zz-base-home-encr` on GitHub and GitLab, and write a paper passphrase that locks the key (`id.age`).
+Changed: the folders outside the repo dropped `-home`: data `~/.zz-base-part` (Windows `E:\.zz-base-part`), secrets `~/.zz-base-secr`, vault `~/.zz-base-encr`, tools `~/.zz-base-bins`, docs git `~/.zz-base-docs.git`. The docs and wipz repos are now `zz-base-docs` and `zz-base-wipz`; the main repo keeps its name.
+Added: a secrets vault. `wo secr init` now also sets up `~/.zz-base-encr` (a private git repo, remotes = your main repo addresses with the repo name `zz-base-encr`) and a post-quantum age key for this device. `wo secr sync` locks every file in `~/.zz-base-secr` into one age file and syncs it both ways with your other devices (newer edit wins; the older copy is kept in `secr/zz-dele-auto`). Also `secr pull`, `secr push` and `secr stat`. Logs, `*.db-wal`/`-shm`/`-journal` and files over 10 MB are never synced.
+Needs you once: create the private repo `zz-base-encr` on GitHub and GitLab, and write a paper passphrase that locks the key (`id.age`).
 Safety: `wo secr init --live` locks this device's key file to you alone (every run). A sync that stops before its commit puts the vault folder back to its last commit, so the next run starts clean. `--only` no longer makes other files look changed on the next full sync. A file whose path is too long for the bundle is held and reported, not synced.
 
 ## 2026-11-30
@@ -10,7 +11,7 @@ Fixed: wo now finds `aa-conf-main.json` next to the program first, so it works f
 Changed: `wo ci stat` says "no GitLab compute minutes left" (exit 4, blocked) when GitLab's pipeline never started for that reason, instead of a plain failure.
 
 ## 2026-11-21
-Changed: wo's own files moved out of `~/.wo-work-mode` to the tena root: `as-apps/os-syst/wo-work-mode` under Windows `E:\.zz-base-home-tena` / other systems `~/.zz-base-home-tena`. New settings `tena_loca_wind` and `tena_loca_unix`; `apps_data_loca` is now relative to that root. The backup list `bk-stat-list.txt` is now relative to the tena root too, so the Windows scheduler state is backed up. To keep your history, copy the old folder to the new place.
+Changed: wo's own files moved out of `~/.wo-work-mode` to the tena root: `as-apps/os-syst/wo-work-mode` under Windows `E:\.zz-base-part` / other systems `~/.zz-base-part`. New settings `tena_loca_wind` and `tena_loca_unix`; `apps_data_loca` is now relative to that root. The backup list `bk-stat-list.txt` is now relative to the tena root too, so the Windows scheduler state is backed up. To keep your history, copy the old folder to the new place.
 
 ## 2026-11-20
 Added: `wo-work-mode sync` (`wo push` is the same command): keeps every device and both remotes on ONE version of the code. It commits the files idle for 2+ minutes, merges each remote tip (a same-line clash goes to the newer edit; the loser is saved in `zz-dele-auto/_code-<time>/` and stays in git history), pushes to GitHub and GitLab, then checks that your HEAD equals every remote. A clash exits 3 and lists the files. It stops on a leak, a failed merge, too many files or a busy git; a file over the size limit is kept out and reported. An incoming change to a file you are editing waits for the next cycle. Practice run `wo-work-mode sync`, real run `wo-work-mode sync --live`. Hub step `home-code` inside the chain `home-sync` (every 10 min). The hub job list is now two chains, `home-sync` and `cicd-dail`; `home-wipz`, `home-minu`, `home-push` and the separate `home-docs`, `home-code`, `home-doct` lines are gone (their commands live inside the chains).
