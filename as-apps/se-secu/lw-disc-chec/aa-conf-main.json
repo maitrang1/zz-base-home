@@ -1,0 +1,10 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\se-secu\\lw-disc-chec",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/se-secu/lw-disc-chec",
+"text_byte_maxz": 65536,
+"ledg_byte_maxz": 52428800,
+"disc_head_maxz": 125,
+"tzzz_minu": 420,
+"disc_list": ["#ad", "#ads", "#sponsored", "#quangcao", "#taitro", "#hoptacquangcao", "quảng cáo", "tài trợ", "hợp tác quảng cáo", "paid partnership", "sponsored"],
+"nega_list": ["không phải quảng cáo", "không quảng cáo", "chưa phải quảng cáo", "không được tài trợ", "không tài trợ", "not an ad", "not sponsored", "not a paid partnership", "#notsponsored", "#notanad", "#khongquangcao"]
+}

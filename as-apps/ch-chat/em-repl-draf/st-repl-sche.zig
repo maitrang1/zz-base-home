@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Schema and migrations for the one reply-draft database file
+// Flo: open file > check application id (ours or empty) > run missing migration steps > stamp application id once
+// I/O: path + config (caller) > open Dbzz with tables ready; FileClash if the file is not ours
+// ===================================================================
+const std = @import("std"); const sqli = @import("st-repl-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
+pub const CF = .{ .appd = 0x656d727a, .dire = "repl.db" };
+const STEP = [_][:0]const u8{ "CREATE TABLE item(seqz INTEGER PRIMARY KEY AUTOINCREMENT, evid TEXT NOT NULL UNIQUE, kind TEXT NOT NULL CHECK(kind IN ('chat','revi')), chan TEXT NOT NULL CHECK(chan IN ('msgr','zalo','site','mail','gbiz','fbpg','shop')), cidz TEXT NOT NULL, text TEXT NOT NULL DEFAULT '', star INTEGER NOT NULL DEFAULT 0 CHECK(star BETWEEN 0 AND 5), ctxz TEXT NOT NULL DEFAULT '', timz INTEGER NOT NULL, duez INTEGER NOT NULL, stat TEXT NOT NULL DEFAULT 'new' CHECK(stat IN ('new','draf','sent','drop')), draf TEXT NOT NULL DEFAULT '', srcz TEXT NOT NULL DEFAULT '' CHECK(srcz IN ('','clau','llam','hand')), aigz INTEGER NOT NULL DEFAULT 0, tryz INTEGER NOT NULL DEFAULT 0, ownr TEXT NOT NULL DEFAULT '', purz INTEGER NOT NULL DEFAULT 0, runz TEXT NOT NULL DEFAULT '', cret INTEGER NOT NULL, updz INTEGER NOT NULL) STRICT; CREATE INDEX item_stat ON item(stat, duez); CREATE TABLE aicl(seqz INTEGER PRIMARY KEY AUTOINCREMENT, evid TEXT NOT NULL, tool TEXT NOT NULL, okay INTEGER NOT NULL, timz INTEGER NOT NULL, runz TEXT NOT NULL DEFAULT '') STRICT; CREATE INDEX aicl_timz ON aicl(timz); CREATE TABLE ntfy(seqz INTEGER PRIMARY KEY AUTOINCREMENT, evid TEXT NOT NULL, kind TEXT NOT NULL, chan TEXT NOT NULL, cidz TEXT NOT NULL, stat TEXT NOT NULL, srcz TEXT NOT NULL DEFAULT '', aigz INTEGER NOT NULL DEFAULT 0, ownr TEXT NOT NULL DEFAULT '', timz INTEGER NOT NULL, runz TEXT NOT NULL DEFAULT '') STRICT;" };
+const STMP = std.fmt.comptimePrint("PRAGMA application_id={d};", .{CF.appd});
+pub fn direOpen(allo: std.mem.Allocator, path: [:0]const u8, only: bool, conf: cfgz.Conf) !sqli.Dbzz { var dbzz = try sqli.Dbzz.openMode(path, only, conf.busy_msec, conf.sqli_sync_dire, !std.mem.eql(u8, path, ":memory:")); errdefer dbzz.close(); const have = try dbzz.pragGet("PRAGMA application_id;"); if (have != 0 and have != CF.appd) return error.FileClash; if (only) return dbzz; try dbzz.migr(allo, &STEP); if (have == 0) try dbzz.exec(STMP); return dbzz; }
+pub fn memoOpen(allo: std.mem.Allocator, conf: cfgz.Conf) !sqli.Dbzz { return direOpen(allo, ":memory:", false, conf); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

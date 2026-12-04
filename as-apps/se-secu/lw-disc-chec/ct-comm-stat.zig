@@ -1,0 +1,23 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: stat, camp, hist: read-only views
+// Flo: stat counts phrases, campaigns and ledger rows > camp lists campaign terms (or one with --camp) > hist reads ledger rows after a seq, optional --camp filter
+// I/O: Ctxz (caller) > stdout document, exit 0; nothing is written
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const ledg = @import("st-disc-ledg.zig"); const camz = @import("cf-camp-load.zig"); const logz = @import("lo-logz-line.zig");
+const Stat = struct { appz: []const u8, vers: []const u8, mode: []const u8, disc_coun: usize, nega_coun: usize, disc_head_maxz: u32, camp_coun: i64, ledg_rows: i64, data_path: []const u8 };
+const Back = struct { camp: []const u8 = "" };
+fn campCoun(ctx2: *ctx3.Ctxz) i64 { const terz = camz.termLoad(ctx2.allo, ctx2.iozz, ctx2.dirz) catch return -1; return if (terz) |tt| @intCast(tt.camp_list.len) else 0; }
+fn rowsCoun(ctx2: *ctx3.Ctxz) i64 { const text = ledg.readAll(ctx2.allo, ctx2.iozz, ctx2.dirz, ctx2.conf.ledg_byte_maxz) catch return -1; return @intCast(ledg.rowsCoun(text)); }
+pub fn runzStat(ctx2: *ctx3.Ctxz) !u8 { const stat: Stat = .{ .appz = "lw-disc-chec", .vers = ctx3.VERS, .mode = "read-only", .disc_coun = ctx2.conf.disc_list.len, .nega_coun = ctx2.conf.nega_list.len, .disc_head_maxz = ctx2.conf.disc_head_maxz, .camp_coun = campCoun(ctx2), .ledg_rows = rowsCoun(ctx2), .data_path = ctx2.dirz };
+const plai = try std.fmt.allocPrint(ctx2.allo, "lw-disc-chec {s} | {s} | disclosure phrases {d} | negations {d} | head {d} | campaigns {d} | ledger rows {d} (-1 = unreadable) | data {s}", .{ stat.vers, stat.mode, stat.disc_coun, stat.nega_coun, stat.disc_head_maxz, stat.camp_coun, stat.ledg_rows, stat.data_path }); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, stat, plai)); return 0; }
+fn lisText(allo: std.mem.Allocator, list: []const []const u8) ![]const u8 { if (list.len == 0) return "-"; var outp: std.ArrayList(u8) = .empty; for (list, 0..) |item, indx| { if (indx > 0) try outp.appendSlice(allo, " · "); try outp.appendSlice(allo, item); } return outp.items; }
+pub fn runzCamp(ctx2: *ctx3.Ctxz) !u8 { const allo = ctx2.allo; var list: []const camz.Camp = &.{}; var one: [1]camz.Camp = undefined; if (ctx2.args.camp.len > 0) { one[0] = try camz.campFind(allo, ctx2.iozz, ctx2.dirz, ctx2.args.camp); list = &one; } else if (try camz.termLoad(allo, ctx2.iozz, ctx2.dirz)) |terz| { list = terz.camp_list; } else logz.logz("camp", .warn, "no camp-term.json in the data folder", ctx2.dirz, "write it (see do-documents/CONFIG.md)");
+var lins: std.ArrayList(u8) = .empty; try lins.appendSlice(allo, try std.fmt.allocPrint(allo, "disclosure: {s}\nhead: {d} folded bytes (0 = anywhere)\ncampaigns: {d}", .{ try lisText(allo, ctx2.conf.disc_list), ctx2.conf.disc_head_maxz, list.len }));
+for (list) |camp| try lins.appendSlice(allo, try std.fmt.allocPrint(allo, "\n  {s} | must {s} | banned {s} | platforms {s} | dates {s}..{s} | {s}", .{ camp.camp, try lisText(allo, camp.must_list), try lisText(allo, camp.bann_list), try lisText(allo, camp.plat_list), camp.date_from, camp.date_till, camp.note }));
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, .{ .disc_list = ctx2.conf.disc_list, .nega_list = ctx2.conf.nega_list, .disc_head_maxz = ctx2.conf.disc_head_maxz, .camp_list = list }, lins.items)); return 0; }
+pub fn runzHist(ctx2: *ctx3.Ctxz) !u8 { const text = try ledg.readAll(ctx2.allo, ctx2.iozz, ctx2.dirz, ctx2.conf.ledg_byte_maxz); var seqz: u64 = 0; var outz: std.ArrayList(std.json.Value) = .empty; var lins: std.ArrayList(u8) = .empty; var iter = std.mem.splitScalar(u8, text, '\n'); while (iter.next()) |line| { if (line.len == 0) continue; seqz += 1; if (seqz <= ctx2.args.after) continue; if (outz.items.len >= ctx2.args.limz) break; const valu = std.json.parseFromSliceLeaky(std.json.Value, ctx2.allo, line, .{}) catch return error.LedgBad;
+if (ctx2.args.camp.len > 0) { const back = std.json.parseFromSliceLeaky(Back, ctx2.allo, line, .{ .ignore_unknown_fields = true }) catch return error.LedgBad; if (!std.mem.eql(u8, back.camp, ctx2.args.camp)) continue; } try outz.append(ctx2.allo, valu); try lins.appendSlice(ctx2.allo, try std.fmt.allocPrint(ctx2.allo, "{d} {s}\n", .{ seqz, line })); }
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outz.items, if (lins.items.len > 0) std.mem.trimEnd(u8, lins.items, "\n") else "no rows")); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

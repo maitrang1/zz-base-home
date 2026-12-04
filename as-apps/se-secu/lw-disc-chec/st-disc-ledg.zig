@@ -1,0 +1,18 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Append-only ledger of live checks (no caption text inside), read for seq and repeat-pass dedupe
+// Flo: read whole file under the cap > count rows (seq) > last row for campaign + post > build one JSON row (sha256 of the text) > append at end, refuse past the cap
+// I/O: data folder + row fields (caller) > one ndjson line in disc-ledg.ndjson; LedgBad on damage or cap
+// ===================================================================
+const std = @import("std"); const core = @import("ru-disc-core.zig");
+const CF = .{ .file = "disc-ledg.ndjson" };
+pub const Rowi = struct { seq: u64, mill: i64, runz: []const u8, camp: []const u8, kocz: []const u8, post: []const u8, plat: []const u8, date: []const u8, text: []const u8, labl: bool, verd: core.Verd };
+const Row = struct { seq: u64, ts_ms: i64, run: []const u8, camp: []const u8, kocz: []const u8, post: []const u8, plat: []const u8, date: []const u8, code: []const u8, reas: []const []const u8, labl: bool, byte_coun: u64, hash: []const u8 };
+const Back = struct { camp: []const u8 = "", post: []const u8 = "", code: []const u8 = "" };
+pub fn rowzMake(allo: std.mem.Allocator, rowi: Rowi) ![]const u8 { var dige: [32]u8 = undefined; std.crypto.hash.sha2.Sha256.hash(rowi.text, &dige, .{}); const hexz = std.fmt.bytesToHex(dige, .lower); var kndz: std.ArrayList([]const u8) = .empty; for (rowi.verd.reas) |item| try kndz.append(allo, item.kind); const row: Row = .{ .seq = rowi.seq, .ts_ms = rowi.mill, .run = rowi.runz, .camp = rowi.camp, .kocz = rowi.kocz, .post = rowi.post, .plat = rowi.plat, .date = rowi.date, .code = @tagName(rowi.verd.code), .reas = kndz.items, .labl = rowi.labl, .byte_coun = rowi.text.len, .hash = &hexz }; const jsnz = try std.json.Stringify.valueAlloc(allo, row, .{}); return std.fmt.allocPrint(allo, "{s}\n", .{jsnz}); }
+pub fn readAll(allo: std.mem.Allocator, iozz: std.Io, dirz: []const u8, capz: u64) ![]const u8 { const path = try std.fs.path.join(allo, &.{ dirz, CF.file }); return std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(capz)) catch |err3| { if (err3 == error.FileNotFound) return ""; return error.LedgBad; }; }
+pub fn rowsCoun(text: []const u8) u64 { var coun: u64 = 0; var iter = std.mem.splitScalar(u8, text, '\n'); while (iter.next()) |line| { if (line.len > 0) coun += 1; } return coun; }
+pub fn lastCode(allo: std.mem.Allocator, text: []const u8, camp: []const u8, post: []const u8) !?[]const u8 { var last: ?[]const u8 = null; var iter = std.mem.splitScalar(u8, text, '\n'); while (iter.next()) |line| { if (line.len == 0) continue; const back = std.json.parseFromSliceLeaky(Back, allo, line, .{ .ignore_unknown_fields = true }) catch return error.LedgBad; if (std.mem.eql(u8, back.camp, camp) and std.mem.eql(u8, back.post, post)) last = back.code; } return last; } // a damaged line could hide a past pass: fail closed
+pub fn appendRow(allo: std.mem.Allocator, iozz: std.Io, dirz: []const u8, capz: u64, line: []const u8) !void { std.Io.Dir.cwd().createDirPath(iozz, dirz) catch return error.LedgBad; const path = try std.fs.path.join(allo, &.{ dirz, CF.file }); var file = std.Io.Dir.cwd().createFile(iozz, path, .{ .read = true, .truncate = false }) catch return error.LedgBad; defer file.close(iozz); const lenz = file.length(iozz) catch return error.LedgBad; if (lenz + line.len > capz) return error.LedgBad; file.writePositionalAll(iozz, line, lenz) catch return error.LedgBad; } // never rotated: the ledger is the record of counted posts
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
