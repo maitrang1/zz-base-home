@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Vytváříme nástroje, abys pracoval rychleji. Malé soubory. Žádná instalace. Funguje offline. Sdílíme je zdarma se všemi."
+  },
+  "home": {
+    "page_title": "Bezplatné nástroje, které máš rychle, abys pracoval rychleji",
+    "h1_line1": "Měj Rychle",
+    "h1_line2": "Pracuj Rychleji",
+    "sub": "Žádný účet. Žádná smlouva. Žádná platba.",
+    "loop_lead": "Často vytváříme nové nástroje.",
+    "loop_body": "Až bude nástroj hotový, pošleme ti jeden e-mail. Žádný spam. Kdykoliv se odhlásíš."
+  },
+  "about": {
+    "page_title": "O nás — Měj rychle, pracuj rychleji",
+    "why_body": "Vytváříme nástroje, abys pracoval rychleji. Sdílíme je zdarma se všemi.",
+    "how_body": "Vyber si nástroj, který potřebuješ. Napiš svůj e-mail. Pošleme ti odkaz na zip soubor. Odkaz vyprší za 7 dní.",
+    "tool_body_1": "Každý nástroj dělá jednu věc. Malý soubor, nic navíc.",
+    "tool_body_2": "Žádný internet. Žádné cloudové služby. Otevři a spusť."
+  }
+}

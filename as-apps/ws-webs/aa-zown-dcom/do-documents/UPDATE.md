@@ -1,0 +1,9 @@
+# Update
+## 2026-12-03
+Changed: `serve` now opens on port 4100 by default, because the scheduler holds 4000. Use `--port` to pick another.
+Added: `serve` shows the built site on your computer. `post new` starts a post. `post rm` moves a post, its translations and its built pages aside.
+Added: `funcs/zm-zipp-post-matc`, a small tool that matches share zips to blog posts.
+Changed: the old helper scripts now live in `funcs/`. The server, post delete and zip matcher moved into the program or were ported.
+Added: the first version. `stat`, `build`, `chek` and `depl` replace the old Node build of zzown.com.
+Added: the old site guides, prompts and audit, kept word for word in `do-docs-deve/`.
+Added: the site is built the same way as before, byte for byte for every page except blog posts, which differ only in blank space between tags.

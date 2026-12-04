@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Giá Đá Solid Surface Hà Nội 2026 · Nội Thất Đẹp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#4BBFA0;
+  --teal-light:#7DD4BC;
+  --teal-dark:#2E9B80;
+  --ink:#1A1814;
+  --ink-2:#2E2B25;
+  --ink-3:#4A4640;
+  --stone:#F5F2ED;
+  --stone-2:#EDE9E2;
+  --stone-3:#DDD8CF;
+  --white:#FAFAF8;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Be Vietnam Pro',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+.btn-gold{
+  background:var(--teal);
+  color:var(--ink);
+  border:none;
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:14px 32px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  transition:background .2s;
+}
+.btn-gold:hover{background:var(--teal-light)}
+
+/* ── SECTION BASE ─────────────────────────── */
+section{padding:80px 24px}
+.container{max-width:1000px;margin:0 auto}
+.section-label{
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:12px;
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(28px,4vw,44px);
+  font-weight:300;
+  line-height:1.15;
+  color:var(--ink);
+  margin-bottom:16px;
+}
+.section-title em{font-style:italic;color:var(--teal-dark)}
+.section-lead{
+  font-size:15px;
+  color:var(--ink-3);
+  max-width:560px;
+  line-height:1.8;
+}
+.rule{width:40px;height:1px;background:var(--teal);margin:24px 0}
+
+/* ── INTRO — SOLID SURFACE ────────────────── */
+.intro{background:var(--stone)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.features{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feat{border-left:2px solid var(--teal);padding-left:16px}
+.feat-title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.feat-desc{font-size:12px;color:var(--ink-3);line-height:1.6}
+.cert-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.cert-pill{
+  border:1px solid var(--stone-3);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.08em;
+  color:var(--ink-3);
+  padding:5px 14px;
+  background:var(--white);
+}
+
+/* ── MILEON BRAND ─────────────────────────── */
+.brand{background:var(--ink)}
+.brand .section-label{color:var(--teal)}
+.brand .section-title{color:var(--white)}
+.brand .section-lead{color:rgba(250,250,248,.55)}
+.brand .rule{background:var(--teal)}
+.brand-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(75,191,160,.15);margin-top:48px}
+.brand-card{
+  background:var(--ink-2);
+  padding:32px 28px;
+}
+.brand-card-icon{
+  width:36px;height:36px;
+  border:1px solid rgba(75,191,160,.35);
+  display:grid;place-items:center;
+  margin-bottom:20px;
+}
+.brand-card-icon svg{width:18px;height:18px;stroke:var(--teal-light);fill:none;stroke-width:1.5}
+.brand-card-title{
+  font-family:var(--serif);
+  font-size:18px;
+  font-weight:300;
+  color:var(--white);
+  margin-bottom:8px;
+}
+.brand-card-desc{font-size:12px;color:rgba(250,250,248,.45);line-height:1.7}
+.brand-slogan{
+  margin-top:48px;
+  border-top:1px solid rgba(75,191,160,.2);
+  padding-top:32px;
+  font-family:var(--serif);
+  font-size:clamp(18px,3vw,28px);
+  font-style:italic;
+  color:var(--teal-light);
+  font-weight:300;
+}
+
+/* ── CATALOGUE + PRICE ────────────────────── */
+.catalogue{background:var(--white)}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--stone-3);margin-bottom:48px;overflow-x:auto}
+.tab{
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  padding:14px 28px;
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  background:none;
+  border-left:none;border-right:none;border-top:none;
+  transition:color .2s;
+}
+.tab.active{color:var(--teal-dark);border-bottom-color:var(--teal)}
+.tab:hover:not(.active){color:var(--ink)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.panel-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.panel-title{
+  font-family:var(--serif);
+  font-size:28px;
+  font-weight:300;
+  color:var(--ink);
+}
+.price-badge{
+  background:var(--stone);
+  padding:10px 20px;
+  display:flex;gap:24px;
+  align-items:baseline;
+}
+.price-item{text-align:center}
+.price-val{
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:400;
+  color:var(--teal-dark);
+  display:block;
+}
+.price-unit{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.swatch-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:16px;
+}
+.swatch-card{
+  border:1px solid var(--stone-3);
+  overflow:hidden;
+  transition:border-color .2s;
+  cursor:pointer;
+}
+.swatch-card:hover{border-color:var(--teal)}
+.swatch-img{
+  width:100%;
+  aspect-ratio:4/3;
+  background:var(--stone-2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.swatch-img img{width:100%;height:100%;object-fit:cover;display:block}
+.swatch-placeholder{
+  font-family:var(--serif);
+  font-size:11px;
+  font-style:italic;
+  color:var(--ink-3);
+  text-align:center;
+  padding:8px;
+}
+.swatch-info{padding:12px 14px}
+.swatch-code{font-size:10px;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin-bottom:2px}
+.swatch-name{font-size:13px;font-weight:500;color:var(--ink)}
+.swatch-tag{font-size:11px;color:var(--ink-3);margin-top:4px}
+
+/* color swatches for placeholder */
+.sw-solid-1{background:linear-gradient(135deg,#f8f5f0 0%,#ede9e2 100%)}
+.sw-solid-2{background:linear-gradient(135deg,#f0ece5 0%,#e3ddd5 100%)}
+.sw-trans-1{background:linear-gradient(135deg,rgba(220,240,255,.9) 0%,rgba(180,220,250,.7) 100%)}
+.sw-trans-2{background:linear-gradient(135deg,rgba(220,255,230,.9) 0%,rgba(160,230,200,.7) 100%)}
+.sw-trans-3{background:linear-gradient(135deg,rgba(255,235,200,.9) 0%,rgba(240,200,140,.7) 100%)}
+.sw-pearl-1{background:linear-gradient(135deg,#f5f0f8 0%,#e8dff0 100%)}
+.sw-pearl-2{background:linear-gradient(135deg,#f8f5e8 0%,#ede5cc 100%)}
+.sw-marble-1{background:linear-gradient(135deg,#f2eeea 0%,#c8c0b5 60%,#a09890 100%)}
+.sw-marble-2{background:linear-gradient(135deg,#1a1a1a 0%,#3d3535 50%,#5c4a40 100%)}
+
+/* ── CONTACT ──────────────────────────────── */
+.contact{background:var(--stone)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-block{margin-top:32px}
+.contact-row{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:16px 0;
+  border-bottom:1px solid var(--stone-3);
+}
+.contact-row:last-child{border-bottom:none}
+.contact-icon{
+  width:32px;height:32px;flex-shrink:0;
+  border:1px solid var(--stone-3);
+  display:grid;place-items:center;margin-top:2px;
+}
+.contact-icon svg{width:14px;height:14px;stroke:var(--teal);fill:none;stroke-width:1.5}
+.contact-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+.contact-val{font-size:14px;color:var(--ink);line-height:1.5}
+.contact-val a{color:var(--ink);text-decoration:none}
+.contact-val a:hover{color:var(--teal-dark)}
+.hours-grid{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin-top:8px}
+.hours-day{font-size:12px;color:var(--ink-3)}
+.hours-time{font-size:12px;color:var(--ink);font-weight:500}
+.map-placeholder{
+  background:var(--stone-2);
+  border:1px solid var(--stone-3);
+  height:200px;
+  display:grid;place-items:center;
+  margin-top:24px;
+}
+.map-placeholder span{
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--ink-3);
+  font-size:13px;
+}
+
+/* ── FOOTER ───────────────────────────────── */
+footer{
+  background:var(--ink);
+  padding:40px 24px;
+  text-align:center;
+}
+footer .logo-ft{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:300;
+  color:var(--white);
+  margin-bottom:8px;
+}
+footer .logo-ft span{color:var(--teal-light)}
+footer .ft-sub{font-size:11px;letter-spacing:.1em;color:rgba(250,250,248,.35);text-transform:uppercase;margin-bottom:24px}
+footer .ft-legal{font-size:11px;color:rgba(250,250,248,.25);line-height:1.9}
+
+/* ── NAV ──────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(26,24,20,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+  border-bottom:1px solid rgba(75,191,160,.15);
+}
+.nav-logo{
+  font-family:var(--serif);
+  font-size:18px;
+  font-weight:400;
+  color:var(--white);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--teal-light)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(250,250,248,.5);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--teal-light)}
+.nav-phone{
+  font-family:var(--sans);
+  font-size:12px;font-weight:500;
+  color:var(--teal-light);
+  text-decoration:none;
+  border:1px solid rgba(75,191,160,.4);
+  padding:7px 16px;
+  transition:border-color .2s;
+}
+.nav-phone:hover{border-color:var(--teal-light)}
+.catalogue{padding-top:136px}
+
+@media(max-width:768px){
+  .intro-grid,.contact-grid{grid-template-columns:1fr}
+  .brand-grid{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .swatch-grid{grid-template-columns:repeat(2,1fr)}
+  .tabs{-webkit-mask-image:linear-gradient(to right,black 85%,transparent 100%);mask-image:linear-gradient(to right,black 85%,transparent 100%)}
+}
+
+/* ── PROJECTS ─────────────────────────────────── */
+.projects{background:var(--white)}
+.proj-panel{display:none}
+.proj-panel.active{display:block}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:0}
+.proj-card{position:relative;overflow:hidden;background:var(--stone-2);cursor:pointer}
+.proj-card img{width:100%;aspect-ratio:5/3;object-fit:cover;display:block;transition:transform .4s ease}
+.proj-card:hover img{transform:scale(1.05)}
+.proj-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));
+  padding:28px 12px 10px;
+  font-size:11px;letter-spacing:.03em;
+  color:rgba(255,255,255,.9);
+  opacity:0;transition:opacity .3s;
+}
+.proj-card:hover .proj-caption{opacity:1}
+@media(max-width:768px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/vi/" class="nav-logo">Nội Thất <span>Đẹp</span></a>
+  <div class="nav-links">
+    <a href="#projects">Công Trình</a>
+    <a href="#catalogue">Bảng Giá</a>
+    <a href="#contact">Liên Hệ</a>
+  </div>
+  <a href="tel:+84909017236" class="nav-phone">0909-017-236</a>
+</nav>
+
+<!-- CATALOGUE + PRICE -->
+<section class="catalogue" id="catalogue">
+  <div class="container">
+    <div class="section-label">Catalogue & Báo Giá</div>
+    <h2 class="section-title">Bảng Giá<br><em>Theo Dòng Sản Phẩm</em></h2>
+    <div class="rule"></div>
+    <p class="section-lead">Giá xưởng tại Hà Nội · Khổ chuẩn 760mm · Bao gồm vật tư + thi công</p>
+
+    <div style="margin-top:48px">
+      <div class="tabs" id="catalogue-tabs">
+        <button class="tab active" onclick="switchTab('solid',this)">Solid</button>
+        <button class="tab" onclick="switchTab('translucent',this)">Translucent</button>
+        <button class="tab" onclick="switchTab('pearl',this)">Pearl</button>
+        <button class="tab" onclick="switchTab('marble',this)">Marble</button>
+        <button class="tab" onclick="switchTab('granite',this)">Granite</button>
+      </div>
+
+      <!-- SOLID -->
+      <div class="tab-panel active" id="panel-solid">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Dòng Solid</div>
+            <p style="font-size:13px;color:var(--ink-3);margin-top:4px">Màu thuần, bề mặt mịn đồng nhất — nền tảng cổ điển của Solid Surface</p>
+          </div>
+          <div class="price-badge">
+            <div class="price-item">
+              <span class="price-val">3.050K</span>
+              <span class="price-unit">/ M-dài ≤760mm</span>
+            </div>
+            <div style="width:1px;background:var(--stone-3)"></div>
+            <div class="price-item">
+              <span class="price-val">4.450K</span>
+              <span class="price-unit">/ M² &gt;760mm</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--ink-3);margin-bottom:20px">* Giá áp dụng đối với mã trắng trơn (S102, S105). Màu khác liên hệ để báo giá.</p>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/8PVnSh7f/S102.webp" alt="S102" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">S102</div><div class="swatch-name">Trắng Trơn</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/DyKYTqSb/S105.webp" alt="S105" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">S105</div><div class="swatch-name">Trắng Trơn</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/Nf7Cf5Xf/S200.webp" alt="S200" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">S200</div><div class="swatch-name">Cam Trơn</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/rFCZFK4V/S202.webp" alt="S202" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">S202</div><div class="swatch-name">Đỏ Trơn</div></div>
+          </div>
+          <div class="swatch-card" style="border:1px dashed var(--stone-3);background:var(--stone)">
+            <div class="swatch-img" style="background:var(--stone)"><div class="swatch-placeholder">+ Thêm mẫu<br>theo yêu cầu</div></div>
+            <div class="swatch-info"><div class="swatch-code">—</div><div class="swatch-name" style="color:var(--ink-3)">Liên hệ để xem đầy đủ</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSLUCENT -->
+      <div class="tab-panel" id="panel-translucent">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Dòng Translucent</div>
+            <p style="font-size:13px;color:var(--ink-3);margin-top:4px">Bán trong suốt — cho ánh sáng xuyên qua, hiệu ứng thị giác độc đáo</p>
+          </div>
+          <div class="price-badge">
+            <div class="price-item">
+              <span class="price-val">3.250K</span>
+              <span class="price-unit">/ M-dài ≤760mm</span>
+            </div>
+            <div style="width:1px;background:var(--stone-3)"></div>
+            <div class="price-item">
+              <span class="price-val">4.650K</span>
+              <span class="price-unit">/ M² &gt;760mm</span>
+            </div>
+          </div>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/hPq3B9Xt/C100.webp" alt="C100" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">C100</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/5NMkVwX1/C102.webp" alt="C102" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">C102</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/c4N5SQvG/C106.webp" alt="C106" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">C106</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/qMdZT8Nh/C107.webp" alt="C107" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">C107</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/Gh1SCk4B/C109.webp" alt="C109" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">C109</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/nctwJvXC/C110.webp" alt="C110" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">C110</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/xTSF2KXD/CP200.webp" alt="CP200" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">CP200</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/xTSF2KXq/CP202.webp" alt="CP202" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">CP202</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/15ZYQp8X/CP302.webp" alt="CP302" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">CP302</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card" style="border:1px dashed var(--stone-3);background:var(--stone)">
+            <div class="swatch-img" style="background:var(--stone)"><div class="swatch-placeholder">+ Thêm mẫu<br>theo yêu cầu</div></div>
+            <div class="swatch-info"><div class="swatch-code">—</div><div class="swatch-name" style="color:var(--ink-3)">Liên hệ để xem đầy đủ</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEARL -->
+      <div class="tab-panel" id="panel-pearl">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Dòng Pearl</div>
+            <p style="font-size:13px;color:var(--ink-3);margin-top:4px">Hiệu ứng ánh ngọc trai — sang trọng, đổi màu theo góc nhìn</p>
+          </div>
+          <div class="price-badge">
+            <div class="price-item">
+              <span class="price-val">3.250K</span>
+              <span class="price-unit">/ M-dài ≤760mm</span>
+            </div>
+            <div style="width:1px;background:var(--stone-3)"></div>
+            <div class="price-item">
+              <span class="price-val">4.650K</span>
+              <span class="price-unit">/ M² &gt;760mm</span>
+            </div>
+          </div>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/zX1PrnVM/P104.webp" alt="P104" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">P104</div><div class="swatch-name">Đen Kim Sa</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/tCHmjhYM/P105.webp" alt="P105" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">P105</div><div class="swatch-name">Trắng Kim Sa</div></div>
+          </div>
+          <div class="swatch-card" style="border:1px dashed var(--stone-3);background:var(--stone)">
+            <div class="swatch-img" style="background:var(--stone)"><div class="swatch-placeholder">+ Thêm mẫu<br>theo yêu cầu</div></div>
+            <div class="swatch-info"><div class="swatch-code">—</div><div class="swatch-name" style="color:var(--ink-3)">Liên hệ để xem đầy đủ</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARBLE -->
+      <div class="tab-panel" id="panel-marble">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Dòng Marble</div>
+            <p style="font-size:13px;color:var(--ink-3);margin-top:4px">Vân đá cẩm thạch — thẩm mỹ tự nhiên, không mối nối, không thấm ố</p>
+          </div>
+          <div class="price-badge">
+            <div class="price-item">
+              <span class="price-val">4.200K</span>
+              <span class="price-unit">/ M-dài ≤760mm</span>
+            </div>
+            <div style="width:1px;background:var(--stone-3)"></div>
+            <div class="price-item">
+              <span class="price-val">5.800K</span>
+              <span class="price-unit">/ M² &gt;760mm</span>
+            </div>
+          </div>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/59zkTP2W/CS503.webp" alt="CS503" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">CS503</div><div class="swatch-name">Trắng Vân Xám</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/CLV6gjzr/ST106.webp" alt="ST106" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">ST106</div><div class="swatch-name">Vân Gỗ Xanh</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/VLcH8jd2/VG208.webp" alt="VG208" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">VG208</div><div class="swatch-name">Vân Gỗ Vàng Nâu</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/QN7nw6d3/VM001.webp" alt="VM001" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">VM001</div><div class="swatch-name">Trắng Vân Mây</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/tR6mwr4H/VM002.webp" alt="VM002" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">VM002</div><div class="swatch-name">Trắng Vân Mây</div></div>
+          </div>
+          <div class="swatch-card" style="border:1px dashed var(--stone-3);background:var(--stone)">
+            <div class="swatch-img" style="background:var(--stone)"><div class="swatch-placeholder">+ Thêm mẫu<br>theo yêu cầu</div></div>
+            <div class="swatch-info"><div class="swatch-code">—</div><div class="swatch-name" style="color:var(--ink-3)">Liên hệ để xem đầy đủ</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRANITE -->
+      <div class="tab-panel" id="panel-granite">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Dòng Granite</div>
+            <p style="font-size:13px;color:var(--ink-3);margin-top:4px">Vân đá granite — bề mặt hạt tự nhiên, độ bền cao</p>
+          </div>
+          <div class="price-badge">
+            <div class="price-item">
+              <span class="price-val">3.250K</span>
+              <span class="price-unit">/ M-dài ≤760mm</span>
+            </div>
+            <div style="width:1px;background:var(--stone-3)"></div>
+            <div class="price-item">
+              <span class="price-val">4.650K</span>
+              <span class="price-unit">/ M² &gt;760mm</span>
+            </div>
+          </div>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/zX1PrnyD/G101.webp" alt="G101" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">G101</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/m2G6sQPL/G114.webp" alt="G114" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">G114</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/gkPBWvxY/G201.webp" alt="G201" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">G201</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/5NMkVwXb/G202.webp" alt="G202" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">G202</div><div class="swatch-name">Trắng Hạt</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/RVzbBcNj/G203.webp" alt="G203" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">G203</div><div class="swatch-name">Xám Nhạt Hạt Đen</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-img"><img src="https://i.postimg.cc/Gh1SCk4b/G404.webp" alt="G404" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="swatch-info"><div class="swatch-code">G404</div><div class="swatch-name">Xám Hạt</div></div>
+          </div>
+          <div class="swatch-card" style="border:1px dashed var(--stone-3);background:var(--stone)">
+            <div class="swatch-img" style="background:var(--stone)"><div class="swatch-placeholder">+ Thêm mẫu<br>theo yêu cầu</div></div>
+            <div class="swatch-info"><div class="swatch-code">—</div><div class="swatch-name" style="color:var(--ink-3)">Liên hệ để xem đầy đủ</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price note -->
+    <div style="margin-top:40px;padding:20px 24px;background:var(--stone);border-left:3px solid var(--teal)">
+      <p style="font-size:12px;color:var(--ink-3);line-height:1.9">
+        <strong style="color:var(--ink);font-weight:500">Lưu ý:</strong>
+        Giá áp dụng tại Hà Nội. Rộng ≤ 760mm tính theo M-dài · Rộng &gt; 760mm tính theo M².
+        Công trình tỉnh phát sinh thêm phí vận chuyển. Giá đã bao gồm vật tư + thi công hoàn thiện.
+        <strong style="color:var(--teal-dark)">Liên hệ để nhận báo giá chính xác theo công trình thực tế.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CÔNG TRÌNH ĐÃ THI CÔNG -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-label">Công Trình</div>
+    <h2 class="section-title">Các Công Trình<br><em>Đã Thi Công</em></h2>
+    <div class="rule"></div>
+    <p class="section-lead">Hình ảnh thực tế từ các công trình hoàn thiện tại Hà Nội</p>
+
+    <div style="margin-top:48px">
+      <div class="tabs" id="proj-tabs">
+        <button class="tab active" onclick="switchProjTab('mat-bep',this)">Mặt Bếp <span style="font-size:9px;opacity:.5">(21)</span></button>
+        <button class="tab" onclick="switchProjTab('ban-an',this)">Mặt Bàn Ăn <span style="font-size:9px;opacity:.5">(13)</span></button>
+        <button class="tab" onclick="switchProjTab('bon-rua',this)">Bồn Rửa <span style="font-size:9px;opacity:.5">(14)</span></button>
+        <button class="tab" onclick="switchProjTab('lavabo',this)">Lavabo <span style="font-size:9px;opacity:.5">(16)</span></button>
+        <button class="tab" onclick="switchProjTab('quay',this)">Quầy <span style="font-size:9px;opacity:.5">(12)</span></button>
+      </div>
+
+      <div class="proj-panel active" id="proj-mat-bep">
+        <div class="proj-grid">
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/pdw595QW/l06-da-solid-surface-mb1-prod-w500-h300-01.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 01" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/NMR9RGb1/l06-da-solid-surface-mb1-prod-w500-h300-02.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 02" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/fyZ3C4g1/l06-da-solid-surface-mb1-prod-w500-h300-03.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 03" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/J7cHnns8/l06-da-solid-surface-mb1-prod-w500-h300-04.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 04" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/tCqZVj6x/l06-da-solid-surface-mb1-prod-w500-h300-05.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 05" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/brTZF67r/l06-da-solid-surface-mb1-prod-w500-h300-06.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 06" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/Nfdy6z8P/l06-da-solid-surface-mb1-prod-w500-h300-07.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 07" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/3xWknFnr/l06-da-solid-surface-mb1-prod-w500-h300-08.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 08" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/NjV5V2z6/l06-da-solid-surface-mb1-prod-w500-h300-09.webp" alt="hỉnh ảnh đá solid surface mặt bếp 01 - 09" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/Ls1nM4cr/l06-da-solid-surface-mb2-prod-w500-h300-01.webp" alt="hỉnh ảnh đá solid surface mặt bếp 02 - 01" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/B6ftZ9st/l06-da-solid-surface-mb2-prod-w500-h300-02.webp" alt="hỉnh ảnh đá solid surface mặt bếp 02 - 02" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/PxbJP3ry/l06-da-solid-surface-mb2-prod-w500-h300-03.webp" alt="hỉnh ảnh đá solid surface mặt bếp 02 - 03" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/4yJdt6Yg/l06-da-solid-surface-mb2-prod-w500-h300-04.webp" alt="hỉnh ảnh đá solid surface mặt bếp 02 - 04" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/j2ZjhDfJ/l06-da-solid-surface-mb2-prod-w500-h300-05.webp" alt="hỉnh ảnh đá solid surface mặt bếp 02 - 05" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/593jJRrN/l06-da-solid-surface-mb2-prod-w500-h300-06.webp" alt="hỉnh ảnh đá solid surface mặt bếp 02 - 06" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/tC4J4z0d/l06-da-solid-surface-mb3-prod-w500-h300-01.webp" alt="hỉnh ảnh đá solid surface mặt bếp 03 - 01" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/7ZCLgYZf/l06-da-solid-surface-mb3-prod-w500-h300-02.webp" alt="hỉnh ảnh đá solid surface mặt bếp 03 - 02" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/TYNwLWGz/l06-da-solid-surface-mb3-prod-w500-h300-03.webp" alt="hỉnh ảnh đá solid surface mặt bếp 03 - 03" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/y8w8n4Dn/l06-da-solid-surface-mb3-prod-w500-h300-04.webp" alt="hỉnh ảnh đá solid surface mặt bếp 03 - 04" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/q7yM5bnr/l06-da-solid-surface-mb3-prod-w500-h300-05.webp" alt="hỉnh ảnh đá solid surface mặt bếp 03 - 05" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/B63Q9TcK/l06-da-solid-surface-mb3-prod-w500-h300-06.webp" alt="hỉnh ảnh đá solid surface mặt bếp 03 - 06" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="proj-panel" id="proj-ban-an">
+        <div class="proj-grid">
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/76NPx5mQ/l06-da-solid-surface-mba-prod-w500-h300-01.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 01" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/yxY1W7G6/l06-da-solid-surface-mba-prod-w500-h300-02.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 02" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/cC9snVqR/l06-da-solid-surface-mba-prod-w500-h300-03.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 03" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/SQDQ3zXn/l06-da-solid-surface-mba-prod-w500-h300-04.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 04" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/kXGMmX8f/l06-da-solid-surface-mba-prod-w500-h300-05.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 05" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/HsNYsD9H/l06-da-solid-surface-mba-prod-w500-h300-06.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 06" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/y8SVDQLR/l06-da-solid-surface-mba-prod-w500-h300-07.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 07" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/XvSndfPz/l06-da-solid-surface-mba-prod-w500-h300-08.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 08" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/JhNMqyV4/l06-da-solid-surface-mba-prod-w500-h300-09.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 09" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/zfq5HkvL/l06-da-solid-surface-mba-prod-w500-h300-10.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 10" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/bvq8SRrD/l06-da-solid-surface-mba-prod-w500-h300-11.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 11" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/FKhmkxz3/l06-da-solid-surface-mba-prod-w500-h300-12.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 12" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/GpbrTjtv/l06-da-solid-surface-mba-prod-w500-h300-13.webp" alt="hỉnh ảnh đá solid surface mặt bàn ăn 13" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="proj-panel" id="proj-bon-rua">
+        <div class="proj-grid">
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/x8CQntkc/l06-da-solid-surface-mbr-prod-w500-h300-01.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 01" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/fLMZgwD7/l06-da-solid-surface-mbr-prod-w500-h300-02.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 02" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/B6N3rdnr/l06-da-solid-surface-mbr-prod-w500-h300-03.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 03" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/7hWk607X/l06-da-solid-surface-mbr-prod-w500-h300-04.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 04" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/J76mPVgJ/l06-da-solid-surface-mbr-prod-w500-h300-05.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 05" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/PrCH7Vs7/l06-da-solid-surface-mbr-prod-w500-h300-06.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 06" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/J4j93B9h/l06-da-solid-surface-mbr-prod-w500-h300-07.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 07" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/Fs02bJ21/l06-da-solid-surface-mbr-prod-w500-h300-08.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 08" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/hPVH87Hz/l06-da-solid-surface-mbr-prod-w500-h300-09.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 09" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/L6jrkZrq/l06-da-solid-surface-mbr-prod-w500-h300-10.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 10" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/28nPdBP1/l06-da-solid-surface-mbr-prod-w500-h300-11.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 11" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/rF5vGtvK/l06-da-solid-surface-mbr-prod-w500-h300-12.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 12" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/yY0whSwx/l06-da-solid-surface-mbr-prod-w500-h300-13.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 13" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/qM29cC9R/l06-da-solid-surface-mbr-prod-w500-h300-14.webp" alt="hỉnh ảnh đá solid surface mẫu bồn rửa 14" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="proj-panel" id="proj-lavabo">
+        <div class="proj-grid">
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/yNVrMW3N/l06-da-solid-surface-mlv-prod-w500-h300-01.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 01" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/cHz9tm9K/l06-da-solid-surface-mlv-prod-w500-h300-02.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 02" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/k4GY5Zc3/l06-da-solid-surface-mlv-prod-w500-h300-03.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 03" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/jjZktKy4/l06-da-solid-surface-mlv-prod-w500-h300-04.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 04" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/2yBHQZM0/l06-da-solid-surface-mlv-prod-w500-h300-05.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 05" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/c6yFXJN0/l06-da-solid-surface-mlv-prod-w500-h300-06.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 06" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/bYD8CFjB/l06-da-solid-surface-mlv-prod-w500-h300-07.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 07" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/PfgHBzXr/l06-da-solid-surface-mlv-prod-w500-h300-08.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 08" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/CxYgKhn3/l06-da-solid-surface-mlv-prod-w500-h300-09.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 09" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/PfzgYHWn/l06-da-solid-surface-mlv-prod-w500-h300-10.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 10" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/Y2f5Y715/l06-da-solid-surface-mlv-prod-w500-h300-11.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 11" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/XNcRdWwm/l06-da-solid-surface-mlv-prod-w500-h300-12.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 12" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/BbgR05Sx/l06-da-solid-surface-mlv-prod-w500-h300-13.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 13" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/sxcbrPjJ/l06-da-solid-surface-mlv-prod-w500-h300-14.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 14" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/nrkNJKFk/l06-da-solid-surface-mlv-prod-w500-h300-15.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 15" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/yxP2Hh1X/l06-da-solid-surface-mlv-prod-w500-h300-16.webp" alt="hỉnh ảnh đá solid surface mẫu lavabo 16" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="proj-panel" id="proj-quay">
+        <div class="proj-grid">
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/L6tcwcQN/l06-da-solid-surface-mqu-prod-w500-h300-01.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 01" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/T3Tz6tZG/l06-da-solid-surface-mqu-prod-w500-h300-02.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 02" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/RZGjVcBt/l06-da-solid-surface-mqu-prod-w500-h300-03.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 03" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/rpm7dKVP/l06-da-solid-surface-mqu-prod-w500-h300-04.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 04" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/d1ZXBpTR/l06-da-solid-surface-mqu-prod-w500-h300-05.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 05" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/Xvzm94X7/l06-da-solid-surface-mqu-prod-w500-h300-06.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 06" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/Vvjhytgd/l06-da-solid-surface-mqu-prod-w500-h300-07.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 07" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/T2mFW8xf/l06-da-solid-surface-mqu-prod-w500-h300-08.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 08" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/3JT6XLrp/l06-da-solid-surface-mqu-prod-w500-h300-09.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 09" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/D0R6R5Hx/l06-da-solid-surface-mqu-prod-w500-h300-10.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 10" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/BbRpRNkB/l06-da-solid-surface-mqu-prod-w500-h300-11.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 11" loading="lazy">
+          </div>
+          <div class="proj-card">
+            <img src="https://i.postimg.cc/nrN2NTgk/l06-da-solid-surface-mqu-prod-w500-h300-12.webp" alt="hỉnh ảnh đá solid surface mẫu quầy 12" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div style="max-width:600px">
+        <div class="section-label">Liên Hệ</div>
+        <h2 class="section-title">Tư vấn &<br><em>Báo giá</em></h2>
+        <div class="rule"></div>
+        <p class="section-lead">Đo đạc tại công trình · Tư vấn chọn mẫu · Báo giá chi tiết không phát sinh</p>
+        <div class="contact-block">
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.21 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-lbl">Điện thoại / Zalo</div>
+              <div class="contact-val">
+                <a href="tel:+84909017236">0909-017-236</a><br>
+                <a href="tel:+84909017147">0909-017-147</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <div class="contact-lbl">Xưởng Gia Công</div>
+              <div class="contact-val">Đường ĐH03, Đông Lao, Xã An Khánh, Hoài Đức, Hà Nội</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-lbl">Giờ làm việc</div>
+              <div class="contact-val">
+                <div class="hours-grid">
+                  <span class="hours-day">Thứ 2 – Thứ 7</span><span class="hours-time">08:00 – 17:30</span>
+                  <span class="hours-day">Chủ Nhật</span><span class="hours-time">Nghỉ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:32px">
+          <a href="tel:+84909017236" class="btn-gold" style="display:inline-block;padding:16px 40px">Gọi Ngay · 0909-017-236</a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-ft">Nội Thất <span>Đẹp</span> · Satadii</div>
+  <div class="ft-sub">Đá Solid Surface · Hàn Quốc · Hà Nội</div>
+  <div class="ft-legal">
+    Công ty TNHH Satadii · MST 0109143542<br>
+    Đường Huyện ĐH03, Xóm 2 Đông Lao, Xã An Khánh, TP. Hà Nội · Xưởng: Hoài Đức<br>
+    © 2026 Satadii. All rights reserved.
+  </div>
+</footer>
+
+<script>
+function switchProjTab(id,el){
+  document.querySelectorAll('.proj-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#proj-tabs .tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('proj-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function switchTab(id,el){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#catalogue-tabs .tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* =====================================================================
+Des: The kit palette (light + dark, every color once) and the site header shared by kit pages and landing pages - logo, brand, search bar, Blogs, Pages, light/dark, language menu, email and phone buttons
+Flo: palette (--kit-*, namespaced so a landing page's own :root vars never clash) > dark mapping (OS, or data-theme) > .k-* header, shell, sidebar, footer rules > responsive
+Cre: 2026-10-27                          - | Mod: 2026-10-27
+Who: zzOWN.com - Own Fast. Work Faster.  - | Ema: zzown.com@gmail.com
+Inp: none - linked before main.css on kit pages, alone on landing pages
+Out: --kit-* tokens on :root, styles for .k-head, .k-shell, .k-side, .k-foot
+Run: not run directly - copied into deploy/assets/ with a content hash by the build
+Exe: n/a
+===================================================================== */
+:root {
+  --kit-bg: #ffffff; --kit-fg: #1d1f23; --kit-mute: #5f6670; --kit-line: #e3e6ea; --kit-accent: #0b6bcb; --kit-soft: #eceff3; --kit-code: #f6f8fa;
+  --kit-k: #8a3ffc; --kit-s: #0f7b3c; --kit-c: #8a8f98; --kit-n: #b15c00; --kit-tip: #1f9d55; --kit-warn: #d98a00; --kit-danger: #d0342c;
+  --kit-theme-bg: #888888; --kit-theme-fg: #ffffff; --kit-theme-line: #6a6a74; --kit-focus-w: 1px; --kit-focus: color-mix(in srgb, var(--kit-accent) 30%, transparent); --kit-radius: 10px; --kit-icon: 18px; --kit-logo: 32px; --kit-ctl-h: 36px; --kit-input-h: calc(var(--kit-ctl-h) * 0.8); --kit-search-w: 15%; --kit-side-w: 25%; --kit-gap: 32px; --kit-pad: 18px; --kit-head-h: 58px; --kit-wrap: 1200px; --kit-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  /* the dark palette, defined once; the two rules below map onto it ---- */
+  --kit-d-bg: #111317; --kit-d-fg: #e8eaed; --kit-d-mute: #9aa3ad; --kit-d-line: #2a2f36; --kit-d-accent: #6cb4ff; --kit-d-soft: #232830; --kit-d-code: #171b21;
+  --kit-d-theme-line: #58585f; --kit-d-k: #c79bff; --kit-d-s: #6fdc9a; --kit-d-c: #7d8590; --kit-d-n: #ffb366;
+}
+/* dark when the OS asks and the visitor has not picked light, or when the visitor picked dark ---- */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --kit-bg: var(--kit-d-bg); --kit-fg: var(--kit-d-fg); --kit-mute: var(--kit-d-mute); --kit-line: var(--kit-d-line); --kit-accent: var(--kit-d-accent); --kit-soft: var(--kit-d-soft); --kit-code: var(--kit-d-code); --kit-theme-line: var(--kit-d-theme-line); --kit-k: var(--kit-d-k); --kit-s: var(--kit-d-s); --kit-c: var(--kit-d-c); --kit-n: var(--kit-d-n); } }
+:root[data-theme="dark"] { --kit-bg: var(--kit-d-bg); --kit-fg: var(--kit-d-fg); --kit-mute: var(--kit-d-mute); --kit-line: var(--kit-d-line); --kit-accent: var(--kit-d-accent); --kit-soft: var(--kit-d-soft); --kit-code: var(--kit-d-code); --kit-theme-line: var(--kit-d-theme-line); --kit-k: var(--kit-d-k); --kit-s: var(--kit-d-s); --kit-c: var(--kit-d-c); --kit-n: var(--kit-d-n); }
+
+/* header: every rule is scoped to .k-*, so a landing page's own classes (.bar, .wrap, .nav ...) never meet it ---- */
+.k-skip { position: absolute; left: -999px; }
+.k-skip:focus { left: 8px; top: 8px; z-index: 60; background: var(--kit-bg); color: var(--kit-fg); padding: 6px 10px; }
+.k-head { border-bottom: 1px solid var(--kit-line); background: transparent; color: var(--kit-fg); font: 16px / 1.5 var(--kit-font); position: relative; z-index: 30; }
+.k-head * { box-sizing: border-box; }
+* { scrollbar-color: var(--kit-line) transparent; }
+::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+.k-wrap { width: 100%; max-width: var(--kit-wrap); margin: 0 auto; padding: 0 var(--kit-pad); }
+.k-bar { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 10px 14px; min-height: var(--kit-head-h); padding-top: calc((var(--kit-head-h) - var(--kit-ctl-h)) / 2); padding-bottom: calc((var(--kit-head-h) - var(--kit-ctl-h)) / 2); }
+.k-logo { display: inline-flex; flex: none; }
+.k-logo img { width: var(--kit-logo); height: var(--kit-logo); display: block; }
+.k-brand { font-weight: 700; font-size: 1.1rem; color: var(--kit-fg); margin-right: auto; text-decoration: none; }
+.k-brand:hover { opacity: 0.85; }
+.k-nav { display: flex; gap: 14px; }
+.k-nav a { color: var(--kit-mute); text-decoration: none; }
+.k-nav a:hover { color: var(--kit-fg); }
+a.k-btn { text-decoration: none; }
+.k-btn { display: inline-flex; align-items: center; justify-content: center; height: var(--kit-ctl-h); min-width: var(--kit-ctl-h); padding: 0 8px; border: 1px solid var(--kit-line); border-radius: var(--kit-radius); background: var(--kit-soft); color: var(--kit-fg); font: inherit; font-size: 0.85rem; cursor: pointer; line-height: 1; }
+.k-btn:hover, .k-head .langs-btn:hover { border-color: var(--kit-mute); }
+.k-share { display: inline-flex; }
+.k-share-pop { position: absolute; z-index: 30; width: max-content; max-width: calc(100vw - 2 * var(--kit-pad)); padding: 12px; background: var(--kit-bg); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.k-share-pop[hidden], .k-share-grid[hidden], .k-share-more[hidden], .k-share-note[hidden] { display: none; }
+.k-review .k-share-grid { grid-template-columns: repeat(4, var(--kit-tile-w)); }
+.k-share-grid { display: grid; grid-template-columns: repeat(6, var(--kit-tile-w)); gap: 6px 4px; --kit-tile-w: 4rem; }
+.k-soc { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 4px; border: 0; background: transparent; color: var(--kit-fg); font: inherit; font-size: .68rem; line-height: 1.2; text-decoration: none; cursor: pointer; }
+.k-ico { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: var(--kit-ctl-h); min-width: var(--kit-ctl-h); padding: 0; border: 1px solid var(--kit-line); border-radius: var(--kit-radius); background: var(--kit-soft); color: var(--kit-fg); text-decoration: none; cursor: pointer; }
+.k-ico svg { width: var(--kit-icon); height: var(--kit-icon); display: block; }
+a.k-soc:hover .k-ico, button.k-soc:hover .k-ico, a.k-ico:hover, button.k-ico:hover { border-color: var(--kit-mute); }
+.k-soc:focus-visible, .k-soc:focus-visible .k-ico, .k-ico:focus-visible { border-color: var(--kit-accent); box-shadow: 0 0 0 var(--kit-focus-w) var(--kit-focus); }
+.k-share-more { display: block; width: 100%; margin-top: 10px; height: var(--kit-ctl-h); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); background: transparent; color: var(--kit-fg); font: inherit; cursor: pointer; }
+.k-share-more:hover { border-color: var(--kit-mute); }
+.k-share-note { margin: 10px 0 0; text-align: center; font-size: .85rem; color: var(--kit-accent); }
+.k-btn.k-cta { gap: 8px; padding: 0 14px; background: transparent; color: var(--kit-accent); border-color: var(--kit-accent); font-weight: 700; font-size: 1.05rem; line-height: 1; white-space: nowrap; }
+.k-btn.k-cta:hover { background: color-mix(in srgb, var(--kit-accent) 12%, transparent); border-color: var(--kit-accent); }
+.k-cta-t { display: block; line-height: 1; }
+.k-cta-ar { width: 14px; height: 14px; opacity: 0.7; }
+/* the light/dark button, same look as the cmd-run one: gray fill, white icon, darker on hover ---- */
+/* theme toggle: one fixed mid-gray bg and white icon in every mode; hover only changes the edge */
+.k-btn[data-theme-toggle], .k-btn[data-theme-toggle]:hover { background: #7f8c8d; color: #ffffff; opacity: 1; }
+.k-btn[data-theme-toggle] { border-color: var(--kit-theme-line); }
+.k-btn[data-theme-toggle]:hover { border-color: var(--kit-fg); }
+/* one focus look for every field and button: accent border plus a soft ring ---- */
+input:focus-visible, textarea:focus-visible, select:focus-visible, .k-btn:focus-visible, .k-head .langs-btn:focus-visible { outline: none; border-color: var(--kit-accent); box-shadow: 0 0 0 var(--kit-focus-w) var(--kit-focus); }
+.k-btn[hidden], .k-btn svg[hidden] { display: none; }
+.k-btn svg { width: var(--kit-icon); height: var(--kit-icon); display: block; }
+/* search: an input bar in the header, results drop under the bar ---- */
+.k-search { flex: 0 1 auto; width: 24%; min-width: 80px; margin: 0; }
+@media (min-width: 901px) { .k-search { width: 16%; } }
+.k-search { display: flex; align-items: center; }
+.k-search input { width: 100%; height: var(--kit-input-h); padding: 0 12px; border: 1px solid var(--kit-line); border-radius: var(--kit-radius); background: var(--kit-soft); color: var(--kit-fg); font: inherit; font-size: 0.92rem; }
+.k-results { list-style: none; margin: 0; padding: 0 0 12px; }
+.k-results[hidden] { display: none; }
+.k-results li { padding: 6px 0; border-bottom: 1px solid var(--kit-line); }
+.k-results a { color: var(--kit-accent); }
+.k-results small { display: block; color: var(--kit-mute); }
+/* language links, folded into a menu by main.js when there are 3+ ---- */
+.k-head .langs { display: flex; gap: 8px; font-size: 0.9rem; }
+.k-head .langs a { color: var(--kit-mute); text-decoration: none; }
+.k-head .langs a[aria-current] { font-weight: 700; color: var(--kit-fg); }
+
+.k-head .langs-btn { display: inline-flex; align-items: center; line-height: 1; font: inherit; font-size: 0.85rem; height: var(--kit-ctl-h); padding: 0 10px; border: 1px solid var(--kit-line); border-radius: var(--kit-radius); background: var(--kit-soft); color: var(--kit-fg); cursor: pointer; }
+.k-head .langs-list { position: absolute; z-index: 40; width: max-content; max-width: calc(100vw - 2 * var(--kit-pad)); display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--kit-bg); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.k-head .langs-list[hidden] { display: none; }
+.k-head .langs-list a { padding: 8px 12px; border-radius: calc(var(--kit-radius) - 3px); color: var(--kit-fg); white-space: nowrap; }
+.k-head .langs-list a:hover, .k-head .langs-list a:focus-visible { background: var(--kit-soft); }
+
+/* shell: header, body and footer all sit on the same .k-wrap rail; kit pages put a left sidebar and the content in it ---- */
+.k-shell { display: grid; grid-template-columns: var(--kit-side-w) minmax(0, 1fr); gap: var(--kit-gap); align-items: start; padding-top: 40px; padding-bottom: 40px; }
+.k-main { min-width: 0; }
+.k-side-col { min-width: 0; }
+body { overflow-x: clip; }
+.k-side { min-width: 0; font: 15px / 1.5 var(--kit-font); color: var(--kit-fg); }
+.k-side:empty { display: none; }
+.k-side:empty ~ .k-main { grid-column: 1 / -1; }
+.k-side-block { margin: 0 0 22px; }
+.k-side-block h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--kit-mute); margin: 0 0 8px; }
+.k-side-block ul { list-style: none; margin: 0; padding: 0; }
+.k-side-block li { margin: 0; }
+.k-side-block a { display: block; padding: 4px 0; color: var(--kit-fg); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-side-block a:hover { color: var(--kit-accent); }
+.k-side-block li:has(> .k-side-lbl) { display: flex; gap: 6px; align-items: baseline; }
+.k-side-lbl { flex: none; color: var(--kit-mute); }
+.k-side-block li:has(> .k-side-lbl) > a { flex: 1; min-width: 0; }
+.k-side-tags { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.k-side-tags a { color: var(--kit-mute); }
+.k-side-grid { grid-template-columns: repeat(4, 1fr); gap: 6px 4px; }
+.k-side-block a.k-soc { display: flex; padding: 6px 0 4px; overflow: visible; text-overflow: clip; white-space: normal; color: var(--kit-fg); }
+.k-side-block a.k-soc:hover { color: var(--kit-fg); }
+.k-share.k-side-follow { display: block; }
+.k-side-follow .k-share-pop { position: static; width: auto; max-width: none; padding: 0; margin-top: 4px; border: 0; box-shadow: none; background: transparent; }
+.k-side-custom iframe { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 0; border-radius: var(--kit-radius); }
+.k-side-form { margin: 0 0 10px; }
+.k-form { display: grid; gap: 6px; margin: 0; font-size: .9rem; }
+.k-form textarea, .k-form input[type="email"] { width: 100%; min-width: 0; box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--kit-line); border-radius: var(--kit-radius); background: var(--kit-soft); color: var(--kit-fg); font: inherit; }
+.k-form textarea { resize: vertical; min-height: 3.4em; }
+.k-form input[type="email"] { height: 32px; padding: 0 10px; }
+.k-form-row { display: flex; gap: 6px; align-items: stretch; }
+.k-form-send { flex: none; height: 32px; padding: 0 14px; border: 1px solid var(--kit-accent); border-radius: var(--kit-radius); background: transparent; color: var(--kit-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.k-form-send:hover { background: color-mix(in srgb, var(--kit-accent) 12%, transparent); }
+.k-form-send:disabled { opacity: .5; cursor: default; }
+.k-form-send:focus-visible { outline: none; box-shadow: 0 0 0 var(--kit-focus-w) var(--kit-focus); }
+.k-form-note { margin: 0; color: var(--kit-mute); font-size: .85rem; }
+.k-form-note[hidden] { display: none; }
+.k-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.k-side-custom > :last-child { margin-bottom: 0; }
+
+/* footer: Review, Contact, Privacy, back to top, Terms, About, copyright; spread over the same rail as the header ---- */
+.k-foot { border-top: 1px solid var(--kit-line); background: transparent; color: var(--kit-mute); font: 0.92rem / 1.5 var(--kit-font); padding: 18px 0 26px; }
+.k-foot * { box-sizing: border-box; }
+.k-foot-nav { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px; }
+.k-foot-nav a { color: var(--kit-mute); text-decoration: none; }
+.k-foot-nav a:hover { color: var(--kit-fg); }
+.k-foot-nav .k-share-pop a { color: var(--kit-fg); }
+.k-foot-review .k-share-grid { grid-template-columns: repeat(4, var(--kit-tile-w)); }
+.k-foot-brand { color: var(--kit-mute); }
+.k-top { display: inline-flex; align-items: center; justify-content: center; color: var(--kit-mute); background: none; border: 0; padding: 0; }
+.k-top:hover { color: var(--kit-fg); }
+.k-top svg { width: var(--kit-icon); height: var(--kit-icon); display: block; }
+@media (max-width: 900px) { .k-foot-nav .k-wide { display: none; } }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* any screen size ---- */
+@media (max-width: 900px) {
+  .k-shell { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .k-side { order: 2; padding-top: 18px; border-top: 1px solid var(--kit-line); }
+  .k-side-block { margin-bottom: 16px; }
+  .k-side { column-count: 2; column-gap: var(--kit-gap); }
+  .k-side-block, .k-side > [data-b] { break-inside: avoid; }
+  .k-side:has(> .k-side-col) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-count: auto; align-items: start; gap: 0 var(--kit-gap); }
+}
+@media (max-width: 600px) { .k-side { column-count: 1; } .k-side:has(> .k-side-col) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .k-cta-t { display: none; } .k-btn.k-cta { padding: 0 8px; } }
+/* the bar: logo, brand, search, Blog/Page, menu button, phone; the menu button opens a popover with the 5 icon buttons, always its last row; main.js puts every popover right below its own button, right edges aligned, kept inside the screen ---- */
+.k-bar { position: relative; }
+.k-menu { display: contents; }
+.k-brand { order: 1; }
+.k-search { order: 2; }
+.k-nav { order: 3; }
+.k-btn.k-menu-btn { order: 4; }
+.k-btn.k-cta { order: 5; }
+.k-bar .k-menu-btn[hidden] { display: none; }
+.k-menu-btn[aria-expanded="true"] .i-open, .k-menu-btn[aria-expanded="false"] .i-close { display: none; }
+.k-tools { position: absolute; z-index: 40; display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--kit-bg); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.k-head[data-menu="closed"] .k-tools { display: none; }
+/* no script: the icon row stays in the bar as a plain row ---- */
+.k-head:not([data-menu]) .k-tools { position: static; order: 9; flex: 1 1 100%; justify-content: flex-end; padding: 0; border: 0; box-shadow: none; background: none; }
+/* 900px and under: the popover holds search, Blog/Page, then the icon row ---- */
+@media (max-width: 900px) {
+  .k-bar { gap: 8px 10px; }
+  .k-brand { flex: 1 1 0; min-width: 0; margin-right: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .k-menu { position: absolute; z-index: 40; display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: max-content; max-width: calc(100vw - 2 * var(--kit-pad)); padding: 12px; background: var(--kit-bg); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+  .k-head[data-menu="closed"] .k-menu { display: none; }
+  .k-head:not([data-menu]) .k-menu { position: static; order: 9; flex: 1 1 100%; width: auto; padding: 0; border: 0; box-shadow: none; background: none; }
+  .k-menu .k-search { order: 0; flex: none; max-width: none; min-width: 0; }
+  .k-menu .k-nav { order: 1; gap: 22px; }
+  .k-menu .k-search, .k-menu .k-nav { contain: inline-size; }
+  .k-menu .k-nav a { padding: 6px 0; font-size: 1.05rem; }
+  .k-menu .k-tools { position: relative; order: 2; padding: 0; border: 0; box-shadow: none; background: none; }
+}
+@media (max-width: 720px) {
+  :root { --kit-ctl-h: 40px; }
+  .k-share-grid { grid-template-columns: repeat(4, var(--kit-tile-w)); }
+}
+@media (max-width: 560px) {
+  :root { --kit-pad: 14px; }
+  .k-brand { font-size: 1rem; }
+  .k-foot-nav { gap: 8px 14px; }
+}
+@media (min-width: 1700px) { .k-wrap { padding-left: 24px; padding-right: 24px; } }
+@media print { .k-head, .k-side, .k-foot { display: none; } .k-shell { display: block; } }

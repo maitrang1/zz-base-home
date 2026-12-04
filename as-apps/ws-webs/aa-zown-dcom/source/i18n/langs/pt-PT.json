@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Criamos ferramentas para trabalhares mais rápido. Ficheiros pequenos. Sem instalação. Funcionam offline. Partilhamo-las gratuitamente com todos."
+  },
+  "home": {
+    "page_title": "Ferramentas grátis que tens rápido para trabalhar mais rápido",
+    "h1_line1": "Tem Rápido",
+    "h1_line2": "Trabalha Mais Rápido",
+    "sub": "Sem conta. Sem contrato. Sem pagamento.",
+    "loop_lead": "Criamos ferramentas novas com frequência.",
+    "loop_body": "Quando uma ferramenta fica pronta, enviamos-te um único e-mail. Nada de spam. Cancela a subscrição quando quiseres."
+  },
+  "about": {
+    "page_title": "Sobre nós — Tem rápido, trabalha mais rápido",
+    "why_body": "Criamos ferramentas para trabalhares mais rápido. Partilhamo-las gratuitamente com todos.",
+    "how_body": "Escolhe uma ferramenta de que precises. Escreve o teu e-mail. Enviamos-te o link do ficheiro zip. O link expira daqui a 7 dias.",
+    "tool_body_1": "Cada ferramenta faz uma coisa. Ficheiro pequeno, nada a mais.",
+    "tool_body_2": "Sem Internet. Sem serviços na nuvem. Abre e começa."
+  }
+}

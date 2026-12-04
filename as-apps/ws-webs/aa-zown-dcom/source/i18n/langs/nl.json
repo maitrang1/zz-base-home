@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "We maken tools om sneller te werken. Kleine bestanden. Geen installatie. Werkt offline. We delen ze gratis met iedereen."
+  },
+  "home": {
+    "page_title": "Gratis tools die je snel hebt om sneller te werken",
+    "h1_line1": "Snel Hebben",
+    "h1_line2": "Sneller Werken",
+    "sub": "Geen account. Geen contract. Geen betaling.",
+    "loop_lead": "We maken vaak nieuwe tools.",
+    "loop_body": "Als een tool klaar is, sturen we je één e-mail. Geen spam. Schrijf je uit wanneer je wilt."
+  },
+  "about": {
+    "page_title": "Over ons — Snel hebben, sneller werken",
+    "why_body": "We maken tools om sneller te werken. We delen ze gratis met iedereen.",
+    "how_body": "Kies een tool die je nodig hebt. Typ je e-mail. We sturen je de zip-link. De link verloopt na 7 dagen.",
+    "tool_body_1": "Elke tool doet één ding. Klein bestand, niets extra's.",
+    "tool_body_2": "Geen internet. Geen clouddiensten. Gewoon openen en starten."
+  }
+}

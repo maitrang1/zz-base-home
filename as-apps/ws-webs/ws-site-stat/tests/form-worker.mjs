@@ -1,0 +1,34 @@
+// form-check worker: real Request/Response objects, fake webhook fetch; run: node tests/form-worker.mjs
+import { readFileSync } from "node:fs";
+const src = readFileSync(new URL("../kit/workers/form-check/worker.js", import.meta.url), "utf8");
+const handle = new Function(src + "; return handle;")();
+let pass = 0, fail = 0;
+const ok = (n, c) => { if (c) { pass++; console.log("PASS  " + n); } else { fail++; console.log("FAIL  " + n); } };
+const hooks = [];
+globalThis.fetch = async (u, o) => { hooks.push({ u, body: JSON.parse(o.body) }); return new Response("ok"); };
+const post = (fields, headers = {}, url = "https://x.com/api/form") => {
+const f = new FormData();
+for (const k in fields) f.append(k, fields[k]);
+const r = new Request(url, { method: "POST", body: f, headers: { Origin: "https://x.com", ...headers } });
+return handle(r, { FORM_WEBHOOK: "https://hook.test/in" });
+};
+const good = { email: "a@b.co", message: "hi", lang: "vi", page: "/pages/contact/", referrer: "https://g.co/" };
+let r = await post(good, { Accept: "application/json" });
+ok("json answer when the page asks for json", r.status === 200 && (await r.json()).ok === true);
+ok("webhook got message, email, page, lang, referrer, time", hooks.length === 1 && hooks[0].body.message === "hi" && hooks[0].body.page === "/pages/contact/" && hooks[0].body.lang === "vi" && hooks[0].body.referrer === "https://g.co/" && !!hooks[0].body.time);
+r = await post(good);
+ok("plain post redirects to /thanks/", r.status === 303 && r.headers.get("Location") === "https://x.com/thanks/");
+r = await post({ ...good, email: "nope" });
+ok("bad email is 400", r.status === 400);
+r = await post({ ...good, message: "  " });
+ok("empty message is 400", r.status === 400);
+const n = hooks.length;
+r = await post({ ...good, website: "spam" }, { Accept: "application/json" });
+ok("honeypot answers ok but sends nothing", r.status === 200 && hooks.length === n);
+r = await post(good, { Origin: "https://evil.com" });
+ok("other origin is 403", r.status === 403);
+r = await handle(new Request("https://x.com/api/form"), {});
+ok("GET is 405", r.status === 405);
+ok("other path is not ours", (await handle(new Request("https://x.com/other", { method: "POST" }), {})) === null);
+console.log("form-worker: " + pass + " passed, " + fail + " failed");
+process.exit(fail ? 1 : 0);

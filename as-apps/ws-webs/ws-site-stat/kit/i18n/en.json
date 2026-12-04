@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "blogs": "Blog",
+    "pages": "Page",
+    "tags": "Tags",
+    "search": "Search",
+    "skip": "Skip to content",
+    "menu": "Menu"
+  },
+  "contact": {
+    "phone": "Call",
+    "email": "Email"
+  },
+  "post": {
+    "read_min": "min read",
+    "prev": "Previous",
+    "next": "Next",
+    "related": "Related posts",
+    "share": "Share",
+    "updated": "Updated",
+    "by": "By"
+  },
+  "list": {
+    "title": "Blog",
+    "page": "Page",
+    "newer": "Newer",
+    "older": "Older",
+    "empty": "No posts yet.",
+    "no_pages": "No pages yet."
+  },
+  "tags": {
+    "title": "Tags",
+    "tagged": "Tagged"
+  },
+  "toc": {
+    "title": "On this page"
+  },
+  "search": {
+    "placeholder": "Search...",
+    "none": "Nothing found."
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "theme": {
+    "toggle": "toggle theme"
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "The page you asked for does not exist or has moved."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "label": "Footer",
+    "review": "Review",
+    "contact": "Contact",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "top": "Back to top"
+  },
+  "side": {
+    "label": "Sidebar",
+    "recent": "Recent posts",
+    "pages": "Pages",
+    "hotline": "Hotline",
+    "email": "Email"
+  },
+  "share": {
+    "title": "Share",
+    "follow": "Follow",
+    "share": "Share",
+    "copied": "Link copied",
+    "more": "More..."
+  },
+  "form": {
+    "message": "Message",
+    "email": "Your email",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent": "Sent! We will reply by email.",
+    "saved": "Saved. We will send it when your connection is back.",
+    "bad_email": "Please enter a valid email.",
+    "bad_message": "Please write a message.",
+    "fail": "Could not send. Please try again.",
+    "opening": "Opening your email app..."
+  }
+}

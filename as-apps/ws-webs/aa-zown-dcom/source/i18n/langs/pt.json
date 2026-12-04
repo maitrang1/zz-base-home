@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Criamos ferramentas para você trabalhar mais rápido. Arquivos pequenos. Sem instalação. Funcionam offline. Compartilhamos de graça com todos."
+  },
+  "home": {
+    "page_title": "Ferramentas grátis que você tem rápido para trabalhar mais rápido",
+    "h1_line1": "Tenha Rápido",
+    "h1_line2": "Trabalhe Mais Rápido",
+    "sub": "Sem conta. Sem contrato. Sem pagamento.",
+    "loop_lead": "Criamos ferramentas novas com frequência.",
+    "loop_body": "Quando uma ferramenta fica pronta, enviamos um único e-mail. Nada de spam. Saia quando quiser."
+  },
+  "about": {
+    "page_title": "Sobre nós — Tenha rápido, trabalhe mais rápido",
+    "why_body": "Criamos ferramentas para você trabalhar mais rápido. Compartilhamos de graça com todos.",
+    "how_body": "Escolha uma ferramenta que precisa. Digite seu e-mail. Enviamos o link do arquivo zip. O link expira em 7 dias.",
+    "tool_body_1": "Cada ferramenta faz uma coisa só. Arquivo pequeno, nada a mais.",
+    "tool_body_2": "Sem Internet. Sem serviços na nuvem. Abra e comece."
+  }
+}

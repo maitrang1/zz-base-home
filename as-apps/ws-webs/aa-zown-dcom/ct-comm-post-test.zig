@@ -1,0 +1,11 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the post command helpers
+// Flo: slug check > blog_orde edit keeps the file's own layout
+// I/O: ct-comm-post.zig pure functions, arena allocator
+// ===================================================================
+const std = @import("std"); const post = @import("ct-comm-post.zig"); const eqs = std.testing.expectEqualStrings; const ok = std.testing.expect;
+test "slugOk accepts a-z 0-9 and inner dashes only" { try ok(post.slugOk("a")); try ok(post.slugOk("run-commands-2")); try ok(!post.slugOk("")); try ok(!post.slugOk("-a")); try ok(!post.slugOk("a-")); try ok(!post.slugOk("A")); try ok(!post.slugOk("a b")); try ok(!post.slugOk("a/b")); try ok(!post.slugOk("..")); var big: [81]u8 = undefined; @memset(&big, 'a'); try ok(!post.slugOk(&big)); try ok(post.slugOk(big[0..80])); }
+test "confDrop removes first, middle, last and only entries; other keys and layout stay" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); const head = "{\n\"blog_buil\": [\"a\"],\n"; const tail = "\n\"x\": 1\n}"; try eqs(head ++ "\"blog_orde\": [\"b\",\"c\"]," ++ tail, (try post.confDrop(aa, head ++ "\"blog_orde\": [\"a\",\"b\",\"c\"]," ++ tail, "a")).?); try eqs(head ++ "\"blog_orde\": [\"a\",\"c\"]," ++ tail, (try post.confDrop(aa, head ++ "\"blog_orde\": [\"a\",\"b\",\"c\"]," ++ tail, "b")).?); try eqs(head ++ "\"blog_orde\": [\"a\",\"b\"]," ++ tail, (try post.confDrop(aa, head ++ "\"blog_orde\": [\"a\",\"b\",\"c\"]," ++ tail, "c")).?); try eqs(head ++ "\"blog_orde\": []," ++ tail, (try post.confDrop(aa, head ++ "\"blog_orde\": [\"a\"]," ++ tail, "a")).?); try eqs("{\"blog_orde\": [\n\"b\"\n]}", (try post.confDrop(aa, "{\"blog_orde\": [\n\"a\",\n\"b\"\n]}", "a")).?); try ok((try post.confDrop(aa, head ++ "\"blog_orde\": [\"a\"]," ++ tail, "zz")) == null); try ok((try post.confDrop(aa, "{\"blog_buil\": [\"a\"]}", "a")) == null); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

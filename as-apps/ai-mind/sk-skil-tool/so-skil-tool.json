@@ -1,5 +1,8 @@
 {
 "sc-scra-webs":"sc-scra-webs|as-apps/ws-webs/sc-scra-webs",
+"aa-zown-dcom":"aa-zown-dcom|as-apps/ws-webs/aa-zown-dcom",
+"zi-zipp-shar":"zi-zipp-shar|as-apps/dv-deve/zi-zipp-shar",
+"tr-tran-blog":"tr-tran-blog|as-apps/ai-mind/tr-tran-blog",
 "fb-face-webs":"fb-face-webs|as-apps/ch-chat/fb-face-webs",
 "za-zalo-webs":"za-zalo-webs|as-apps/ch-chat/za-zalo-webs",
 "zr-zrow-webs":"zr-zrow-webs|as-apps/in-inte/zr-zrow-webs",
@@ -35,5 +38,6 @@
 "bp-busi-prof":"bp-busi-prof|as-apps/mk-mark/bp-busi-prof",
 "kf-kocz-find":"kf-kocz-find|as-apps/mk-mark/kf-kocz-find",
 "sd-kocz-ship":"sd-kocz-ship|as-apps/mk-mark/sd-kocz-ship",
-"rp-rule-matc":"rp-rule-matc|as-apps/ch-chat/rp-rule-matc"
+"rp-rule-matc":"rp-rule-matc|as-apps/ch-chat/rp-rule-matc",
+"ws-site-stat":"ws-site-stat|as-apps/ws-webs/ws-site-stat"
 }

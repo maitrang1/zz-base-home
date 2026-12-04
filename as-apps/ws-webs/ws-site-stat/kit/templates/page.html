@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{page.lang}}" dir="{{page.dir}}">
+<head>
+{{partial:head}}
+</head>
+<body>
+{{partial:header}}
+<div class="k-wrap k-shell">
+<aside class="k-side" aria-label="{{i18n:side.label}}">{{page.sidebar}}</aside>
+<main class="k-main" id="main">
+<article class="post">
+{{page.breadcrumbs}}
+<h1>{{page.title}}</h1>
+{{page.toc}}
+<div class="content">
+{{page.content}}
+</div>
+</article>
+</main>
+</div>
+{{partial:footer}}
+{{page.scripts}}
+</body>
+</html>

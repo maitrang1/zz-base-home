@@ -1,0 +1,17 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the body translator
+// Flo: each markdown line kind > fences > the email form > blockquote file list
+// I/O: fake translator
+// ===================================================================
+const std = @import("std"); const body3 = @import("ru-tran-body.zig"); const eqs = std.testing.expectEqualStrings; const eq = std.testing.expectEqual;
+const Fk = struct { calls: usize = 0, fn call(ptr: *anyopaque, allo: std.mem.Allocator, text: []const u8) anyerror![]const u8 { const sf: *Fk = @ptrCast(@alignCast(ptr)); sf.calls += 1; return std.fmt.allocPrint(allo, "{{{s}}}", .{text}); } };
+fn tr(aa: std.mem.Allocator, fk: *Fk, text: []const u8) ![]const u8 { const xl: body3.Xlat = .{ .ptr = fk, .call = Fk.call }; return body3.translateBody(aa, text, xl); }
+test "line kinds keep their markers and translate only the text" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); var fk: Fk = .{}; try eqs("## {Head}\n\n{Para one.}\n- {item a}\n1. {step}\n> {quote}\n  {indented}", try tr(aa, &fk, "## Head\n\nPara one.\n- item a\n1. step\n> quote\n  indented")); }
+test "html, comments, rules, empty heading, bare marker stay verbatim" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); var fk: Fk = .{}; const src = "<p>keep</p>\n<!-- note -->\n---\n***\n#\n-\n<br>"; try eqs(src, try tr(aa, &fk, src)); try eq(@as(usize, 0), fk.calls); }
+test "table rows translate cells, the separator row stays" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); var fk: Fk = .{}; try eqs("| {Name} | {Does} |\n|---|:--|\n| `x` | {y z} |", try tr(aa, &fk, "| Name | Does |\n|---|:--|\n| `x` | y z |")); }
+test "fenced code is kept; the email form block is kept to its outer closing div" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); var fk: Fk = .{}; const src = "Before\n```bash\necho hello world\n```\n<div class=\"wrap-form\">\n<form data-msg=\"Tool\">\n<div class=\"cont-row\">\n<button>SEND THE TOOL</button>\n</div>\n</form>\n</div>\nAfter"; try eqs("{Before}\n```bash\necho hello world\n```\n<div class=\"wrap-form\">\n<form data-msg=\"Tool\">\n<div class=\"cont-row\">\n<button>SEND THE TOOL</button>\n</div>\n</form>\n</div>\n{After}", try tr(aa, &fk, src)); }
+test "blockquote file list: marker and code stay, only the description is sent" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); var fk: Fk = .{}; try eqs("> {Type your email. We send a zip link.}\n> - `00-start/` — {launcher, one file per OS}\n>   - `css/` — {styles}", try tr(aa, &fk, "> Type your email. We send a zip link.\n> - `00-start/` — launcher, one file per OS\n>   - `css/` — styles")); }
+test "CRLF is cut off and bold labels survive" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); var fk: Fk = .{}; try eqs("{**Require:** Windows.}\n{Next.}", try tr(aa, &fk, "**Require:** Windows.\r\nNext.\r")); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

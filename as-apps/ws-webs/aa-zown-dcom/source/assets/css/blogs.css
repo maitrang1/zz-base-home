@@ -1,0 +1,7 @@
+.blogs-list{padding:var(--p05) 0 var(--p40) 0;display:flex;flex-direction:column;gap:14px;}
+.post-line{display:block;color:var(--text);font-size:var(--p16);line-height:var(--lh-list);}
+.post-line:hover{color:var(--cfff);}
+.post-line.hidden{display:none;}
+.posts-meta{color:var(--tex3);font-size:var(--p14);}
+.post-line--pinned + .post-line:not(.post-line--pinned){padding-top:14px;position:relative;}
+.post-line--pinned + .post-line:not(.post-line--pinned)::before{content:'';position:absolute;top:0;inset-inline-start:15%;width:70%;border-top:1px dashed var(--tex4);}

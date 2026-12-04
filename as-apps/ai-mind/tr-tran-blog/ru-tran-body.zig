@@ -1,0 +1,34 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Translate a markdown body line by line; code fences, the email form, HTML, rules and table dashes stay as they are
+// Flo: per line: form block (kept) > fence (kept) > classify (blank, html, rule, table, footnote, definition, heading, quote, list, paragraph) > translate only the text part
+// I/O: body text + Xlat > translated body (LF line ends)
+// ===================================================================
+const std = @import("std"); const segm = @import("ru-tran-segm.zig");
+pub const Xlat = segm.Xlat;
+fn isWs(chr: u8) bool { return chr == ' ' or chr == '\t'; }
+fn onlyOf(text: []const u8, setz: []const u8, minl: usize) bool { var run: usize = 0; while (run < text.len and std.mem.indexOfScalar(u8, setz, text[run]) != null) run += 1; if (run < minl) return false; for (text[run..]) |chr| { if (!isWs(chr)) return false; } return true; }
+fn noTags(text: []const u8) bool { var idx: usize = 0; while (idx < text.len) { if (text[idx] == '<') { if (std.mem.findScalarPos(u8, text, idx + 1, '>')) |cls| { if (cls > idx + 1) { idx = cls + 1; continue; } } } if (!isWs(text[idx])) return false; idx += 1; } return true; }
+fn wordDiv(text: []const u8, pos: usize) bool { return pos >= text.len or !(std.ascii.isAlphanumeric(text[pos]) or text[pos] == '_'); }
+fn countDiv(text: []const u8, open: bool) i32 { var cnt: i32 = 0; var from: usize = 0; const need: []const u8 = if (open) "<div" else "</div>"; while (std.mem.find(u8, text[from..], need)) |off| { const at = from + off; if (!open or wordDiv(text, at + 4)) cnt += 1; from = at + need.len; } return cnt; }
+pub fn formOpen(line: []const u8) bool { const at = std.mem.find(u8, line, "<div") orelse return false; const cls = std.mem.findScalarPos(u8, line, at, '>') orelse return false; const tag = line[at..cls]; return std.mem.find(u8, tag, "class") != null and std.mem.find(u8, tag, "wrap-form") != null; }
+fn pref(allo: std.mem.Allocator, indn: []const u8, prfx: []const u8, text: []const u8, xlt: Xlat) ![]const u8 { if (std.mem.trim(u8, text, " \t").len == 0) return std.fmt.allocPrint(allo, "{s}{s}", .{ indn, std.mem.trimEnd(u8, prfx, " \t") }); return std.fmt.allocPrint(allo, "{s}{s}{s}", .{ indn, prfx, try segm.translateSeg(allo, text, xlt) }); }
+fn spaceEnd(text: []const u8, from: usize) usize { var idx = from; while (idx < text.len and isWs(text[idx])) idx += 1; return idx; }
+fn listMark(cont: []const u8) usize { if (cont.len >= 2 and (cont[0] == '-' or cont[0] == '*' or cont[0] == '+') and isWs(cont[1])) return spaceEnd(cont, 1); var idx: usize = 0; while (idx < cont.len and std.ascii.isDigit(cont[idx])) idx += 1; if (idx > 0 and idx + 1 < cont.len and (cont[idx] == '.' or cont[idx] == ')') and isWs(cont[idx + 1])) return spaceEnd(cont, idx + 1); return 0; }
+fn tableRow(allo: std.mem.Allocator, indn: []const u8, cont: []const u8, xlt: Xlat) ![]const u8 { var sep = true; for (cont) |chr| { if (std.mem.indexOfScalar(u8, "-| :", chr) == null) sep = false; } if (sep) return std.fmt.allocPrint(allo, "{s}{s}", .{ indn, cont }); var outp: std.ArrayList(u8) = .empty; try outp.appendSlice(allo, indn); try outp.append(allo, '|'); var itr = std.mem.splitScalar(u8, cont[1 .. cont.len - 1], '|'); var first = true; while (itr.next()) |cell| { if (!first) try outp.append(allo, '|'); first = false; const tt = std.mem.trim(u8, cell, " \t"); var dash = true; for (tt) |chr| { if (chr != '-' and chr != ':' and chr != ' ') dash = false; } if (tt.len == 0 or dash) { try outp.appendSlice(allo, cell); continue; } try outp.append(allo, ' '); try outp.appendSlice(allo, try segm.translateSeg(allo, tt, xlt)); try outp.append(allo, ' '); } try outp.append(allo, '|'); return outp.items; }
+pub fn translateLine(allo: std.mem.Allocator, line: []const u8, xlt: Xlat) ![]const u8 { const trim = std.mem.trimEnd(u8, line, " \t\r"); if (trim.len == 0) return trim; const ind = spaceEnd(trim, 0); const indn = trim[0..ind]; const cont = trim[ind..]; if (cont.len == 0) return trim;
+if (std.mem.startsWith(u8, cont, "<")) return trim; if (noTags(cont)) return trim; if (onlyOf(cont, "-*_", 3) or onlyOf(cont, "=-", 3)) return trim;
+if (cont[0] == '|' and cont[cont.len - 1] == '|' and cont.len >= 2) return tableRow(allo, indn, cont, xlt);
+if (std.mem.startsWith(u8, cont, "[^")) { if (std.mem.find(u8, cont, "]:")) |cls| { if (cls > 2 and std.mem.indexOfScalar(u8, cont[2..cls], ']') == null) { const txt0 = spaceEnd(cont, cls + 2); return pref(allo, indn, cont[0..txt0], cont[txt0..], xlt); } } }
+if (cont[0] == ':' and cont.len > 1 and isWs(cont[1])) { const txt0 = spaceEnd(cont, 1); return pref(allo, indn, cont[0..txt0], cont[txt0..], xlt); }
+if (cont[0] == '#') { var hsh: usize = 0; while (hsh < cont.len and cont[hsh] == '#') hsh += 1; if (hsh <= 6) { const txt0 = spaceEnd(cont, hsh); if (txt0 >= cont.len) return trim; return pref(allo, indn, try std.fmt.allocPrint(allo, "{s} ", .{cont[0..hsh]}), cont[txt0..], xlt); } }
+if (cont[0] == '>') { var idx: usize = 0; while (idx < cont.len and cont[idx] == '>') { idx += 1; idx = spaceEnd(cont, idx); } const rest = cont[idx..]; if (rest.len == 0) return trim; const mrk = listMark(rest); if (mrk > 0) return pref(allo, indn, try std.fmt.allocPrint(allo, "{s}{s}", .{ cont[0..idx], rest[0..mrk] }), rest[mrk..], xlt); return pref(allo, indn, cont[0..idx], rest, xlt); }
+if (onlyOf(cont, "-*+", 1) and cont.len == 1) return trim; const mrk = listMark(cont); if (mrk > 0) return pref(allo, indn, cont[0..mrk], cont[mrk..], xlt);
+return std.fmt.allocPrint(allo, "{s}{s}", .{ indn, try segm.translateSeg(allo, cont, xlt) }); }
+pub fn translateBody(allo: std.mem.Allocator, content: []const u8, xlt: Xlat) ![]u8 { var outp: std.ArrayList(u8) = .empty; var itr = std.mem.splitScalar(u8, content, '\n'); var first = true; var inFence = false; var fenc: []const u8 = ""; var inForm = false; var depth: i32 = 0;
+while (itr.next()) |raw| { if (!first) try outp.append(allo, '\n'); first = false; const trim = std.mem.trimEnd(u8, raw, " \t\r");
+if (!inForm and formOpen(trim)) { inForm = true; depth = 0; } if (inForm) { try outp.appendSlice(allo, trim); depth += countDiv(trim, true); depth -= countDiv(trim, false); if (depth <= 0) inForm = false; continue; }
+if (trim.len >= 3 and (std.mem.startsWith(u8, trim, "```") or std.mem.startsWith(u8, trim, "~~~"))) { const mrk = trim[0..3]; if (!inFence) { inFence = true; fenc = mrk; } else if (std.mem.startsWith(u8, trim, fenc)) { inFence = false; fenc = ""; } try outp.appendSlice(allo, trim); continue; }
+if (inFence) { try outp.appendSlice(allo, trim); continue; } try outp.appendSlice(allo, try translateLine(allo, raw, xlt)); } return outp.items; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

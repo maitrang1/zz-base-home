@@ -1,0 +1,25 @@
+{{head}}
+{{nav}}
+
+<main id="main">
+
+  <div class="page">
+
+    <h1 class="page-h1 sr-only">{{page_title}}</h1>
+
+    <button id="search-btn" type="button" class="search-btn" data-label-open="Search" data-label-close="Close">Search</button>
+
+    <div id="search-bar" class="search-bar">
+      <label for="search-input" class="sr-only">Search blogs...</label>
+      <input id="search-input" class="search-input" type="text" placeholder="Search blogs...">
+    </div>
+
+    <div class="blogs-list searchable">
+      {{blogs_posts}}
+    </div>
+
+  </div>
+
+</main>
+
+{{foot}}

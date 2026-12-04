@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Daha hızlı çalışman için araçlar yapıyoruz. Küçük dosyalar. Kurulum yok. Çevrimdışı çalışır. Herkese ücretsiz paylaşıyoruz."
+  },
+  "home": {
+    "page_title": "Hızlı edindiğin, daha hızlı çalıştıran ücretsiz araçlar",
+    "h1_line1": "Hızlı Edin",
+    "h1_line2": "Daha Hızlı Çalış",
+    "sub": "Hesap yok. Sözleşme yok. Ödeme yok.",
+    "loop_lead": "Sık sık yeni araçlar yapıyoruz.",
+    "loop_body": "Bir araç hazır olunca, sana bir kez e-posta atarız. Spam yok. İstediğin zaman ayrıl."
+  },
+  "about": {
+    "page_title": "Hakkımızda — Hızlı edin, daha hızlı çalış",
+    "why_body": "Daha hızlı çalışman için araçlar yapıyoruz. Herkese ücretsiz paylaşıyoruz.",
+    "how_body": "İhtiyacın olan aracı seç. E-postanı yaz. Zip dosyasının bağlantısını göndeririz. Bağlantı 7 gün sonra geçersiz olur.",
+    "tool_body_1": "Her araç tek bir iş yapar. Küçük dosya, fazlalık yok.",
+    "tool_body_2": "İnternet yok. Bulut hizmeti yok. Sadece aç ve başla."
+  }
+}
