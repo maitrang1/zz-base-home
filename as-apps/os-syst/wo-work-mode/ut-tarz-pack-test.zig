@@ -41,7 +41,8 @@ const back = try tarz.unpack(allo, try tarz.pack(allo, &.{.{ .path = long, .mtim
 try std.testing.expectEqualStrings(long, back[0].path);
 const flat = try allo.alloc(u8, 130);
 @memset(flat, 'f');
-try std.testing.expectError(tarz.Erro.PathLong, tarz.pack(allo, &.{.{ .path = flat, .mtim = 1, .data = "x" }}));
+try std.testing.expect(!tarz.pathSafe(flat));
+try std.testing.expectError(tarz.Erro.BadPath, tarz.pack(allo, &.{.{ .path = flat, .mtim = 1, .data = "x" }}));
 }
 test "unsafe paths are refused on pack" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);

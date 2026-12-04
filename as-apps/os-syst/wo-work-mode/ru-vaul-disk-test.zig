@@ -29,7 +29,7 @@ try std.testing.expect(!disk.pattMatch("x", ""));
 try std.testing.expect(disk.listMatch("db.db-wal", &SKIP));
 try std.testing.expect(!disk.listMatch("db.db", &SKIP));
 }
-test "scan: forward slashes, skips, oversize held, sha and size right" {
+test "scan: forward slashes, skips, oversize and too-long names held, sha and size right" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
@@ -40,6 +40,9 @@ try put(&tmp, "gcloud/logs/x.txt", "log");
 try put(&tmp, "run.log", "log");
 try put(&tmp, "base/mani.txt", "x");
 try put(&tmp, "big.bin", "0123456789ABCDEF");
+const flat = try allo.alloc(u8, 130);
+@memset(flat, 'f');
+try put(&tmp, flat, "x");
 const root = try std.fmt.allocPrint(allo, ".zig-cache/tmp/{s}", .{tmp.sub_path});
 const scan = try disk.scan(allo, std.testing.io, root, &SKIP, 10);
 try std.testing.expectEqual(@as(usize, 1), scan.items.len);
@@ -47,8 +50,8 @@ try std.testing.expectEqualStrings("as-apps/ws-webs/a.env", scan.items[0].path);
 try std.testing.expectEqual(@as(u64, 4), scan.items[0].size);
 try std.testing.expectEqualStrings(try disk.shaHex(allo, "K=1\n"), scan.items[0].shaz);
 try std.testing.expectEqualStrings("K=1\n", scan.data.get("as-apps/ws-webs/a.env").?);
-try std.testing.expectEqual(@as(usize, 1), scan.hold.len);
-try std.testing.expectEqualStrings("big.bin", scan.hold[0]);
+try std.testing.expectEqual(@as(usize, 2), scan.hold.len);
+for (scan.hold) |path| try std.testing.expect(std.mem.eql(u8, path, "big.bin") or std.mem.eql(u8, path, flat));
 const none = try disk.scan(allo, std.testing.io, try std.fmt.allocPrint(allo, "{s}/no-such", .{root}), &SKIP, 10);
 try std.testing.expectEqual(@as(usize, 0), none.items.len);
 }

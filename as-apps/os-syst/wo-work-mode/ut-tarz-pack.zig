@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Pack and unpack the vault bundle as plain ustar tar
+// Des: Pack and unpack the vault bundle as ustar tar
 // Flo: pack: header per file (name or prefix split, mode 0600, mtime) > data > pad > two zero blocks | unpack: check sum > safe path > slice data
 // I/O: []Entr <> tar bytes (readable by any OS tar); bad sum, size or path = error, never a partial guess
 // ===================================================================
@@ -12,7 +12,7 @@ pub fn pathSafe(path: []const u8) bool {
 if (path.len == 0 or path[0] == '/' or std.mem.indexOfScalar(u8, path, '\\') != null or std.mem.indexOfScalar(u8, path, 0) != null or std.mem.indexOfScalar(u8, path, ':') != null) return false;
 var iter = std.mem.splitScalar(u8, path, '/');
 while (iter.next()) |part| { if (part.len == 0 or std.mem.eql(u8, part, ".") or std.mem.eql(u8, part, "..")) return false; }
-return true;
+return if (splitPath(path)) |_| true else |_| false;
 }
 fn octPut(dest: []u8, valz: u64) void {
 @memset(dest, '0');
