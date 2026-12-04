@@ -35,6 +35,7 @@
 "ap-queu-gate":"ap-queu-gate|as-apps/se-secu/ap-queu-gate",
 "tm-hour-gate":"tm-hour-gate|as-apps/se-secu/tm-hour-gate",
 "lw-clai-chec":"lw-clai-chec|as-apps/se-secu/lw-clai-chec",
+"lw-disc-chec":"lw-disc-chec|as-apps/se-secu/lw-disc-chec",
 "cm-welc-mess":"cm-welc-mess|as-apps/ch-chat/cm-welc-mess",
 "bp-busi-prof":"bp-busi-prof|as-apps/mk-mark/bp-busi-prof",
 "hr-prof-hour":"hr-prof-hour|as-apps/mk-mark/hr-prof-hour",
@@ -44,6 +45,7 @@
 "rp-rule-matc":"rp-rule-matc|as-apps/ch-chat/rp-rule-matc",
 "sl-tick-time":"sl-tick-time|as-apps/ch-chat/sl-tick-time",
 "hf-huma-queu":"hf-huma-queu|as-apps/ch-chat/hf-huma-queu",
+"em-repl-draf":"em-repl-draf|as-apps/ch-chat/em-repl-draf",
 "cd-kocz-issu":"cd-kocz-issu|as-apps/mk-mark/cd-kocz-issu",
 "ls-kocz-mast":"ls-kocz-mast|as-apps/sa-sale/ls-kocz-mast"
 }
