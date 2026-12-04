@@ -81,7 +81,7 @@ It lists broken links and how full the host limits are, and writes nothing.
 
 ## Publish on Cloudflare
 1. Install wrangler once: `npm install -g wrangler`.
-2. Make a Cloudflare API token with "Cloudflare Pages: Edit" and save it in `ROOT\.secrets\shop.example.com.env` as `CLOUDFLARE_API_TOKEN=<YOUR_TOKEN>` (and `CLOUDFLARE_ACCOUNT_ID=<YOUR_ACCOUNT_ID>`).
+2. Make a Cloudflare API token with "Cloudflare Pages: Edit" and save it in `~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat/shop.example.com.env` as `CLOUDFLARE_API_TOKEN=<YOUR_TOKEN>` (and `CLOUDFLARE_ACCOUNT_ID=<YOUR_ACCOUNT_ID>`).
 3. First time: `EXE setup shop.example.com --live --account-root ROOT`, then add your domain in the dashboard as it says.
 4. Preview: `EXE deploy --site shop.example.com --live --account-root ROOT`.
 5. Real site: `EXE deploy --site shop.example.com --live --prod --account-root ROOT`.

@@ -40,5 +40,16 @@ try std.testing.expect(fromFile(a, "X=1", "Y") == null);
 try std.testing.expectEqualStrings("https://1a2b.shop.pages.dev", urlIn("Uploading... (3/3)\nDeployment complete! Take a peek over at https://1a2b.shop.pages.dev.\n"));
 try std.testing.expectEqualStrings("https://dash.cloudflare.com/x", urlIn("see https://dash.cloudflare.com/x"));
 }
+test "secrets dir: ~ expands to home, a plain path stays, no home = null" {
+var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer ar.deinit();
+const a = ar.allocator();
+const sep = std.fs.path.sep_str;
+try std.testing.expectEqualStrings("/h" ++ sep ++ ".zz-base-home-secr/as-apps/ws-webs/ws-site-stat", zsrc.secrDir(a, "~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat", "/h").?);
+try std.testing.expectEqualStrings("/h", zsrc.secrDir(a, "~", "/h").?);
+try std.testing.expectEqualStrings("/tmp/secr", zsrc.secrDir(a, "/tmp/secr", null).?);
+try std.testing.expect(zsrc.secrDir(a, "~/x", null) == null);
+try std.testing.expect(zsrc.secrDir(a, "~/x", "") == null);
+}
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

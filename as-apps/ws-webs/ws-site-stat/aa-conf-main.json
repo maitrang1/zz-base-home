@@ -12,6 +12,7 @@
   "run_budget_s": 1800,
   "max_file_mib": 64,
   "kit_dir": "",
+  "secrets_dir": "~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat",
   "trash": {
     "exe": "",
     "repo": "",

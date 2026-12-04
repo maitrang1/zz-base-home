@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: The deploy and setup commands
-// Flo: site (pages/workers, .build-ok) > token (env var NAME, else .secrets/<site>.env) > key = sha(build + project + branch) > ledger: done ? replay : pending ? unsure (stop) > dry-run ? plan : pending row > git push (optional) > wrangler > done|failed|unsure > smoke test
+// Flo: site (pages/workers, .build-ok) > token (env var NAME, else <secrets_dir>/<site>.env, default ~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat) > key = sha(build + project + branch) > ledger: done ? replay : pending ? unsure (stop) > dry-run ? plan : pending row > git push (optional) > wrangler > done|failed|unsure > smoke test
 // I/O: deploy [--site <id>|all] [--stage] [--live [--prod]] [--yes] [--secrets path] · setup <site> [--live] > stdout plan / result line (smoke n/n); failed smoke checks listed; summary only for 2+ sites; exit 0 | 1 failed or unsure | 2 usage | 3 not built | 4 token missing | 5 partial (smoke failed)
 // ===================================================================
 pub const std = @import("std");
@@ -80,7 +80,7 @@ if (!c.live) {
 out.say(c.io, "dry-run: nothing created (add --live to run step 1)", .{});
 return 0;
 }
-const token = secret(c, id, site.deploy.token_env) orelse return out.fail(c.io, 4, "dead_session", "no Cloudflare token: set env var {s} or put it in .secrets/{s}.env", .{ site.deploy.token_env, id });
+const token = secret(c, id, site.deploy.token_env) orelse return out.fail(c.io, 4, "dead_session", "no Cloudflare token: set env var {s} or put {s}=<token> in {s}{c}{s}.env", .{ site.deploy.token_env, site.deploy.token_env, zhome.secrPath(c), std.fs.path.sep, id });
 var env = childEnv(c, token, secret(c, id, site.deploy.account_env)) catch return 1;
 const r = er.run(c.io, a, &.{ c.cfg.wrangler_path, "pages", "project", "create", project, "--production-branch", site.deploy.prod_branch }, CF.setup_timeout_s, &env, "");
 if (r.missing) return out.fail(c.io, 1, "down", "wrangler not found ({s})", .{c.cfg.wrangler_path});

@@ -30,6 +30,7 @@ A setting with a typo, a wrong kind of value or a value out of range stops the p
 | `run_budget_s` | longest run; a lock older than this (+5 min) is taken over | `1800` | 60-86000 |
 | `max_file_mib` | biggest single source file read | `64` | 1-1024 |
 | `kit_dir` | use a kit folder on disk instead of the built-in kit | `""` | a folder |
+| `secrets_dir` | folder of the per-site token files `<site>.env` (`NAME=value` lines); `~` = your home | `"~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat"` | a folder (never under the account root) |
 | `trash.exe` · `trash.repo` | the git-sync-safe-guard program that moves old files to `zzzz-dele-90da` | `""` | paths |
 | `trash.dir` | trash folder when `trash.exe` is empty | `""` = `<account-root>\.trash` | a folder |
 | `translate_providers[]` | translation services: `name`, `kind` (`openai` or `nllb`), `base_url`, `model`, `key_env` (the NAME of the variable holding the key; with a key the URL must be `https://`, or `http://` only to 127.0.0.1/localhost), `timeout_s` | one: `local-llama` at `http://127.0.0.1:3010/v1` | see `HOW-TO.md` |

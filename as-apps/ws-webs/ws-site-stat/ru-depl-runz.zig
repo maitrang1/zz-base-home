@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Deploy a built site to Cloudflare with wrangler
-// Flo: site (pages/workers, .build-ok) > token (env var NAME, else .secrets/<site>.env) > key = sha(build + project + branch) > ledger: done ? replay : pending ? unsure (stop) > dry-run ? plan : pending row > git push (optional) > wrangler > done|failed|unsure > smoke test
+// Flo: site (pages/workers, .build-ok) > token (env var NAME, else <secrets_dir>/<site>.env, default ~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat) > key = sha(build + project + branch) > ledger: done ? replay : pending ? unsure (stop) > dry-run ? plan : pending row > git push (optional) > wrangler > done|failed|unsure > smoke test
 // I/O: deploy [--site <id>|all] [--stage] [--live [--prod]] [--yes] [--secrets path] · setup <site> [--live] > stdout plan / result line (smoke n/n); failed smoke checks listed; summary only for 2+ sites; exit 0 | 1 failed or unsure | 2 usage | 3 not built | 4 token missing | 5 partial (smoke failed)
 // ===================================================================
 pub const std = @import("std");
@@ -30,9 +30,21 @@ return a.dupe(u8, v) catch null;
 }
 return null;
 }
+pub fn secrDir(a: std.mem.Allocator, raw: []const u8, home: ?[]const u8) ?[]const u8 {
+if (!std.mem.eql(u8, raw, "~") and !std.mem.startsWith(u8, raw, "~/") and !std.mem.startsWith(u8, raw, "~\\")) return raw;
+const h = home orelse return null;
+if (h.len == 0) return null;
+return if (raw.len == 1) h else std.fs.path.join(a, &.{ h, raw[2..] }) catch null;
+}
+pub fn secrHome(c: ctxm.Ctx) ?[]const u8 {
+return if (@import("builtin").os.tag == .windows) c.envGet("USERPROFILE") orelse c.envGet("HOME") else c.envGet("HOME");
+}
+pub fn secrPath(c: ctxm.Ctx) []const u8 {
+return c.args.get("secrets") orelse secrDir(c.a, c.cfg.secrets_dir, secrHome(c)) orelse c.cfg.secrets_dir;
+}
 pub fn secret(c: ctxm.Ctx, id: []const u8, name: []const u8) ?[]const u8 {
 if (c.envGet(name)) |v| if (v.len > 0) return v;
-const sp = c.args.get("secrets") orelse (std.fs.path.join(c.a, &.{ c.root, ".secrets" }) catch return null);
+const sp = c.args.get("secrets") orelse secrDir(c.a, c.cfg.secrets_dir, secrHome(c)) orelse return null;
 const file = if (fa.isDir(c.io, sp)) (std.fs.path.join(c.a, &.{ sp, std.mem.concat(c.a, u8, &.{ id, ".env" }) catch return null }) catch return null) else sp;
 const text = (fa.readOpt(c.io, c.a, file, 64 << 10) catch return null) orelse return null;
 return fromFile(c.a, text, name);
@@ -160,7 +172,7 @@ return o;
 const token = secret(c, id, site.deploy.token_env) orelse {
 o.code = 4;
 o.class = "dead_session";
-o.msg = std.fmt.allocPrint(a, "no Cloudflare token: set env var {s} or put {s}=<token> in .secrets/{s}.env", .{ site.deploy.token_env, site.deploy.token_env, id }) catch "";
+o.msg = std.fmt.allocPrint(a, "no Cloudflare token: set env var {s} or put {s}=<token> in {s}{c}{s}.env", .{ site.deploy.token_env, site.deploy.token_env, secrPath(c), std.fs.path.sep, id }) catch "";
 return o;
 };
 const account = secret(c, id, site.deploy.account_env);

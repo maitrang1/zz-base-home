@@ -39,6 +39,7 @@ R="$W/acct"; R2="$W/acct2"; mkdir -p "$R" "$R2"
 cat > "$W/c.json" <<EOF
 {
 "account_root": "$R",
+"secrets_dir": "$W/secr",
 "wrangler_path": "$APP/tests/fake-wrangler.sh",
 "net_timeout_s": 5,
 "translate_providers": [
@@ -301,8 +302,11 @@ hasnt "the token never reached argv" "$W/wr.log" "tok-123"
 has "preview branch" "$W/wr.log" '"--branch","preview"'
 FIXTURE_CF_TOKEN=tok-123 X deploy --site "$S" --live > "$W/out" 2>&1; has "same build again is replayed" "$W/out" "replayed"
 [ "$(wc -l < "$W/wr.log")" = 1 ] && ok "a replay calls wrangler no second time" || bad "a replay calls wrangler no second time" "$(wc -l < "$W/wr.log") calls"
-mkdir -p "$R/.secrets"; printf 'FIXTURE_CF_TOKEN=tok-456\n' > "$R/.secrets/$S.env"
-X deploy --site "$S" --live --prod > "$W/out" 2>&1; want "production deploy with the token from .secrets" 0 $?
+mkdir -p "$R/.secrets"; printf 'FIXTURE_CF_TOKEN=tok-999\n' > "$R/.secrets/$S.env"
+X deploy --site "$S" --live --prod --json > "$W/out" 2>/dev/null; want "<root>/.secrets is never read" 4 $?
+has "the token error names secrets_dir" "$W/out" "$W/secr"
+mkdir -p "$W/secr"; printf 'FIXTURE_CF_TOKEN=tok-456\n' > "$W/secr/$S.env"
+X deploy --site "$S" --live --prod > "$W/out" 2>&1; want "production deploy with the token from secrets_dir" 0 $?
 has "production branch" "$W/wr.log" '"--branch","main"'
 printf '\nOne more line.\n' >> "$P"; X build > /dev/null 2>&1
 FAKE_WRANGLER_MODE=fail X deploy --site "$S" --live --json > "$W/out" 2>/dev/null; want "a wrangler auth error exits 4" 4 $?
