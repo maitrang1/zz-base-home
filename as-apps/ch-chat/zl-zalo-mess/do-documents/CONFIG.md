@@ -11,9 +11,9 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 | outb_dirz_path | outbox folder (empty = `outb` in the data folder) | empty | any path |
 | brow_exec_path | Chrome or Edge program (empty = find it) | empty | file path |
 | brow_head_mode | true = no window (headless) | false | true, false |
-| brow_wind_widt / brow_wind_high | window size, both or neither | 0 / 0 | 0 to 10000 |
-| brow_wind_scal | page zoom, 0 = off | 0 | 0.25 to 4 |
-| brow_wind_left | window left edge | 0 | -100 to 10000 |
+| brow_wind_widt / brow_wind_high | window size, both or neither | 400 / 800 | 0 to 10000 |
+| brow_wind_scal | page zoom, 0 = off | 0.8 | 0.25 to 4 |
+| brow_wind_left | window left edge | -7 | -100 to 10000 |
 | brow_time_secs | wait for Chrome and the page | 60 | 1 and up |
 | zalo_page_urlz | page to open | `https://chat.zalo.me/` | https, or http://127.0.0.1 for tests |
 | logi_wait_secs | how long `login` waits for the QR scan | 300 | 1 and up |
