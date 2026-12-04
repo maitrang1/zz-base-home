@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Thin SQLite wrapper for the sync index (forked from pa-part-dire)
+// Des: Thin SQLite wrapper for the sync index (forked from pn-part-dire)
 // Flo: open (WAL, busy timeout, sync mode) > begin > prepare > bind > step > read columns > finalize > commit > close
 // I/O: SQL text + bound values (caller) > rows, counts, pragma values (SQLite file)
 // ===================================================================

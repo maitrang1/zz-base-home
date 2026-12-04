@@ -272,7 +272,7 @@ playwright-report/
 .eslintcache
 .stylelintcache
 
-# ===== pa-part-dire expo files (personal data) =====
+# ===== pn-part-dire expo files (personal data) =====
 export-*.csv
 export-*.jsonl
 export-*.csv.part
