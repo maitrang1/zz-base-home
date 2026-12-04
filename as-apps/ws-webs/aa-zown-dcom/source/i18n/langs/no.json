@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Vi lager verktøy så du jobber raskere. Små filer. Ingen installasjon. Virker offline. Vi deler dem gratis med alle."
+  },
+  "home": {
+    "page_title": "Gratis verktøy du får raskt for å jobbe raskere",
+    "h1_line1": "Få Raskt",
+    "h1_line2": "Arbeid Raskere",
+    "sub": "Ingen konto. Ingen kontrakt. Ingen betaling.",
+    "loop_lead": "Vi lager ofte nye verktøy.",
+    "loop_body": "Når et verktøy er klart, sender vi deg én e-post. Ingen spam. Meld deg av når som helst."
+  },
+  "about": {
+    "page_title": "Om oss — Få raskt, arbeid raskere",
+    "why_body": "Vi lager verktøy så du jobber raskere. Vi deler dem gratis med alle.",
+    "how_body": "Velg et verktøy du trenger. Skriv inn e-posten din. Vi sender deg zip-lenken. Lenken utløper etter 7 dager.",
+    "tool_body_1": "Hvert verktøy gjør én ting. Liten fil, ingenting ekstra.",
+    "tool_body_2": "Ingen internett. Ingen skytjenester. Bare åpne og start."
+  }
+}

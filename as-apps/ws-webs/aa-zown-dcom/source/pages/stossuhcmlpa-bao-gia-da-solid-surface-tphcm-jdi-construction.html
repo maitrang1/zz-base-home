@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Báo Giá Đá Solid Surface TPHCM 2026 · JDIConst</title>
+<!-- Google Ads tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11196343570"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-11196343570');
+  function gtagPhone(url) {
+    var called = false;
+    var cb = function() { if (!called) { called = true; if (url) window.location = url; } };
+    gtag('event', 'conversion', {'send_to': 'AW-11196343570/nU2zCKLRnbobEJLK6top', 'value': 1.0, 'currency': 'VND', 'event_callback': cb});
+    setTimeout(cb, 1500);
+    return false;
+  }
+  function gtagZalo() {
+    gtag('event', 'conversion', {'send_to': 'AW-11196343570/-VUpCKXRnbobEJLK6top', 'value': 0.8, 'currency': 'VND'});
+  }
+</script>
+<meta name="description" content="Thi công đá Solid Surface cao cấp tại TP.HCM. LG HI-MACS, Lotte Staron, Mileon. Bảo hành vật liệu 10 năm. Giá xưởng từ 3.400.000đ/m-dài.">
+<link rel="preconnect" href="https://i.postimg.cc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.min.js" defer></script>
+<style>
+/* ═══════════════════════════════════════════════════════
+   JDI Construction · Đá Solid Surface TP.HCM 2026
+   style.css — Design System + All Section Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ══ DESIGN TOKENS ══ */
+:root {
+  /* Backgrounds */
+  --bg:         #0c0c0c;
+  --bg2:        #141414;
+  --bg3:        #0a0a0a;
+  --bg4:        #111111;
+  /* Surfaces */
+  --surface:    rgba(255,255,255,0.04);
+  --surface2:   rgba(255,255,255,0.08);
+  --surface3:   rgba(255,255,255,0.12);
+  /* Borders */
+  --border:     rgba(255,255,255,0.09);
+  --border2:    rgba(255,255,255,0.16);
+  /* Text */
+  --text:       #f2f2f0;
+  --muted:      #555550;
+  --muted2:     #999990;
+  /* Brand colors */
+  --accent:     #e8c060;
+  --accent2:    #d4a830;
+  --accent-dim: rgba(232,192,96,0.10);
+  --accent-glow:rgba(232,192,96,0.30);
+  --red:        #e05540;
+  --green:      #4caf7a;
+  /* Nav */
+  --nav-bg:     rgba(12,12,12,0.96);
+  --nav-h:      64px;
+  /* Typography */
+  --font-display:'Big Shoulders Display',sans-serif;
+  --font-body:  'Plus Jakarta Sans',sans-serif;
+  --mono:        'IBM Plex Mono',monospace;
+  /* Motion */
+  --ease:       cubic-bezier(.22,1,.36,1);
+  --dur:        .55s;
+  /* Layout */
+  --radius:     6px;
+  --max-w:      1440px;
+  /* Type scale */
+  --fs-display: clamp(48px,10.5vw,158px);
+  --fs-h2:      clamp(28px,3vw,44px);
+  --fs-lg:      19px;
+  --fs-md:      16px;
+  --fs-sm:      15px;
+  --fs-xs:      13px;
+}
+
+/* ══ LIGHT THEME ══ */
+body.light {
+  --bg:         #f0ede6;
+  --bg2:        #e6e2d8;
+  --bg3:        #eae6de;
+  --bg4:        #ece8e0;
+  --surface:    rgba(0,0,0,0.04);
+  --surface2:   rgba(0,0,0,0.07);
+  --surface3:   rgba(0,0,0,0.11);
+  --border:     rgba(0,0,0,0.10);
+  --border2:    rgba(0,0,0,0.18);
+  --text:       #111110;
+  --muted:      #aaa898;
+  --muted2:     #5a5448;
+  --accent:     #a06c10;
+  --accent2:    #c48820;
+  --accent-dim: rgba(160,108,16,0.10);
+  --accent-glow:rgba(160,108,16,0.28);
+  --nav-bg:     rgba(240,237,230,0.96);
+}
+
+/* ══ SCROLLBAR ══ */
+html { scrollbar-width:thin; scrollbar-color:var(--muted) var(--bg3); }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg3); }
+::-webkit-scrollbar-thumb { background:var(--muted); border-radius:2px; }
+::-webkit-scrollbar-thumb:hover { background:var(--accent); }
+
+/* ══ RESET ══ */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:var(--font-body); background:var(--bg); color:var(--text);
+  overflow-x:hidden; min-height:100vh;
+  transition:background .3s, color .3s;
+  font-size:var(--fs-md); line-height:1.6;
+}
+img,svg { display:block; max-width:100%; }
+button { cursor:pointer; font-family:var(--font-body); border:none; background:none; }
+a { color:inherit; text-decoration:none; }
+[data-lucide] { display:block; }
+.container { max-width:var(--max-w); margin:0 auto; padding:0 2em; }
+
+/* ══ REVEAL ANIMATION ══ */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.reveal.visible { opacity:1; transform:none; }
+.d1{transition-delay:.08s;} .d1-d2{transition-delay:.13s;} .d2{transition-delay:.18s;} .d2-d3{transition-delay:.23s;} .d3{transition-delay:.28s;}
+.d4{transition-delay:.38s;} .d5{transition-delay:.48s;} .d6{transition-delay:.58s;}
+
+/* ══ KEYFRAMES ══ */
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:none;} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+@keyframes pulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(232,192,96,.6); }
+  60%      { box-shadow:0 0 0 6px rgba(232,192,96,0); }
+}
+@keyframes titleReveal {
+  from { opacity:0; clip-path:inset(0 100% 0 0); }
+  to   { opacity:1; clip-path:inset(0 0% 0 0); }
+}
+
+/* ══ SHARED SECTION STYLES ══ */
+.section-label {
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:12px;
+}
+.section-title {
+  font-family:var(--font-display); font-size:var(--fs-h2); line-height:1.05;
+  letter-spacing:1px; text-transform:uppercase; color:var(--text); margin-bottom:16px;
+}
+.section-sub {
+  font-size:var(--fs-lg); font-weight:300; color:var(--muted2);
+  line-height:1.7; margin-bottom:48px;
+}
+.section-rule {
+  width:32px; height:1px; background:var(--accent); opacity:.5; margin-bottom:20px;
+}
+
+/* Top border gradient — all non-hero sections */
+.sect-bord { position:relative; }
+.sect-bord::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent 5%,var(--accent) 35%,rgba(232,192,96,.4) 65%,transparent 95%);
+  opacity:.35; pointer-events:none; z-index:2;
+}
+
+/* ══ NAV ══ */
+header {
+  position:fixed; top:0; left:0; right:0; z-index:299;
+  height:var(--nav-h); background:var(--nav-bg);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  transition:height .3s var(--ease), background .3s;
+}
+header.scrolled { height:50px; }
+nav#mainnav {
+  position:fixed; top:0; left:0; right:0; z-index:300;
+  height:var(--nav-h); max-width:var(--max-w); margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2em; transition:height .3s var(--ease);
+}
+nav#mainnav.scrolled { height:50px; }
+.nav-logo { display:flex; align-items:center; flex-shrink:0; }
+.nav-logo-brand {
+  font-family:var(--font-display); font-size:1.7rem; letter-spacing:3px; color:var(--text); line-height:1;
+}
+.nav-logo-brand .ac { color:var(--accent); }
+.nav-logo-sep { width:1px; height:20px; background:var(--border2); margin:0 16px; flex-shrink:0; }
+.nav-logo-page {
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted2);
+}
+.nav-links {
+  display:flex; align-items:center; gap:.5rem;
+  position:absolute; left:50%; transform:translateX(-50%);
+}
+.nav-link {
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted2); padding:6px 12px; border-radius:4px;
+  transition:color .2s, background .2s; white-space:nowrap;
+}
+.nav-link:hover { color:var(--text); background:var(--surface2); }
+.nav-right { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.btn-theme {
+  width:34px; height:34px; border-radius:4px;
+  border:1px solid var(--border2); background:var(--surface);
+  display:flex; align-items:center; justify-content:center; transition:all .2s;
+}
+.btn-theme:hover { background:var(--surface2); border-color:var(--accent); }
+.btn-theme [data-lucide] { width:14px; height:14px; stroke:var(--muted2); transition:stroke .2s; }
+.btn-theme:hover [data-lucide] { stroke:var(--accent); }
+.nav-cta{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--bg);border-radius:7px;padding:8px 16px;cursor:pointer;transition:all .25s var(--ease);box-shadow:0 0 16px rgba(0,212,255,0);display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:none;white-space:nowrap;}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 20px var(--accent-glow);}
+.nav-cta [data-lucide]{width:13px;height:13px;stroke:currentColor;flex-shrink:0;}
+.btn-zalo{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--bg);border-radius:7px;padding:8px 16px;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:all .25s var(--ease);box-shadow:0 0 16px transparent;flex-shrink:0;white-space:nowrap;}
+.btn-zalo:hover{transform:translateY(-1px);box-shadow:0 0 20px var(--accent-glow);}
+.btn-zalo svg{width:15px;height:15px;display:block;flex-shrink:0;}
+.nav-hamburger { display:none; flex-direction:column; gap:5px; padding:8px 0; cursor:pointer; flex-shrink:0; }
+.nav-hamburger span { display:block; width:22px; height:1.5px; background:var(--text); border-radius:1px; transition:all .3s; }
+.nav-hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+#mobile-drawer {
+  position:fixed; top:50px; left:0; right:0; z-index:290;
+  background:var(--bg2); border-bottom:1px solid var(--border);
+  max-height:0; overflow:hidden; transition:max-height .38s var(--ease);
+}
+#mobile-drawer.open { max-height:520px; }
+.drawer-inner { padding:0 2em; }
+.drawer-inner button {
+  display:block; width:100%; text-align:left;
+  font-family:var(--mono); font-size:.65rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted2); padding:12px 0; border-bottom:1px solid var(--border);
+  background:none; cursor:pointer; transition:color .2s;
+}
+.drawer-inner button:last-child { border-bottom:none; }
+.drawer-inner button:hover { color:var(--accent); }
+
+/* ══ PROGRESS BAR ══ */
+#progress-bar { position:fixed; right:.4rem; height:70%; top:65%; transform:translateY(-65%); z-index:200; }
+.prog-track { width:1px; height:100%; background:var(--border); position:relative; border-radius:1px; }
+.prog-fill { position:absolute; top:0; left:0; width:100%; background:var(--accent); border-radius:1px; transition:height .12s; }
+.prog-dot-wrap {
+  position:absolute; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:center;
+  width:24px; height:24px; margin-top:-12px; cursor:pointer; text-decoration:none;
+}
+.prog-dot {
+  width:6px; height:6px; border-radius:50%;
+  border:1px solid var(--muted); background:var(--bg); transition:all .25s;
+}
+.prog-dot-wrap:hover .prog-dot, .prog-dot-wrap.active .prog-dot {
+  border-color:var(--accent); background:var(--accent);
+  box-shadow:0 0 8px var(--accent-glow); width:9px; height:9px;
+}
+.prog-dot-wrap::after {
+  content:attr(data-label); position:absolute; right:calc(100% + 4px); top:50%; transform:translateY(-50%);
+  background:var(--bg2); border:1px solid var(--border2); color:var(--text);
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.5px;
+  padding:3px 9px; border-radius:3px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.prog-dot-wrap:hover::after { opacity:1; }
+
+/* ══ BACK TO TOP ══ */
+#back-top {
+  position:fixed; bottom:1.2rem; right:2rem; z-index:200;
+  width:40px; height:40px; border-radius:4px;
+  background:var(--surface2); border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted2); opacity:0; pointer-events:none; transition:all .3s; cursor:pointer;
+}
+#back-top.visible { opacity:1; pointer-events:auto; }
+#back-top:hover { background:var(--accent); border-color:var(--accent); color:var(--bg); transform:translateY(-2px); }
+#back-top [data-lucide] { width:15px; height:15px; stroke:currentColor; }
+
+/* ══ SHARED BUTTONS ══ */
+.btn-prim {
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--bg); background:var(--accent); padding:14px 28px; border-radius:4px;
+  cursor:pointer; position:relative; overflow:hidden; transition:all .28s var(--ease);
+}
+.btn-prim::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.18) 50%,transparent 80%);
+  transform:translateX(-100%); transition:transform .55s var(--ease);
+}
+.btn-prim:hover { transform:translateY(-2px); box-shadow:0 10px 32px var(--accent-glow); }
+.btn-prim:hover::before { transform:translateX(100%); }
+.btn-prim [data-lucide] { width:14px; height:14px; stroke:var(--bg); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted2); padding:14px 20px;
+  border:1px solid var(--border2); border-radius:4px; transition:all .22s;
+}
+.btn-ghost:hover { color:var(--accent); border-color:var(--accent); background:var(--accent-dim); }
+.btn-ghost [data-lucide] { width:13px; height:13px; stroke:currentColor; transition:transform .2s; }
+.btn-ghost:hover [data-lucide] { transform:translateX(4px); }
+.phone-inline {
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+}
+.phone-inline a { color:var(--accent); font-size:.9rem; transition:color .2s; }
+.phone-inline a:hover { color:var(--accent2); }
+.phone-pulse { width:8px; height:8px; border-radius:50%; background:var(--accent); flex-shrink:0; animation:pulse 2s ease-in-out infinite; }
+
+/* ══ HERO ══ */
+.hero { min-height:100svh; position:relative; overflow:hidden; display:flex; align-items:flex-end; padding-bottom:0; }
+.topo-canvas { position:absolute; inset:0; z-index:0; pointer-events:none; }
+.rule-top {
+  position:absolute; top:calc(var(--nav-h) + 24px); left:0; right:0;
+  height:1px; background:var(--border); z-index:2; pointer-events:none;
+}
+.rule-top::before { content:''; position:absolute; left:2em; top:-5px; width:1px; height:10px; background:var(--accent); }
+.corner-anno {
+  position:absolute; top:calc(var(--nav-h) + 36px); right:2em; z-index:3;
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); text-align:right; opacity:0; animation:fadeIn .5s .3s ease forwards;
+}
+.corner-anno strong { display:block; color:var(--accent); font-size:.74rem; }
+.hero-grid {
+  position:relative; z-index:2; width:100%; max-width:var(--max-w); margin:0 auto; padding:0 2em;
+  display:grid; grid-template-columns:120px 1fr 280px; grid-template-rows:auto auto auto;
+  gap:0; align-items:end; padding-top:calc(var(--nav-h) + 60px); padding-bottom:0;
+}
+.hero-gutter {
+  grid-column:1; grid-row:1/4;
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  padding:0 0 60px; gap:20px;
+}
+.v-label {
+  writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg);
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--muted2); white-space:nowrap;
+}
+.v-label .hl { color:var(--accent); }
+.gutter-line { width:1px; height:80px; background:linear-gradient(180deg,transparent,var(--accent),transparent); flex-shrink:0; }
+.hero-main { grid-column:2; grid-row:1; padding-bottom:0; }
+.issue-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted2); margin-bottom:20px; opacity:0; animation:fadeUp .5s .2s var(--ease) forwards;
+}
+.issue-bar { display:inline-block; width:20px; height:2px; background:var(--accent); flex-shrink:0; }
+.display-headline {
+  font-family:var(--font-display); font-size:var(--fs-display); line-height:.9;
+  letter-spacing:2px; color:var(--text); margin:0;
+  opacity:0; animation:titleReveal .8s .35s var(--ease) forwards; text-transform:uppercase;
+}
+.display-headline .line-accent { color:var(--accent); }
+.display-headline .line-stroke { -webkit-text-stroke:1px var(--text); color:transparent; }
+.display-headline .line-sm { font-size:.38em; letter-spacing:4px; color:var(--muted2); display:block; margin-top:.1em; }
+.tw-cur { display:inline-block; width:2px; height:.75em; background:var(--accent); margin-left:3px; vertical-align:middle; animation:twBlink .75s step-end infinite; }
+@keyframes twBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+.morph-wrap { flex:1; position:relative; height:4em; max-width:520px; overflow:hidden; }
+.morph-phrase { position:absolute; inset:0; font-size:var(--fs-lg); font-weight:300; color:var(--muted2); line-height:1.65; display:flex; align-items:center; transition:opacity .65s ease, transform .65s ease; }
+.morph-phrase strong { color:var(--text); font-weight:500; }
+.morph-phrase.active { opacity:1; transform:translateY(0); }
+.morph-phrase.exit   { opacity:0; transform:translateY(-14px); }
+.morph-phrase.enter  { opacity:0; transform:translateY(14px); }
+.hero-sub-row {
+  display:flex; align-items:flex-start; gap:32px; margin-top:32px; padding-top:24px;
+  border-top:1px solid var(--border); opacity:0; animation:fadeUp .5s .9s var(--ease) forwards;
+}
+.hero-sub-copy { flex:1; font-size:var(--fs-lg); font-weight:300; color:var(--muted2); line-height:1.65; max-width:520px; }
+.hero-sub-copy strong { color:var(--text); font-weight:500; }
+.price-col { flex-shrink:0; width:200px; }
+.price-col-label {
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border2);
+}
+.price-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:5px 0; border-bottom:1px solid var(--border);
+  font-size:var(--fs-xs); transition:background .15s;
+}
+.price-row:last-child { border-bottom:none; }
+.price-row:hover { background:var(--surface); }
+.price-brand-name { font-family:var(--mono); color:var(--muted2); letter-spacing:.05em; }
+.price-amount { font-family:var(--mono); font-weight:700; color:var(--accent); }
+.hero-cta-row {
+  grid-column:2; grid-row:2;
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:28px 0 0;
+  opacity:0; animation:fadeUp .5s 1.0s var(--ease) forwards;
+}
+.hero-sidebar {
+  grid-column:3; grid-row:1/3;
+  display:flex; flex-direction:column; gap:0;
+  border-left:1px solid var(--border2); padding:0 0 60px 28px;
+  align-self:stretch; justify-content:flex-end;
+  opacity:0; animation:fadeUp .6s .7s var(--ease) forwards;
+}
+.stat-block { padding:20px 0; border-bottom:1px solid var(--border); position:relative; cursor:default; transition:padding-left .2s; }
+.stat-block::before { content:''; position:absolute; left:-28px; top:0; bottom:0; width:0; background:var(--accent); transition:width .25s var(--ease); }
+.stat-block:hover::before { width:2px; }
+.stat-block:hover { padding-left:4px; }
+.stat-block:first-child { padding-top:0; }
+.stat-block:last-child { border-bottom:none; }
+.stat-val { font-family:var(--font-display); font-size:3.5rem; line-height:.9; letter-spacing:1px; color:var(--text); display:block; margin-bottom:6px; text-transform:uppercase; }
+.stat-val .em { color:var(--accent); }
+.stat-label { font-family:var(--mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted2); display:block; line-height:1.5; }
+.stat-desc { font-size:.75rem; color:var(--muted); margin-top:4px; line-height:1.5; }
+.hero-bottom-band {
+  grid-column:1/4; grid-row:3; border-top:1px solid var(--border);
+  display:flex; align-items:center; gap:0; margin-top:0;
+  opacity:0; animation:fadeUp .5s 1.15s var(--ease) forwards;
+}
+.band-label {
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--muted); flex-shrink:0; padding:16px 20px 16px 0;
+  border-right:1px solid var(--border); margin-right:20px; white-space:nowrap;
+}
+.trust-badges { display:flex; align-items:center; gap:24px; flex-wrap:wrap; padding:12px 0; }
+.trust-badge {
+  display:flex; align-items:center; gap:7px;
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2);
+}
+.trust-badge [data-lucide] { width:12px; height:12px; stroke:var(--accent); flex-shrink:0; }
+.trust-sep { width:1px; height:18px; background:var(--border); }
+
+/* ═══════════════════════════════════════════
+   SECTION 01 — FEATURES (Spotlight layout)
+   ═══════════════════════════════════════════ */
+.features-section { background:var(--bg2); overflow:hidden; }
+
+.feat-section-header {
+  max-width:var(--max-w); margin:0 auto;
+  padding:5em 2em 3em;
+  border-bottom:1px solid var(--border);
+}
+.feat-section-header .section-label { display:block; margin-bottom:.5em; }
+
+.spotlight-list { max-width:var(--max-w); margin:0 auto; }
+
+.spotlight {
+  display:flex; align-items:stretch;
+  border-bottom:1px solid var(--border);
+  transition:background .2s var(--ease);
+}
+.spotlight:hover { background:var(--surface); }
+.spotlight:nth-child(even) { flex-direction:row-reverse; }
+
+.spotlight .sp-image {
+  width:42%; flex-shrink:0; overflow:hidden;
+}
+.spotlight .sp-image img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .6s var(--ease);
+}
+.spotlight:hover .sp-image img { transform:scale(1.03); }
+
+.spotlight .sp-content {
+  flex:1; padding:3em 3.5em;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative;
+}
+.spotlight:nth-child(odd) .sp-content::before {
+  content:''; position:absolute; left:0; top:20%; bottom:20%;
+  width:2px; background:var(--accent); opacity:0; transition:opacity .3s;
+}
+.spotlight:nth-child(odd):hover .sp-content::before { opacity:1; }
+.spotlight:nth-child(even) .sp-content::after {
+  content:''; position:absolute; right:0; top:20%; bottom:20%;
+  width:2px; background:var(--accent); opacity:0; transition:opacity .3s;
+}
+.spotlight:nth-child(even):hover .sp-content::after { opacity:1; }
+
+.sp-index {
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:1em;
+}
+.sp-index span { color:var(--accent); }
+
+.sp-title {
+  font-family:var(--font-display); font-size:clamp(22px,2.5vw,34px);
+  line-height:1; letter-spacing:2px; text-transform:uppercase;
+  color:var(--text); margin-bottom:.75em;
+}
+
+.sp-desc {
+  font-size:var(--fs-sm); color:var(--muted2); line-height:1.75; font-weight:300;
+}
+.sp-desc strong { color:var(--text); font-weight:600; }
+
+/* ═══════════════════════════════════════════
+   SECTION 02 — BRANDS (Thương Hiệu)
+   ═══════════════════════════════════════════ */
+.brands-section { padding:96px 0; background:var(--bg); }
+.brands-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.brand-card {
+  background:var(--bg); padding:36px 28px; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; gap:16px; transition:background .3s;
+}
+.brand-card:hover { background:var(--bg2); }
+.brand-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:var(--accent); transform:scaleX(0); transform-origin:left;
+  transition:transform .4s var(--ease);
+}
+.brand-card:hover::after { transform:scaleX(1); }
+.brand-tier {
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted2); display:flex; align-items:center; gap:8px;
+}
+.brand-tier-dot { width:4px; height:4px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+.brand-name {
+  font-family:var(--font-display); font-size:clamp(22px,2.5vw,34px); letter-spacing:2px;
+  text-transform:uppercase; color:var(--text); line-height:1;
+}
+.brand-origin { font-size:var(--fs-xs); color:var(--muted2); line-height:1.5; }
+.brand-price {
+  font-family:var(--mono); font-size:var(--fs-sm); color:var(--accent);
+  padding:8px 0; border-top:1px solid var(--border); margin-top:auto;
+}
+.brand-price strong { font-size:var(--fs-lg); color:var(--accent); letter-spacing:.5px; }
+.brand-certs { display:flex; flex-wrap:wrap; gap:6px; }
+.brand-cert {
+  font-family:var(--mono); font-size:.60rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted2); border:1px solid var(--border2); border-radius:3px; padding:2px 7px;
+}
+.brand-ghost {
+  position:absolute; bottom:-12px; right:12px;
+  font-family:var(--font-display); font-size:clamp(60px,7vw,90px); line-height:1; letter-spacing:-2px;
+  color:var(--accent); opacity:.04; pointer-events:none; transition:opacity .3s;
+}
+.brand-card:hover .brand-ghost { opacity:.08; }
+
+/* ═══════════════════════════════════════════
+   SECTION 03 — PRICE TABLE (Bảng Báo Giá)
+   ═══════════════════════════════════════════ */
+.price-section { padding:96px 0; background:var(--bg2); }
+.price-note {
+  font-family:var(--mono); font-size:var(--fs-xs); color:var(--muted2);
+  border:1px solid var(--border); border-radius:4px; padding:10px 16px;
+  margin-bottom:32px; display:flex; align-items:center; gap:10px;
+}
+.price-note [data-lucide] { width:13px; height:13px; stroke:var(--accent); flex-shrink:0; }
+.price-table-wrap { border:1px solid var(--border2); border-radius:var(--radius); overflow:hidden; }
+.price-table { width:100%; border-collapse:collapse; }
+.price-table thead th {
+  background:var(--surface2); font-family:var(--mono); font-size:var(--fs-xs);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted2);
+  padding:14px 20px; text-align:left; border-bottom:1px solid var(--border2);
+}
+.price-table tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+.price-table tbody tr:last-child { border-bottom:none; }
+.price-table tbody tr:hover { background:var(--surface); }
+.price-table td { padding:14px 20px; font-size:var(--fs-sm); vertical-align:middle; }
+.price-table .td-img { width:100px; padding:8px 20px; }
+.price-table .td-img img { width:80px; height:40px; object-fit:cover; border-radius:3px; border:1px solid var(--border); }
+.price-table .td-brand { font-family:var(--mono); color:var(--muted2); font-size:var(--fs-xs); }
+.price-table .td-name { font-weight:500; color:var(--text); }
+.price-table .td-type { color:var(--muted2); }
+.price-table .td-price { font-family:var(--mono); font-weight:700; color:var(--accent); white-space:nowrap; }
+.price-table .td-price2 { font-family:var(--mono); color:var(--muted2); white-space:nowrap; }
+.price-table-footer {
+  background:var(--surface); border-top:1px solid var(--border);
+  padding:14px 20px; font-family:var(--mono); font-size:var(--fs-xs); color:var(--muted2);
+  display:flex; align-items:center; gap:8px;
+}
+.price-table-footer [data-lucide] { width:12px; height:12px; stroke:var(--red); flex-shrink:0; }
+
+/* price cards — mobile only (hidden on desktop) */
+.price-cards-mobile { display:none; }
+
+/* ═══════════════════════════════════════════
+   SECTION 04 — APPLICATIONS (Hạng Mục)
+   ═══════════════════════════════════════════ */
+.applications-section { padding:96px 0; background:var(--bg); }
+.app-tabs { display:flex; gap:0; border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-bottom:40px; }
+.app-tab {
+  flex:1; font-family:var(--mono); font-size:.6rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted2); padding:10px 16px; background:none; border:none;
+  border-right:1px solid var(--border); cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.app-tab:last-child { border-right:none; }
+.app-tab.active { background:var(--accent); color:var(--bg); }
+.app-tab:not(.active):hover { background:var(--surface2); color:var(--text); }
+.app-panel { display:none; }
+.app-panel.active { display:block; }
+.app-panel-inner { display:grid; grid-template-columns:340px 1fr; gap:40px; align-items:start; }
+.app-panel-info { }
+.app-panel-title { font-family:var(--font-display); font-size:clamp(28px,3vw,46px); letter-spacing:2px; text-transform:uppercase; color:var(--text); margin-bottom:16px; line-height:1; }
+.app-panel-desc { font-size:var(--fs-md); color:var(--muted2); line-height:1.7; margin-bottom:24px; }
+.app-price-badge {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--accent-dim); border:1px solid rgba(232,192,96,.2); border-radius:4px;
+  padding:10px 16px; font-family:var(--mono); font-size:var(--fs-sm);
+}
+.app-price-badge .val { color:var(--accent); font-weight:700; }
+.app-price-badge .lbl { color:var(--muted2); font-size:var(--fs-xs); }
+.app-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.app-gallery img { width:100%; aspect-ratio:5/3; object-fit:cover; border-radius:4px; border:1px solid var(--border); transition:transform .4s var(--ease), border-color .2s; }
+.app-gallery img:hover { transform:scale(1.03); border-color:var(--accent); }
+
+/* ═══════════════════════════════════════════
+   SECTION 05 — COMPARISON (So Sánh)
+   ═══════════════════════════════════════════ */
+.comparison-section { padding:96px 0; background:var(--bg2); }
+.comp-table-wrap { overflow-x:auto; border:1px solid var(--border2); border-radius:var(--radius); }
+.comp-table { width:100%; border-collapse:collapse; min-width:700px; }
+.comp-table thead th {
+  padding:14px 20px; text-align:center; background:var(--surface2);
+  font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted2); border-bottom:1px solid var(--border2); white-space:nowrap;
+}
+.comp-table thead th:first-child { text-align:left; }
+.comp-table thead th.col-highlight { background:var(--accent-dim); color:var(--accent); border-bottom-color:var(--accent); }
+.comp-table tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+.comp-table tbody tr:last-child { border-bottom:none; }
+.comp-table tbody tr:hover { background:var(--surface); }
+.comp-table td { padding:12px 20px; font-size:var(--fs-sm); text-align:center; }
+.comp-table td:first-child { text-align:left; font-weight:500; color:var(--text); white-space:nowrap; }
+.comp-table td.col-highlight { background:var(--accent-dim); font-weight:600; color:var(--text); }
+.comp-table .cell-yes { color:var(--green); }
+.comp-table .cell-no  { color:var(--red); opacity:.7; }
+.comp-table .cell-mid { color:var(--muted2); }
+.comp-table [data-lucide] { width:13px; height:13px; margin:0 auto; display:block; }
+
+/* ═══════════════════════════════════════════
+   SECTION 06 — PROCESS (Quy Trình)
+   ═══════════════════════════════════════════ */
+.process-section { padding:96px 0; background:var(--bg); }
+.process-track {
+  display:grid; grid-template-columns:repeat(5,1fr); position:relative;
+  border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;
+  background:var(--border);
+  gap:1px;
+}
+.process-step {
+  background:var(--bg); padding:32px 24px; position:relative; overflow:hidden;
+  transition:background .3s var(--ease);
+}
+.process-step:hover { background:var(--bg2); }
+.process-step-num {
+  font-family:var(--font-display); font-size:5rem; line-height:.8; letter-spacing:-2px;
+  color:var(--accent); opacity:.10; position:absolute; top:16px; right:16px;
+  pointer-events:none; transition:opacity .3s;
+}
+.process-step:hover .process-step-num { opacity:.18; }
+.process-step-icon {
+  width:42px; height:42px; background:var(--accent-dim); border-radius:4px;
+  display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+  flex-shrink:0; transition:background .3s;
+}
+.process-step:hover .process-step-icon { background:var(--accent); }
+.process-step-icon [data-lucide] { width:18px; height:18px; stroke:var(--accent); transition:stroke .3s; }
+.process-step:hover .process-step-icon [data-lucide] { stroke:var(--bg); }
+.process-step h3 { font-size:var(--fs-md); font-weight:700; color:var(--text); margin-bottom:10px; }
+.process-step p { font-size:var(--fs-sm); color:var(--muted2); line-height:1.6; }
+.process-step-tag {
+  font-family:var(--mono); font-size:.60rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); background:var(--accent-dim); border:1px solid rgba(232,192,96,.2);
+  border-radius:3px; padding:2px 8px; display:inline-block; margin-top:14px;
+}
+.process-connector {
+  position:absolute; top:50%; right:-1px; width:1px; height:40%;
+  background:var(--border); transform:translateY(-50%);
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 07 — ESTIMATES (Bảng Dự Toán)
+   ═══════════════════════════════════════════ */
+.estimates-section { padding:96px 0; background:var(--bg2); }
+.estimates-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:32px; }
+.est-tab {
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted2); padding:10px 20px; background:none; border:none; cursor:pointer;
+  border-bottom:2px solid transparent; margin-bottom:-1px; transition:all .2s;
+}
+.est-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+.est-tab:not(.active):hover { color:var(--text); }
+.est-panel { display:none; }
+.est-panel.active { display:block; }
+.est-table-wrap { border:1px solid var(--border2); border-radius:var(--radius); overflow:hidden; }
+.est-table { width:100%; border-collapse:collapse; }
+.est-table thead th {
+  background:var(--surface2); font-family:var(--mono); font-size:var(--fs-xs);
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted2);
+  padding:12px 16px; text-align:left; border-bottom:1px solid var(--border2);
+}
+.est-table tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+.est-table tbody tr:hover { background:var(--surface); }
+.est-table tbody tr:last-child { border-bottom:none; }
+.est-table td { padding:12px 16px; font-size:var(--fs-sm); vertical-align:middle; }
+.est-table .td-material { font-family:var(--mono); color:var(--muted2); font-size:var(--fs-xs); }
+.est-table .td-items { color:var(--muted2); }
+.est-table .td-vol { font-size:var(--fs-xs); color:var(--muted); }
+.est-table .td-area { color:var(--muted2); font-size:var(--fs-xs); }
+.est-table .td-total { font-family:var(--mono); font-weight:700; color:var(--accent); white-space:nowrap; }
+.est-note {
+  font-family:var(--mono); font-size:var(--fs-xs); color:var(--muted2);
+  border-top:1px solid var(--border); padding:12px 16px;
+  background:var(--surface); display:flex; align-items:center; gap:8px;
+}
+.est-note [data-lucide] { width:12px; height:12px; stroke:var(--red); flex-shrink:0; }
+
+/* ═══════════════════════════════════════════
+   SECTION 08 — GALLERY (Hình Ảnh Công Trình)
+   ═══════════════════════════════════════════ */
+.gallery-section { padding:96px 0 0; background:var(--bg); overflow:hidden; }
+
+/* Slideshow wrapper — full-width 3 columns */
+.sg-wrap {
+  display:grid;
+  grid-template-columns:120px 1fr 120px;
+  gap:6px;
+  align-items:start;
+  width:100%;
+  margin-top:2em;
+}
+
+/* Side nav strips */
+.sg-nav {
+  display:flex; flex-direction:column; gap:4px;
+  overflow-y:auto; overflow-x:hidden;
+  scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+}
+.sg-nav::-webkit-scrollbar { width:3px; }
+.sg-nav::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+
+.sg-thumb {
+  width:100%; aspect-ratio:3/2; object-fit:cover; display:block;
+  border-radius:2px; border:2px solid transparent; cursor:pointer;
+  filter:grayscale(30%); opacity:.7;
+  transition:border-color .2s var(--ease), opacity .2s, filter .2s;
+}
+.sg-thumb:hover { opacity:.9; filter:grayscale(0); }
+.sg-thumb.act  { border-color:var(--accent); opacity:1; filter:grayscale(0); }
+
+/* Center stage */
+.sg-stage {
+  position:relative; overflow:hidden; border-radius:var(--radius);
+  border:1px solid var(--border); background:var(--bg2);
+  height:620px;
+}
+
+/* force gallery wrapper visible even if reveal JS is slow/cached */
+#sg-wrap { opacity:1 !important; transform:none !important; max-width:var(--max-w); margin-left:auto; margin-right:auto; padding:0 2em; }
+
+.sg-slide {
+  position:absolute; top:0; right:0; bottom:0; left:0;
+  opacity:0; transition:opacity .45s var(--ease);
+  pointer-events:none;
+}
+.sg-slide.act { opacity:1; pointer-events:auto; }
+.sg-slide img {
+  position:absolute; top:0; right:0; bottom:0; left:0;
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+
+/* Arrows */
+.sg-arrow {
+  position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+  background:rgba(0,0,0,.45); color:#fff; border:none; cursor:pointer;
+  width:36px; height:56px; font-size:1.6rem; line-height:1;
+  border-radius:3px; transition:background .2s;
+  display:flex; align-items:center; justify-content:center;
+}
+.sg-arrow:hover { background:rgba(232,192,96,.7); color:#111; }
+.sg-arrow-l { left:6px; }
+.sg-arrow-r { right:6px; }
+
+/* Progress bar */
+.sg-pbar  { position:absolute; bottom:0; left:0; right:0; height:3px; background:rgba(255,255,255,.12); }
+.sg-pbar2 { height:100%; width:0; background:var(--accent); }
+
+/* Controls overlay */
+.sg-controls {
+  position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:8px;
+  background:rgba(0,0,0,.5); backdrop-filter:blur(6px);
+  padding:4px 10px; border-radius:20px;
+}
+.sg-counter { font-size:.72rem; color:rgba(255,255,255,.75); letter-spacing:.06em; min-width:42px; text-align:center; }
+.sg-btn {
+  background:none; border:none; color:rgba(255,255,255,.8); cursor:pointer;
+  font-size:.9rem; line-height:1; padding:2px 4px;
+  transition:color .2s;
+}
+.sg-btn:hover { color:var(--accent); }
+
+/* Fullscreen overlay */
+.sg-full-overlay {
+  position:fixed; inset:0; z-index:1200; background:rgba(0,0,0,.93);
+  display:none; align-items:center; justify-content:center;
+  backdrop-filter:blur(14px);
+}
+.sg-full-overlay.open { display:flex; }
+.sg-full-overlay img  { max-width:92vw; max-height:90vh; object-fit:contain; border-radius:4px; }
+#sg-full-close {
+  position:absolute; top:18px; right:22px;
+  background:none; border:none; color:rgba(255,255,255,.6); font-size:1.4rem;
+  cursor:pointer; transition:color .2s;
+}
+#sg-full-close:hover { color:var(--accent); }
+
+/* Responsive: full-viewport gallery on mobile */
+@media(max-width:767px) {
+  .gallery-section {
+    height:100vh; height:100dvh;
+    padding-top:var(--nav-h);
+    display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  .gallery-section .container { flex-shrink:0; padding:8px 1rem; }
+  .gallery-section .section-label { font-size:.7rem; margin-bottom:8px; }
+  .gallery-section .section-title { font-size:1.6rem; margin-bottom:8px; line-height:1.1; }
+  .gallery-section .section-sub   { font-size:var(--fs-sm); line-height:1.6; margin-bottom:10px; }
+  #sg-wrap { max-width:none; padding:0; }
+  .sg-wrap {
+    flex:1; min-height:0;
+    display:flex; flex-direction:column;
+    align-items:stretch;
+  }
+  .sg-nav-left, .sg-nav-right {
+    flex-shrink:0;
+    display:flex; flex-direction:row; flex-wrap:nowrap;
+    width:100%; height:34px;
+    overflow-x:auto; overflow-y:hidden; gap:3px;
+    scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+  }
+  .sg-nav-left  { border-bottom:1px solid var(--border); order:1; }
+  .sg-stage     { flex:1; min-height:0; order:2; height:auto; max-height:none; width:100%; }
+  .sg-nav-right { border-top:1px solid var(--border); order:3; }
+  .sg-nav-left .sg-thumb, .sg-nav-right .sg-thumb {
+    width:51px; height:100%; aspect-ratio:unset; flex-shrink:0;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 09 — TESTIMONIALS (Đánh Giá)
+   ═══════════════════════════════════════════ */
+.testimonials-section { padding:96px 0; background:var(--bg2); }
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.testi-more-btn {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; margin-top:24px; padding:14px;
+  border:1px solid var(--border2); border-radius:var(--radius);
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); background:var(--surface); transition:all .2s var(--ease);
+}
+.testi-more-btn { display:none; }
+.testi-more-btn [data-lucide] { width:14px; height:14px; stroke:var(--accent); transition:transform .3s; }
+.testi-more-btn:hover { background:var(--surface2); border-color:var(--accent); }
+.testi-more-btn:hover [data-lucide] { transform:translateY(2px); }
+.testi-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:28px; position:relative; overflow:hidden; transition:all .3s var(--ease);
+}
+.testi-card:hover { border-color:var(--border2); background:var(--surface2); transform:translateY(-3px); }
+.testi-stars { display:flex; gap:3px; margin-bottom:14px; }
+.testi-stars [data-lucide] { width:12px; height:12px; stroke:var(--accent); fill:var(--accent); }
+.icon-warn{width:13px;height:13px;display:inline-block;vertical-align:middle;stroke:var(--warm);margin-right:4px;}
+.app-tab [data-lucide],.est-tab [data-lucide]{width:12px;height:12px;stroke:currentColor;display:inline-block;vertical-align:middle;}
+.sg-btn [data-lucide]{width:14px;height:14px;stroke:currentColor;display:block;}
+#sg-play [data-lucide="play"]{display:none;}
+#sg-play.paused [data-lucide="play"]{display:block;}
+#sg-play.paused [data-lucide="pause"]{display:none;}
+.testi-quote {
+  font-size:var(--fs-sm); color:var(--muted2); line-height:1.7; margin-bottom:20px; flex:1;
+}
+.testi-quote::before { content:'"'; font-family:var(--font-display); font-size:3rem; color:var(--accent); opacity:.2; line-height:0; vertical-align:-.5em; margin-right:4px; }
+.testi-author { display:flex; flex-direction:column; gap:3px; padding-top:16px; border-top:1px solid var(--border); }
+.testi-name { font-size:var(--fs-sm); font-weight:600; color:var(--text); }
+.testi-meta { font-family:var(--mono); font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); }
+.testi-project { font-family:var(--mono); font-size:.64rem; color:var(--accent); margin-top:2px; }
+.testi-ghost {
+  position:absolute; top:-8px; right:16px;
+  font-family:var(--font-display); font-size:5rem; color:var(--accent);
+  opacity:.04; pointer-events:none; line-height:1;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION 10 — WHY US (Tại Sao Chọn JDI)
+   ═══════════════════════════════════════════ */
+.whyus-section { padding:96px 0; background:var(--bg); }
+.whyus-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.whyus-card {
+  background:var(--bg); padding:36px 28px; position:relative; overflow:hidden;
+  transition:background .3s var(--ease);
+}
+.whyus-card:hover { background:var(--bg2); }
+.whyus-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:0;
+  background:linear-gradient(90deg, var(--accent-dim), transparent);
+  transition:width .4s var(--ease);
+}
+.whyus-card:hover::before { width:100%; }
+.whyus-icon {
+  width:44px; height:44px; background:var(--accent-dim); border-radius:4px;
+  display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+  position:relative; z-index:1; transition:background .3s;
+}
+.whyus-card:hover .whyus-icon { background:var(--accent); }
+.whyus-icon [data-lucide] { width:20px; height:20px; stroke:var(--accent); transition:stroke .3s; }
+.whyus-card:hover .whyus-icon [data-lucide] { stroke:var(--bg); }
+.whyus-card h3 { font-size:var(--fs-md); font-weight:700; color:var(--text); margin-bottom:10px; position:relative; z-index:1; }
+.whyus-card p { font-size:var(--fs-sm); color:var(--muted2); line-height:1.65; position:relative; z-index:1; }
+
+/* ═══════════════════════════════════════════
+   SECTION 11 — WARRANTY (Bảo Hành)
+   ═══════════════════════════════════════════ */
+.warranty-section { padding:96px 0; background:var(--bg2); }
+.warranty-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.warranty-main { display:flex; flex-direction:column; gap:20px; }
+.warranty-block {
+  border:1px solid var(--border); border-radius:var(--radius); padding:28px;
+  position:relative; overflow:hidden; transition:border-color .3s;
+}
+.warranty-block:hover { border-color:var(--border2); }
+.warranty-block.block-accent { border-color:rgba(232,192,96,.2); background:var(--accent-dim); }
+.warranty-block-header { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+.warranty-icon { width:38px; height:38px; background:var(--accent-dim); border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.warranty-icon [data-lucide] { width:16px; height:16px; stroke:var(--accent); }
+.warranty-block h3 { font-size:var(--fs-md); font-weight:700; color:var(--text); }
+.warranty-block p { font-size:var(--fs-sm); color:var(--muted2); line-height:1.65; }
+.warranty-block strong { color:var(--text); }
+.warranty-exclusions { border:1px solid rgba(224,85,64,.2); border-radius:var(--radius); padding:28px; }
+.warranty-exclusions h3 { font-size:var(--fs-md); font-weight:700; color:var(--red); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.warranty-exclusions h3 [data-lucide] { width:16px; height:16px; stroke:var(--red); }
+.warranty-exclusion-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.warranty-exclusion-list li { display:flex; align-items:flex-start; gap:10px; font-size:var(--fs-sm); color:var(--muted2); line-height:1.55; }
+.warranty-exclusion-list li::before { content:'×'; color:var(--red); font-family:var(--mono); font-weight:700; flex-shrink:0; margin-top:1px; }
+.aftercare-list { list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+.aftercare-list li { display:flex; align-items:flex-start; gap:10px; font-size:var(--fs-sm); color:var(--muted2); line-height:1.55; }
+.aftercare-list li [data-lucide] { width:13px; height:13px; stroke:var(--green); flex-shrink:0; margin-top:2px; }
+
+/* WARRANTY MOBILE — hidden by default, shown only on mobile */
+.warranty-m-section { display:none; }
+
+/* ═══════════════════════════════════════════
+   SECTION 12 — FAQ
+   ═══════════════════════════════════════════ */
+.faq-section { padding:96px 0; background:var(--bg); }
+.faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-item:first-child { border-top:1px solid var(--border); }
+.faq-trigger {
+  width:100%; text-align:left; padding:20px 0; background:none; border:none;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+  cursor:pointer; transition:color .2s;
+}
+.faq-trigger:hover .faq-q { color:var(--accent); }
+.faq-num { font-family:var(--mono); font-size:.64rem; letter-spacing:.12em; color:var(--accent); flex-shrink:0; margin-top:2px; }
+.faq-q { font-size:var(--fs-sm); font-weight:600; color:var(--text); line-height:1.45; flex:1; transition:color .2s; }
+.faq-arrow {
+  width:20px; height:20px; border:1px solid var(--border2); border-radius:3px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  transition:all .3s; margin-top:1px;
+}
+.faq-arrow [data-lucide] { width:10px; height:10px; stroke:var(--muted2); transition:transform .3s, stroke .3s; }
+.faq-item.open .faq-arrow { background:var(--accent-dim); border-color:rgba(232,192,96,.3); }
+.faq-item.open .faq-arrow [data-lucide] { transform:rotate(45deg); stroke:var(--accent); }
+.faq-body { max-height:0; overflow:hidden; transition:max-height .4s var(--ease); }
+.faq-body-inner { padding:0 0 20px 32px; font-size:var(--fs-sm); color:var(--muted2); line-height:1.7; }
+.faq-body-inner strong { color:var(--text); }
+.faq-item.open .faq-body { max-height:400px; }
+.faq-more-btn { display:none; }
+
+/* ═══════════════════════════════════════════
+   SECTION 13 — CONTACT CTA
+   ═══════════════════════════════════════════ */
+.contact-section { padding:96px 0; background:var(--bg2); }
+.contact-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;
+}
+.contact-left {}
+.contact-channels { display:flex; flex-direction:column; gap:12px; margin-top:32px; }
+.contact-channel {
+  display:flex; align-items:center; gap:16px;
+  border:1px solid var(--border); border-radius:4px; padding:16px 20px;
+  transition:all .25s var(--ease); text-decoration:none;
+}
+.contact-channel:hover { border-color:var(--accent); background:var(--accent-dim); transform:translateX(4px); }
+.contact-channel-icon { width:36px; height:36px; background:var(--surface2); border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .2s; }
+.contact-channel:hover .contact-channel-icon { background:var(--accent); }
+.contact-channel-icon [data-lucide] { width:15px; height:15px; stroke:var(--muted2); transition:stroke .2s; }
+.contact-channel:hover .contact-channel-icon [data-lucide] { stroke:var(--bg); }
+.contact-channel-label { font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:3px; }
+.contact-channel-val { font-size:var(--fs-md); color:var(--text); font-weight:500; transition:color .2s; }
+.contact-channel:hover .contact-channel-val { color:var(--accent); }
+.contact-right { display:flex; flex-direction:column; gap:20px; }
+.contact-info-block { }
+.contact-info-title {
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border);
+}
+.contact-info-row { display:flex; gap:8px; font-size:var(--fs-sm); color:var(--muted2); margin-bottom:6px; align-items:flex-start; line-height:1.5; }
+.contact-info-row [data-lucide] { width:13px; height:13px; stroke:var(--accent); flex-shrink:0; margin-top:2px; }
+.contact-hours { width:100%; border-collapse:collapse; }
+.contact-hours td { padding:5px 0; font-size:var(--fs-sm); color:var(--muted2); }
+.contact-hours td:first-child { font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:.06em; padding-right:20px; }
+.contact-hours tr.today td { color:var(--accent); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer { background:var(--bg3); border-top:1px solid var(--border); padding:.8em 0; }
+.footer-inner {
+  max-width:var(--max-w); margin:0 auto; padding:0 2em;
+  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+}
+.footer-copy { font-family:var(--mono); font-size:.62rem; color:var(--muted); letter-spacing:.3px; }
+.footer-copy .ac { color:var(--accent); }
+.footer-links { display:flex; gap:20px; }
+.footer-links a { font-family:var(--mono); font-size:.62rem; color:var(--muted2); transition:color .2s; }
+.footer-links a:hover { color:var(--accent); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media(max-width:1100px) {
+  .hero-grid { grid-template-columns:80px 1fr 240px; }
+  .brands-grid { grid-template-columns:repeat(2,1fr); }
+  .gallery-grid { grid-template-columns:repeat(3,1fr); }
+}
+@media(max-width:960px) {
+  .nav-links { display:none; }
+  .nav-hamburger { display:flex; }
+  .hero-grid { grid-template-columns:1fr; grid-template-rows:auto; padding-bottom:40px; }
+  .hero-gutter { display:none; }
+  .hero-main { grid-column:1; grid-row:1; }
+  .hero-cta-row { grid-column:1; grid-row:2; }
+  .hero-sidebar { grid-column:1; grid-row:3; border-left:none; border-top:1px solid var(--border2); padding-left:0; padding-top:24px; flex-direction:row; flex-wrap:wrap; gap:0; }
+  .stat-block { flex:1; min-width:120px; padding:16px; border-bottom:none; border-right:1px solid var(--border); }
+  .stat-block:last-child { border-right:none; }
+  .stat-block::before { display:none; }
+  .hero-bottom-band { display:none; }
+  .hero-sub-row { flex-direction:column; gap:20px; }
+  .price-col { width:100%; }
+  .spotlight, .spotlight:nth-child(even) { flex-direction:column; }
+  .spotlight .sp-image { width:100%; height:260px; }
+  .spotlight .sp-content { padding:2em 1.5em; }
+  .feat-section-header { padding:3em 1.5em 2em; }
+  .app-panel-inner { grid-template-columns:1fr; }
+  .app-gallery { grid-template-columns:repeat(3,1fr); }
+  .comp-table-wrap { overflow-x:auto; }
+  .process-track { grid-template-columns:repeat(5,1fr); }
+  .process-step { padding:20px 14px; }
+  .warranty-grid { grid-template-columns:1fr; }
+  .contact-inner { grid-template-columns:1fr; gap:40px; }
+  .faq-grid { grid-template-columns:1fr; }
+  .whyus-grid { grid-template-columns:repeat(2,1fr); }
+  .testimonials-grid { grid-template-columns:1fr 1fr; }
+  .gallery-grid { grid-template-columns:repeat(3,1fr); }
+}
+@media(max-width:640px) {
+  .nav-logo-sep, .nav-logo-page { display:none; }
+  .hero-cta-row { flex-direction:column; align-items:stretch; }
+  .btn-prim, .btn-ghost { justify-content:center; }
+  .band-label { display:none; }
+  .stat-val { font-size:2.6rem; }
+  .morph-wrap { min-height:4em; height:auto; }
+  .section-title { font-size:30px; }
+  .app-tab { flex:none; width:33.33%; }
+  .est-table { min-width:480px; }
+  .footer-inner { flex-direction:column; text-align:center; }
+  .footer-links { justify-content:center; }
+  .spotlight .sp-image { height:200px; }
+  .sp-title { font-size:1.3rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sp-title br { display:none; }
+  .sp-desc { display:none; }
+  .features-section .section-sub { display:none; }
+  .brands-section .section-sub { display:none; }
+  .applications-section .section-sub { display:none; }
+  .brands-grid { grid-template-columns:1fr; gap:0; border-radius:0; border-left:none; border-right:none; margin-left:-2em; margin-right:-2em; }
+  .brand-card { padding:28px 24px; gap:10px; }
+  .brand-card::after { transform:scaleX(1); }
+  .brand-name { font-size:1.3rem; }
+  .brand-ghost { display:none; }
+  .process-section .section-sub { display:none; }
+  .process-track { margin-left:-2em; margin-right:-2em; }
+  .process-track {
+    display:flex; flex-direction:column; gap:0;
+    background:var(--border); border:1px solid var(--border);
+    border-radius:0; border-left:none; border-right:none; margin-left:0;
+  }
+  .process-step {
+    display:grid;
+    grid-template-columns:36px 1fr;
+    grid-template-rows:auto auto auto;
+    column-gap:14px; row-gap:5px;
+    padding:20px; background:var(--bg); overflow:hidden;
+    border-bottom:1px solid var(--border); position:relative;
+  }
+  .process-step:last-child { border-bottom:none; }
+  .process-step::before { display:none; }
+  .process-step-num { display:none; }
+  .process-step-icon {
+    grid-column:1; grid-row:1;
+    margin-bottom:0; width:36px; height:36px; flex-shrink:0;
+  }
+  .process-step h3 {
+    grid-column:2; grid-row:1;
+    font-size:var(--fs-sm); margin-bottom:0; align-self:center;
+  }
+  .process-step p {
+    grid-column:2; grid-row:2;
+    display:block; font-size:.75rem; line-height:1.55;
+  }
+  .process-step-tag {
+    grid-column:2; grid-row:3;
+    margin-top:2px;
+  }
+  .whyus-section .section-sub { display:none; }
+  .whyus-grid {
+    display:flex; flex-direction:column; gap:0;
+    background:var(--border); border:1px solid var(--border);
+    border-radius:0; border-left:none; border-right:none;
+    margin-left:-2em; margin-right:-2em;
+  }
+  .whyus-card {
+    display:grid; grid-template-columns:40px 1fr;
+    column-gap:14px; align-items:center;
+    padding:16px 20px; background:var(--bg);
+    border-bottom:1px solid var(--border);
+  }
+  .whyus-card:last-child { border-bottom:none; }
+  .whyus-card::before { display:none; }
+  .whyus-icon {
+    grid-column:1; grid-row:1;
+    display:flex; width:36px; height:36px; align-self:center;
+  }
+  .whyus-card h3 {
+    grid-column:2; grid-row:1;
+    font-size:var(--fs-sm); margin-bottom:0; align-self:center;
+  }
+  .whyus-card h3::before { content:none; }
+  .whyus-card p { display:none; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .testi-extra { display:none; }
+  .testi-more-btn { display:flex; }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+  .app-tabs { flex-wrap:wrap; }
+  .app-gallery { grid-template-columns:repeat(2,1fr); }
+  .est-table-wrap { overflow-x:auto; }
+
+  /* Section padding */
+  .brands-section, .price-section, .applications-section, .comparison-section,
+  .process-section, .estimates-section, .gallery-section, .testimonials-section,
+  .whyus-section, .warranty-section, .faq-section, .contact-section { padding:48px 0; }
+
+  .stat-block:last-child { display:none; }
+  /* D1: corner annotation */
+  .corner-anno { display:none; }
+  /* A2: price table — hide on mobile, show cards instead */
+  .price-table-wrap { display:none; }
+  .price-note { display:none; }
+  .price-cards-mobile {
+    display:flex; flex-direction:column;
+    border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;
+    margin-top:24px;
+  }
+  .pmc-card {
+    display:flex; align-items:center; gap:14px;
+    padding:14px 16px; border-bottom:1px solid var(--border);
+    background:var(--bg); transition:background .15s;
+  }
+  .pmc-card:last-of-type { border-bottom:none; }
+  .pmc-card img {
+    width:72px; height:44px; object-fit:cover;
+    border-radius:4px; border:1px solid var(--border); flex-shrink:0;
+  }
+  .pmc-body {
+    display:flex; flex-direction:column; gap:2px; flex:1; min-width:0;
+  }
+  .pmc-brand {
+    font-family:var(--mono); font-size:.6rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted2);
+  }
+  .pmc-name {
+    font-size:.95rem; font-weight:600; color:var(--text);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .pmc-type {
+    font-size:.68rem; color:var(--muted2);
+  }
+  .pmc-price {
+    font-family:var(--mono); font-weight:700; font-size:1rem;
+    color:var(--accent); white-space:nowrap; flex-shrink:0;
+  }
+  .pmc-price span { font-size:.65rem; color:var(--muted2); font-weight:400; }
+  .pmc-footer {
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px; background:var(--surface); border-top:1px solid var(--border);
+    font-family:var(--mono); font-size:.6rem; color:var(--muted2);
+  }
+  .pmc-footer [data-lucide] { width:11px; height:11px; stroke:var(--red); flex-shrink:0; }
+  /* B2: brand cards — full-width stack */
+  .brand-origin { font-size:.75rem; }
+  .brand-certs { gap:4px; }
+  .brand-cert { font-size:.62rem; padding:2px 6px; }
+  .brand-price { font-size:.8rem; }
+  .brand-price strong { font-size:1rem; }
+  /* C1: FAQ show-more */
+  .faq-extra { display:none; }
+  .faq-more-btn {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; margin-top:24px; padding:14px;
+    border:1px solid var(--border2); border-radius:var(--radius);
+    font-family:var(--mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); background:var(--surface); transition:all .2s var(--ease);
+  }
+  .faq-more-btn [data-lucide] { width:14px; height:14px; stroke:var(--accent); transition:transform .3s; }
+  .faq-more-btn:hover { background:var(--surface2); border-color:var(--accent); }
+  .faq-more-btn:hover [data-lucide] { transform:translateY(2px); }
+  /* Typography */
+  .section-label { font-size:.7rem; }
+  .section-sub { margin-bottom:24px; }
+  .sp-index { font-size:.65rem; }
+
+  /* WARRANTY — hide desktop, show mobile full-page version */
+  .warranty-section { display:none; }
+  .warranty-m-section { display:block; background:var(--bg2); }
+  .wm-inner {
+    min-height:100svh; padding:48px 1.5rem 40px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  /* hero card */
+  .wm-hero {
+    flex:1; display:flex; flex-direction:column; justify-content:flex-end;
+    border:1px solid rgba(232,192,96,.25); border-radius:var(--radius);
+    background:var(--accent-dim); padding:28px 24px;
+    position:relative; overflow:hidden;
+  }
+  .wm-hero::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 85% 15%, var(--accent-glow) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .wm-hero-icon { margin-bottom:auto; padding-top:4px; }
+  .wm-hero-icon [data-lucide] { width:22px; height:22px; stroke:var(--accent); }
+  .wm-hero-num {
+    font-family:var(--font-display); font-size:clamp(72px,20vw,100px);
+    line-height:1; color:var(--accent); font-weight:900;
+    letter-spacing:-.03em; margin:16px 0 0;
+  }
+  .wm-hero-num span {
+    font-size:.95rem; font-family:var(--mono); letter-spacing:.12em;
+    color:var(--muted2); font-weight:400; margin-left:6px; vertical-align:middle;
+  }
+  .wm-hero-label { font-size:var(--fs-sm); font-weight:700; color:var(--text); margin:10px 0 6px; }
+  .wm-hero-sub { font-size:var(--fs-xs); color:var(--muted2); line-height:1.65; margin:0; }
+  /* two-col row */
+  .wm-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .wm-card {
+    border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 16px; background:var(--bg);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .wm-card-icon [data-lucide] { width:15px; height:15px; stroke:var(--accent); margin-bottom:6px; }
+  .wm-card-num {
+    font-family:var(--font-display); font-size:2rem; line-height:1;
+    color:var(--text); font-weight:800;
+  }
+  .wm-card-num span {
+    font-size:.6rem; font-family:var(--mono); letter-spacing:.1em;
+    color:var(--muted2); font-weight:400; margin-left:3px;
+  }
+  .wm-card-label { font-size:var(--fs-xs); font-weight:700; color:var(--text); }
+  .wm-card-label--hi { margin-top:auto; }
+  .wm-card p { font-size:.7rem; color:var(--muted2); line-height:1.5; margin:0; }
+  /* exclusion strip */
+  .wm-excl {
+    display:flex; align-items:flex-start; gap:10px;
+    padding:14px 16px; border-radius:var(--radius);
+    border:1px solid rgba(224,85,64,.2); background:rgba(224,85,64,.04);
+    font-size:var(--fs-xs); color:var(--muted2); line-height:1.55;
+  }
+  .wm-excl i { flex-shrink:0; width:14px; height:14px; stroke:var(--red); margin-top:1px; }
+  .wm-excl strong { color:var(--text); }
+  /* tip */
+  .wm-tip {
+    font-size:.7rem; color:var(--muted); font-family:var(--mono);
+    letter-spacing:.04em; margin:0; text-align:center;
+  }
+  .wm-tip strong { color:var(--muted2); }
+}
+@media(max-width:380px) {
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+/* ══ REDUCED MOTION ══ */
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   ANCHOR LINKS
+   ═══════════════════════════════════════════ */
+.anchor-link{display:inline-flex;align-items:center;margin-left:9px;color:var(--accent);opacity:0;transition:opacity .2s,transform .2s;vertical-align:middle;text-decoration:none;cursor:pointer;transform:translateY(-1px);}
+.section-title:hover .anchor-link{opacity:1;}
+.anchor-link [data-lucide]{width:14px;height:14px;stroke:currentColor;pointer-events:none;}
+#anchor-toast{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:4px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;}
+#anchor-toast.show{opacity:1;}
+</style>
+
+</head>
+<body>
+<div id="anchor-toast">Đã sao chép liên kết!</div>
+
+<!-- ══ PROGRESS BAR ══ -->
+<div id="progress-bar">
+  <div class="prog-track">
+    <div class="prog-fill" id="pfill"></div>
+    <a class="prog-dot-wrap active" style="top:0%"    href="#_trang_chu"     data-label="Hero"         data-target="_trang_chu"></a>
+    <a class="prog-dot-wrap"        style="top:9%"    href="#_uu_diem" data-label="Ưu Điểm"      data-target="_uu_diem"></a>
+    <a class="prog-dot-wrap"        style="top:18%"   href="#_thuong_hieu"   data-label="Thương Hiệu"  data-target="_thuong_hieu"></a>
+    <a class="prog-dot-wrap"        style="top:27%"   href="#_bang_gia"  data-label="Bảng Giá"     data-target="_bang_gia"></a>
+    <a class="prog-dot-wrap"        style="top:36%"   href="#_hang_muc"     data-label="Hạng Mục"     data-target="_hang_muc"></a>
+    <a class="prog-dot-wrap"        style="top:45%"   href="#_so_sanh"  data-label="So Sánh"      data-target="_so_sanh"></a>
+    <a class="prog-dot-wrap"        style="top:54%"   href="#_quy_trinh"  data-label="Quy Trình"    data-target="_quy_trinh"></a>
+    <a class="prog-dot-wrap"        style="top:63%"   href="#_cong_trinh"  data-label="Công Trình"   data-target="_cong_trinh"></a>
+    <a class="prog-dot-wrap"        style="top:72%"   href="#_danh_gia"  data-label="Đánh Giá"     data-target="_danh_gia"></a>
+    <a class="prog-dot-wrap"        style="top:81%"   href="#_tai_sao_jdi"    data-label="Tại Sao JDI"  data-target="_tai_sao_jdi"></a>
+    <a class="prog-dot-wrap"        style="top:90%"   href="#_faq"      data-label="FAQs"          data-target="_faq"></a>
+    <a class="prog-dot-wrap"        style="top:100%"  href="#_lien_he"  data-label="Liên Hệ"      data-target="_lien_he"></a>
+  </div>
+</div>
+<script>document.querySelectorAll('.prog-dot-wrap').forEach(w=>{const d=document.createElement('span');d.className='prog-dot';w.appendChild(d);});</script>
+
+<!-- ══ BACK TO TOP ══ -->
+<button id="back-top" aria-label="Lên đầu"><i data-lucide="arrow-up"></i></button>
+
+<!-- ══ HEADER ══ -->
+<header id="header-bar">
+  <nav id="mainnav">
+    <div class="nav-logo">
+      <a href="/vi/" class="nav-logo-brand">JDI<span class="ac">.</span></a>
+      <div class="nav-logo-sep"></div>
+      <span class="nav-logo-page">Đá Solid Surface</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" data-goto="_uu_diem">Ưu Điểm</button>
+      <button class="nav-link" data-goto="_thuong_hieu">Thương Hiệu</button>
+      <button class="nav-link" data-goto="_bang_gia">Bảng Giá</button>
+      <button class="nav-link" data-goto="_hang_muc">Hạng Mục</button>
+      <button class="nav-link" data-goto="_so_sanh">So Sánh</button>
+      <button class="nav-link" data-goto="_faq">FAQs</button>
+    </div>
+    <div class="nav-right">
+      <button class="btn-theme" id="btn-theme" aria-label="Đổi giao diện"><i data-lucide="sun"></i></button>
+      <a class="btn-zalo" href="https://zalo.me/0909017147" target="_blank" rel="noopener" onclick="gtagZalo()">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 5.5A8.5 8.5 0 1 0 16 18.5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M16 18.5Q19.5 20.5 18 23" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        Zalo
+      </a>
+      <a class="nav-cta" href="tel:+84909017236" data-goto="_lien_he" onclick="return gtagPhone('tel:+84909017236')"><i data-lucide="phone-call"></i>0909-017-236</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<div id="mobile-drawer">
+  <div class="drawer-inner">
+    <button data-goto="_uu_diem" data-close-drawer>Ưu Điểm</button>
+    <button data-goto="_thuong_hieu"   data-close-drawer>Thương Hiệu</button>
+    <button data-goto="_bang_gia"  data-close-drawer>Bảng Giá</button>
+    <button data-goto="_hang_muc"     data-close-drawer>Hạng Mục</button>
+    <button data-goto="_so_sanh"  data-close-drawer>So Sánh</button>
+    <button data-goto="_quy_trinh"  data-close-drawer>Quy Trình</button>
+    <button data-goto="_cong_trinh"  data-close-drawer>Công Trình</button>
+    <button data-goto="_danh_gia"  data-close-drawer>Đánh Giá</button>
+    <button data-goto="_faq"      data-close-drawer>FAQs</button>
+    <button data-goto="_lien_he"  data-close-drawer><i data-lucide="phone-call"></i> 0909-017-236</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     HERO — LOCKED (reproduced exactly)
+     ══════════════════════════════════════════════ -->
+<section class="hero" id="_trang_chu">
+  <canvas class="topo-canvas" id="topo-canvas" aria-hidden="true"></canvas>
+  <div class="rule-top"></div>
+  <div class="corner-anno">
+    <strong>TP.HCM 2026</strong>
+    Xưởng Gia Công · Hóc Môn
+  </div>
+
+  <div class="hero-grid">
+    <!-- LEFT GUTTER -->
+    <div class="hero-gutter">
+      <span class="v-label"><span class="hl">JDI</span> Construction · Đá Nhân Tạo</span>
+      <div class="gutter-line"></div>
+      <span class="v-label">Bảo Hành · NSF · CO/CQ</span>
+    </div>
+
+    <!-- MAIN HEADLINE -->
+    <div class="hero-main">
+      <div class="issue-tag"><span class="issue-bar"></span>Báo Giá · Solid Surface · 2026</div>
+      <h1 class="display-headline">
+        <span class="line-stroke">Solid</span>
+        <span class="line-accent">Surface</span>
+        <span class="line-sm"><span id="tw-text"></span><span class="tw-cur"></span></span>
+      </h1>
+      <div class="hero-sub-row">
+        <div class="morph-wrap">
+          <div class="morph-phrase active">Thi công mặt bếp, lavabo, quầy bar tại TP.HCM.</div>
+          <div class="morph-phrase enter">Giá xưởng trực tiếp – không phí showroom.</div>
+          <div class="morph-phrase enter">Đo đạc tư vấn tại công trình. Thi công 3–5 ngày.</div>
+        </div>
+        <div class="price-col">
+          <div class="price-col-label">Giá / M-dài · Thi Công</div>
+          <div class="price-row">
+            <span class="price-brand-name">LG HI-MACS</span>
+            <span class="price-amount">3.600K</span>
+          </div>
+          <div class="price-row">
+            <span class="price-brand-name">Lotte Staron</span>
+            <span class="price-amount">3.550K</span>
+          </div>
+          <div class="price-row">
+            <span class="price-brand-name">Mileon</span>
+            <span class="price-amount">3.400K</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA ROW -->
+    <div class="hero-cta-row">
+      <button class="btn-prim" data-goto="_bang_gia"><i data-lucide="clipboard-list"></i>Xem Bảng Giá Đầy Đủ</button>
+      <button class="btn-ghost" data-goto="_cong_trinh">Công Trình Thực Tế <i data-lucide="arrow-right"></i></button>
+      <div class="phone-inline">
+        <span class="phone-pulse"></span>
+        <a href="tel:+84909017236" onclick="return gtagPhone('tel:+84909017236')">0909-017-236</a>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="hero-sidebar">
+      <div class="stat-block">
+        <span class="stat-val">10<span class="em">Y</span></span>
+        <span class="stat-label">Bảo Hành</span>
+        <span class="stat-desc">Tất cả thương hiệu Hàn Quốc</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-val">3<span class="em">+</span></span>
+        <span class="stat-label">Thương Hiệu</span>
+        <span class="stat-desc">LG · Lotte · Mileon</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-val">3<span class="em">–5</span></span>
+        <span class="stat-label">Ngày Thi Công</span>
+        <span class="stat-desc">Đo → Gia công → Lắp đặt</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-val"><span class="em">∞</span></span>
+        <span class="stat-label">Chiều Dài</span>
+        <span class="stat-desc">Ghép liền khối, không thấy mối</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM TRUST BAND -->
+    <div class="hero-bottom-band">
+      <span class="band-label">Tiêu Chuẩn</span>
+      <div class="trust-badges">
+        <span class="trust-badge"><i data-lucide="shield-check"></i>NSF Food Safe</span>
+        <span class="trust-sep"></span>
+        <span class="trust-badge"><i data-lucide="award"></i>Greenguard Gold</span>
+        <span class="trust-sep"></span>
+        <span class="trust-badge"><i data-lucide="file-check"></i>CO/CQ Đầy Đủ</span>
+        <span class="trust-sep"></span>
+        <span class="trust-badge"><i data-lucide="ban"></i>Không Thấm Ố</span>
+        <span class="trust-sep"></span>
+        <span class="trust-badge"><i data-lucide="layers"></i>Cấu Trúc Đặc</span>
+        <span class="trust-sep"></span>
+        <span class="trust-badge"><i data-lucide="map-pin"></i>Hóc Môn · TP.HCM</span>
+        <span class="trust-sep"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 01 — FEATURES (6 Ưu Điểm)
+     ══════════════════════════════════════════════ -->
+<section class="features-section sect-bord" id="_uu_diem">
+  <div class="feat-section-header reveal">
+    <span class="section-label">Đặc Tính Vật Liệu</span>
+    <h2 class="section-title">6 Ưu Điểm Nổi Bật<a class="anchor-link" href="#_uu_diem" data-anchor="_uu_diem"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub">Tại sao Solid Surface là lựa chọn hàng đầu cho mặt bếp, lavabo và quầy bar cao cấp.</p>
+  </div>
+
+  <div class="spotlight-list">
+
+    <div class="spotlight reveal d1">
+      <div class="sp-image">
+        <img src="https://i.postimg.cc/pdw595QW/l06-da-solid-surface-mb1-prod-w500-h300-01.webp" alt="Liền khối không mối nối" loading="lazy">
+      </div>
+      <div class="sp-content">
+        <div class="sp-index"><span>01</span> / 06</div>
+        <h3 class="sp-title">Liền Khối –<br>Không Mối Nối</h3>
+        <p class="sp-desc">Không đường keo, không bám bẩn, thẩm mỹ cao. Có thể làm <strong>bồn rửa, lavabo liền khối</strong>.</p>
+      </div>
+    </div>
+
+    <div class="spotlight reveal d2">
+      <div class="sp-image">
+        <img src="https://i.postimg.cc/NMR9RGb1/l06-da-solid-surface-mb1-prod-w500-h300-02.webp" alt="Gia nhiệt uốn cong" loading="lazy">
+      </div>
+      <div class="sp-content">
+        <div class="sp-index"><span>02</span> / 06</div>
+        <h3 class="sp-title">Gia Nhiệt –<br>Uốn Cong Được</h3>
+        <p class="sp-desc">Thi công được những mẫu quầy độc đáo, <strong>bồn rửa và lavabo liền khối</strong> sáng tạo.</p>
+      </div>
+    </div>
+
+    <div class="spotlight reveal d3">
+      <div class="sp-image">
+        <img src="https://i.postimg.cc/fyZ3C4g1/l06-da-solid-surface-mb1-prod-w500-h300-03.webp" alt="Cấu trúc đặc không thấm ố" loading="lazy">
+      </div>
+      <div class="sp-content">
+        <div class="sp-index"><span>03</span> / 06</div>
+        <h3 class="sp-title">Cấu Trúc Đặc –<br>Không Thấm Ố</h3>
+        <p class="sp-desc">Không có lỗ rỗng, hoàn toàn không thấm ố, đảm bảo <strong>không phát triển vi sinh vật</strong>.</p>
+      </div>
+    </div>
+
+    <div class="spotlight reveal d4">
+      <div class="sp-image">
+        <img src="https://i.postimg.cc/J7cHnns8/l06-da-solid-surface-mb1-prod-w500-h300-04.webp" alt="An toàn vệ sinh thực phẩm" loading="lazy">
+      </div>
+      <div class="sp-content">
+        <div class="sp-index"><span>04</span> / 06</div>
+        <h3 class="sp-title">An Toàn Vệ Sinh<br>Thực Phẩm</h3>
+        <p class="sp-desc">Đạt tiêu chuẩn <strong>NSF International</strong> — an toàn đặt thực phẩm trực tiếp lên bề mặt.</p>
+      </div>
+    </div>
+
+    <div class="spotlight reveal d5">
+      <div class="sp-image">
+        <img src="https://i.postimg.cc/tCqZVj6x/l06-da-solid-surface-mb1-prod-w500-h300-05.webp" alt="CO CQ xuất xứ rõ ràng" loading="lazy">
+      </div>
+      <div class="sp-content">
+        <div class="sp-index"><span>05</span> / 06</div>
+        <h3 class="sp-title">CO/CQ –<br>Xuất Xứ Rõ Ràng</h3>
+        <p class="sp-desc">Vật tư nhập từ nhà phân phối tại Việt Nam, đầy đủ <strong>giấy xuất kho, giấy xuất xứ CO/CQ</strong>.</p>
+      </div>
+    </div>
+
+    <div class="spotlight reveal d6">
+      <div class="sp-image">
+        <img src="https://i.postimg.cc/brTZF67r/l06-da-solid-surface-mb1-prod-w500-h300-06.webp" alt="Vân màu sắc đa dạng" loading="lazy">
+      </div>
+      <div class="sp-content">
+        <div class="sp-index"><span>06</span> / 06</div>
+        <h3 class="sp-title">Vân &amp; Màu Sắc<br>Đa Dạng</h3>
+        <p class="sp-desc">Nhiều mẫu màu lạ mà đá tự nhiên không có — <strong>phù hợp nhiều phong cách</strong> thiết kế.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 02 — BRANDS (Thương Hiệu)
+     ══════════════════════════════════════════════ -->
+<section class="brands-section sect-bord" id="_thuong_hieu">
+  <div class="container">
+    <span class="section-label reveal">Phân Phối Chính Hãng</span>
+    <h2 class="section-title reveal d1">3 Thương Hiệu Hàn Quốc<a class="anchor-link" href="#_thuong_hieu" data-anchor="_thuong_hieu"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Tất cả nhập từ nhà phân phối chính thức tại Việt Nam. Đầy đủ CO/CQ, bảo hành 10 năm từ nhà sản xuất.</p>
+
+    <div class="brands-grid">
+
+      <div class="brand-card reveal d1">
+        <div class="brand-name">Mileon</div>
+        <div class="brand-origin">Luôn có sẵn vật tư . Chất lượng được kiểm soát chặt chẽ <br>Giá cả hợp lý trong cùng phân khúc</div>
+        <div class="brand-certs">
+          <span class="brand-cert">NSF</span>
+          <span class="brand-cert">CO/CQ</span>
+        </div>
+        <div class="brand-price">Từ <strong>3.300K</strong> / m-dài</div>
+        <div class="brand-ghost">ML</div>
+      </div>
+
+      <div class="brand-card reveal d1-d2">
+        <div class="brand-name">LG HI-MACS</div>
+        <div class="brand-origin">LX Hausys, Hàn Quốc · <br>Thương hiệu uy tín</div>
+        <div class="brand-certs">
+          <span class="brand-cert">NSF</span>
+          <span class="brand-cert">Greenguard Gold</span>
+          <span class="brand-cert">SIAA</span>
+        </div>
+        <div class="brand-price">Từ <strong>3.600K</strong> / m-dài</div>
+        <div class="brand-ghost">LG</div>
+      </div>
+
+      <div class="brand-card reveal d2-d3">
+        <div class="brand-name">Lotte Staron</div>
+        <div class="brand-origin">Lotte Advanced Materials, Hàn Quốc<br> Phân phối lâu năm tại Việt Nam </div>
+        <div class="brand-certs">
+          <span class="brand-cert">NSF</span>
+          <span class="brand-cert">SIAA</span>
+          <span class="brand-cert">ISO 9002</span>
+        </div>
+        <div class="brand-price">Từ <strong>3.550K</strong> / m-dài</div>
+        <div class="brand-ghost">ST</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 03 — PRICE TABLE (Bảng Báo Giá)
+     ══════════════════════════════════════════════ -->
+<section class="price-section sect-bord" id="_bang_gia">
+  <div class="container">
+    <span class="section-label reveal">Đơn Giá 2026</span>
+    <h2 class="section-title reveal d1">Bảng Báo Giá Thi Công<a class="anchor-link" href="#_bang_gia" data-anchor="_bang_gia"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Giá xưởng trực tiếp tại TP.HCM. Khổ chuẩn 760mm. Công trình tỉnh liên hệ riêng.</p>
+
+    <div class="price-note reveal">
+      <i data-lucide="info"></i>
+      K = ×1.000đ &nbsp;·&nbsp; Md = M-dài (rộng 760mm) &nbsp;·&nbsp; M2 = mét vuông &nbsp;·&nbsp; Đơn giá đã bao gồm vật tư + thi công tại TP.HCM
+    </div>
+
+    <div class="price-table-wrap reveal d1">
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th class="td-img">Mẫu</th>
+            <th>Thương Hiệu</th>
+            <th>Tên Mẫu</th>
+            <th>Loại Vân</th>
+            <th>Giá / M-dài</th>
+            <th>Giá / M²</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-img"><img src="https://i.postimg.cc/xd1VK6Rg/l06-da-solid-surface-mmt-slab-w500-h300-02.webp" alt="Mileon Solid I" loading="lazy"></td>
+            <td class="td-brand">Mileon</td>
+            <td class="td-name">Solid I</td>
+            <td class="td-type">Trắng Trơn</td>
+            <td class="td-price">3.350K</td>
+            <td class="td-price2">4.700K</td>
+          </tr>
+          <tr>
+            <td class="td-img"><img src="https://i.postimg.cc/mZVxTrnG/l06-da-solid-surface-tvm-slab-w500-h300-01.webp" alt="Mileon Supreme" loading="lazy"></td>
+            <td class="td-brand">Mileon</td>
+            <td class="td-name">Supreme</td>
+            <td class="td-type">Dòng Vân</td>
+            <td class="td-price">4.000K</td>
+            <td class="td-price2">5.500K</td>
+          </tr>
+          <tr>
+            <td class="td-img"><img src="https://i.postimg.cc/xd1VK6Rg/l06-da-solid-surface-mmt-slab-w500-h300-02.webp" alt="LG Himacs Solid I" loading="lazy"></td>
+            <td class="td-brand">LG Himacs</td>
+            <td class="td-name">Solid I</td>
+            <td class="td-type">Trắng Trơn</td>
+            <td class="td-price">3.600K</td>
+            <td class="td-price2">4.900K</td>
+          </tr>
+          <tr>
+            <td class="td-img"><img src="https://i.postimg.cc/Vv3VpRXy/l06-da-solid-surface-mhn-slab-w500-h300-09.webp" alt="LG Himacs Perna" loading="lazy"></td>
+            <td class="td-brand">LG Himacs</td>
+            <td class="td-name">Perna</td>
+            <td class="td-type">Hạt Kim Sa</td>
+            <td class="td-price">3.800K</td>
+            <td class="td-price2">5.400K</td>
+          </tr>
+          <tr>
+            <td class="td-img"><img src="https://i.postimg.cc/xd1VK6Rg/l06-da-solid-surface-mmt-slab-w500-h300-02.webp" loading="lazy"></td>
+            <td class="td-brand">Lotte Staron</td>
+            <td class="td-name">Solid White</td>
+            <td class="td-type">Trắng Trơn</td>
+            <td class="td-price">3.550K</td>
+            <td class="td-price2">4.800K</td>
+          </tr>
+          <tr>
+            <td class="td-img"><img src="https://i.postimg.cc/QxvDZgjd/l06-da-solid-surface-mhl-slab-w500-h300-01.webp" alt="Lotte Staron Quarry" loading="lazy"></td>
+            <td class="td-brand">Lotte Staron</td>
+            <td class="td-name">Quarry</td>
+            <td class="td-type">Hạt Granite</td>
+            <td class="td-price">3.750K</td>
+            <td class="td-price2">5.300K</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="price-table-footer">
+        <i data-lucide="alert-triangle"></i>
+        Đơn giá áp dụng tại TP.HCM. Công trình tỉnh có thể phát sinh phí vận chuyển. Xem đầy đủ 17+ mẫu — liên hệ tư vấn để được báo giá chi tiết.
+      </div>
+    </div>
+
+    <!-- mobile-only price cards -->
+    <div class="price-cards-mobile">
+
+      <div class="pmc-card">
+        <img src="https://i.postimg.cc/xd1VK6Rg/l06-da-solid-surface-mmt-slab-w500-h300-02.webp" alt="Mileon Solid I" loading="lazy">
+        <div class="pmc-body">
+          <span class="pmc-brand">Mileon</span>
+          <span class="pmc-name">Solid I</span>
+          <span class="pmc-type">Trắng Trơn</span>
+        </div>
+        <div class="pmc-price">3.350K<span>/Md</span></div>
+      </div>
+
+      <div class="pmc-card">
+        <img src="https://i.postimg.cc/mZVxTrnG/l06-da-solid-surface-tvm-slab-w500-h300-01.webp" alt="Mileon Supreme" loading="lazy">
+        <div class="pmc-body">
+          <span class="pmc-brand">Mileon</span>
+          <span class="pmc-name">Supreme</span>
+          <span class="pmc-type">Dòng Vân</span>
+        </div>
+        <div class="pmc-price">4.000K<span>/Md</span></div>
+      </div>
+
+      <div class="pmc-card">
+        <img src="https://i.postimg.cc/xd1VK6Rg/l06-da-solid-surface-mmt-slab-w500-h300-02.webp" alt="LG Himacs Solid I" loading="lazy">
+        <div class="pmc-body">
+          <span class="pmc-brand">LG HI-MACS</span>
+          <span class="pmc-name">Solid I</span>
+          <span class="pmc-type">Trắng Trơn</span>
+        </div>
+        <div class="pmc-price">3.600K<span>/Md</span></div>
+      </div>
+
+      <div class="pmc-card">
+        <img src="https://i.postimg.cc/Vv3VpRXy/l06-da-solid-surface-mhn-slab-w500-h300-09.webp" alt="LG Himacs Perna" loading="lazy">
+        <div class="pmc-body">
+          <span class="pmc-brand">LG HI-MACS</span>
+          <span class="pmc-name">Perna</span>
+          <span class="pmc-type">Hạt Kim Sa</span>
+        </div>
+        <div class="pmc-price">3.800K<span>/Md</span></div>
+      </div>
+
+      <div class="pmc-card">
+        <img src="https://i.postimg.cc/xd1VK6Rg/l06-da-solid-surface-mmt-slab-w500-h300-02.webp" alt="Lotte Staron Solid White" loading="lazy">
+        <div class="pmc-body">
+          <span class="pmc-brand">Lotte Staron</span>
+          <span class="pmc-name">Solid White</span>
+          <span class="pmc-type">Trắng Trơn</span>
+        </div>
+        <div class="pmc-price">3.550K<span>/Md</span></div>
+      </div>
+
+      <div class="pmc-card">
+        <img src="https://i.postimg.cc/QxvDZgjd/l06-da-solid-surface-mhl-slab-w500-h300-01.webp" alt="Lotte Staron Quarry" loading="lazy">
+        <div class="pmc-body">
+          <span class="pmc-brand">Lotte Staron</span>
+          <span class="pmc-name">Quarry</span>
+          <span class="pmc-type">Hạt Granite</span>
+        </div>
+        <div class="pmc-price">3.750K<span>/Md</span></div>
+      </div>
+
+      <div class="pmc-footer">
+        <i data-lucide="alert-triangle"></i>
+        Giá tại TP.HCM · 17+ mẫu — liên hệ tư vấn
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 04 — APPLICATIONS (Hạng Mục Thi Công)
+     ══════════════════════════════════════════════ -->
+<section class="applications-section sect-bord" id="_hang_muc">
+  <div class="container">
+    <span class="section-label reveal">Hạng Mục</span>
+    <h2 class="section-title reveal d1">Các Hạng Mục Thi Công<a class="anchor-link" href="#_hang_muc" data-anchor="_hang_muc"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Mặt bếp, bồn rửa liền khối, lavabo, bàn ăn, quầy bar — tất cả từ một xưởng gia công chuyên biệt.</p>
+
+    <div class="app-tabs reveal">
+      <button class="app-tab active" data-tab="bep"><i data-lucide="utensils"></i> Mặt Bếp</button>
+      <button class="app-tab" data-tab="bon"><i data-lucide="waves"></i> Bồn Rửa</button>
+      <button class="app-tab" data-tab="lava"><i data-lucide="bath"></i> Lavabo</button>
+      <button class="app-tab" data-tab="ban"><i data-lucide="armchair"></i> Bàn Ăn</button>
+      <button class="app-tab" data-tab="quay"><i data-lucide="wine"></i> Quầy Bar</button>
+    </div>
+
+    <!-- Tab: Mặt Bếp -->
+    <div class="app-panel active" id="tab-bep">
+      <div class="app-panel-inner">
+        <div class="app-panel-info reveal">
+          <div class="app-panel-title">Mặt Bếp</div>
+          <p class="app-panel-desc">Thi công mặt bếp liền khối, không mối nối, bồn rửa tích hợp. Chiều rộng chuẩn 760mm. Có thể làm dài tùy ý — ghép liền khối không nhìn thấy mối nối.</p>
+          <div class="app-price-badge">
+            <span class="lbl">Từ</span>
+            <span class="val">3.150K</span>
+            <span class="lbl">/ m-dài · thi công</span>
+          </div>
+        </div>
+        <div class="app-gallery reveal d2">
+          <img src="https://i.postimg.cc/pdw595QW/l06-da-solid-surface-mb1-prod-w500-h300-01.webp" alt="Mặt bếp solid surface 01" loading="lazy">
+          <img src="https://i.postimg.cc/NMR9RGb1/l06-da-solid-surface-mb1-prod-w500-h300-02.webp" alt="Mặt bếp solid surface 02" loading="lazy">
+          <img src="https://i.postimg.cc/fyZ3C4g1/l06-da-solid-surface-mb1-prod-w500-h300-03.webp" alt="Mặt bếp solid surface 03" loading="lazy">
+          <img src="https://i.postimg.cc/tCqZVj6x/l06-da-solid-surface-mb1-prod-w500-h300-05.webp" alt="Mặt bếp solid surface 05" loading="lazy">
+          <img src="https://i.postimg.cc/brTZF67r/l06-da-solid-surface-mb1-prod-w500-h300-06.webp" alt="Mặt bếp solid surface 06" loading="lazy">
+          <img src="https://i.postimg.cc/Nfdy6z8P/l06-da-solid-surface-mb1-prod-w500-h300-07.webp" alt="Mặt bếp solid surface 07" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Bồn Rửa -->
+    <div class="app-panel" id="tab-bon">
+      <div class="app-panel-inner">
+        <div class="app-panel-info reveal">
+          <div class="app-panel-title">Bồn Rửa Liền Khối</div>
+          <p class="app-panel-desc">Bồn rửa gia công liền khối với mặt bếp — không đường keo, không kẽ hở vi khuẩn. Thẩm mỹ cao, vệ sinh dễ dàng.</p>
+          <div class="app-price-badge">
+            <span class="lbl">Bồn đơn từ</span>
+            <span class="val">7.000.000đ</span>
+            <span class="lbl">/ cái</span>
+          </div>
+        </div>
+        <div class="app-gallery reveal d2">
+          <img src="https://i.postimg.cc/x8CQntkc/l06-da-solid-surface-mbr-prod-w500-h300-01.webp" alt="Bồn rửa liền khối 01" loading="lazy">
+          <img src="https://i.postimg.cc/fLMZgwD7/l06-da-solid-surface-mbr-prod-w500-h300-02.webp" alt="Bồn rửa liền khối 02" loading="lazy">
+          <img src="https://i.postimg.cc/7hWk607X/l06-da-solid-surface-mbr-prod-w500-h300-04.webp" alt="Bồn rửa liền khối 04" loading="lazy">
+          <img src="https://i.postimg.cc/J76mPVgJ/l06-da-solid-surface-mbr-prod-w500-h300-05.webp" alt="Bồn rửa liền khối 05" loading="lazy">
+          <img src="https://i.postimg.cc/J4j93B9h/l06-da-solid-surface-mbr-prod-w500-h300-07.webp" alt="Bồn rửa liền khối 07" loading="lazy">
+          <img src="https://i.postimg.cc/Fs02bJ21/l06-da-solid-surface-mbr-prod-w500-h300-08.webp" alt="Bồn rửa liền khối 08" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Lavabo -->
+    <div class="app-panel" id="tab-lava">
+      <div class="app-panel-inner">
+        <div class="app-panel-info reveal">
+          <div class="app-panel-title">Lavabo Liền Khối</div>
+          <p class="app-panel-desc">Lavabo tạo hình liền khối — uốn cong, tạo dáng theo yêu cầu. Độc đáo, không mối nối, phù hợp không gian vệ sinh cao cấp.</p>
+          <div class="app-price-badge">
+            <span class="lbl">Từ</span>
+            <span class="val">10.000.000đ</span>
+            <span class="lbl">/ cái · tùy kích thước</span>
+          </div>
+        </div>
+        <div class="app-gallery reveal d2">
+          <img src="https://i.postimg.cc/cHz9tm9K/l06-da-solid-surface-mlv-prod-w500-h300-02.webp" alt="Lavabo liền khối 02" loading="lazy">
+          <img src="https://i.postimg.cc/k4GY5Zc3/l06-da-solid-surface-mlv-prod-w500-h300-03.webp" alt="Lavabo liền khối 03" loading="lazy">
+          <img src="https://i.postimg.cc/jjZktKy4/l06-da-solid-surface-mlv-prod-w500-h300-04.webp" alt="Lavabo liền khối 04" loading="lazy">
+          <img src="https://i.postimg.cc/2yBHQZM0/l06-da-solid-surface-mlv-prod-w500-h300-05.webp" alt="Lavabo liền khối 05" loading="lazy">
+          <img src="https://i.postimg.cc/c6yFXJN0/l06-da-solid-surface-mlv-prod-w500-h300-06.webp" alt="Lavabo liền khối 06" loading="lazy">
+          <img src="https://i.postimg.cc/PfzgYHWn/l06-da-solid-surface-mlv-prod-w500-h300-10.webp" alt="Lavabo liền khối 10" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Bàn Ăn -->
+    <div class="app-panel" id="tab-ban">
+      <div class="app-panel-inner">
+        <div class="app-panel-info reveal">
+          <div class="app-panel-title">Bàn Ăn</div>
+          <p class="app-panel-desc">Mặt bàn ăn solid surface — bền, dễ vệ sinh, thiết kế sang trọng cho không gian bếp và phòng ăn. Chiều dài tùy ý, ghép không thấy mối.</p>
+          <div class="app-price-badge">
+            <span class="lbl">Báo giá theo</span>
+            <span class="val">M²</span>
+            <span class="lbl">· liên hệ tư vấn</span>
+          </div>
+        </div>
+        <div class="app-gallery reveal d2">
+          <img src="https://i.postimg.cc/76NPx5mQ/l06-da-solid-surface-mba-prod-w500-h300-01.webp" alt="Bàn ăn solid surface 01" loading="lazy">
+          <img src="https://i.postimg.cc/yxY1W7G6/l06-da-solid-surface-mba-prod-w500-h300-02.webp" alt="Bàn ăn solid surface 02" loading="lazy">
+          <img src="https://i.postimg.cc/cC9snVqR/l06-da-solid-surface-mba-prod-w500-h300-03.webp" alt="Bàn ăn solid surface 03" loading="lazy">
+          <img src="https://i.postimg.cc/SQDQ3zXn/l06-da-solid-surface-mba-prod-w500-h300-04.webp" alt="Bàn ăn solid surface 04" loading="lazy">
+          <img src="https://i.postimg.cc/kXGMmX8f/l06-da-solid-surface-mba-prod-w500-h300-05.webp" alt="Bàn ăn solid surface 05" loading="lazy">
+          <img src="https://i.postimg.cc/HsNYsD9H/l06-da-solid-surface-mba-prod-w500-h300-06.webp" alt="Bàn ăn solid surface 06" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Quầy Bar -->
+    <div class="app-panel" id="tab-quay">
+      <div class="app-panel-inner">
+        <div class="app-panel-info reveal">
+          <div class="app-panel-title">Quầy Bar</div>
+          <p class="app-panel-desc">Quầy bar, quầy lễ tân, quầy thu ngân — uốn cong, tạo hình độc đáo theo thiết kế. Phù hợp nhà hàng, khách sạn, văn phòng, căn hộ cao cấp.</p>
+          <div class="app-price-badge">
+            <span class="lbl">Báo giá theo</span>
+            <span class="val">Thiết Kế</span>
+          </div>
+        </div>
+        <div class="app-gallery reveal d2">
+          <img src="https://i.postimg.cc/8zR9nPMw/l06-da-solid-surface-mqu-prod-w500-h300-01.webp" alt="Quầy bar solid surface 01" loading="lazy">
+          <img src="https://i.postimg.cc/rw13YFx9/l06-da-solid-surface-mqu-prod-w500-h300-02.webp" alt="Quầy bar solid surface 02" loading="lazy">
+          <img src="https://i.postimg.cc/L8tw06LD/l06-da-solid-surface-mqu-prod-w500-h300-03.webp" alt="Quầy bar solid surface 03" loading="lazy">
+          <img src="https://i.postimg.cc/0yYFH2Df/l06-da-solid-surface-mqu-prod-w500-h300-04.webp" alt="Quầy bar solid surface 04" loading="lazy">
+          <img src="https://i.postimg.cc/d1ZXBpTR/l06-da-solid-surface-mqu-prod-w500-h300-05.webp" alt="Quầy bar solid surface 05" loading="lazy">
+          <img src="https://i.postimg.cc/Xvzm94X7/l06-da-solid-surface-mqu-prod-w500-h300-06.webp" alt="Quầy bar solid surface 06" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 05 — COMPARISON (So Sánh)
+     ══════════════════════════════════════════════ -->
+<section class="comparison-section sect-bord" id="_so_sanh">
+  <div class="container">
+    <span class="section-label reveal">So Sánh Vật Liệu</span>
+    <h2 class="section-title reveal d1">Solid Surface vs Đá Khác<a class="anchor-link" href="#_so_sanh" data-anchor="_so_sanh"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Đánh giá khách quan — biết ưu nhược điểm để chọn đúng vật liệu cho công trình.</p>
+
+    <div class="comp-table-wrap reveal d1">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Tiêu Chí</th>
+            <th class="col-highlight">Solid Surface</th>
+            <th>Marble Tự Nhiên</th>
+            <th>Granite</th>
+            <th>Đá Thạch Anh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cấu trúc</td>
+            <td class="col-highlight">Đặc, không lỗ rỗng</td>
+            <td class="cell-mid">Có lỗ rỗng</td>
+            <td class="cell-mid">Ít lỗ rỗng</td>
+            <td>Không lỗ rỗng</td>
+          </tr>
+          <tr>
+            <td>Thấm ố</td>
+            <td class="col-highlight cell-yes"><i data-lucide="check"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+            <td class="cell-mid">Ít</td>
+            <td class="cell-yes"><i data-lucide="check"></i></td>
+          </tr>
+          <tr>
+            <td>Liền khối</td>
+            <td class="col-highlight cell-yes"><i data-lucide="check"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+          </tr>
+          <tr>
+            <td>Uốn cong</td>
+            <td class="col-highlight cell-yes"><i data-lucide="check"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+          </tr>
+          <tr>
+            <td>Bồn liền khối</td>
+            <td class="col-highlight cell-yes"><i data-lucide="check"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+            <td class="cell-no"><i data-lucide="x"></i></td>
+          </tr>
+          <tr>
+            <td>Chịu nhiệt</td>
+            <td class="col-highlight cell-mid">~150°C</td>
+            <td class="cell-no">Kém</td>
+            <td class="cell-yes">Rất tốt</td>
+            <td>Tốt</td>
+          </tr>
+          <tr>
+            <td>Sửa chữa</td>
+            <td class="col-highlight cell-yes">Đánh bóng được</td>
+            <td class="cell-no">Rất khó</td>
+            <td class="cell-no">Rất khó</td>
+            <td class="cell-no">Rất khó</td>
+          </tr>
+          <tr>
+            <td>An toàn TP</td>
+            <td class="col-highlight cell-yes">NSF ✓</td>
+            <td class="cell-no">Không</td>
+            <td class="cell-no">Không</td>
+            <td class="cell-mid">Một số</td>
+          </tr>
+          <tr>
+            <td>Bảo hành vật liệu</td>
+            <td class="col-highlight cell-yes">10 năm</td>
+            <td class="cell-no">Không</td>
+            <td class="cell-no">Không</td>
+            <td class="cell-mid">5–10 năm</td>
+          </tr>
+          <tr>
+            <td>Giá tham khảo / m²</td>
+            <td class="col-highlight">4,5 – 8,8 triệu</td>
+            <td class="cell-mid">3 – 20 triệu</td>
+            <td class="cell-mid">2 – 10 triệu</td>
+            <td class="cell-mid">5 – 15 triệu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 06 — PROCESS (Quy Trình 5 Bước)
+     ══════════════════════════════════════════════ -->
+<section class="process-section sect-bord" id="_quy_trinh">
+  <div class="container">
+    <span class="section-label reveal">Triển Khai</span>
+    <h2 class="section-title reveal d1">Quy Trình Thi Công 5 Bước<a class="anchor-link" href="#_quy_trinh" data-anchor="_quy_trinh"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Từ lúc liên hệ đến khi bàn giao hoàn thiện — trung bình 3–5 ngày làm việc.</p>
+
+    <div class="process-track">
+      <div class="process-step reveal d1">
+        <div class="process-step-num">1</div>
+        <div class="process-step-icon"><i data-lucide="phone-call"></i></div>
+        <h3>Liên Hệ Tư Vấn</h3>
+        <p>Gọi điện, Zalo hoặc email. Tư vấn viên phản hồi nhanh — hỗ trợ chọn mẫu đá, dòng sản phẩm và báo giá sơ bộ.</p>
+      </div>
+      <div class="process-step reveal d2">
+        <div class="process-step-num">2</div>
+        <div class="process-step-icon"><i data-lucide="ruler"></i></div>
+        <h3>Đo Đạc Thực Tế</h3>
+        <p>Kỹ thuật viên đến công trình đo đạc thực tế. Chốt mẫu đá, màu sắc, kích thước và các yêu cầu đặc biệt.</p>
+      </div>
+      <div class="process-step reveal d3">
+        <div class="process-step-num">3</div>
+        <div class="process-step-icon"><i data-lucide="settings-2"></i></div>
+        <h3>Gia Công Tại Xưởng</h3>
+        <p>Cắt, gia công theo kích thước thực tế. Tạo hình bồn, lavabo liền khối nếu có. Kiểm tra trước khi xuất xưởng.</p>
+        <span class="process-step-tag">Hóc Môn · TP.HCM</span>
+      </div>
+      <div class="process-step reveal d4">
+        <div class="process-step-num">4</div>
+        <div class="process-step-icon"><i data-lucide="hammer"></i></div>
+        <h3>Thi Công &amp; Lắp Đặt</h3>
+        <p>Vận chuyển đến công trình, lắp đặt hoàn thiện. Cắt lỗ bếp từ, bồn rửa, khoan lỗ điện nước. Xử lý mối ghép liền khối.</p>
+        <span class="process-step-tag">3–5 ngày</span>
+      </div>
+      <div class="process-step reveal d5">
+        <div class="process-step-num">5</div>
+        <div class="process-step-icon"><i data-lucide="package-check"></i></div>
+        <h3>Nghiệm Thu &amp; Bàn Giao</h3>
+        <p>Kiểm tra bề mặt, mối nối, độ phẳng cùng khách hàng. Hướng dẫn vệ sinh và bảo quản đúng cách.</p>
+        <span class="process-step-tag">Bàn giao có biên bản</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 07 — ESTIMATES (Bảng Dự Toán)
+     ══════════════════════════════════════════════ -->
+<section class="estimates-section sect-bord" id="_du_toan">
+  <div class="container">
+    <span class="section-label reveal">Chi Phí Thực Tế</span>
+    <h2 class="section-title reveal d1">Bảng Dự Toán Công Trình<a class="anchor-link" href="#_du_toan" data-anchor="_du_toan"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Số liệu thực tế từ các công trình đã thi công — giúp bạn ước tính chi phí.</p>
+
+    <div class="estimates-tabs reveal">
+      <button class="est-tab active" data-est="hcm"><i data-lucide="building-2"></i> TP. Hồ Chí Minh</button>
+      <button class="est-tab" data-est="tinh"><i data-lucide="leaf"></i> Các Tỉnh Miền Nam</button>
+    </div>
+
+    <!-- Panel HCM -->
+    <div class="est-panel active" id="est-hcm">
+      <div class="est-table-wrap reveal">
+        <table class="est-table">
+          <thead>
+            <tr>
+              <th>Mẫu Đá</th>
+              <th>Khối Lượng</th>
+              <th>Tổng Chi Phí</th>
+              <th>Khu Vực</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Nhỏ</td>
+              <td class="td-vol">Bếp 3M · Đảo 3,742M²</td>
+              <td class="td-total">28.597.000đ</td>
+              <td class="td-area">Quận 9</td>
+            </tr>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Nhỏ</td>
+              <td class="td-vol">Bếp 3,6M · Đảo 1,74M²</td>
+              <td class="td-total">31.296.000đ</td>
+              <td class="td-area">Quận 3</td>
+            </tr>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Nhỏ</td>
+              <td class="td-vol">Bếp 5,5M · Tường 7,9M</td>
+              <td class="td-total">27.255.000đ</td>
+              <td class="td-area">Quận 3</td>
+            </tr>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Nhỏ</td>
+              <td class="td-vol">Bếp 4,5M · Tường 5,5M</td>
+              <td class="td-total">34.500.000đ</td>
+              <td class="td-area">Quận 2</td>
+            </tr>
+            <tr>
+              <td class="td-material">LG Granite Trắng Hạt Nhỏ</td>
+              <td class="td-vol">Bếp 3M · Đảo 4M² · 1 Lavabo</td>
+              <td class="td-total">49.394.000đ</td>
+              <td class="td-area">Quận 7</td>
+            </tr>
+            <tr>
+              <td class="td-material">LG Aurora Trắng Vân Mây</td>
+              <td class="td-vol">Bếp 7M · Tường 7,63M</td>
+              <td class="td-total">77.298.000đ</td>
+              <td class="td-area">Quận 1</td>
+            </tr>
+            <tr>
+              <td class="td-material">LG Aurora Trắng Vân Mây</td>
+              <td class="td-vol">3,51M²</td>
+              <td class="td-total">23.166.000đ</td>
+              <td class="td-area">Quận 3</td>
+            </tr>
+            <tr>
+              <td class="td-material">LG Aurora Màu Vân Mây</td>
+              <td class="td-vol">Bếp 3M · Đảo 5M² · 1 Lavabo</td>
+              <td class="td-total">46.800.000đ</td>
+              <td class="td-area">Quận 5</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="est-note">
+          <i data-lucide="alert-triangle"></i>
+          Đơn giá áp dụng tại TP.HCM. Liên hệ để được dự toán chính xác theo công trình thực tế.
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Tỉnh -->
+    <div class="est-panel" id="est-tinh">
+      <div class="est-table-wrap reveal">
+        <table class="est-table">
+          <thead>
+            <tr>
+              <th>Mẫu Đá</th>
+              <th>Khối Lượng</th>
+              <th>Tổng Chi Phí</th>
+              <th>Khu Vực</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Nhỏ</td>
+              <td class="td-vol">Bếp 2,5M · Đảo 3M²</td>
+              <td class="td-total">32.450.000đ</td>
+              <td class="td-area">Biên Hòa, Đồng Nai</td>
+            </tr>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Lớn</td>
+              <td class="td-vol">Bếp 4,6M · Đảo 3,688M²</td>
+              <td class="td-total">57.089.000đ</td>
+              <td class="td-area">Long Xuyên, An Giang</td>
+            </tr>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Lớn</td>
+              <td class="td-vol">Bếp 5,3M</td>
+              <td class="td-total">22.545.000đ</td>
+              <td class="td-area">Tân An, Long An</td>
+            </tr>
+            <tr>
+              <td class="td-material">Mileon Trắng Hạt Nhỏ</td>
+              <td class="td-vol">Bếp 2,5M · Đảo 3M²</td>
+              <td class="td-total">33.950.000đ</td>
+              <td class="td-area">Ninh Kiều, Cần Thơ</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="est-note">
+          <i data-lucide="alert-triangle"></i>
+          Công trình tỉnh có phát sinh thêm phí vận chuyển và hỗ trợ thi công. Liên hệ để được báo giá chính xác.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 08 — GALLERY (Hình Ảnh Công Trình)
+     ══════════════════════════════════════════════ -->
+<section class="gallery-section sect-bord" id="_cong_trinh">
+  <div class="container">
+    <span class="section-label reveal">Thực Tế Thi Công</span>
+    <h2 class="section-title reveal d1">Gallery Công Trình<a class="anchor-link" href="#_cong_trinh" data-anchor="_cong_trinh"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Hình ảnh thực tế từ các công trình đã hoàn thiện tại TP.HCM và các tỉnh miền Nam.</p>
+  </div>
+
+  <!-- Slideshow: full-width, outside container -->
+  <div class="sg-wrap" id="sg-wrap">
+
+      <!-- LEFT thumbs 1–18 -->
+      <div class="sg-nav sg-nav-left" id="sg-nav-left">
+        <img class="sg-thumb act" data-idx="0"  src="https://i.postimg.cc/hGxHBNpC/l06-da-solid-surface-gall-thumb1-w150-h100-01.webp" alt="01" loading="eager">
+        <img class="sg-thumb"     data-idx="1"  src="https://i.postimg.cc/B60RQNzJ/l06-da-solid-surface-gall-thumb1-w150-h100-02.webp" alt="02" loading="lazy">
+        <img class="sg-thumb"     data-idx="2"  src="https://i.postimg.cc/8ck3LcD3/l06-da-solid-surface-gall-thumb1-w150-h100-03.webp" alt="03" loading="lazy">
+        <img class="sg-thumb"     data-idx="3"  src="https://i.postimg.cc/vTPKhyZm/l06-da-solid-surface-gall-thumb1-w150-h100-04.webp" alt="04" loading="lazy">
+        <img class="sg-thumb"     data-idx="4"  src="https://i.postimg.cc/L4vG2t3M/l06-da-solid-surface-gall-thumb1-w150-h100-05.webp" alt="05" loading="lazy">
+        <img class="sg-thumb"     data-idx="5"  src="https://i.postimg.cc/VL6p6JK0/l06-da-solid-surface-gall-thumb1-w150-h100-06.webp" alt="06" loading="lazy">
+        <img class="sg-thumb"     data-idx="6"  src="https://i.postimg.cc/X7zhynPH/l06-da-solid-surface-gall-thumb1-w150-h100-07.webp" alt="07" loading="lazy">
+        <img class="sg-thumb"     data-idx="7"  src="https://i.postimg.cc/x1NZvWD0/l06-da-solid-surface-gall-thumb1-w150-h100-08.webp" alt="08" loading="lazy">
+        <img class="sg-thumb"     data-idx="8"  src="https://i.postimg.cc/1zpYTw32/l06-da-solid-surface-gall-thumb1-w150-h100-09.webp" alt="09" loading="lazy">
+        <img class="sg-thumb"     data-idx="9"  src="https://i.postimg.cc/HxdPCnJx/l06-da-solid-surface-gall-thumb1-w150-h100-10.webp" alt="10" loading="lazy">
+        <img class="sg-thumb"     data-idx="10" src="https://i.postimg.cc/5tcRnnb8/l06-da-solid-surface-gall-thumb1-w150-h100-11.webp" alt="11" loading="lazy">
+        <img class="sg-thumb"     data-idx="11" src="https://i.postimg.cc/C17rM0D4/l06-da-solid-surface-gall-thumb1-w150-h100-12.webp" alt="12" loading="lazy">
+        <img class="sg-thumb"     data-idx="12" src="https://i.postimg.cc/kGhj8yT6/l06-da-solid-surface-gall-thumb1-w150-h100-13.webp" alt="13" loading="lazy">
+        <img class="sg-thumb"     data-idx="13" src="https://i.postimg.cc/NGNCWgQs/l06-da-solid-surface-gall-thumb1-w150-h100-14.webp" alt="14" loading="lazy">
+        <img class="sg-thumb"     data-idx="14" src="https://i.postimg.cc/5yt76rSW/l06-da-solid-surface-gall-thumb1-w150-h100-15.webp" alt="15" loading="lazy">
+        <img class="sg-thumb"     data-idx="15" src="https://i.postimg.cc/DyHjwBWR/l06-da-solid-surface-gall-thumb1-w150-h100-16.webp" alt="16" loading="lazy">
+        <img class="sg-thumb"     data-idx="16" src="https://i.postimg.cc/Nf5CtW01/l06-da-solid-surface-gall-thumb1-w150-h100-17.webp" alt="17" loading="lazy">
+        <img class="sg-thumb"     data-idx="17" src="https://i.postimg.cc/sgWnQ77x/l06-da-solid-surface-gall-thumb1-w150-h100-18.webp" alt="18" loading="lazy">
+      </div>
+
+      <!-- CENTER stage -->
+      <div class="sg-stage" id="sg-stage">
+        <button class="sg-arrow sg-arrow-l" id="sg-prev">&#8249;</button>
+        <button class="sg-arrow sg-arrow-r" id="sg-next">&#8250;</button>
+
+        <div class="sg-slide act"><img src="https://i.postimg.cc/vmM47wg9/l06-da-solid-surface-gall-body-w1200-h1000-01.webp"  alt="01" loading="eager"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/FH0fJHRN/l06-da-solid-surface-gall-body-w1200-h1000-02.webp"  alt="02" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/LsTnNQLW/l06-da-solid-surface-gall-body-w1200-h1000-03.webp"  alt="03" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/C1rdVZvH/l06-da-solid-surface-gall-body-w1200-h1000-04.webp"  alt="04" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/1t34T0K3/l06-da-solid-surface-gall-body-w1200-h1000-05.webp"  alt="05" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/2yqyjzMp/l06-da-solid-surface-gall-body-w1200-h1000-06.webp"  alt="06" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/KcV4qM3m/l06-da-solid-surface-gall-body-w1200-h1000-07.webp"  alt="07" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/PJBxPgnC/l06-da-solid-surface-gall-body-w1200-h1000-08.webp"  alt="08" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/qM3q9v2y/l06-da-solid-surface-gall-body-w1200-h1000-09.webp"  alt="09" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/52Wy1WmG/l06-da-solid-surface-gall-body-w1200-h1000-10.webp"  alt="10" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/nhKzhSRL/l06-da-solid-surface-gall-body-w1200-h1000-11.webp"  alt="11" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/VNYNr9pW/l06-da-solid-surface-gall-body-w1200-h1000-12.webp"  alt="12" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/ydxYn1VJ/l06-da-solid-surface-gall-body-w1200-h1000-13.webp"  alt="13" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/VNDkjrcQ/l06-da-solid-surface-gall-body-w1200-h1000-14.webp"  alt="14" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/RFYCDkFg/l06-da-solid-surface-gall-body-w1200-h1000-15.webp"  alt="15" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/3ry2x7gJ/l06-da-solid-surface-gall-body-w1200-h1000-16.webp"  alt="16" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/prnVbs5R/l06-da-solid-surface-gall-body-w1200-h1000-17.webp"  alt="17" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/t7QqXFFP/l06-da-solid-surface-gall-body-w1200-h1000-18.webp"  alt="18" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/ZY1p9gcP/l06-da-solid-surface-gall-body-w1200-h1000-19.webp"  alt="19" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/MKVR1DPC/l06-da-solid-surface-gall-body-w1200-h1000-20.webp"  alt="20" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/VkFCVNc4/l06-da-solid-surface-gall-body-w1200-h1000-21.webp"  alt="21" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/FKWJhnzL/l06-da-solid-surface-gall-body-w1200-h1000-22.webp"  alt="22" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/261LyFLX/l06-da-solid-surface-gall-body-w1200-h1000-23.webp"  alt="23" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/xdTzDSfQ/l06-da-solid-surface-gall-body-w1200-h1000-24.webp"  alt="24" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/xjbbS52X/l06-da-solid-surface-gall-body-w1200-h1000-25.webp"  alt="25" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/gJ1XZXvc/l06-da-solid-surface-gall-body-w1200-h1000-26.webp"  alt="26" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/3NpyC8BX/l06-da-solid-surface-gall-body-w1200-h1000-27.webp"  alt="27" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/28RLjWk2/l06-da-solid-surface-gall-body-w1200-h1000-28.webp"  alt="28" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/kXQ625D9/l06-da-solid-surface-gall-body-w1200-h1000-29.webp"  alt="29" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/4xXKVThc/l06-da-solid-surface-gall-body-w1200-h1000-30.webp"  alt="30" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/q75gPhDc/l06-da-solid-surface-gall-body-w1200-h1000-31.webp"  alt="31" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/cJHrkMh4/l06-da-solid-surface-gall-body-w1200-h1000-32.webp"  alt="32" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/XYxrgDwz/l06-da-solid-surface-gall-body-w1200-h1000-33.webp"  alt="33" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/tTn7pq8K/l06-da-solid-surface-gall-body-w1200-h1000-34.webp"  alt="34" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/Gt0t20CH/l06-da-solid-surface-gall-body-w1200-h1000-35.webp"  alt="35" loading="lazy"></div>
+        <div class="sg-slide"><img src="https://i.postimg.cc/wMhvRWqF/l06-da-solid-surface-gall-body-w1200-h1000-36.webp"  alt="36" loading="lazy"></div>
+
+        <div class="sg-pbar"><div class="sg-pbar2" id="sg-pbar2"></div></div>
+        <div class="sg-controls">
+          <span class="sg-counter" id="sg-counter">1 / 36</span>
+          <button class="sg-btn" id="sg-play" title="Play / Pause"><i data-lucide="pause"></i><i data-lucide="play"></i></button>
+          <button class="sg-btn" id="sg-full-btn" title="Fullscreen"><i data-lucide="maximize-2"></i></button>
+        </div>
+      </div>
+
+      <!-- RIGHT thumbs 19–36 -->
+      <div class="sg-nav sg-nav-right" id="sg-nav-right">
+        <img class="sg-thumb"     data-idx="18" src="https://i.postimg.cc/nLt3vrGk/l06-da-solid-surface-gall-thumb1-w150-h100-19.webp" alt="19" loading="lazy">
+        <img class="sg-thumb"     data-idx="19" src="https://i.postimg.cc/FKgDGvPQ/l06-da-solid-surface-gall-thumb1-w150-h100-20.webp" alt="20" loading="lazy">
+        <img class="sg-thumb"     data-idx="20" src="https://i.postimg.cc/cHxTbzjt/l06-da-solid-surface-gall-thumb1-w150-h100-21.webp" alt="21" loading="lazy">
+        <img class="sg-thumb"     data-idx="21" src="https://i.postimg.cc/hj2MWrWy/l06-da-solid-surface-gall-thumb1-w150-h100-22.webp" alt="22" loading="lazy">
+        <img class="sg-thumb"     data-idx="22" src="https://i.postimg.cc/J0tx1kR1/l06-da-solid-surface-gall-thumb1-w150-h100-23.webp" alt="23" loading="lazy">
+        <img class="sg-thumb"     data-idx="23" src="https://i.postimg.cc/SR5rjxKc/l06-da-solid-surface-gall-thumb1-w150-h100-24.webp" alt="24" loading="lazy">
+        <img class="sg-thumb"     data-idx="24" src="https://i.postimg.cc/fWg58Bvk/l06-da-solid-surface-gall-thumb1-w150-h100-25.webp" alt="25" loading="lazy">
+        <img class="sg-thumb"     data-idx="25" src="https://i.postimg.cc/02MnFDtn/l06-da-solid-surface-gall-thumb1-w150-h100-26.webp" alt="26" loading="lazy">
+        <img class="sg-thumb"     data-idx="26" src="https://i.postimg.cc/9F6bh0Kh/l06-da-solid-surface-gall-thumb1-w150-h100-27.webp" alt="27" loading="lazy">
+        <img class="sg-thumb"     data-idx="27" src="https://i.postimg.cc/mg7w2RWF/l06-da-solid-surface-gall-thumb1-w150-h100-28.webp" alt="28" loading="lazy">
+        <img class="sg-thumb"     data-idx="28" src="https://i.postimg.cc/rpc9DbqZ/l06-da-solid-surface-gall-thumb1-w150-h100-29.webp" alt="29" loading="lazy">
+        <img class="sg-thumb"     data-idx="29" src="https://i.postimg.cc/TP9Jg9wd/l06-da-solid-surface-gall-thumb1-w150-h100-30.webp" alt="30" loading="lazy">
+        <img class="sg-thumb"     data-idx="30" src="https://i.postimg.cc/j5SQX7wz/l06-da-solid-surface-gall-thumb1-w150-h100-31.webp" alt="31" loading="lazy">
+        <img class="sg-thumb"     data-idx="31" src="https://i.postimg.cc/0QXGHyDh/l06-da-solid-surface-gall-thumb1-w150-h100-32.webp" alt="32" loading="lazy">
+        <img class="sg-thumb"     data-idx="32" src="https://i.postimg.cc/8cFd8gbc/l06-da-solid-surface-gall-thumb1-w150-h100-33.webp" alt="33" loading="lazy">
+        <img class="sg-thumb"     data-idx="33" src="https://i.postimg.cc/NFW6BCN4/l06-da-solid-surface-gall-thumb1-w150-h100-34.webp" alt="34" loading="lazy">
+        <img class="sg-thumb"     data-idx="34" src="https://i.postimg.cc/053dYr8w/l06-da-solid-surface-gall-thumb1-w150-h100-35.webp" alt="35" loading="lazy">
+        <img class="sg-thumb"     data-idx="35" src="https://i.postimg.cc/YqWNbk9y/l06-da-solid-surface-gall-thumb1-w150-h100-36.webp" alt="36" loading="lazy">
+      </div>
+
+  </div>
+</section>
+
+<!-- Slideshow fullscreen -->
+<div id="sg-full" class="sg-full-overlay">
+  <img id="sg-full-img" src="" alt="">
+  <button id="sg-full-close">&#10005;</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 09 — TESTIMONIALS (Đánh Giá)
+     ══════════════════════════════════════════════ -->
+<section class="testimonials-section sect-bord" id="_danh_gia">
+  <div class="container">
+    <span class="section-label reveal">Khách Hàng Nói Gì</span>
+    <h2 class="section-title reveal d1">Đánh Giá Thực Tế<a class="anchor-link" href="#_danh_gia" data-anchor="_danh_gia"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Phản hồi từ khách hàng đã thi công.</p>
+
+    <div class="testimonials-grid">
+
+      <div class="testi-card reveal d1">
+        <div class="testi-ghost">"</div>
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p class="testi-quote">Mặt bếp làm xong đẹp hơn mình tưởng nhiều. Đường ghép bồn rửa liền khối gần như không thấy, trông rất sang. Thợ thi công cẩn thận, dọn dẹp sạch sẽ sau khi xong.</p>
+        <div class="testi-author">
+          <span class="testi-name">Chị Thanh Hương</span>
+          <span class="testi-meta">Quận 1 · TP.HCM</span>
+          <span class="testi-project">LG Aurora Vân Mây · Mặt bếp + Bồn liền khối</span>
+        </div>
+      </div>
+
+      <div class="testi-card reveal d2">
+        <div class="testi-ghost">"</div>
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p class="testi-quote">Làm cả bộ mặt bếp, đảo bếp và lavabo liền khối. Kỹ thuật viên tư vấn rất nhiệt tình, giải thích rõ từng loại đá. Giá hợp lý so với chất lượng nhận được.</p>
+        <div class="testi-author">
+          <span class="testi-name">Anh Minh Tuấn</span>
+          <span class="testi-meta">Quận 7 · TP.HCM</span>
+          <span class="testi-project">LG Granite Trắng · Mặt bếp + Bàn đảo + Lavabo</span>
+        </div>
+      </div>
+
+      <div class="testi-card testi-extra reveal d3">
+        <div class="testi-ghost">"</div>
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p class="testi-quote">Thi công nhanh, chỉ một ngày là xong. Mặt đá trắng sáng, dễ lau chùi, vết dầu mỡ chỉ cần khăn ướt là sạch ngay. Đúng như tư vấn, rất thực tế.</p>
+        <div class="testi-author">
+          <span class="testi-name">Chị Bảo Ngọc</span>
+          <span class="testi-meta">Quận 2 · TP.HCM</span>
+          <span class="testi-project">Mileon Trắng Hạt Nhỏ · Mặt bếp + Tường</span>
+        </div>
+      </div>
+
+      <div class="testi-card testi-extra reveal d1">
+        <div class="testi-ghost">"</div>
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p class="testi-quote">Mình chọn màu vân mây xanh xám, nhìn rất hiện đại. Bàn đảo ốp 3 mặt trông như nội thất cao cấp. Đội thợ chuyên nghiệp, đúng hẹn, không phát sinh chi phí ngoài báo giá.</p>
+        <div class="testi-author">
+          <span class="testi-name">Anh Hoàng Phúc</span>
+          <span class="testi-meta">Quận 5 · TP.HCM</span>
+          <span class="testi-project">LG Aurora Màu Vân Mây · Mặt bếp + Bàn đảo + Lavabo</span>
+        </div>
+      </div>
+
+      <div class="testi-card testi-extra reveal d2">
+        <div class="testi-ghost">"</div>
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p class="testi-quote">Làm bàn dài 3,5m cho phòng ăn. Mặt đá phẳng mịn, không thấy mối nối dù ghép dài. Màu trắng vân mây rất sang, hợp với nội thất nhà mình. Hài lòng 100%.</p>
+        <div class="testi-author">
+          <span class="testi-name">Chị Kim Liên</span>
+          <span class="testi-meta">Quận 3 · TP.HCM</span>
+          <span class="testi-project">LG Aurora Trắng Vân Mây · Bàn dài 3,5m</span>
+        </div>
+      </div>
+
+      <div class="testi-card testi-extra reveal d3">
+        <div class="testi-ghost">"</div>
+        <div class="testi-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p class="testi-quote">Công trình lớn, tổng hơn 57 triệu nhưng rất xứng đáng. Đội kỹ thuật xuống tận An Giang, làm việc rất chỉn chu. Bàn đảo và mặt bếp nhìn đồng bộ, đẹp hơn mong đợi.</p>
+        <div class="testi-author">
+          <span class="testi-name">Anh Văn Khoa</span>
+          <span class="testi-meta">Long Xuyên · An Giang</span>
+          <span class="testi-project">Mileon Trắng Hạt Lớn · Mặt bếp + Tường + Bàn đảo</span>
+        </div>
+      </div>
+
+    </div>
+    <button class="testi-more-btn" id="testi-more-btn">Xem thêm 4 đánh giá <i data-lucide="chevron-down"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 10 — WHY US (Tại Sao Chọn JDI)
+     ══════════════════════════════════════════════ -->
+<section class="whyus-section sect-bord" id="_tai_sao_jdi">
+  <div class="container">
+    <span class="section-label reveal">Cam Kết</span>
+    <h2 class="section-title reveal d1">Tại Sao Chọn JDI<a class="anchor-link" href="#_tai_sao_jdi" data-anchor="_tai_sao_jdi"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">6 lý do khách hàng tin tưởng JDI.</p>
+
+    <div class="whyus-grid">
+
+      <div class="whyus-card reveal d1">
+        <div class="whyus-icon"><i data-lucide="tag"></i></div>
+        <h3>Giá Xưởng – Không Phí Showroom</h3>
+        <p>Nhập đá số lượng lớn trực tiếp từ công ty phân phối. Không chi phí mặt bằng showroom — tiết kiệm tối đa cho khách hàng.</p>
+      </div>
+
+      <div class="whyus-card reveal d2">
+        <div class="whyus-icon"><i data-lucide="shield-check"></i></div>
+        <h3>Bảo Hành 10 Năm + 1 Năm Thi Công</h3>
+        <p>Đá LG, Lotte, Mileon bảo hành 10 năm từ nhà sản xuất. Công ty bảo hành thêm 1 năm về kỹ thuật thi công.</p>
+      </div>
+
+      <div class="whyus-card reveal d3">
+        <div class="whyus-icon"><i data-lucide="file-check"></i></div>
+        <h3>CO/CQ – Minh Bạch Xuất Xứ</h3>
+        <p>Vật tư nhập từ nhà phân phối chính thức tại Việt Nam. Đầy đủ giấy xuất kho, CO/CQ — không hàng trôi nổi.</p>
+      </div>
+
+      <div class="whyus-card reveal d1">
+        <div class="whyus-icon"><i data-lucide="hammer"></i></div>
+        <h3>Đội Thợ Chuyên Nghiệp</h3>
+        <p>Xưởng gia công tại TP.HCM và Hà Nội. Thi công hàng trăm công trình từ 2010. Kỹ thuật viên trực tiếp — không qua trung gian.</p>
+      </div>
+
+      <div class="whyus-card reveal d2">
+        <div class="whyus-icon"><i data-lucide="ruler"></i></div>
+        <h3>Tư Vấn &amp; Đo Đạc Nhanh Chóng</h3>
+        <p>Tư vấn chọn mẫu, đo đạc thực tế tại công trình TP.HCM. Báo giá chi tiết, rõ ràng — không phát sinh chi phí ngoài hợp đồng.</p>
+      </div>
+
+      <div class="whyus-card reveal d3">
+        <div class="whyus-icon"><i data-lucide="truck"></i></div>
+        <h3>Hỗ Trợ Toàn Miền Nam</h3>
+        <p>Thi công tại TP.HCM và các tỉnh lân cận — Đồng Nai, Bình Dương, Long An, Cần Thơ, An Giang, Tiền Giang, Vũng Tàu.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 11 — WARRANTY (Bảo Hành & Hậu Mãi)
+     ══════════════════════════════════════════════ -->
+<section class="warranty-section sect-bord" id="_bao_hanh">
+  <div class="container">
+    <span class="section-label reveal">Chính Sách</span>
+    <h2 class="section-title reveal d1">Bảo Hành &amp; Hậu Mãi<a class="anchor-link" href="#_bao_hanh" data-anchor="_bao_hanh"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">Cam kết rõ ràng — bảo hành vật tư 10 năm từ nhà sản xuất, thi công 1 năm từ JDI.</p>
+
+    <div class="warranty-grid">
+      <div class="warranty-main">
+        <div class="warranty-block block-accent reveal d1">
+          <div class="warranty-block-header">
+            <div class="warranty-icon"><i data-lucide="shield-check"></i></div>
+            <h3>Bảo Hành Vật Tư 10 Năm</h3>
+          </div>
+          <p>Đá LG HI-MACS, Lotte Staron và Mileon được bảo hành <strong>10 năm</strong> từ nhà sản xuất. Áp dụng cho lỗi kỹ thuật từ vật liệu — đổi màu bất thường.</p>
+        </div>
+        <div class="warranty-block reveal d2">
+          <div class="warranty-block-header">
+            <div class="warranty-icon"><i data-lucide="wrench"></i></div>
+            <h3>Bảo Hành Thi Công 1 Năm</h3>
+          </div>
+          <p>Công ty bảo hành <strong>1 năm</strong> về kỹ thuật thi công — mối ghép, keo nối, lắp đặt. Phát sinh lỗi trong thời gian bảo hành được xử lý nhanh</p>
+        </div>
+        <div class="warranty-block reveal d3">
+          <div class="warranty-block-header">
+            <div class="warranty-icon"><i data-lucide="refresh-ccw"></i></div>
+            <h3>Dịch Vụ Bảo Trì</h3>
+          </div>
+          <ul class="aftercare-list">
+            <li><i data-lucide="check"></i>Đánh bóng phục hồi bề mặt định kỳ — khuyến nghị 1–3 năm/lần</li>
+            <li><i data-lucide="check"></i>Sửa chữa, ghép nối mặt đá bị nứt gãy — phục hồi đạt 70–90% chất lượng ban đầu</li>
+            <li><i data-lucide="check"></i>Tư vấn vệ sinh và bảo quản mặt đá đúng cách sau thi công</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warranty-exclusions reveal d2">
+        <h3><i data-lucide="x-circle"></i>Không Áp Dụng Bảo Hành Khi</h3>
+        <ul class="warranty-exclusion-list">
+          <li>Bề mặt bị trầy do vật sắc nhọn, cắt thái trực tiếp trên mặt đá.</li>
+          <li>Hư hỏng do tác động ngoại lực mạnh, va đập.</li>
+          <li>Sử dụng hóa chất tẩy rửa mạnh không đúng hướng dẫn.</li>
+          <li>Tự ý sửa chữa, cắt ghép không qua đơn vị thi công.</li>
+        </ul>
+        <br>
+        <p style="font-size:var(--fs-xs);color:var(--muted);font-family:var(--mono);letter-spacing:.05em;"><i class="icon-warn" data-lucide="alert-triangle"></i> Lưu lại <strong style="color:var(--muted2)">mã đá</strong> và <strong style="color:var(--muted2)">thương hiệu</strong> sau thi công để thuận tiện cho việc sửa chữa, thay thế về sau.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 11M — WARRANTY MOBILE (hidden on desktop)
+     ══════════════════════════════════════════════ -->
+<section class="warranty-m-section sect-bord" id="warranty-m">
+  <div class="wm-inner">
+
+    <div class="wm-hero reveal d1">
+      <div class="wm-hero-icon"><i data-lucide="shield-check"></i></div>
+      <div class="wm-hero-num">10<span>NĂM</span></div>
+      <div class="wm-hero-label">Bảo hành vật tư từ nhà sản xuất</div>
+      <p class="wm-hero-sub">LG HI-MACS · Lotte Staron · Mileon<br>Lỗi kỹ thuật từ vật liệu — đổi màu bất thường.</p>
+    </div>
+
+    <div class="wm-row">
+      <div class="wm-card reveal d2">
+        <div class="wm-card-icon"><i data-lucide="wrench"></i></div>
+        <div class="wm-card-num">1<span>NĂM</span></div>
+        <div class="wm-card-label">Thi công</div>
+        <p>Mối ghép, keo nối, lắp đặt — xử lý nhanh trong thời hạn.</p>
+      </div>
+      <div class="wm-card reveal d3">
+        <div class="wm-card-icon"><i data-lucide="refresh-ccw"></i></div>
+        <div class="wm-card-label wm-card-label--hi">Bảo trì có phí</div>
+        <p>Đánh bóng · Sửa nứt · Tư vấn vệ sinh</p>
+      </div>
+    </div>
+
+    <div class="wm-excl reveal d4">
+      <i data-lucide="x-circle"></i>
+      <span><strong>Không bảo hành:</strong> trầy do cắt thái, va đập mạnh, hóa chất sai, tự ý sửa chữa.</span>
+    </div>
+
+    <p class="wm-tip"><i class="icon-warn" data-lucide="alert-triangle"></i> Lưu lại <strong>mã đá</strong> và <strong>thương hiệu</strong> sau thi công.</p>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 12 — FAQ
+     ══════════════════════════════════════════════ -->
+<section class="faq-section sect-bord" id="_faq">
+  <div class="container">
+    <span class="section-label reveal">Câu Hỏi Thường Gặp</span>
+    <h2 class="section-title reveal d1">FAQs<a class="anchor-link" href="#_faq" data-anchor="_faq"><i data-lucide="link-2"></i></a></h2>
+    <p class="section-sub reveal d2">18 câu hỏi phổ biến nhất từ khách hàng — trả lời thẳng, không vòng vo.</p>
+
+    <div class="faq-grid">
+      <!-- Col 1 -->
+      <div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">01</span><span class="faq-q">Đá Solid Surface là gì và có phù hợp làm mặt bếp không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Vật liệu nhân tạo gồm 2/3 khoáng đá tự nhiên, 1/3 keo Acrylic (PMMA) và Alumina Trihydrate. Không thấm ố, đảm bảo vệ sinh an toàn thực phẩm, ghép không mối nối, tích hợp bồn rửa liền khối — rất phù hợp làm mặt bếp.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">02</span><span class="faq-q">Giá thi công hoàn thiện mặt bếp Solid Surface?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">LG HI-MACS và Lotte Staron: <strong>3.400.000đ – 3.900.000đ/m-dài</strong>. Mileon: <strong>3.200.000đ – 3.600.000đ/m-dài</strong>. Khổ bếp chuẩn 760mm tại TP.HCM.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">03</span><span class="faq-q">Mặt bếp nên dùng màu gì?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Nên chọn màu sáng — trắng, trắng hạt, kem, vân mây tươi sáng. Vết trầy ít nhìn thấy hơn trên bề mặt sáng màu. Màu tối cần chú ý tránh trầy và đánh bóng định kỳ.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">04</span><span class="faq-q">Khả năng chịu lực của Solid Surface?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">LG HI-MACS chịu lực uốn lên tới <strong>6.643 Kf/m²</strong> — tương đương thả quả cầu sắt 500g từ 90cm. Có thể lót thêm ván công nghiệp chống ẩm để tăng độ chịu lực.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">05</span><span class="faq-q">Có thể đặt thức ăn trực tiếp lên bề mặt không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Có. Tất cả thương hiệu Hàn Quốc đều đạt chứng chỉ <strong>NSF International</strong> — đảm bảo an toàn vệ sinh thực phẩm. Vẫn nên vệ sinh sạch bề mặt trước khi tiếp xúc thực phẩm trực tiếp.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">06</span><span class="faq-q">Chiều dài mặt bếp tối đa có thể làm được?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Không giới hạn chiều dài. Nhờ keo tiệp màu, dù ghép dài vẫn không nhìn thấy mối nối.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">07</span><span class="faq-q">Có thể đặt chảo nóng vừa nấu xong lên đá không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Đá Hàn Quốc chịu được chảo nóng <strong>280°C trong 10 phút</strong>. Tuy nhiên để bền lâu, vẫn nên dùng lót nồi.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">08</span><span class="faq-q">Mặt bếp Solid Surface chống vết bẩn như thế nào?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Cấu trúc đặc, không lỗ rỗng — hoàn toàn không thấm ố. Hầu hết vết bẩn làm sạch đơn giản bằng khăn ướt.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">09</span><span class="faq-q">Có khả năng chống mốc và vi khuẩn không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Tất cả thương hiệu Hàn Quốc đều đạt chứng nhận chống nấm mốc và vi khuẩn. Lotte Staron đạt chứng nhận <strong>SIAA</strong>. Các thương hiệu khác đạt tiêu chuẩn tương đương.</div></div>
+        </div>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="faq-extra">
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">10</span><span class="faq-q">Có an toàn với trẻ em không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Đạt chứng chỉ <strong>NSF International</strong> về an toàn thực phẩm. LG và Lotte còn đạt <strong>Greenguard Gold</strong> — an toàn cho không khí trong nhà, trường học và trẻ em.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">11</span><span class="faq-q">Nên vệ sinh mặt bếp Solid Surface như thế nào?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Xử lý vết bẩn ngay, dùng vật liệu mềm ướt để lau. Vết bẩn khó: thử cồn y tế 2 phút hoặc nước rửa móng tay (aceton). Không tự dùng chất tẩy rửa mạnh.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">12</span><span class="faq-q">Có thể dùng làm thớt không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Không nên. Solid Surface khá dễ trầy — cắt thái trực tiếp sẽ để lại vết xước trên bề mặt.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">13</span><span class="faq-q">Màu tối có bị hao mòn nhanh hơn không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Khả năng bị trầy như nhau. Nhưng vết trầy dễ nhìn thấy hơn trên màu tối. Mỗi lần đánh bóng chỉ mất lớp rất mỏng — thường 1–3 năm/lần tùy tần suất sử dụng.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">14</span><span class="faq-q">Quy trình lắp đặt mặt bếp Solid Surface?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">1. Kỹ thuật đến đo đạc, chốt mẫu tại công trình. 2. Gia công cắt theo kích thước, tạo hình bồn liền khối nếu có. 3. Vận chuyển đến công trình, thi công hoàn thiện.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">15</span><span class="faq-q">Cách tính giá mặt bếp kèm bồn rửa liền khối?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Bồn tính riêng: <strong>Bồn đơn ~7.000.000đ/cái</strong> · <strong>Bồn đôi ~13.000.000đ/cái</strong>. Tổng = (Đơn giá/m-dài × Chiều dài bếp) + Giá bồn.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">16</span><span class="faq-q">Sau một thời gian có thể cắt ghép thay đổi không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Có thể. Nhờ keo tiệp màu, mặt bếp bị nứt hoặc gãy có thể ghép lại đạt <strong>70–90%</strong> chất lượng ban đầu. Lưu lại mã đá và thương hiệu để xử lý dễ dàng hơn.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">17</span><span class="faq-q">Báo giá bao gồm những gì? Kích thước chuẩn?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Bao gồm vật tư và lắp đặt tại TP.HCM. Chiều rộng chuẩn tấm đá là <strong>760mm</strong> — đủ cho mặt bếp 600mm + chỉ ghép 40mm + len tường 100mm. Kích thước trong khổ 760mm không phát sinh phí vượt khổ.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-trigger"><span class="faq-num">18</span><span class="faq-q">Công ty có showroom không?</span><span class="faq-arrow"><i data-lucide="plus"></i></span></button>
+          <div class="faq-body"><div class="faq-body-inner">Hiện chưa có showroom để giảm chi phí, đảm bảo giá tốt cho khách hàng. Xưởng có thể gửi catalogue mẫu thực tế đến công trình, hoặc khách hàng ghé tham quan xưởng trực tiếp.</div></div>
+        </div>
+      </div>
+    </div>
+    <button class="faq-more-btn" id="faq-more-btn">Xem thêm 9 câu hỏi <i data-lucide="chevron-down"></i></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 13 — CONTACT (Liên Hệ)
+     ══════════════════════════════════════════════ -->
+<section class="contact-section sect-bord" id="_lien_he">
+  <div class="container">
+    <span class="section-label reveal">Tư Vấn</span>
+    <h2 class="section-title reveal d1">Liên Hệ &amp; Báo Giá<a class="anchor-link" href="#_lien_he" data-anchor="_lien_he"><i data-lucide="link-2"></i></a></h2>
+
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="section-sub reveal" style="margin-bottom:0;">Gọi điện, Zalo hoặc email — tư vấn viên phản hồi nhanh. Đo đạc &amp; tư vấn tại công trình TP.HCM.</p>
+        <div class="contact-channels reveal d2">
+          <a href="tel:+84909017236" class="contact-channel" onclick="return gtagPhone('tel:+84909017236')">
+            <div class="contact-channel-icon"><i data-lucide="phone-call"></i></div>
+            <div><span class="contact-channel-label">Hotline</span><span class="contact-channel-val">0909-017-236</span></div>
+          </a>
+          <a href="sms:0909017236" class="contact-channel">
+            <div class="contact-channel-icon"><i data-lucide="smartphone"></i></div>
+            <div><span class="contact-channel-label">SMS</span><span class="contact-channel-val">0909-017-236</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right reveal d3">
+        <div class="contact-info-block">
+          <div class="contact-info-title">Thông Tin Công Ty</div>
+          <div class="contact-info-row"><i data-lucide="building-2"></i>CÔNG TY CỔ PHẦN XÂY DỰNG JDI</div>
+          <div class="contact-info-row"><i data-lucide="hash"></i>MST: 0314375465 · Cấp ngày 26/04/2017</div>
+          <div class="contact-info-row"><i data-lucide="map-pin"></i>45 Tân Sơn, Phường Tân Sơn, TP. Hồ Chí Minh</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-title">Địa Chỉ Kho Xưởng</div>
+          <div class="contact-info-row"><i data-lucide="factory"></i>Xưởng HCM: Nhị Bình 4, Xã Đông Thạnh, Huyện Hóc Môn</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-title">Giờ Làm Việc</div>
+          <table class="contact-hours" id="hours-table">
+            <tr><td>Thứ 2 – Thứ 7</td><td>08:00 – 17:30</td></tr>
+            <tr><td>Chủ Nhật</td><td>Nghỉ</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="foot">
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 <span class="ac">JDI Construction</span> · MST 0314375465</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#_trang_chu">Hero</a>
+      <a href="#_uu_diem">Ưu Điểm</a>
+      <a href="#_bang_gia">Bảng Giá</a>
+      <a href="#_cong_trinh">Công Trình</a>
+      <a href="#_faq">FAQs</a>
+    </nav>
+    <div class="footer-copy">
+      <a href="tel:+84909017236" style="color:var(--muted2)" onclick="return gtagPhone('tel:+84909017236')">0909-017-236</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   JDI Construction · Đá Solid Surface TP.HCM 2026
+   script.js — All Interactions & Logic
+   ═══════════════════════════════════════════════════════ */
+
+/* ── CONFIG ── */
+const CF = {
+  backTopAt:   400,
+  scrollMid:   0.42,
+  revealThresh:0.10,
+  sections: ['_trang_chu','_uu_diem','_thuong_hieu','_bang_gia','_hang_muc','_so_sanh','_quy_trinh','_du_toan','_cong_trinh','_danh_gia','_tai_sao_jdi','_faq','_lien_he','foot'],
+};
+
+/* ── INIT LUCIDE ── */
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  initTheme();
+  initTopoCanvas();
+  highlightTodayHours();
+});
+
+/* ── TYPEWRITER: line-sm ── */
+const twWords = ['Đá Liền Khối', 'Không Mối Nối', 'Bảo Hành Vật Liệu 10 Năm'];
+const twEl    = document.getElementById('tw-text');
+let twIdx = 0, twChar = 0, twDel = false;
+const TW = { speed:105, del:50, pause:2000 };
+function twTick() {
+  const w = twWords[twIdx];
+  if (!twDel) {
+    twEl.textContent = w.slice(0, ++twChar);
+    if (twChar === w.length) { setTimeout(() => { twDel = true; twTick(); }, TW.pause); return; }
+  } else {
+    twEl.textContent = w.slice(0, --twChar);
+    if (twChar === 0) { twDel = false; twIdx = (twIdx + 1) % twWords.length; }
+  }
+  setTimeout(twTick, twDel ? TW.del : TW.speed);
+}
+setTimeout(twTick, 1200);
+
+/* ── MORPH: hero-sub ── */
+const morphs = document.querySelectorAll('.morph-phrase');
+let mCur = 0;
+setInterval(() => {
+  morphs[mCur].classList.remove('active'); morphs[mCur].classList.add('exit');
+  mCur = (mCur + 1) % morphs.length;
+  morphs[mCur].classList.remove('enter', 'exit'); morphs[mCur].classList.add('active');
+  setTimeout(() => {
+    morphs.forEach((p, i) => { if (i !== mCur) { p.classList.remove('exit'); p.classList.add('enter'); } });
+  }, 700);
+}, 3600);
+
+/* ══════════════════════════════════════════
+   THEME — time-based default + toggle
+   ══════════════════════════════════════════ */
+function initTheme() {
+  const h = new Date().getHours();
+  const preferLight = h >= 6 && h < 18;
+  if (preferLight) document.body.classList.add('light');
+  window._isDark = !preferLight;
+  _syncThemeIcon();
+}
+
+function _syncThemeIcon() {
+  const ic = document.querySelector('#btn-theme [data-lucide]');
+  if (!ic) return;
+  ic.setAttribute('data-lucide', window._isDark ? 'sun' : 'moon');
+  lucide.createIcons({ nodes: [ic] });
+}
+
+document.getElementById('btn-theme').addEventListener('click', () => {
+  window._isDark = !window._isDark;
+  document.body.classList.toggle('light', !window._isDark);
+  _syncThemeIcon();
+});
+
+/* ══════════════════════════════════════════
+   SMOOTH SCROLL ROUTER
+   ══════════════════════════════════════════ */
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.querySelectorAll('[data-goto]').forEach(el =>
+  el.addEventListener('click', () => { goTo(el.dataset.goto); drawerClose(); })
+);
+document.querySelectorAll('a[href^="#"]').forEach(a =>
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) { e.preventDefault(); goTo(id); }
+  })
+);
+document.getElementById('back-top').addEventListener('click', () =>
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+);
+
+/* ══════════════════════════════════════════
+   MOBILE DRAWER
+   ══════════════════════════════════════════ */
+const hamburger = document.getElementById('nav-hamburger');
+const drawer    = document.getElementById('mobile-drawer');
+let isOpen = false;
+
+function drawerOpen()  { isOpen=true;  drawer.classList.add('open');    hamburger.classList.add('open');    hamburger.setAttribute('aria-expanded','true'); }
+function drawerClose() { isOpen=false; drawer.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); }
+function drawerToggle(){ isOpen ? drawerClose() : drawerOpen(); }
+
+hamburger.addEventListener('click', e => { e.stopPropagation(); drawerToggle(); });
+document.querySelectorAll('[data-close-drawer]').forEach(btn => btn.addEventListener('click', drawerClose));
+document.addEventListener('click', e => { if (isOpen && !drawer.contains(e.target) && !hamburger.contains(e.target)) drawerClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { drawerClose(); if (window._sgLbClose) window._sgLbClose(); } });
+
+/* ══════════════════════════════════════════
+   SCROLL — header shrink, progress, back-top, dots
+   ══════════════════════════════════════════ */
+const headerBar = document.getElementById('header-bar');
+const navEl     = document.getElementById('mainnav');
+const pfill     = document.getElementById('pfill');
+const backTop   = document.getElementById('back-top');
+const dotWraps  = document.querySelectorAll('.prog-dot-wrap');
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+function onScroll() {
+  const sy  = window.scrollY;
+  const max = document.body.scrollHeight - window.innerHeight;
+
+  // progress fill
+  pfill.style.height = (max > 0 ? (sy / max) * 100 : 0) + '%';
+
+  // header shrink
+  headerBar.classList.toggle('scrolled', sy > 60);
+  navEl.classList.toggle('scrolled', sy > 60);
+
+  // back to top
+  backTop.classList.toggle('visible', sy > CF.backTopAt);
+
+  // active dot
+  const mid = sy + window.innerHeight * CF.scrollMid;
+  let active = 0;
+  CF.sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= mid) active = i;
+  });
+  dotWraps.forEach((d, i) => d.classList.toggle('active', i === active));
+}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL — IntersectionObserver
+   ══════════════════════════════════════════ */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); }
+  });
+}, { threshold: CF.revealThresh });
+
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+/* ══════════════════════════════════════════
+   APPLICATION TABS (Hạng Mục)
+   ══════════════════════════════════════════ */
+document.querySelectorAll('.app-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.tab;
+    document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const panel = document.getElementById('tab-' + key);
+    if (panel) panel.classList.add('active');
+  });
+});
+
+/* ══════════════════════════════════════════
+   ESTIMATE TABS (Bảng Dự Toán)
+   ══════════════════════════════════════════ */
+document.querySelectorAll('.est-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.est;
+    document.querySelectorAll('.est-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.est-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const panel = document.getElementById('est-' + key);
+    if (panel) panel.classList.add('active');
+  });
+});
+
+/* ══════════════════════════════════════════
+   FAQ ACCORDION
+   ══════════════════════════════════════════ */
+document.querySelectorAll('.faq-trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const item = trigger.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ══════════════════════════════════════════
+   GALLERY SLIDESHOW
+   ══════════════════════════════════════════ */
+(function() {
+  const INTERVAL = 4000;
+  const slides   = Array.from(document.querySelectorAll('.sg-slide'));
+  const thumbs   = Array.from(document.querySelectorAll('.sg-thumb'));
+  const counter  = document.getElementById('sg-counter');
+  const playBtn  = document.getElementById('sg-play');
+  const pbar2    = document.getElementById('sg-pbar2');
+  const fullOv   = document.getElementById('sg-full');
+  const fullImg  = document.getElementById('sg-full-img');
+  const fullClose= document.getElementById('sg-full-close');
+  const prevBtn  = document.getElementById('sg-prev');
+  const nextBtn  = document.getElementById('sg-next');
+  const navLeft  = document.getElementById('sg-nav-left');
+  const navRight = document.getElementById('sg-nav-right');
+
+  if (!slides.length) return;
+
+  let cur = 0, playing = true, timer = null, pbTimer = null;
+
+  function go(n) {
+    slides[cur].classList.remove('act');
+    thumbs[cur].classList.remove('act');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('act');
+    thumbs[cur].classList.add('act');
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    scrollToThumb(cur);
+    resetPbar();
+  }
+
+  function scrollToThumb(i) {
+    const th = thumbs[i];
+    if (!th) return;
+    const nav = th.closest('.sg-nav');
+    if (!nav) return;
+    const nTop = nav.scrollTop, nH = nav.clientHeight;
+    const tTop = th.offsetTop, tH = th.clientHeight;
+    if (tTop < nTop) nav.scrollTop = tTop - 4;
+    else if (tTop + tH > nTop + nH) nav.scrollTop = tTop + tH - nH + 4;
+  }
+
+  function resetPbar() {
+    clearTimeout(pbTimer);
+    pbar2.style.transition = 'none';
+    pbar2.style.width = '0%';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      pbar2.style.transition = 'width ' + INTERVAL + 'ms linear';
+      pbar2.style.width = '100%';
+    }));
+  }
+
+  function scheduleTick() {
+    clearTimeout(timer);
+    if (playing) timer = setTimeout(() => { go(cur + 1); scheduleTick(); }, INTERVAL);
+  }
+
+  function togglePlay() {
+    playing = !playing;
+    playBtn.classList.toggle('paused', !playing);
+    if (playing) { resetPbar(); scheduleTick(); }
+    else { clearTimeout(timer); pbar2.style.transition = 'none'; }
+  }
+
+  function fullOpen() {
+    const img = slides[cur].querySelector('img');
+    if (!img) return;
+    fullImg.src = img.src;
+    fullImg.alt = img.alt;
+    fullOv.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function lbClose() {
+    fullOv.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  prevBtn.addEventListener('click', () => { go(cur - 1); scheduleTick(); });
+  nextBtn.addEventListener('click', () => { go(cur + 1); scheduleTick(); });
+  playBtn.addEventListener('click', togglePlay);
+  document.getElementById('sg-full-btn').addEventListener('click', fullOpen);
+  fullClose.addEventListener('click', lbClose);
+  fullOv.addEventListener('click', e => { if (e.target === fullOv) lbClose(); });
+
+  thumbs.forEach(th => th.addEventListener('click', () => { go(+th.dataset.idx); scheduleTick(); }));
+
+  // Touch swipe on stage
+  const stage = document.getElementById('sg-stage');
+  let tx0 = null;
+  stage.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passive:true });
+  stage.addEventListener('touchend',   e => {
+    if (tx0 === null) return;
+    const dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+    if (Math.abs(dx) > 40) { go(dx < 0 ? cur + 1 : cur - 1); scheduleTick(); }
+  });
+
+  // Keyboard (Escape handled by outer keydown listener via lbClose exposed on window)
+  window._sgLbClose = lbClose;
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  { go(cur - 1); scheduleTick(); }
+    if (e.key === 'ArrowRight') { go(cur + 1); scheduleTick(); }
+    if (e.key === ' ')          { e.preventDefault(); togglePlay(); }
+  });
+
+  // Match nav height to stage
+  function matchNavHeight() {
+    if (window.innerWidth <= 767) {
+      navLeft.style.height = '';
+      navRight.style.height = '';
+      return;
+    }
+    const h = stage.offsetHeight;
+    if (h > 0) { navLeft.style.height = h + 'px'; navRight.style.height = h + 'px'; }
+  }
+  matchNavHeight();
+  window.addEventListener('resize', matchNavHeight);
+
+  // Init
+  go(0);
+  scheduleTick();
+})();
+
+/* ══════════════════════════════════════════
+   HIGHLIGHT TODAY'S HOURS
+   ══════════════════════════════════════════ */
+function highlightTodayHours() {
+  const day = new Date().getDay(); // 0=Sun, 1=Mon ... 6=Sat
+  const rows = document.querySelectorAll('#hours-table tr');
+  if (!rows.length) return;
+  // row 0 = Mon–Fri, row 1 = Sat, row 2 = Sun
+  if (day >= 1 && day <= 5) rows[0].classList.add('today');
+  else if (day === 6)        rows[1].classList.add('today');
+  else                       rows[2].classList.add('today');
+}
+
+/* ══════════════════════════════════════════
+   HERO TOPOGRAPHIC CANVAS
+   ══════════════════════════════════════════ */
+function initTopoCanvas() {
+  const canvas = document.getElementById('topo-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); draw(); });
+
+  // Simplex-like noise via layered sines — no external lib
+  function noise(x, y, t) {
+    return (
+      Math.sin(x * 0.008 + t * 0.18) * 0.40 +
+      Math.sin(y * 0.009 - t * 0.12) * 0.30 +
+      Math.sin((x + y) * 0.006 + t * 0.09) * 0.20 +
+      Math.sin((x - y) * 0.004 - t * 0.07) * 0.10
+    );
+  }
+
+  let t = 0;
+  const isDarkFn = () => !document.body.classList.contains('light');
+
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const dark = isDarkFn();
+    const lineColor = dark
+      ? 'rgba(232,192,96,0.07)'
+      : 'rgba(160,108,16,0.09)';
+    const lineColorBright = dark
+      ? 'rgba(232,192,96,0.14)'
+      : 'rgba(160,108,16,0.16)';
+
+    const LEVELS = 18;
+    const STEP   = 6;
+
+    for (let lvl = 0; lvl < LEVELS; lvl++) {
+      const threshold = -0.85 + (lvl / LEVELS) * 1.7;
+      ctx.beginPath();
+      ctx.strokeStyle = (lvl % 5 === 0) ? lineColorBright : lineColor;
+      ctx.lineWidth   = (lvl % 5 === 0) ? 1.2 : 0.6;
+
+      let drawing = false;
+      for (let x = 0; x <= W + STEP; x += STEP) {
+        for (let y = 0; y <= H + STEP; y += STEP) {
+          const v = noise(x, y, t);
+          if (Math.abs(v - threshold) < 0.055) {
+            if (!drawing) { ctx.moveTo(x, y); drawing = true; }
+            else ctx.lineTo(x, y);
+          } else {
+            drawing = false;
+          }
+        }
+        drawing = false;
+      }
+      ctx.stroke();
+    }
+  }
+
+  let animId;
+  function animate() {
+    t += 0.012;
+    draw();
+    animId = requestAnimationFrame(animate);
+  }
+
+  // Pause when tab not visible
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(animId);
+    else animate();
+  });
+
+  animate();
+}
+
+/* ── TESTIMONIALS SHOW MORE ──────────────────────────────── */
+(function(){
+  const btn = document.getElementById('testi-more-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.testi-extra').forEach(el => el.style.display = 'block');
+    btn.style.display = 'none';
+    lucide.createIcons();
+  });
+})();
+
+/* ── FAQ SHOW MORE ──────────────────────────────────────── */
+(function(){
+  const btn = document.getElementById('faq-more-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.faq-extra').forEach(el => el.style.display = 'block');
+    btn.style.display = 'none';
+    lucide.createIcons();
+  });
+})();
+
+/* ── ANCHOR COPY ─────────────────────────────────────────── */
+(function(){
+  const toast = document.getElementById('anchor-toast');
+  let t;
+  document.querySelectorAll('.anchor-link').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const url = location.origin + location.pathname + a.getAttribute('href');
+      navigator.clipboard.writeText(url).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = url; ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      });
+      clearTimeout(t);
+      toast.classList.add('show');
+      t = setTimeout(() => toast.classList.remove('show'), 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>

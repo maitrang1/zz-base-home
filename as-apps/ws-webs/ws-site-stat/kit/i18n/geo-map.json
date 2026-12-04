@@ -1,0 +1,9 @@
+{
+  "VN": "vi", "US": "en", "GB": "en", "AU": "en", "CA": "en", "NZ": "en", "IE": "en", "SG": "en", "PH": "fil", "IN": "hi",
+  "CN": "zh", "TW": "zh-hant", "HK": "zh-hant", "MO": "zh-hant", "JP": "ja", "KR": "ko", "TH": "th", "ID": "id", "MY": "ms", "KH": "km",
+  "LA": "lo", "MM": "my", "BD": "bn", "LK": "ta", "PK": "ur", "SA": "ar", "AE": "ar", "EG": "ar", "IR": "fa", "IL": "he",
+  "TR": "tr", "RU": "ru", "UA": "uk", "PL": "pl", "CZ": "cs", "SK": "sk", "HU": "hu", "RO": "ro", "BG": "bg", "GR": "el",
+  "DE": "de", "AT": "de", "CH": "de", "NL": "nl", "BE": "nl", "FR": "fr", "LU": "fr", "ES": "es", "MX": "es", "AR": "es",
+  "CO": "es", "CL": "es", "PE": "es", "PT": "pt", "BR": "pt-br", "IT": "it", "SE": "sv", "DK": "da", "NO": "no", "FI": "fi",
+  "KE": "sw", "TZ": "sw"
+}

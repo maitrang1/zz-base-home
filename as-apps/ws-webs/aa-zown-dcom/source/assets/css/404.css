@@ -1,0 +1,8 @@
+.page-404{height:100dvh;min-height:0;overflow:hidden;}
+.page-404 #main{display:flex;flex-direction:column;}
+.page-404 #main>.page{flex:1;display:flex;flex-direction:column;}
+.page-404 .section.page-404{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-bottom:none;}
+.err-code{font-size:clamp(64px,20vw,120px);font-weight:700;line-height:1;color:var(--tex3);margin-bottom:16px;}
+.err-body{font-size:var(--p16);color:var(--text);margin-bottom:var(--p20);}
+.err-nav{display:flex;align-items:center;gap:var(--p10);margin-top:var(--p20);}
+.err-sep{color:var(--tex4);}

@@ -1,0 +1,8 @@
+.{
+    .name = .aazz,
+    .version = "0.1.0",
+    .fingerprint = 0x8ecbe733ba19678a,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

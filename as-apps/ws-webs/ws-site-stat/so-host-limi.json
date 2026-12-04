@@ -1,0 +1,117 @@
+{
+  "as_of": "2026-10-25",
+  "dns": {
+    "pages": [
+      "CNAME {host} {project}.pages.dev"
+    ],
+    "workers": [
+      "Workers custom domain: add {host} in the Worker's settings (zone must use Cloudflare nameservers)"
+    ],
+    "netlify": [
+      "CNAME {host} {project}.netlify.app (apex: ALIAS {host} apex-loadbalancer.netlify.com)"
+    ],
+    "nginx": [
+      "A {host} <your server IPv4>",
+      "AAAA {host} <your server IPv6>"
+    ],
+    "apache": [
+      "A {host} <your server IPv4>",
+      "AAAA {host} <your server IPv6>"
+    ],
+    "s3": [
+      "CNAME {host} <your CloudFront or S3 website endpoint>"
+    ],
+    "github_pages": [
+      "A {host} 185.199.108.153",
+      "A {host} 185.199.109.153",
+      "A {host} 185.199.110.153",
+      "A {host} 185.199.111.153"
+    ],
+    "plain": [
+      "point {host} at the server that serves the files"
+    ]
+  },
+  "warn_pct": 80,
+  "sitemap_urls": 50000,
+  "sitemap_mib": 50,
+  "pages": {
+    "files": 20000,
+    "file_mib": 25,
+    "header_rules": 100,
+    "header_chars": 2000,
+    "redirects_static": 2000,
+    "redirects_dynamic": 100,
+    "routing_rules": 0,
+    "site_mib": 0
+  },
+  "workers": {
+    "files": 20000,
+    "file_mib": 25,
+    "header_rules": 100,
+    "header_chars": 2000,
+    "redirects_static": 2000,
+    "redirects_dynamic": 100,
+    "routing_rules": 0,
+    "site_mib": 0
+  },
+  "netlify": {
+    "files": 0,
+    "file_mib": 0,
+    "header_rules": 0,
+    "header_chars": 0,
+    "redirects_static": 0,
+    "redirects_dynamic": 0,
+    "routing_rules": 0,
+    "site_mib": 0
+  },
+  "nginx": {
+    "files": 0,
+    "file_mib": 0,
+    "header_rules": 0,
+    "header_chars": 0,
+    "redirects_static": 0,
+    "redirects_dynamic": 0,
+    "routing_rules": 0,
+    "site_mib": 0
+  },
+  "apache": {
+    "files": 0,
+    "file_mib": 0,
+    "header_rules": 0,
+    "header_chars": 0,
+    "redirects_static": 0,
+    "redirects_dynamic": 0,
+    "routing_rules": 0,
+    "site_mib": 0
+  },
+  "s3": {
+    "files": 0,
+    "file_mib": 0,
+    "header_rules": 0,
+    "header_chars": 0,
+    "redirects_static": 0,
+    "redirects_dynamic": 0,
+    "routing_rules": 50,
+    "site_mib": 0
+  },
+  "github_pages": {
+    "files": 0,
+    "file_mib": 0,
+    "header_rules": 0,
+    "header_chars": 0,
+    "redirects_static": 0,
+    "redirects_dynamic": 0,
+    "routing_rules": 0,
+    "site_mib": 1024
+  },
+  "plain": {
+    "files": 0,
+    "file_mib": 0,
+    "header_rules": 0,
+    "header_chars": 0,
+    "redirects_static": 0,
+    "redirects_dynamic": 0,
+    "routing_rules": 0,
+    "site_mib": 0
+  }
+}

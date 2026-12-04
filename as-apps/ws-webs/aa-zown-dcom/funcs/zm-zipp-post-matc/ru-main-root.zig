@@ -1,0 +1,18 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: zm-zipp-post-matc: match share zips to blog posts, print the pairs, write JSON on request
+// Flo: read flags > list zips + posts > pick best post per zip > print lines > write --dist file if given > exit 1 when a zip is unmatched
+// I/O: --zips <dir> (required) · --blogs <dir> (default source/blogs) · --dist <file> (optional JSON out); exit 0 all matched, 1 unmatched or failure, 2 usage
+// ===================================================================
+const std = @import("std"); const mat = @import("ru-zipp-matc.zig");
+const HELP = "zm-zipp-post-matc --zips <dir> [--blogs <dir>] [--dist <file.json>]\nmatches every <name>.zip in --zips to the blog post that uses its words most (default --blogs source/blogs)\nwrites the JSON only with --dist; prints one line per zip\nexit: 0 all matched, 1 unmatched or failure, 2 usage\n";
+fn outz(iozz: std.Io, text: []const u8) void { std.Io.File.stdout().writeStreamingAll(iozz, text) catch {}; }
+fn runz(init: std.process.Init) !u8 { const allo = init.arena.allocator(); const iozz = init.io; var itr = try init.minimal.args.iterateAllocator(allo); _ = itr.next(); var zips: []const u8 = ""; var blgs: []const u8 = "source/blogs"; var dist: []const u8 = ""; while (itr.next()) |arg| { if (std.mem.eql(u8, arg, "--help") or std.mem.eql(u8, arg, "-h")) { outz(iozz, HELP); return 0; } const slot: *[]const u8 = if (std.mem.eql(u8, arg, "--zips")) &zips else if (std.mem.eql(u8, arg, "--blogs")) &blgs else if (std.mem.eql(u8, arg, "--dist")) &dist else { std.debug.print("unknown flag - {s}; fix: run with --help\n", .{arg}); return 2; }; slot.* = itr.next() orelse { std.debug.print("missing value - {s}; fix: run with --help\n", .{arg}); return 2; }; }
+if (zips.len == 0) { std.debug.print("--zips is required - no folder given; fix: run with --help\n", .{}); return 2; }
+const names = mat.listStems(allo, iozz, zips, ".zip") catch |err3| { std.debug.print("cannot read zips folder - {s} ({s}); fix: check --zips\n", .{ zips, @errorName(err3) }); return 1; }; const posts = mat.loadPosts(allo, iozz, blgs) catch |err3| { std.debug.print("cannot read blogs folder - {s} ({s}); fix: check --blogs\n", .{ blgs, @errorName(err3) }); return 1; };
+if (names.len == 0 or posts.len == 0) { std.debug.print("nothing to match - {d} zips, {d} posts; fix: check --zips and --blogs\n", .{ names.len, posts.len }); return 1; }
+var mats: std.ArrayList(mat.Matc) = .empty; var miss: usize = 0; for (names) |nam| { const one = try mat.pick(allo, nam, posts); try mats.append(allo, one); if (one.slug == null) miss += 1; outz(iozz, if (one.slug) |slg| try std.fmt.allocPrint(allo, "  {s} -> {s} (score {d})\n", .{ one.zipz, slg, one.score }) else try std.fmt.allocPrint(allo, "  {s} -> UNMATCHED\n", .{one.zipz})); }
+outz(iozz, try std.fmt.allocPrint(allo, "{d}/{d} matched\n", .{ mats.items.len - miss, mats.items.len })); if (dist.len > 0) { const body = try mat.jsonOut(allo, mats.items); if (std.fs.path.dirname(dist)) |dirz| try std.Io.Dir.cwd().createDirPath(iozz, dirz); try std.Io.Dir.cwd().writeFile(iozz, .{ .sub_path = dist, .data = body }); outz(iozz, try std.fmt.allocPrint(allo, "wrote {s}\n", .{dist})); } return if (miss > 0) 1 else 0; }
+pub fn main(init: std.process.Init) void { const code = runz(init) catch |err3| blkz: { std.debug.print("failed - {s}; fix: re-run with --help\n", .{@errorName(err3)}); break :blkz 1; }; std.process.exit(code); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

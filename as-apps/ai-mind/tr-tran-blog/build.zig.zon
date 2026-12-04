@@ -1,0 +1,8 @@
+.{
+    .name = .trtr,
+    .version = "0.1.0",
+    .fingerprint = 0x6734f80b42c10f99,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

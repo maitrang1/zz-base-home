@@ -1,0 +1,14 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\dv-deve\\zi-zipp-shar",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/dv-deve/zi-zipp-shar",
+"skip_dirz": [".git", ".zig-cache", "zig-out", "node_modules", ".share_zip", "zz-dele-auto", "__pycache__", ".venv", ".claude"],
+"skip_nams": ["config.secrets.json", ".env", "Thumbs.db", ".DS_Store"],
+"skip_extz": [".log", ".bak", ".tmp", ".part", ".lock", ".swp"],
+"scan_wordz": ["secret", "token", "password", "passwd", "apikey", "api_key", "api-key", "private_key", "bearer"],
+"scan_fake": ["your", "example", "sample", "xxxx", "fake", "change", "placeholder", "dummy", "<", "{"],
+"scan_minl": 16,
+"scan_maxk": 1024,
+"list_deep": 4,
+"file_maxm": 64,
+"zipp_maxm": 256
+}

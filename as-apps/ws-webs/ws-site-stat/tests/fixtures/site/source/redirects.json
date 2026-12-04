@@ -1,0 +1,4 @@
+[
+  { "from": "/old-promo/", "to": "/pages/promo/", "code": 301 },
+  { "from": "/legacy/*", "to": "/posts/:splat", "code": 301 }
+]

@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the translation checker
+// Flo: clean copy > each damage rule
+// I/O: English + translated text
+// ===================================================================
+const std = @import("std"); const rchk = @import("ru-tran-chek.zig"); const eq = std.testing.expectEqual; const eqs = std.testing.expectEqualStrings;
+const EN = "---\ntitle: Run it now\ndate: 2026-01-02\n---\n**Require:** Windows.\n\n## Part one\nUse `a.js` now.\n\n<div class=\"wrap-form\">\n<form data-msg=\"T\">\n<button>SEND THE T</button>\n</form>\n</div>\n\n> Type email. Inside:\n> - `x/` — one\n";
+fn has(rules: []const []const u8, name: []const u8) bool { for (rules) |rul| { if (std.mem.eql(u8, rul, name)) return true; } return false; }
+test "a faithful copy is clean" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); const tr = "---\ntitle: Ejecuta ahora\ndate: 2026-01-02\n---\n**Requiere:** Windows.\n\n## Parte uno\nUsa `a.js` ahora.\n\n<div class=\"wrap-form\">\n<form data-msg=\"T\">\n<button>SEND THE T</button>\n</form>\n</div>\n\n> Escribe correo. Dentro:\n> - `x/` — uno\n"; try eq(@as(usize, 0), (try rchk.chekFile(aa, EN, tr)).len); }
+test "each damage is named" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); const bad = "---\ntitle: Ejecuta ahora.\ndate: 2026-01-02\n---\n** Requiere:** Windows?\n\n## Parte uno\nUsa `b.js` ahora.\n\n<div class=\"wrap-form\">\n<form data-msg=\"X\">\n<button>ENVIAR</button>\n</form>\n</div>\n\n> Escribe.\n> - - `x/` — uno\n> - extra\n"; const r = try rchk.chekFile(aa, EN, bad); try std.testing.expect(has(r, "title ends with a period")); try std.testing.expect(has(r, "space inside a bold marker")); try std.testing.expect(has(r, "doubled list dash")); try std.testing.expect(has(r, "email form block differs from English")); try std.testing.expect(has(r, "quote line count differs")); try std.testing.expect(has(r, "inline code differs")); try std.testing.expect(has(r, "question mark noise (English has none)")); }
+test "no front matter, empty title, too short" { var arez = std.heap.ArenaAllocator.init(std.testing.allocator); defer arez.deinit(); const aa = arez.allocator(); const r1 = try rchk.chekFile(aa, EN, "no matter"); try eqs("no closed front matter", r1[0]); const r2 = try rchk.chekFile(aa, EN, "---\ntitle:\n---\nx"); try std.testing.expect(has(r2, "title is empty")); try std.testing.expect(has(r2, "body is far shorter than English")); try std.testing.expectError(error.BadPost, rchk.chekFile(aa, "plain", "x")); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

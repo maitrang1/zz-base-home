@@ -1,0 +1,177 @@
+---
+title: Translate Test Post
+date: 2026-06-12
+excerpt: This post tests every line type. "Quoted." Special chars: AI & tools. Free to copy.
+tags:
+  - test
+  - translation
+author: test-author
+---
+
+This is a plain paragraph. It should be fully translated into the target language.
+
+<div class="wrap-form">
+<form class="cont-form">
+<textarea id="cont-message" name="message" class="cont-msg" placeholder="Your message..." required></textarea>
+<div class="cont-row">
+<input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+<button class="nav-cta form" type="submit">SEND</button>
+</div>
+</form>
+<p class="cont-status" aria-live="polite"></p>
+</div>
+
+This paragraph has an `inline code` token in the middle and more text after it.
+
+`only-code` this line starts with a backtick token then has plain text after.
+
+This line ends with a code token like `done`.
+
+`standalone`
+
+This paragraph has multiple tokens: `a` go · `b` fix · `c` more — and ends with plain text.
+
+## This Is A Plain Heading
+
+## Heading With `code` Inside
+
+### This Is A Subheading
+
+###
+
+This is a paragraph with **bold text** in the middle and more text after.
+
+This is a paragraph with *italic text* in the middle and more text after.
+
+This paragraph mixes **bold**, *italic*, and `code` all in one line together.
+
+This paragraph has a [link text](https://example.com) inside it — the URL must not change.
+
+This paragraph has an image ![alt text](https://example.com/image.png) inside it.
+
+This is inline HTML mid-paragraph: text before <strong>important</strong> text after.
+
+---
+
+- Plain list item with no code
+- List item with `code-token` in the middle and text after
+- List item that ends with `end-token`
+- List item with **bold** text
+- List item with a [link](https://example.com)
+- 2x speed improvement — starts with number but NOT an ordered list
+
+1. First ordered item
+2. Second ordered item with `code` inside it
+3. Third ordered item with **bold** text
+
+- First group item
+
+- Second group item after blank line
+
+  - Nested indented list item
+  - Another nested item with `code`
+
+-
+
+> This is a plain blockquote. It should be translated.
+
+> Blockquote with `code` inside and text after.
+
+> **Important:** this blockquote starts with bold text.
+
+>
+
+```
+this is a fenced code block
+it must never be translated
+even if it contains normal words
+```
+
+```js
+const x = 1; // code with language tag — also never translate
+function hello() { return 'world'; }
+```
+
+~~~
+tilde fenced block — also never translate
+~~~
+
+<div class="raw-html-block">
+<p class="some-class">Text inside HTML tags — must NOT be translated.</p>
+<button type="submit">Button text — must NOT be translated.</button>
+<input type="text" placeholder="Do not translate this either">
+</div>
+
+This paragraph comes after the HTML block and should be translated normally.
+
+This is a very long paragraph designed to stress test the NLLB token limit. The model has a maximum input length and long sentences may get cut off or produce degraded output. We want to see how the translator handles a wall of text that goes on and on across many words and ideas without stopping, covering topics like performance, reliability, speed, accuracy, and the general quality of machine translation when pushed beyond its comfort zone with an unusually verbose and rambling run-on sentence that just keeps going until we are confident the limit has been reached or at least approached.
+
+<!-- This is an HTML comment. It must be kept as-is and never translated. -->
+
+<!-- Multi-word comment: do not translate any of this text either -->
+
+***
+
+___
+
+Setext Heading Level One
+========================
+
+Setext Heading Level Two
+------------------------
+
+| Column One | Column Two | Column Three |
+|------------|------------|--------------|
+| Cell value | More text  | Another cell |
+| Second row | Data here  | Final cell   |
+
+| Simple | Table |
+|--------|-------|
+| A cell | B cell |
+
+Term
+: This is a definition list item. It should be translated.
+
+Another Term
+: Definition with `code` inside and text after.
+
+This paragraph has a footnote reference[^1] inside it.
+
+[^1]: This is the footnote definition text. It should be translated.
+
+[^note]: Another footnote with `code` token inside the definition.
+
+\*not italic\* — escaped asterisks must not become italic.
+
+\`not code\` — escaped backtick must stay as literal text.
+
+\# not a heading — escaped hash must stay as plain text.
+
+   
+
+This line has only spaces and tabs above (blank-looking lines — keep as-is).
+
+* Asterisk bullet item — same as dash list
+* Another asterisk bullet
+
++ Plus sign bullet item
++ Another plus bullet
+
+1) Ordered list with paren style
+2) Second item with paren style
+
+  Paragraph indented under a list item — should translate normally.
+
+> > Nested blockquote — double arrow — should be translated.
+
+> > Nested with `code` inside the nested quote.
+
+```python
+# Python code — language tag variant
+def greet(name):
+    return f"Hello, {name}"
+```
+
+~~~html
+<p>HTML inside tilde fence — never translate</p>
+~~~

@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Teemme työkaluja, jotta työskentelet nopeammin. Pienet tiedostot. Ei asennusta. Toimivat offline-tilassa. Jaamme ne ilmaiseksi kaikille."
+  },
+  "home": {
+    "page_title": "Ilmaiset työkalut, jotka saat nopeasti, jotta työskentelet nopeammin",
+    "h1_line1": "Hanki Nopeasti",
+    "h1_line2": "Työskentele Nopeammin",
+    "sub": "Ei tiliä. Ei sopimusta. Ei maksuja.",
+    "loop_lead": "Teemme usein uusia työkaluja.",
+    "loop_body": "Kun työkalu on valmis, lähetämme sinulle yhden sähköpostin. Ei roskapostia. Peru tilaus milloin vain."
+  },
+  "about": {
+    "page_title": "Tietoa meistä — Hanki nopeasti, työskentele nopeammin",
+    "why_body": "Teemme työkaluja, jotta työskentelet nopeammin. Jaamme ne ilmaiseksi kaikille.",
+    "how_body": "Valitse tarvitsemasi työkalu. Kirjoita sähköpostisi. Lähetämme zip-tiedoston linkin. Linkki vanhenee 7 päivässä.",
+    "tool_body_1": "Jokainen työkalu tekee yhden asian. Pieni tiedosto, ei mitään ylimääräistä.",
+    "tool_body_2": "Ei nettiä. Ei pilvipalveluita. Avaa ja käynnistä."
+  }
+}

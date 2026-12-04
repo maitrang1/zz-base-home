@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Vi bygger værktøjer, så du arbejder hurtigere. Små filer. Ingen installation. Virker offline. Vi deler dem gratis med alle."
+  },
+  "home": {
+    "page_title": "Gratis værktøjer du får hurtigt for at arbejde hurtigere",
+    "h1_line1": "Få Hurtigt",
+    "h1_line2": "Arbejd Hurtigere",
+    "sub": "Ingen konto. Ingen kontrakt. Ingen betaling.",
+    "loop_lead": "Vi laver ofte nye værktøjer.",
+    "loop_body": "Når et værktøj er klar, sender vi dig én e-mail. Ingen spam. Afmeld når som helst."
+  },
+  "about": {
+    "page_title": "Om os — Få hurtigt, arbejd hurtigere",
+    "why_body": "Vi bygger værktøjer, så du arbejder hurtigere. Vi deler dem gratis med alle.",
+    "how_body": "Vælg et værktøj, du har brug for. Skriv din e-mail. Vi sender dig zip-linket. Linket udløber efter 7 dage.",
+    "tool_body_1": "Hvert værktøj gør én ting. Lille fil, intet ekstra.",
+    "tool_body_2": "Ingen internet. Ingen cloud-tjenester. Bare åbn og start."
+  }
+}

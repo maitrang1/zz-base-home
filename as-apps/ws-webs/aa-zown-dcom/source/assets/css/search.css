@@ -1,0 +1,7 @@
+.search-btn{position:sticky;top:.5rem;display:block;margin-inline-start:auto;background:transparent;border:none;color:var(--acce);font-family:var(--font);font-size:var(--p12);font-weight:700;padding-block:15px var(--p05);padding-inline-start:var(--p10);cursor:pointer;}
+.search-bar{display:none;}
+.search-bar.open{display:block;}
+.search-input{width:100%;background:transparent;border:none;border-bottom:var(--bdr-a);color:var(--text);font-family:var(--font);font-size:var(--p14);padding:6px 0;outline:none;}
+.search-input:focus-visible{border-bottom-color:var(--acce);outline:none;}
+.search-input::placeholder{color:var(--tex3);}
+mark{background:var(--tex4);color:var(--cfff);}

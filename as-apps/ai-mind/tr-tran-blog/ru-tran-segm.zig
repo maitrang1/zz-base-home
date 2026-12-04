@@ -1,0 +1,20 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Cut a text line into plain and protected pieces and translate only the plain pieces
+// Flo: protected = image, link, ``code``, `code`, <tag> > plain piece without letters stays > else trim edges, translate, put the edges back
+// I/O: line text + Xlat > translated text; code, links and tags pass through untouched
+// ===================================================================
+const std = @import("std");
+pub const Xlat = struct { ptr: *anyopaque, call: *const fn (ptr: *anyopaque, allo: std.mem.Allocator, text: []const u8) anyerror![]const u8 };
+fn untilz(text: []const u8, from: usize, stop: u8) ?usize { return std.mem.findScalarPos(u8, text, from, stop); }
+fn bracePair(text: []const u8, at: usize) usize { const cls = untilz(text, at + 1, ']') orelse return 0; if (cls + 1 >= text.len or text[cls + 1] != '(') return 0; const par = untilz(text, cls + 2, ')') orelse return 0; return par + 1 - at; }
+pub fn protLen(text: []const u8, at: usize) usize { const chr = text[at]; if (chr == '!' and at + 1 < text.len and text[at + 1] == '[') return bracePair(text, at + 1) + @as(usize, if (bracePair(text, at + 1) > 0) 1 else 0); if (chr == '[') return bracePair(text, at); if (chr == '`') { if (at + 1 < text.len and text[at + 1] == '`') { var idx = at + 2; while (idx < text.len and text[idx] != '`') idx += 1; if (idx + 1 < text.len and text[idx + 1] == '`') return idx + 2 - at; } var jdx = at + 1; while (jdx < text.len and text[jdx] != '`') jdx += 1; if (jdx < text.len) return jdx + 1 - at; return 0; } if (chr == '<') { const cls = untilz(text, at + 1, '>') orelse return 0; if (cls == at + 1) return 0; return cls + 1 - at; } return 0; }
+fn symbolCp(cpt: u21) bool { return (cpt >= 0x2000 and cpt <= 0x206F) or (cpt >= 0x3000 and cpt <= 0x303F) or (cpt >= 0x2190 and cpt <= 0x27BF) or (cpt >= 0xFF01 and cpt <= 0xFF0F) or (cpt >= 0x1F000 and cpt <= 0x1FAFF) or cpt == 0xA0 or cpt == 0xA1 or cpt == 0xAB or cpt == 0xB7 or cpt == 0xBB or cpt == 0xBF; }
+pub fn hasLetter(text: []const u8) bool { const view = std.unicode.Utf8View.init(text) catch return true; var itr = view.iterator(); while (itr.nextCodepoint()) |cpt| { if (cpt < 0x80) { if (std.ascii.isAlphabetic(@intCast(cpt))) return true; } else if (!symbolCp(cpt)) return true; } return false; }
+fn isWs(chr: u8) bool { return chr == ' ' or chr == '\t'; }
+fn sepCp(cpt: u21) bool { return cpt == 0x20 or cpt == 0x09 or cpt == 0x2D or cpt == 0x3A or cpt == 0x3B or cpt == 0x2C or cpt == 0x2E or cpt == 0x7C or cpt == 0x2014 or cpt == 0x2013 or cpt == 0xB7 or cpt == 0x2022 or cpt == 0x2192; }
+fn core(part: []const u8) [2]usize { const view = std.unicode.Utf8View.init(part) catch return .{ 0, part.len }; var itr = view.iterator(); while (true) { const at = itr.i; const cpt = itr.nextCodepoint() orelse return .{ part.len, part.len }; if (!sepCp(cpt)) return .{ at, part.len }; } }
+fn plain(allo: std.mem.Allocator, part: []const u8, xlt: Xlat) ![]const u8 { if (!hasLetter(part)) return part; const cut = core(part); const lead = cut[0]; var tail: usize = part.len; while (tail > lead and (part[tail - 1] == 0x20 or part[tail - 1] == 0x09)) tail -= 1; _ = cut[1]; const got = try xlt.call(xlt.ptr, allo, part[lead..tail]); return std.mem.concat(allo, u8, &.{ part[0..lead], std.mem.trim(u8, got, " \t"), part[tail..] }); }
+pub fn translateSeg(allo: std.mem.Allocator, text: []const u8, xlt: Xlat) ![]u8 { var outp: std.ArrayList(u8) = .empty; var start: usize = 0; var idx: usize = 0; while (idx < text.len) { const len = protLen(text, idx); if (len == 0) { idx += 1; continue; } if (idx > start) try outp.appendSlice(allo, try plain(allo, text[start..idx], xlt)); try outp.appendSlice(allo, text[idx .. idx + len]); idx += len; start = idx; } if (start < text.len) try outp.appendSlice(allo, try plain(allo, text[start..], xlt)); return outp.items; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

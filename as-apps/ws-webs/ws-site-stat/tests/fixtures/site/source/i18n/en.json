@@ -1,0 +1,11 @@
+{
+  "nav": { "home": "Home", "blog": "Blog", "tags": "Tags", "search": "Search" },
+  "post": { "read_min": "min read", "prev": "Previous", "next": "Next", "related": "Related posts", "share": "Share", "updated": "Updated", "by": "By" },
+  "list": { "title": "Blog", "page": "Page", "newer": "Newer", "older": "Older", "empty": "No posts yet." },
+  "tags": { "title": "Tags", "tagged": "Tagged" },
+  "toc": { "title": "On this page" },
+  "search": { "placeholder": "Search the site", "none": "Nothing found." },
+  "lang": { "label": "Language" },
+  "notfound": { "title": "Page not found", "text": "The page you asked for does not exist or has moved." },
+  "footer": { "rights": "All rights reserved." }
+}

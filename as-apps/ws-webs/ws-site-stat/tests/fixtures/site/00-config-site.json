@@ -1,0 +1,12 @@
+{
+  "domain": { "primary": "fixture.example.com", "aliases": ["fixture-old.example.com"], "www": "to_apex", "canonical": "", "brand": "Fixture Shop" },
+  "host": { "target": "pages", "project": "fixture-example-com" },
+  "langs": { "default": "en", "list": ["vi"] },
+  "media": { "encoder": "none" },
+  "lists": { "side_cols": [["contact", "review", "follow", "html"], ["recent", "pages", "archive", "tags"]] },
+  "seo": { "feeds": true, "description": "A test site.", "org": { "name": "Fixture Ltd", "logo": "/media/dot.png", "same_as": ["https://example.org/fixture"] } },
+  "translate": { "provider": "mock", "keep": ["Blog", "Tags"], "en_keys": ["footer", "side"] },
+  "contact": { "phone": "+84 900 000 000", "email": "hi@fixture.example.com", "review_url": "https://g.page/r/fixture/review", "social": { "facebook": "https://www.facebook.com/fixture" } },
+  "side_html": [{ "lang": "en", "title": "Map", "html": "<iframe src=\"https://www.google.com/maps/embed?pb=fixture\" loading=\"lazy\" title=\"Map\"></iframe><p>Mon-Fri 9-17</p>" }],
+  "deploy": { "token_env": "FIXTURE_CF_TOKEN", "account_env": "FIXTURE_CF_ACCOUNT" }
+}

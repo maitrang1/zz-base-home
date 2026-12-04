@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "description": "Tworzymy narzędzia, byś pracował szybciej. Małe pliki. Bez instalacji. Działają offline. Dzielimy się nimi za darmo z każdym."
+  },
+  "home": {
+    "page_title": "Darmowe narzędzia, które masz szybko, by pracować szybciej",
+    "h1_line1": "Miej Szybko",
+    "h1_line2": "Pracuj Szybciej",
+    "sub": "Bez konta. Bez umowy. Bez opłat.",
+    "loop_lead": "Często tworzymy nowe narzędzia.",
+    "loop_body": "Gdy narzędzie jest gotowe, wysyłamy ci jeden e-mail. Bez spamu. Wypisz się, kiedy chcesz."
+  },
+  "about": {
+    "page_title": "O nas — Miej szybko, pracuj szybciej",
+    "why_body": "Tworzymy narzędzia, byś pracował szybciej. Dzielimy się nimi za darmo z każdym.",
+    "how_body": "Wybierz narzędzie, którego potrzebujesz. Wpisz e-mail. Wyślemy link do pliku zip. Link wygasa po 7 dniach.",
+    "tool_body_1": "Każde narzędzie robi jedną rzecz. Mały plik, nic zbędnego.",
+    "tool_body_2": "Bez Internetu. Bez usług w chmurze. Po prostu otwórz i uruchom."
+  }
+}

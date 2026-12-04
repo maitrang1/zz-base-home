@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Typed errors, exit codes, what-why-fix messages
+// Flo: error set > map error to exit code 0-4 > map error to 3-part message
+// I/O: anyerror (caller) > u8 exit code + Mesg (stderr text)
+// ===================================================================
+const logz = @import("lo-logz-line.zig");
+const CF = .{ .okay = 0, .fail = 1, .usag = 2, .find = 3, .bloc = 4 };
+pub const Erro = error{ BadUsage, BadConfig, BadPost, BadGloss, NoPost, NoLangs, NoServer, NetFail, Finding, Locked };
+pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
+pub fn usag(what: []const u8, toke: []const u8) error{BadUsage} { logz.logz("args", .erro, what, toke, "run: tr-tran-blog help"); return error.BadUsage; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig => CF.usag, error.Finding => CF.find, error.Locked => CF.bloc, else => CF.fail }; }
+pub fn mesg(erro: anyerror) Mesg { return switch (erro) { error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: tr-tran-blog help" }, error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" }, error.BadPost => .{ .what = "bad blog post", .whyz = "the post has no closed --- front matter block", .fixz = "start the post with a --- block that ends with ---" }, error.BadGloss => .{ .what = "bad glossary", .whyz = "the glossary file is not {\"lang\":{\"fixes\":[[find,replace]]}}", .fixz = "fix the JSON or move the file aside" }, error.NoPost => .{ .what = "post not found", .whyz = "no source/blogs/<slug>.md in the site folder", .fixz = "check --slug and --site" }, error.NoLangs => .{ .what = "no languages", .whyz = "the language list is missing, empty or has no such --lang", .fixz = "check source/docs/langs.json in the site folder" }, error.NoServer => .{ .what = "translate server not reachable", .whyz = "no answer from the url in aa-conf-main.json", .fixz = "start it: NLLB_DIR=<model> uvicorn server:app --host 127.0.0.1 --port 8000 (see funcs/server.py)" }, error.NetFail => .{ .what = "translate request failed", .whyz = "the server timed out, refused or sent a bad reply", .fixz = "check the server window, then run again with --skip-have" }, error.Finding => .{ .what = "findings", .whyz = "a translated file differs from the English post", .fixz = "fix each line above, then run chek again" }, error.Locked => .{ .what = "another run is active", .whyz = "run.lock in the data folder is held by a live process", .fixz = "wait for that run to end, then run again" }, else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check status" } }; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
