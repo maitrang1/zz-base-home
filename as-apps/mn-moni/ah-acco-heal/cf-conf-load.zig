@@ -1,0 +1,18 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Load and check aa-conf-main.json, defaults if missing
+// Flo: read file > refuse unknown keys > parse JSON > check ranges > return Conf
+// I/O: file path (aa-conf-main.json) > Conf struct (arena owned)
+// ===================================================================
+const std = @import("std"); const logz = @import("lo-logz-line.zig");
+const CF = .{ .maxz = 65536, .mibz = 67108864 };
+pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-home-tena\\as-apps\\mn-moni\\ah-acco-heal", data_dirz_unix: []const u8 = "~/.zz-base-home-tena/as-apps/mn-moni/ah-acco-heal", snap_byte_maxz: u32 = 4194304, stat_byte_maxz: u32 = 8388608, outb_byte_maxz: u64 = 52428800, acco_maxz: u32 = 500, tzzz_minu: i32 = 420, snap_maxz_hour: u32 = 26, capz_warn_pcnt: u8 = 80, fund_warn_dayz: u16 = 3, fund_crit_dayz: u16 = 1, card_warn_dayz: u16 = 30, admi_minz: u8 = 2, disa_crit_coun: u32 = 5, remi_hour: u32 = 24 };
+pub fn confLoad(allo: std.mem.Allocator, iozz: std.Io, path: []const u8) !Conf { const byte = std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(CF.maxz)) catch |err3| { if (err3 == error.FileNotFound) return .{}; return error.BadConfig; }; return confPars(allo, byte); }
+pub fn knownKey(comptime Typz: type, keyz: []const u8) bool { inline for (@typeInfo(Typz).@"struct".field_names) |fnam| { if (std.mem.eql(u8, fnam, keyz)) return true; } return false; }
+pub fn keyzUnkn(comptime Typz: type, allo: std.mem.Allocator, byte: []const u8) ?[]const u8 { const valu = std.json.parseFromSliceLeaky(std.json.Value, allo, byte, .{}) catch return null; if (valu != .object) return null; var iter = valu.object.iterator(); while (iter.next()) |item| { if (!knownKey(Typz, item.key_ptr.*)) return item.key_ptr.*; } return null; }
+pub fn confPars(allo: std.mem.Allocator, byte: []const u8) !Conf { if (keyzUnkn(Conf, allo, byte)) |keyz| { logz.logz("conf", .erro, "unknown config key", keyz, "fix the name or remove it"); return error.BadConfig; } const conf = std.json.parseFromSliceLeaky(Conf, allo, byte, .{ .ignore_unknown_fields = false, .allocate = .alloc_always }) catch { logz.logz("conf", .erro, "config is not valid JSON or has a wrong value type", "aa-conf-main.json", "fix it or remove the file for defaults"); return error.BadConfig; }; confChek(conf) catch |err3| { logz.logz("conf", .erro, "config value out of range", "aa-conf-main.json", "see do-documents/CONFIG.md"); return err3; }; return conf; }
+pub fn confChek(conf: Conf) !void { if (conf.data_dirz_wind.len == 0 or conf.data_dirz_unix.len == 0) return error.BadConfig; if (conf.snap_byte_maxz == 0 or conf.snap_byte_maxz > CF.mibz) return error.BadConfig; if (conf.stat_byte_maxz < 4096 or conf.stat_byte_maxz > CF.mibz) return error.BadConfig; if (conf.outb_byte_maxz < 4096) return error.BadConfig; if (conf.acco_maxz == 0 or conf.acco_maxz > 100000) return error.BadConfig; if (conf.tzzz_minu < -720 or conf.tzzz_minu > 840) return error.BadConfig;
+if (conf.snap_maxz_hour > 720 or conf.remi_hour > 720 or conf.capz_warn_pcnt > 99 or conf.card_warn_dayz > 365 or conf.admi_minz > 10 or conf.fund_warn_dayz > 365) return error.BadConfig; if (conf.fund_warn_dayz > 0 and conf.fund_crit_dayz > conf.fund_warn_dayz) return error.BadConfig; } // 0 turns a rule off; crit runway never longer than warn runway
+pub fn dataDirz(conf: Conf) []const u8 { return if (@import("builtin").os.tag == .windows) conf.data_dirz_wind else conf.data_dirz_unix; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

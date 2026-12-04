@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: status: read-only health, no network, no writes
+// Flo: read config result > count photos + problems > count ledger states > check sign-in file + photos folder > print one line or JSON
+// I/O: Ctxz (caller) > stdout text or one JSON object; exit 0
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const phoz = @import("ru-phot-load.zig"); const ledg = @import("st-ledg-file.zig"); const toke = @import("nt-gbpz-toke.zig");
+const Led = struct { pend: u32, sent: u32, fail: u32, unsu: u32 };
+const Stat = struct { appz: []const u8, vers: []const u8, mode: []const u8, vend: []const u8, data_path: []const u8, locs: usize, folder_have: bool, photos_have: bool, photos: usize, photos_bad: usize, ledger: Led, secr_have: bool, day_cap: u32, week_cap: u32 };
+pub fn runzStat(ctx2: *ctx3.Ctxz) !u8 { const conf = ctx2.conf; const fold = try std.fs.path.join(ctx2.allo, &.{ ctx2.dirz, conf.phot_dire_namz }); var stat: Stat = .{ .appz = "ph-prof-phot", .vers = ctx3.VERS, .mode = "read-only", .vend = conf.vend_pick_main, .data_path = ctx2.dirz, .locs = conf.loca_list.len, .folder_have = blkz: { _ = std.Io.Dir.cwd().statFile(ctx2.iozz, fold, .{}) catch break :blkz false; break :blkz true; }, .photos_have = false, .photos = 0, .photos_bad = 0, .ledger = .{ .pend = 0, .sent = 0, .fail = 0, .unsu = 0 }, .secr_have = toke.secrHave(ctx2.allo, ctx2.iozz, ctx2.secr), .day_cap = conf.uplo_dayz_maxz, .week_cap = conf.uplo_wekz_maxz };
+if (phoz.load(ctx2.allo, ctx2.iozz, conf, ctx2.dirz, try ctx3.photPath(ctx2)) catch null) |lodz| { stat.photos_have = true; stat.photos = lodz.list.len; stat.photos_bad = lodz.probs.len; } const lisz = ledg.load(ctx2.allo, ctx2.iozz, try ctx3.ledgPath(ctx2)) catch &.{}; stat.ledger = .{ .pend = ledg.tally(lisz, ledg.PEND), .sent = ledg.tally(lisz, ledg.SENT), .fail = ledg.tally(lisz, ledg.FAIL), .unsu = ledg.tally(lisz, ledg.UNSU) };
+const plai = try std.fmt.allocPrint(ctx2.allo, "ph-prof-phot {s} | {s} | vend {s} | locations {d} | photos {d} (bad {d}) | folder {s} | ledger sent {d} pend {d} unsu {d} fail {d} | signin {s} | caps {d}/day {d}/week | data {s}", .{ stat.vers, stat.mode, stat.vend, stat.locs, stat.photos, stat.photos_bad, if (stat.folder_have) "yes" else "no", stat.ledger.sent, stat.ledger.pend, stat.ledger.unsu, stat.ledger.fail, if (stat.secr_have) "yes" else "no", stat.day_cap, stat.week_cap, stat.data_path }); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, stat, plai)); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

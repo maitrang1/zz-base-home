@@ -1,0 +1,30 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Member rows: wish (want) vs known state (have), tries, gaps to act on, purge of names
+// Flo: SQL on table memb > Memb structs (allocator owned); saves after a tool run are guarded by the row version
+// I/O: Dbzz + values (ru, ct layers) > Memb rows, change counts
+// ===================================================================
+const std = @import("std"); const sqli = @import("st-grou-sqli.zig");
+pub const Memb = struct { seqz: i64 = 0, gidz: []const u8, whoz: []const u8, want: []const u8, have: []const u8 = "unkn", tryz: i64 = 0, purz: i64 = 0, runz: []const u8 = "", cret: i64 = 0, updz: i64 = 0, verz: i64 = 0 };
+const SELC = "SELECT seqz,gidz,whoz,want,have,tryz,purz,runz,cret,updz,verz FROM memb ";
+// a gap = an action is needed (want in + have depu is left alone)
+pub const GAPZ = "((want IN ('in','depu') AND have IN ('unkn','out')) OR (want='depu' AND have='in') OR (want='out' AND have IN ('unkn','in','depu')))";
+fn dupz(allo: std.mem.Allocator, stmt: *sqli.Stmt, indx: c_int) ![]const u8 { return allo.dupe(u8, stmt.colzText(indx)); }
+fn rowzRead(allo: std.mem.Allocator, stmt: *sqli.Stmt) !Memb { return .{ .seqz = stmt.colzIntz(0), .gidz = try dupz(allo, stmt, 1), .whoz = try dupz(allo, stmt, 2), .want = try dupz(allo, stmt, 3), .have = try dupz(allo, stmt, 4), .tryz = stmt.colzIntz(5), .purz = stmt.colzIntz(6), .runz = try dupz(allo, stmt, 7), .cret = stmt.colzIntz(8), .updz = stmt.colzIntz(9), .verz = stmt.colzIntz(10) }; }
+fn rowzAll(allo: std.mem.Allocator, stmt: *sqli.Stmt) ![]Memb { var outp: std.ArrayList(Memb) = .empty; while (try stmt.step()) try outp.append(allo, try rowzRead(allo, stmt)); return outp.items; }
+pub fn find(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, gidz: []const u8, whoz: []const u8) !?Memb { var stmt = try dbzz.prep(SELC ++ "WHERE gidz=?1 AND whoz=?2;"); defer stmt.fini(); try stmt.bindText(1, gidz); try stmt.bindText(2, whoz); if (!try stmt.step()) return null; return try rowzRead(allo, &stmt); }
+pub fn insert(dbzz: *sqli.Dbzz, memb: Memb) !void { var stmt = try dbzz.prep("INSERT INTO memb(gidz,whoz,want,have,runz,cret,updz) VALUES(?1,?2,?3,?4,?5,?6,?6);"); defer stmt.fini(); try stmt.bindText(1, memb.gidz); try stmt.bindText(2, memb.whoz); try stmt.bindText(3, memb.want); try stmt.bindText(4, memb.have); try stmt.bindText(5, memb.runz); try stmt.bindIntz(6, memb.cret); _ = try stmt.step(); }
+// a new wish (or known state) from a person: tries start over
+pub fn setWish(dbzz: *sqli.Dbzz, gidz: []const u8, whoz: []const u8, want: []const u8, have: []const u8, updz: i64) !i64 { var stmt = try dbzz.prep("UPDATE memb SET want=?3,have=?4,tryz=0,updz=?5,verz=verz+1 WHERE gidz=?1 AND whoz=?2;"); defer stmt.fini(); try stmt.bindText(1, gidz); try stmt.bindText(2, whoz); try stmt.bindText(3, want); try stmt.bindText(4, have); try stmt.bindIntz(5, updz); _ = try stmt.step(); return dbzz.cha2(); }
+pub fn setHaveWas(dbzz: *sqli.Dbzz, seqz: i64, have: []const u8, updz: i64, wasv: i64) !i64 { var stmt = try dbzz.prep("UPDATE memb SET have=?2,tryz=0,updz=?3,verz=verz+1 WHERE seqz=?1 AND verz=?4;"); defer stmt.fini(); try stmt.bindIntz(1, seqz); try stmt.bindText(2, have); try stmt.bindIntz(3, updz); try stmt.bindIntz(4, wasv); _ = try stmt.step(); return dbzz.cha2(); }
+pub fn bumpTryz(dbzz: *sqli.Dbzz, seqz: i64, updz: i64, wasv: i64) !i64 { var stmt = try dbzz.prep("UPDATE memb SET tryz=tryz+1,updz=?2,verz=verz+1 WHERE seqz=?1 AND verz=?3;"); defer stmt.fini(); try stmt.bindIntz(1, seqz); try stmt.bindIntz(2, updz); try stmt.bindIntz(3, wasv); _ = try stmt.step(); return dbzz.cha2(); }
+pub fn redo(dbzz: *sqli.Dbzz, gidz: []const u8, whoz: []const u8, updz: i64) !i64 { var stmt = try dbzz.prep("UPDATE memb SET tryz=0,updz=?3,verz=verz+1 WHERE gidz=?1 AND whoz=?2 AND tryz>0;"); defer stmt.fini(); try stmt.bindText(1, gidz); try stmt.bindText(2, whoz); try stmt.bindIntz(3, updz); _ = try stmt.step(); return dbzz.cha2(); }
+pub fn listTodo(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, gidz: []const u8, tryx: i64, limz: i64) ![]Memb { var stmt = try dbzz.prep(SELC ++ "WHERE " ++ GAPZ ++ " AND tryz<?1 AND (?2='' OR gidz=?2) ORDER BY seqz LIMIT ?3;"); defer stmt.fini(); try stmt.bindIntz(1, tryx); try stmt.bindText(2, gidz); try stmt.bindIntz(3, limz); return rowzAll(allo, &stmt); }
+pub fn listBy(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, gidz: []const u8, todo: bool, limz: i64) ![]Memb { var stmt = try dbzz.prep(SELC ++ "WHERE (?1='' OR gidz=?1) AND (?2=0 OR " ++ GAPZ ++ ") ORDER BY gidz,seqz LIMIT ?3;"); defer stmt.fini(); try stmt.bindText(1, gidz); try stmt.bindIntz(2, if (todo) 1 else 0); try stmt.bindIntz(3, limz); return rowzAll(allo, &stmt); }
+pub fn countBy(dbzz: *sqli.Dbzz, gidz: []const u8, have: []const u8) !i64 { var stmt = try dbzz.prep("SELECT count(*) FROM memb WHERE (?1='' OR gidz=?1) AND (?2='' OR have=?2);"); defer stmt.fini(); try stmt.bindText(1, gidz); try stmt.bindText(2, have); _ = try stmt.step(); return stmt.colzIntz(0); }
+pub fn countTodo(dbzz: *sqli.Dbzz, gidz: []const u8) !i64 { var stmt = try dbzz.prep("SELECT count(*) FROM memb WHERE (?1='' OR gidz=?1) AND " ++ GAPZ ++ ";"); defer stmt.fini(); try stmt.bindText(1, gidz); _ = try stmt.step(); return stmt.colzIntz(0); }
+// purge: members out (wish and fact) for long enough lose their name; the row stays
+pub fn purgCount(dbzz: *sqli.Dbzz, cutz: i64) !i64 { var stmt = try dbzz.prep("SELECT count(*) FROM memb WHERE want='out' AND have='out' AND purz=0 AND updz<?1;"); defer stmt.fini(); try stmt.bindIntz(1, cutz); _ = try stmt.step(); return stmt.colzIntz(0); }
+pub fn purgRun(dbzz: *sqli.Dbzz, cutz: i64) !i64 { var stmt = try dbzz.prep("UPDATE memb SET whoz='-purged-'||seqz,purz=1,verz=verz+1 WHERE want='out' AND have='out' AND purz=0 AND updz<?1;"); defer stmt.fini(); try stmt.bindIntz(1, cutz); _ = try stmt.step(); return dbzz.cha2(); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

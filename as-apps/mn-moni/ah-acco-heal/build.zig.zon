@@ -1,0 +1,8 @@
+.{
+    .name = .heal,
+    .version = "0.1.0",
+    .fingerprint = 0xa9287eaeda8acc9c,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

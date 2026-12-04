@@ -9,7 +9,7 @@ const builtin = @import("builtin");
 const plan = @import("ru-vaul-plan.zig");
 const tarz = @import("ut-tarz-pack.zig");
 const PERM: std.Io.File.Permissions = if (builtin.os.tag == .windows) .default_file else @enumFromInt(0o600);
-const CF = .{ .tras = "zz-dele-auto", .part = ".part", .tryz = 99 };
+pub const CF = .{ .tras = "zz-dele-auto", .part = ".part", .tryz = 99, .shal = 64, .manz = 64 * 1024 * 1024 };
 pub const Scan = struct { items: []plan.Item, data: std.StringHashMap([]const u8), hold: [][]const u8 };
 fn globMatch(patt: []const u8, text: []const u8) bool {
 var pidx: usize = 0;
@@ -67,9 +67,9 @@ return .{ .items = try items.toOwnedSlice(allo), .data = data, .hold = try hold.
 }
 pub fn baseRead(allo: std.mem.Allocator, iozz: std.Io, file: []const u8) !std.StringHashMap([]const u8) {
 var mapz = std.StringHashMap([]const u8).init(allo);
-const text = std.Io.Dir.cwd().readFileAlloc(iozz, file, allo, .limited(64 * 1024 * 1024)) catch |err| switch (err) { error.FileNotFound => return mapz, else => return err };
+const text = std.Io.Dir.cwd().readFileAlloc(iozz, file, allo, .limited(CF.manz)) catch |err| switch (err) { error.FileNotFound => return mapz, else => return err };
 var iter = std.mem.splitScalar(u8, text, '\n');
-while (iter.next()) |line| { const tabz = std.mem.indexOfScalar(u8, line, '\t') orelse continue; if (tabz != 64) continue; try mapz.put(line[tabz + 1 ..], line[0..tabz]); }
+while (iter.next()) |line| { const tabz = std.mem.indexOfScalar(u8, line, '\t') orelse continue; if (tabz != CF.shal) continue; try mapz.put(line[tabz + 1 ..], line[0..tabz]); }
 return mapz;
 }
 fn lessStr(_: void, left: []const u8, rigt: []const u8) bool { return std.mem.lessThan(u8, left, rigt); }

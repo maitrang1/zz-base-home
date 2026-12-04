@@ -103,7 +103,7 @@ try std.testing.expectEqual(exit.Code.bloc, try secr.comm(&fixt.ctxz, &.{"init"}
 try std.testing.expect(has(buff.written(), "human step: run  age -d -o"));
 try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "age-keygen"));
 }
-test "init live after the human step: id.age + recipients committed and pushed to both remotes" {
+test "init live after the human step: identity locked (chmod 600), id.age + recipients committed and pushed to both remotes" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
@@ -113,8 +113,9 @@ var mck: mock.Mock = .{ .rule = &.{} };
 var buff: std.Io.Writer.Allocating = .init(allo);
 const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, true);
 try fixz.fileSet(try gitz.gitdFile(&fixt.ctxz, fixt.ctxz.conf.vaul_idzz_name), fixz.AGEH);
-mck.rule = &.{ try fixz.rule(&fixt, &.{ "rev-parse", "--verify", "-q" }, 0, "h1\n"), try fixz.rule(&fixt, &.{ "status", "--porcelain" }, 0, "?? id.age\n"), try fixz.rule(&fixt, &.{"push"}, 0, ""), try fixz.rule(&fixt, &.{}, 0, ""), .{ .pref = &.{"git"}, .code = 1 } };
+mck.rule = &.{ try fixz.rule(&fixt, &.{ "rev-parse", "--verify", "-q" }, 0, "h1\n"), try fixz.rule(&fixt, &.{ "status", "--porcelain" }, 0, "?? id.age\n"), try fixz.rule(&fixt, &.{"push"}, 0, ""), try fixz.rule(&fixt, &.{}, 0, ""), .{ .pref = &.{"git"}, .code = 1 }, .{ .pref = &.{"chmod"} } };
 try std.testing.expectEqual(exit.Code.okay, try secr.comm(&fixt.ctxz, &.{"init"}));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "chmod 600"));
 try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "add -- id.age recipients.txt .gitattributes"));
 try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "commit -q -m secr init devb"));
 try std.testing.expectEqual(@as(usize, 2), fixz.called(&mck, "push -q"));

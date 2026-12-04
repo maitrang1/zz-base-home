@@ -1,0 +1,17 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\mn-moni\\ah-acco-heal",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/mn-moni/ah-acco-heal",
+"snap_byte_maxz": 4194304,
+"stat_byte_maxz": 8388608,
+"outb_byte_maxz": 52428800,
+"acco_maxz": 500,
+"tzzz_minu": 420,
+"snap_maxz_hour": 26,
+"capz_warn_pcnt": 80,
+"fund_warn_dayz": 3,
+"fund_crit_dayz": 1,
+"card_warn_dayz": 30,
+"admi_minz": 2,
+"disa_crit_coun": 5,
+"remi_hour": 24
+}

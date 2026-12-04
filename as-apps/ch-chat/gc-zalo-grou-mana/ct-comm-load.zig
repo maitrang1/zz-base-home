@@ -1,0 +1,23 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Intake commands: memb (one member wish), post (one post on the calendar), load (a JSONL file of both, all-or-nothing)
+// Flo: build or read lines > check each > plan against the db (group exists; new, changed, repeat, clash) > dry-run stops > lock > one transaction > print
+// I/O: Ctxz (caller) > stdout line or JSON, exit 0 / 2 bad input or no group / 4 clash or lock
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const vali = @import("ru-grou-vali.zig"); const load = @import("ru-grou-load.zig"); const lock = @import("ru-lock-main.zig");
+const Memb = struct { gid: []const u8, who: []const u8, want: []const u8, have: []const u8, change: []const u8, mode: []const u8 };
+const Post = struct { gid: []const u8, pid: []const u8, when_ms: i64, bytes: usize, change: []const u8, mode: []const u8 };
+const Load = struct { file: []const u8, lines: usize, new: usize, changed: usize, repeat: usize, mode: []const u8 };
+fn planRun(ctx2: *ctx3.Ctxz, lines: []const vali.Line, nowz: i64) !load.Plan { { var peek = try ctx3.dbOpen(ctx2, .dry); defer peek.close(); const plan = try load.plan(ctx2.allo, &peek, lines); if (!ctx2.args.live or plan.step.len == 0) return plan; }
+var lokz = try lock.take(ctx2.allo, ctx2.iozz, ctx2.dirz); defer lokz.release(); var dbzz = try ctx3.dbOpen(ctx2, .live); defer dbzz.close(); try dbzz.begi(); errdefer dbzz.roll(); const plan = try load.plan(ctx2.allo, &dbzz, lines); try load.apply(&dbzz, plan.step, ctx2.runz, nowz); try dbzz.comm(); return plan; }
+fn modeOf(ctx2: *ctx3.Ctxz, plan: load.Plan) []const u8 { return if (plan.step.len == 0) "repeat" else if (ctx2.args.live) "recorded" else "dry-run"; }
+fn chngOf(plan: load.Plan) []const u8 { return if (plan.step.len == 0) "repeat" else switch (plan.step[0].mode) { .new => "new", .chg => "changed", .rept => "repeat" }; }
+pub fn runzMemb(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const nowz = try ctx3.nowzMill(ctx2); const line: vali.Line = .{ .type = "memb", .gid = try ctx3.reqz(args.gidz, "--gid"), .who = try ctx3.reqz(args.whoz, "--who"), .want = try ctx3.reqz(args.want, "--want"), .have = args.have orelse "" }; try vali.lineChek(ctx2.conf, line, nowz); const plan = try planRun(ctx2, &.{line}, nowz);
+const have = if (plan.step.len > 0) plan.step[0].have else if (line.have.len > 0) line.have else "-"; const outp: Memb = .{ .gid = line.gid, .who = try vali.mask(ctx2.allo, line.who), .want = line.want, .have = have, .change = chngOf(plan), .mode = modeOf(ctx2, plan) };
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "memb | {s} | {s} | want {s} | have {s} | {s} | {s}", .{ outp.gid, outp.who, outp.want, outp.have, outp.change, outp.mode }))); return 0; }
+pub fn runzPost(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const nowz = try ctx3.nowzMill(ctx2); const line: vali.Line = .{ .type = "post", .gid = try ctx3.reqz(args.gidz, "--gid"), .pid = try ctx3.reqz(args.pidz, "--pid"), .text = try ctx3.reqz(args.text, "--text"), .when = args.when orelse nowz }; try vali.lineChek(ctx2.conf, line, nowz); const plan = try planRun(ctx2, &.{line}, nowz);
+const outp: Post = .{ .gid = line.gid, .pid = line.pid, .when_ms = line.when, .bytes = line.text.len, .change = chngOf(plan), .mode = modeOf(ctx2, plan) }; try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "post | {s} | {s} | when {s} | {d} B | {s} | {s}", .{ outp.gid, outp.pid, try ctx3.isoz(ctx2.allo, outp.when_ms), outp.bytes, outp.change, outp.mode }))); return 0; }
+pub fn runzLoad(ctx2: *ctx3.Ctxz) !u8 { const path = try ctx3.reqz(ctx2.args.file, "--file"); const nowz = try ctx3.nowzMill(ctx2); const byte = std.Io.Dir.cwd().readFileAlloc(ctx2.iozz, path, ctx2.allo, .limited(16777216)) catch return error.BadFile; const lines = try load.fileRead(ctx2.allo, ctx2.conf, byte, nowz); const plan = try planRun(ctx2, lines, nowz);
+const outp: Load = .{ .file = path, .lines = lines.len, .new = plan.newz, .changed = plan.chgz, .repeat = plan.repe, .mode = if (plan.step.len == 0) "repeat" else modeOf(ctx2, plan) }; try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "load | {s} | lines {d} | new {d} | changed {d} | repeat {d} | {s}", .{ outp.file, outp.lines, outp.new, outp.changed, outp.repeat, outp.mode }))); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
