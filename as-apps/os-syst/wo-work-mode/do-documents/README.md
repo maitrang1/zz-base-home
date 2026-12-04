@@ -3,12 +3,12 @@
 One small command that keeps your work safe: it checks your device is healthy, saves your unsaved work, tests your backups and can switch the agents off.
 
 ## What it does
-`wo` runs one job per command. It never changes anything unless you add `--live`. It never prints or reads your secrets.
+`wo` runs one job per command. It never changes anything unless you add `--live`. It never prints your secrets. Only `wo secr sync` reads them, to lock them with age before they leave the device.
 
 ## Requirements
 - Windows, Linux or macOS
 - `git` installed
-- For the full set of jobs: `gitleaks`, `restic`, `sqlite3`, `tailscale` and `gh` (each job tells you if one is missing)
+- For the full set of jobs: `gitleaks`, `restic`, `sqlite3`, `tailscale`, `gh` and `age` (each job tells you if one is missing)
 
 ## Quick start
 1. Open a terminal.

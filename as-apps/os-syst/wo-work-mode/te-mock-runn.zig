@@ -1,12 +1,12 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Test double for the tool runner: canned replies
-// Flo: match argv against rule prefixes > record the call > return the canned reply
+// Flo: match argv against rule prefixes > record the call > optional file side effect > return the canned reply
 // I/O: Rule list + argv > Outp; no rule match = tool absent
 // ===================================================================
 const std = @import("std");
 const runm = @import("ru-cmdz-runn.zig");
-pub const Rule = struct { pref: []const []const u8, code: u8 = 0, outz: []const u8 = "", errz: []const u8 = "", absn: bool = false };
+pub const Rule = struct { pref: []const []const u8, code: u8 = 0, outz: []const u8 = "", errz: []const u8 = "", absn: bool = false, make: []const u8 = "", mdat: []const u8 = "" };
 pub const Mock = struct {
 rule: []const Rule,
 call: std.ArrayList([]const u8) = .empty,
@@ -25,6 +25,7 @@ for (envp) |pair| try self.envz.append(allo, try std.fmt.allocPrint(allo, "{s}={
 for (self.rule) |item| {
 if (!prefOkay(item.pref, argv)) continue;
 if (item.absn) return runm.Erro.ToolAbsent;
+if (item.make.len > 0) try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = item.make, .data = item.mdat });
 return .{ .code = item.code, .outz = try allo.dupe(u8, item.outz), .errz = try allo.dupe(u8, item.errz) };
 }
 return runm.Erro.ToolAbsent;

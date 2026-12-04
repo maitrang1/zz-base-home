@@ -81,6 +81,25 @@ try std.testing.expectEqual(defa.tail_days_minz, file.tail_days_minz);
 try std.testing.expectEqual(defa.chek_t0_list.len, file.chek_t0_list.len);
 try std.testing.expectEqual(defa.chek_ci_list.len, file.chek_ci_list.len);
 try std.testing.expectEqual(defa.kill_step_list.len, file.kill_step_list.len);
+try std.testing.expectEqualStrings(defa.vaul_gitd_name, file.vaul_gitd_name);
+try std.testing.expectEqualStrings(defa.vaul_bund_name, file.vaul_bund_name);
+try std.testing.expectEqualStrings(defa.vaul_idzz_loca, file.vaul_idzz_loca);
+try std.testing.expectEqual(defa.vaul_remo_list.len, file.vaul_remo_list.len);
+try std.testing.expectEqual(defa.vaul_excl_list.len, file.vaul_excl_list.len);
+for (defa.vaul_excl_list, file.vaul_excl_list) |want, have| try std.testing.expectEqualStrings(want, have);
+try std.testing.expectEqual(defa.vaul_bigz_file, file.vaul_bigz_file);
+try std.testing.expectEqual(defa.vaul_tiez_secz, file.vaul_tiez_secz);
+try std.testing.expectEqual(defa.vaul_repo_maxz, file.vaul_repo_maxz);
+}
+test "vault defaults: encr repo, PQ identity under secr, skip list keeps logs, base and keys out" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const cfgv = try cfgz.confParse(arna.allocator(), "{}");
+try std.testing.expectEqualStrings(".zz-base-home-encr", cfgv.vaul_gitd_name);
+try std.testing.expectEqualStrings("as-apps/os-syst/wo-work-mode/vaul-id.txt", cfgv.vaul_idzz_loca);
+try std.testing.expectEqual(@as(usize, 50), cfgv.vaul_bigz_file);
+try std.testing.expectEqualStrings("base/", cfgv.vaul_excl_list[0]);
+try std.testing.expectEqualStrings("vaul-id*", cfgv.vaul_excl_list[3]);
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

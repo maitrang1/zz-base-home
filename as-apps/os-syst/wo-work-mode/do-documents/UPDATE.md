@@ -1,5 +1,9 @@
 # What changed
 
+## 2026-12-04
+Added: a secrets vault. `wo secr init` now also sets up `~/.zz-base-home-encr` (a private git repo, remotes = your main repo names + `-encr`) and a post-quantum age key for this device. `wo secr sync` locks every file in `~/.zz-base-home-secr` into one age file and syncs it both ways with your other devices (newer edit wins; the older copy is kept in `secr/zz-dele-auto`). Also `secr pull`, `secr push` and `secr stat`. Logs, `*.db-wal`/`-shm`/`-journal` and files over 10 MB are never synced.
+Needs you once: create the private repo `zz-base-home-encr` on GitHub and GitLab, and write a paper passphrase that locks the key (`id.age`).
+
 ## 2026-11-30
 Fixed: wo now finds `aa-conf-main.json` next to the program first, so it works from any folder (the hub runs it from its own folder, where another app's file of the same name used to be read).
 Changed: `wo ci stat` says "no GitLab compute minutes left" (exit 4, blocked) when GitLab's pipeline never started for that reason, instead of a plain failure.

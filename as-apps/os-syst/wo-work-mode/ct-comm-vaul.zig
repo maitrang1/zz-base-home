@@ -8,13 +8,12 @@ const std = @import("std");
 const cx = @import("ct-ctrl-ctxz.zig");
 const fcts = @import("ob-fact-rept.zig");
 const exit = @import("ct-exit-code.zig");
-const tarz = @import("ut-tarz-pack.zig");
 const plan = @import("ru-vaul-plan.zig");
 const disk = @import("ru-vaul-disk.zig");
 const gitz = @import("ru-vaul-gitz.zig");
+const fars = @import("ru-vaul-farz.zig");
 const CF = .{ .leak = 9, .pathz = 8 };
 const Opts = struct { bigz: bool = false, only: ?[]const u8 = null };
-const Farz = struct { bund: gitz.Bund, newt: [][]const u8, head: ?[]const u8 };
 fn optsParse(args: []const []const u8) !Opts {
 var opts: Opts = .{};
 var indx: usize = 0;
@@ -39,63 +38,11 @@ if (!gitz.exists(ctxz, try gitz.gitdFile(ctxz, ".git"))) { try facts.append(ctxz
 if (!gitz.exists(ctxz, try gitz.gitdFile(ctxz, ctxz.conf.vaul_reci_name))) { try facts.append(ctxz.allo, cx.mkfa("reci", .bloc, "no recipients file in the vault repo: run wo-work-mode secr init --live")); return false; }
 return true;
 }
-fn farLoad(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !?Farz {
-const head = try gitz.revSha(ctxz, "HEAD");
-var newt: std.ArrayList([]const u8) = .empty;
-for (ctxz.conf.vaul_remo_list) |remo| {
-const tip = (try gitz.revSha(ctxz, try gitz.tipRef(ctxz, remo))) orelse continue;
-var dupe = false;
-for (newt.items) |have| { if (std.mem.eql(u8, have, tip)) dupe = true; }
-if (dupe) continue;
-if (head) |hsha| { if (try gitz.isAnce(ctxz, tip, hsha)) continue; }
-try newt.append(ctxz.allo, tip);
-}
-if (newt.items.len == 0) { const data = if (head != null) (try gitz.bundAt(ctxz, facts, "HEAD")) orelse return null else ""; return .{ .bund = try gitz.bundRead(ctxz.allo, data), .newt = &.{}, .head = head }; }
-var bund = try gitz.bundRead(ctxz.allo, (try gitz.bundAt(ctxz, facts, newt.items[0])) orelse return null);
-for (newt.items[1..]) |tip| {
-const more = try gitz.bundRead(ctxz.allo, (try gitz.bundAt(ctxz, facts, tip)) orelse return null);
-var mit = more.files.valueIterator();
-while (mit.next()) |entr| { const have = bund.files.get(entr.path); if (have == null or entr.mtim > have.?.mtim) try bund.files.put(entr.path, entr.*); }
-bund.tombs = try std.mem.concat(ctxz.allo, plan.Tomb, &.{ bund.tombs, more.tombs });
-}
-if (newt.items.len > 1) try facts.append(ctxz.allo, cx.mkfa("tips", .drif, "the vault remotes diverged: folded, newest file wins"));
-return .{ .bund = bund, .newt = newt.items, .head = head };
-}
 fn passThru(opts: Opts, skip: []const []const u8, hold: []const []const u8, path: []const u8) bool {
 if (disk.listMatch(path, skip)) return true;
 if (opts.only) |patt| { if (!disk.pattMatch(path, patt)) return true; }
 for (hold) |item| { if (std.mem.eql(u8, item, path)) return true; }
 return false;
-}
-fn fetchAll(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !bool {
-for (ctxz.conf.vaul_remo_list) |remo| { if (!(try gitz.gitStep(ctxz, facts, try std.fmt.allocPrint(ctxz.allo, "fetz {s}", .{remo}), &.{ "fetch", "-q", remo }))) return false; }
-return true;
-}
-fn mergeTips(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), farz: Farz) !bool {
-if (farz.newt.len == 0) return false;
-var rest = farz.newt;
-if (farz.head == null or try gitz.isAnce(ctxz, farz.head.?, farz.newt[0])) { if (!(try gitz.gitStep(ctxz, facts, "ffwd", &.{ "merge", "--ff-only", "-q", farz.newt[0] }))) return error.MergeFail; rest = farz.newt[1..]; }
-if (rest.len == 0) return false;
-var args: std.ArrayList([]const u8) = .empty;
-try args.appendSlice(ctxz.allo, &.{ "-c", "commit.gpgsign=false", "merge", "-s", "ours", "--no-ff", "--no-commit", "-q" });
-try args.appendSlice(ctxz.allo, rest);
-if (!(try gitz.gitStep(ctxz, facts, "merg", args.items))) return error.MergeFail;
-return true;
-}
-fn farPush(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), last: bool) !?bool {
-const head = (try gitz.revSha(ctxz, "HEAD")) orelse return true;
-for (ctxz.conf.vaul_remo_list) |remo| {
-const tip = try gitz.revSha(ctxz, try gitz.tipRef(ctxz, remo));
-if (tip != null and std.mem.eql(u8, tip.?, head)) continue;
-const push = (try gitz.git(ctxz, &.{ "push", "-q", remo, try std.fmt.allocPrint(ctxz.allo, "HEAD:refs/heads/{s}", .{ctxz.conf.vaul_bran_main}) })) orelse { try facts.append(ctxz.allo, cx.mkfa("push", .bloc, "git absent")); return null; };
-if (push.code != 0) { if (last) try facts.append(ctxz.allo, cx.mkfa(try std.fmt.allocPrint(ctxz.allo, "push {s}", .{remo}), .fail, try std.fmt.allocPrint(ctxz.allo, "rejected {d} times, device untouched: {s}", .{ ctxz.conf.vaul_tryz_maxz, cx.clip(cx.trim(push.errz)) }))); return false; }
-}
-for (ctxz.conf.vaul_remo_list) |remo| {
-const lsrm = (try gitz.git(ctxz, &.{ "ls-remote", remo, try std.fmt.allocPrint(ctxz.allo, "refs/heads/{s}", .{ctxz.conf.vaul_bran_main}) })) orelse return null;
-if (lsrm.code != 0 or !std.mem.startsWith(u8, cx.trim(lsrm.outz), head)) { try facts.append(ctxz.allo, cx.mkfa(try std.fmt.allocPrint(ctxz.allo, "head {s}", .{remo}), .fail, "remote head differs from the local vault head after push: device untouched")); return null; }
-}
-try facts.append(ctxz.allo, cx.mkfa("push", .okay, ""));
-return true;
 }
 fn nearApply(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), acts: []const plan.Act, near: *const std.StringHashMap(plan.Item), oldf: *const gitz.Bund, newf: *const gitz.Bund, root: []const u8) !void {
 const stmp = try disk.stamShort(ctxz.allo, ctxz.nowz());
@@ -127,19 +74,9 @@ if (std.mem.eql(u8, shaz, item.shaz)) try base.put(item.path, shaz);
 }
 try disk.baseWrit(ctxz.allo, ctxz.iozz, try gitz.basePath(ctxz, gitz.CF.mani), &base);
 }
-fn farBuild(ctxz: *const cx.Ctxz, acts: []const plan.Act, tombs: []const plan.Tomb, oldf: *const gitz.Bund, near: *const std.StringHashMap(plan.Item), data: *const std.StringHashMap([]const u8)) !gitz.Bund {
-var files = try oldf.files.clone();
-for (acts) |act| {
-if (!plan.farWrite(act.kind)) continue;
-if (act.kind == .move) _ = files.remove(act.oldp);
-const item = near.get(act.path) orelse continue;
-try files.put(act.path, .{ .path = act.path, .mtim = item.mtim, .data = data.get(act.path).? });
-}
-return .{ .files = files, .tombs = try std.mem.concat(ctxz.allo, plan.Tomb, &.{ oldf.tombs, tombs }) };
-}
 fn syncOnce(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), mode: plan.Mode, opts: Opts, last: bool) !bool {
-if (ctxz.ladd.live and !(try fetchAll(ctxz, facts))) return true;
-const farz = (try farLoad(ctxz, facts)) orelse return true;
+if (ctxz.ladd.live and !(try fars.fetchAll(ctxz, facts))) return true;
+const farz = (try fars.farLoad(ctxz, facts)) orelse return true;
 const root = try gitz.secrRoot(ctxz);
 const skip = try skipList(ctxz);
 const scan = try disk.scan(ctxz.allo, ctxz.iozz, root, skip, ctxz.conf.vaul_file_maxz);
@@ -162,9 +99,9 @@ if (scan.hold.len > 0) try facts.append(ctxz.allo, cx.mkfa("hold", .drif, try st
 const summ = try std.fmt.allocPrint(ctxz.allo, "{s}: {d} same, {d} to far, {d} to near, {d} clash (near won {d}, far won {d}), {d} move, {d} tomb", .{ @tagName(mode), cnts[0], cnts[1], cnts[2], cnts[3] + cnts[4], cnts[3], cnts[4], cnts[5], cnts[6] + cnts[7] });
 if ((nwri > ctxz.conf.vaul_bigz_file or fwri > ctxz.conf.vaul_bigz_file) and !opts.bigz) { try facts.append(ctxz.allo, cx.mkfa("bigz", .bloc, try std.fmt.allocPrint(ctxz.allo, "{s}; over {d} files on one side: review, then rerun with --bigz", .{ summ, ctxz.conf.vaul_bigz_file }))); return true; }
 if (!ctxz.ladd.live) { try facts.append(ctxz.allo, cx.mkfa("plan", .okay, try std.fmt.allocPrint(ctxz.allo, "dry-run (last fetch): would {s}", .{summ}))); return true; }
-const newf = if (mode == .pull) farz.bund else try farBuild(ctxz, plnz.acts, plnz.tombs, &farz.bund, &near, &scan.data);
+const newf = if (mode == .pull) farz.bund else try fars.farBuild(ctxz, plnz.acts, plnz.tombs, &farz.bund, &near, &scan.data);
 if (mode != .pull) {
-const ours = mergeTips(ctxz, facts, farz) catch |err| switch (err) { error.MergeFail => return true, else => return err };
+const ours = fars.mergeTips(ctxz, facts, farz) catch |err| switch (err) { error.MergeFail => return true, else => return err };
 const fchg = fwri > 0 or plnz.tombs.len > 0;
 if (fchg) { if (!(try gitz.encWrit(ctxz, facts, try gitz.bundMake(ctxz.allo, &newf)))) return true; if (!(try gitz.gitStep(ctxz, facts, "stag", &.{ "add", "--", ctxz.conf.vaul_bund_name }))) return true; }
 if (fchg or ours) {
@@ -172,9 +109,9 @@ const scnz = (try ctxz.tool(&.{ "gitleaks", "dir", "--redact", "--no-banner", "-
 if (scnz.code != 0) { try facts.append(ctxz.allo, cx.mkfa("scan", .fail, if (scnz.code == CF.leak) "LEAK in the vault repo: stopped, nothing committed" else "gitleaks failed: stopped, nothing committed")); return true; }
 if (!(try gitz.gitStep(ctxz, facts, "comm", &.{ "-c", "commit.gpgsign=false", "commit", "-q", "-m", try std.fmt.allocPrint(ctxz.allo, "secr {s}", .{ctxz.devi}) }))) return true;
 }
-const pshd = (try farPush(ctxz, facts, last)) orelse return true;
+const pshd = (try fars.farPush(ctxz, facts, last)) orelse return true;
 if (!pshd) return false;
-} else if (farz.newt.len > 0 and (farz.head == null or try gitz.isAnce(ctxz, farz.head.?, farz.newt[0]))) _ = try gitz.gitStep(ctxz, facts, "ffwd", &.{ "merge", "--ff-only", "-q", farz.newt[0] });
+} else if (try fars.ffwdOkay(ctxz, farz)) _ = try gitz.gitStep(ctxz, facts, "ffwd", &.{ "merge", "--ff-only", "-q", farz.newt[0] });
 try nearApply(ctxz, facts, plnz.acts, &near, &farz.bund, &newf, root);
 try baseSave(ctxz, opts, skip, root, &newf);
 try facts.append(ctxz.allo, cx.mkfa("sync", .okay, summ));

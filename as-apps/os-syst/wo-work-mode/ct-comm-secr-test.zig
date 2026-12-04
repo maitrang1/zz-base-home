@@ -1,61 +1,145 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests for wo-work-mode secr: usage, init dry-run/live/again, lend blocked
-// Flo: scratch home > run each sub-command > check dir and exit code
+// Des: Tests for wo-work-mode secr: usage, init steps, lend, dispatch
+// Flo: scratch home > mock git/age-keygen/icacls > run each sub-command > check facts, calls, files
 // I/O: scratch dir under .zig-cache/tmp > pass or fail
 // Run: zig build test --build-file E:\zz-base-home\as-apps\os-syst\wo-work-mode\build.zig
 // ===================================================================
 const std = @import("std");
 const secr = @import("ct-comm-secr.zig");
-const make = @import("te-ctxz-make.zig");
+const docs = @import("ct-comm-docs.zig");
 const mock = @import("te-mock-runn.zig");
+const fixz = @import("te-vaul-fixt.zig");
+const gitz = @import("ru-vaul-gitz.zig");
 const exit = @import("ct-exit-code.zig");
-fn exists(allo: std.mem.Allocator, home: []const u8) bool {
-const dirz = std.fmt.allocPrint(allo, "{s}/.zz-base-home-secr", .{home}) catch return false;
-return if (std.Io.Dir.cwd().statFile(std.testing.io, dirz, .{})) |_| true else |_| false;
-}
-test "no sub-command or an unknown one is a usage error" {
-var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
-defer arna.deinit();
-const allo = arna.allocator();
-var mck: mock.Mock = .{ .rule = &.{} };
-var buff: std.Io.Writer.Allocating = .init(allo);
-const ctxz = make.make(allo, &buff.writer, &mck, .{}, "h", true, false);
-try std.testing.expectError(exit.Erro.Usag, secr.comm(&ctxz, &.{}));
-try std.testing.expectError(exit.Erro.Usag, secr.comm(&ctxz, &.{"bogus"}));
-}
-test "init: dry-run creates nothing, live creates, second live skips" {
+fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, text, part) != null; }
+test "no sub-command, an unknown one or stat with extra args is a usage error" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
 var tmp = std.testing.tmpDir(.{});
 defer tmp.cleanup();
-const home = try make.homeOf(allo, &tmp);
 var mck: mock.Mock = .{ .rule = &.{} };
-var buf1: std.Io.Writer.Allocating = .init(allo);
-const dry = make.make(allo, &buf1.writer, &mck, .{}, home, false, false);
-try std.testing.expectEqual(exit.Code.okay, try secr.comm(&dry, &.{"init"}));
-try std.testing.expect(!exists(allo, home));
-try std.testing.expect(std.mem.indexOf(u8, buf1.written(), "dry-run: would create") != null);
-var buf2: std.Io.Writer.Allocating = .init(allo);
-const live = make.make(allo, &buf2.writer, &mck, .{}, home, true, false);
-try std.testing.expectEqual(exit.Code.okay, try secr.comm(&live, &.{"init"}));
-try std.testing.expect(exists(allo, home));
-try std.testing.expect(std.mem.indexOf(u8, buf2.written(), "created") != null);
-var buf3: std.Io.Writer.Allocating = .init(allo);
-const again = make.make(allo, &buf3.writer, &mck, .{}, home, true, false);
-try std.testing.expectEqual(exit.Code.okay, try secr.comm(&again, &.{"init"}));
-try std.testing.expect(std.mem.startsWith(u8, buf3.written(), "skip\tinit\texists"));
-try std.testing.expectEqual(@as(usize, 0), mck.call.items.len);
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, false);
+try std.testing.expectError(exit.Erro.Usag, secr.comm(&fixt.ctxz, &.{}));
+try std.testing.expectError(exit.Erro.Usag, secr.comm(&fixt.ctxz, &.{"bogus"}));
+try std.testing.expectError(exit.Erro.Usag, secr.comm(&fixt.ctxz, &.{ "stat", "x" }));
 }
-test "lend is blocked until the vault exists" {
+test "init dry-run: says what it would do, creates nothing, calls nothing" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
 var mck: mock.Mock = .{ .rule = &.{} };
 var buff: std.Io.Writer.Allocating = .init(allo);
-const ctxz = make.make(allo, &buff.writer, &mck, .{}, "h", true, false);
-try std.testing.expectEqual(exit.Code.bloc, try secr.comm(&ctxz, &.{ "lend", "--scope", "x" }));
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, false, false);
+try std.testing.expectEqual(exit.Code.okay, try secr.comm(&fixt.ctxz, &.{"init"}));
+try std.testing.expect(has(buff.written(), "dry-run: would create"));
+try std.testing.expect(has(buff.written(), "dry-run: would create the vault repo"));
+try std.testing.expect(!gitz.exists(&fixt.ctxz, fixt.secr));
+try std.testing.expectEqual(@as(usize, 0), mck.call.items.len);
+}
+test "init live, first device: repo, remotes derived with -encr, PQ identity with ACL lock, recipients, then the human id.age step" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+var fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, false);
+fixt.ctxz.ostg = .windows;
+const idzz = try gitz.idzzPath(&fixt.ctxz);
+const reci = try gitz.gitdFile(&fixt.ctxz, fixt.ctxz.conf.vaul_reci_name);
+mck.rule = &.{ try fixz.rule(&fixt, &.{ "remote", "get-url" }, 2, ""), try fixz.rule(&fixt, &.{ "rev-parse", "--verify", "-q" }, 1, ""), try fixz.rule(&fixt, &.{}, 0, ""), .{ .pref = &.{ "git", "remote", "get-url", "origin" }, .outz = "git@github.com:me/zz-base-home.git\n" }, .{ .pref = &.{ "git", "remote", "get-url", "mirr" }, .code = 2 }, .{ .pref = &.{ "git", "config", "--get" }, .code = 1 }, .{ .pref = &.{ "git", "init" } }, .{ .pref = &.{ "age-keygen", "-pq" }, .make = idzz, .mdat = "AGE-SECRET-KEY-PQ" }, .{ .pref = &.{ "age-keygen", "-y" }, .make = reci, .mdat = "age1pq1x\n" }, .{ .pref = &.{"icacls"} } };
+try std.testing.expectEqual(exit.Code.drif, try secr.comm(&fixt.ctxz, &.{"init"}));
+const outz = buff.written();
+try std.testing.expect(has(outz, "bloc\tidag\thuman step: run  age -p -o"));
+try std.testing.expect(has(outz, "no such remote in the main repo"));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "remote add origin git@github.com:me/zz-base-home-encr.git"));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "age-keygen -pq -o"));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "fetch -q origin"));
+var grnt: ?usize = null;
+var lock: ?usize = null;
+for (mck.call.items, 0..) |call, indx| { if (has(call, "/grant:r *S-1-3-4:F")) grnt = indx; if (has(call, "/inheritance:r")) lock = indx; }
+try std.testing.expect(grnt.? < lock.?);
+try std.testing.expectEqualStrings(gitz.CF.attr, fixz.fileGet(allo, try gitz.gitdFile(&fixt.ctxz, gitz.CF.attn)).?);
+try std.testing.expect(gitz.exists(&fixt.ctxz, fixt.secr));
+}
+test "init live, vault remote missing: blocks on the fetch and never makes an identity" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, false);
+var fetz = try fixz.rule(&fixt, &.{ "fetch", "-q", "origin" }, 128, "");
+fetz.errz = "repository not found";
+mck.rule = &.{ fetz, try fixz.rule(&fixt, &.{ "rev-parse", "--verify", "-q" }, 1, ""), try fixz.rule(&fixt, &.{}, 0, ""), .{ .pref = &.{ "git", "remote", "get-url" }, .outz = "git@github.com:me/zz-base-home.git\n" }, .{ .pref = &.{ "git", "config", "--get" }, .code = 1 }, .{ .pref = &.{"git"} } };
+try std.testing.expectEqual(exit.Code.bloc, try secr.comm(&fixt.ctxz, &.{"init"}));
+try std.testing.expect(has(buff.written(), "cannot fetch origin: create the private repo zz-base-home-encr first"));
+try std.testing.expect(has(buff.written(), "repository not found"));
+try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "age-keygen"));
+try std.testing.expect(!gitz.exists(&fixt.ctxz, try gitz.idzzPath(&fixt.ctxz)));
+try std.testing.expect(!gitz.exists(&fixt.ctxz, try gitz.gitdFile(&fixt.ctxz, gitz.CF.attn)));
+}
+test "init live, other device: id.age in the repo and no identity here = human decrypt step" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, false);
+try std.Io.Dir.cwd().createDirPath(std.testing.io, try gitz.gitdFile(&fixt.ctxz, ".git"));
+try fixz.fileSet(try gitz.gitdFile(&fixt.ctxz, fixt.ctxz.conf.vaul_idzz_name), fixz.AGEH);
+mck.rule = &.{ try fixz.rule(&fixt, &.{ "rev-parse", "--verify", "-q" }, 0, "h1\n"), try fixz.rule(&fixt, &.{}, 0, ""), .{ .pref = &.{"git"}, .code = 1 } };
+try std.testing.expectEqual(exit.Code.bloc, try secr.comm(&fixt.ctxz, &.{"init"}));
+try std.testing.expect(has(buff.written(), "human step: run  age -d -o"));
+try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "age-keygen"));
+}
+test "init live after the human step: id.age + recipients committed and pushed to both remotes" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, true);
+try fixz.fileSet(try gitz.gitdFile(&fixt.ctxz, fixt.ctxz.conf.vaul_idzz_name), fixz.AGEH);
+mck.rule = &.{ try fixz.rule(&fixt, &.{ "rev-parse", "--verify", "-q" }, 0, "h1\n"), try fixz.rule(&fixt, &.{ "status", "--porcelain" }, 0, "?? id.age\n"), try fixz.rule(&fixt, &.{"push"}, 0, ""), try fixz.rule(&fixt, &.{}, 0, ""), .{ .pref = &.{"git"}, .code = 1 } };
+try std.testing.expectEqual(exit.Code.okay, try secr.comm(&fixt.ctxz, &.{"init"}));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "add -- id.age recipients.txt .gitattributes"));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "commit -q -m secr init devb"));
+try std.testing.expectEqual(@as(usize, 2), fixz.called(&mck, "push -q"));
+try std.testing.expect(has(buff.written(), "okay\tpush mirr"));
+}
+test "lend is blocked; sync, pull, push and stat route to the vault and block without an identity" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, false);
+try std.testing.expectEqual(exit.Code.bloc, try secr.comm(&fixt.ctxz, &.{ "lend", "--scope", "x" }));
+for ([_][]const u8{ "sync", "pull", "push", "stat" }) |subc| try std.testing.expectEqual(exit.Code.bloc, try secr.comm(&fixt.ctxz, &.{subc}));
+try std.testing.expect(has(buff.written(), "no vault identity"));
+}
+test "urlSuff derives the vault remote and leaves an already derived url alone" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+try std.testing.expectEqualStrings("https://github.com/me/zz-base-home-encr.git", (try docs.urlSuff(allo, "https://github.com/me/zz-base-home.git", "-encr")).?);
+try std.testing.expectEqualStrings("git@gitlab.com:me/zz-base-home-encr.git", (try docs.urlSuff(allo, "git@gitlab.com:me/zz-base-home-encr.git", "-encr")).?);
+try std.testing.expect((try docs.urlSuff(allo, "https://x/other.git", "-encr")) == null);
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

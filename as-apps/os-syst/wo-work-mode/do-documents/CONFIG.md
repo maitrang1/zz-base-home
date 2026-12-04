@@ -59,9 +59,25 @@
 | ci_test_list | Build files `wo ci test` runs `zig build test` on, from the repo root | wo + hub | text list |
 | dril_mirr_dirz | Folder of the mirror repo to verify | empty (skipped) | folder path |
 | kill_step_list | Commands `kill` runs, one list per command | gh variable set AGEN_ENAB --body false; sudo -n -u agen claude auth logout | lists of text |
+| vaul_gitd_name | Vault repo folder in your home | .zz-base-home-encr | folder name |
+| vaul_remo_list | Vault remotes to fetch and push | origin, mirr | text list |
+| vaul_bran_main | Vault branch | main | text |
+| vaul_bund_name | Locked bundle file in the vault | bund-secr.tar.age | file name |
+| vaul_idzz_name | Key locked with your paper passphrase, in the vault | id.age | file name |
+| vaul_reci_name | Public key file in the vault | recipients.txt | file name |
+| vaul_idzz_loca | This device's key, inside the secret folder | as-apps/os-syst/wo-work-mode/vaul-id.txt | path |
+| vaul_base_loca | Folder in the secret folder that keeps the last-sync hashes | base | folder name |
+| vaul_excl_list | Never synced | base/, tree-base/, zz-dele-auto/, vaul-id*, **/logs/, *.log, *.db-wal, *.db-shm, *.db-journal, *.part | patterns |
+| vaul_reti_list | Retired paths, never synced again | empty | patterns |
+| vaul_tiez_secz | Two edits closer than this count as a tie (the other device wins) | 120 | seconds |
+| vaul_bigz_file | More file changes than this on one side need `--bigz` | 50 | number |
+| vaul_move_minz | Matches needed to treat a gone file as renamed | 1 | number |
+| vaul_file_maxz | Files bigger than this are held (never synced) | 10485760 | bytes |
+| vaul_repo_maxz | Warn when the vault repo grows past this | 524288000 | bytes |
+| vaul_tryz_maxz | Push tries before giving up | 3 | number |
 
 ## Input
-Command line flags: `--json` `--live` `--force` `--conf FILE` `--prof t0|box|ci`.
+Command line flags: `--json` `--live` `--force` `--conf FILE` `--prof t0|box|ci`. `secr sync|pull|push` also take `--bigz` and `--only PATTERN`.
 
 ## Output
 Lines of `state<TAB>name<TAB>note`. States: okay · drif (drifted) · bloc (could not run) · fail · skip.
@@ -73,4 +89,5 @@ Lines of `state<TAB>name<TAB>note`. States: okay · drif (drifted) · bloc (coul
 - `<wo data>/nigh/<date>/`: the nightly database copies
 - `<wo data>/wipz.idx`: temporary work file
 - `<wo data>/dril-<date>/`: restored files from a drill
-- `~/.zz-base-home-secr/`: created by `wo secr init --live`
+- `~/.zz-base-home-secr/`: created by `wo secr init --live`; `base/mani.txt` = hashes of the last sync (no contents); `zz-dele-auto/` = copies that lost a clash or were moved away
+- `~/.zz-base-home-encr/`: the vault repo; holds only `bund-secr.tar.age`, `id.age`, `recipients.txt`, `.gitattributes`

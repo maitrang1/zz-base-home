@@ -24,7 +24,7 @@ const beat = @import("ct-comm-beat.zig");
 const rels = @import("ct-comm-rels.zig");
 const ciii = @import("ct-comm-ci.zig");
 const sync = @import("ct-comm-sync.zig");
-const CF = .{ .bufz = 8192, .usag = "usage: wo-work-mode [--conf FILE] [--prof t0|box|ci] [--json] [--live [--force]] stat|conf|doct|wipz|sync|bkup [stat|nigh]|docs init|sync|beat|rels sign TAG|ci stat|test|leak|lock|rele|repr|deps|dril|kill|secr init|lend\n" };
+const CF = .{ .bufz = 8192, .usag = "usage: wo-work-mode [--conf FILE] [--prof t0|box|ci] [--json] [--live [--force]] stat|conf|doct|wipz|sync|bkup [stat|nigh]|docs init|sync|beat|rels sign TAG|ci stat|test|leak|lock|rele|repr|deps|dril|kill|secr init|lend|stat|sync|pull|push [--bigz] [--only PATT]\n" };
 fn devName(allo: std.mem.Allocator, envm: *const std.process.Environ.Map, name: []const u8) ![]const u8 {
 if (envm.get("WO_DEVI_NAME")) |envv| { if (envv.len > 0) return envv; }
 if (name.len > 0) return name;

@@ -60,8 +60,14 @@ It restores your latest backup into a new folder in the wo data folder, checks e
 2. Real run: `wo-work-mode kill --live`
 It runs every step listed in `kill_step_list` and never stops at the first failure.
 
-## Create the secret folder
-Run: `wo secr init --live`
+## Sync your secrets across devices
+First, once: create an empty private repo named `zz-base-home-encr` on GitHub and on GitLab.
+1. Run `wo secr init --live`. On the first device it makes this device's key and stops with a human step.
+2. Do that step: `age -p -o <vault>/id.age <secret folder>/as-apps/os-syst/wo-work-mode/vaul-id.txt`. Type a long passphrase and keep it on paper.
+3. Run `wo secr init --live` again: it commits and pushes the key files.
+4. See what would change: `wo secr sync`. Then do it: `wo secr sync --live` (add `--bigz` the first time if you have more than 50 files).
+On each other device: pull the code, build, run `wo secr init --live`, then the step it prints: `age -d -o <secret folder>/as-apps/os-syst/wo-work-mode/vaul-id.txt <vault>/id.age` (your paper passphrase), then `wo secr init --live` and `wo secr sync --live`.
+Rules: the newer edit wins; the older copy goes to `<secret folder>/zz-dele-auto/`. A file deleted on one device comes back from the other (nothing is ever deleted). A renamed file is renamed on the other devices too. `wo secr pull` takes the vault's copy on a clash, `wo secr push` keeps yours. `wo secr stat` shows what changed. Sync only matching files: `--only PATTERN`.
 `wo secr lend` is not ready yet. It says so and exits with 4.
 
 ## Get machine-readable output
@@ -80,6 +86,10 @@ Add `--json` to any command: `wo doct --json`
 | `ci stat`: `no GitLab compute minutes left` (exit 4) | GitLab's free minutes are used up, so its pipeline never started. Wait for the reset or add minutes. GitHub is the source of truth. |
 | `wo: config unreadable` | The `--conf` path is wrong or the file is not valid JSON. |
 | `no upstream` | Set an upstream branch for your repo. |
+| `cannot fetch origin: create the private repo zz-base-home-encr first` | Create the private vault repo on GitHub and GitLab, then run `wo secr init --live` again. |
+| `no vault identity on this device` | Run `wo secr init --live` and do the human step it prints. |
+| `over 50 files on one side` | Look at the dry-run, then add `--bigz`. |
+| `LEAK in the vault repo` | A plain secret got into `~/.zz-base-home-encr`. Move it out; only `.age` files belong there. |
 
 ## Verify a release yourself
 

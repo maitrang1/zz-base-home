@@ -31,6 +31,7 @@ cd "$R" || exit 1
 case "$1" in
 home-wipz) exec "$CMDS_MISE" exec -- "$WOZ" wipz --live ;;
 docs-sync) exec "$CMDS_MISE" exec -- "$WOZ" docs sync --live ;;
+secr-sync) exec "$CMDS_MISE" exec -- "$WOZ" secr sync --live ;;
 code-sync) exec "$CMDS_MISE" exec -- "$WOZ" sync --live ;;
 home-beat) exec "$CMDS_MISE" exec -- "$WOZ" beat --live ;;
 home-bkup-stat) exec "$CMDS_MISE" exec -- "$WOZ" bkup stat --live ;;
