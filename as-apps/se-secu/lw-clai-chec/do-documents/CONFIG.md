@@ -6,6 +6,7 @@
 - Output: the verdict on screen; with `--live` also one line in `clai-audi.ndjson`.
 - Built with: Zig 0.17.0, no extra parts.
 - A key the app does not know stops it with exit code 2.
+- No file found: it warns on screen and uses the built-in lists below.
 
 ## Settings
 | name | does | default | allowed |
@@ -14,14 +15,14 @@
 | data_dirz_unix | folder for the log (Linux, macOS) | `~/.zz-base-home-tena/as-apps/se-secu/lw-clai-chec` | any path, `~` ok |
 | text_byte_maxz | longest text accepted, in bytes | 65536 | 1 to 1048576 |
 | audi_byte_maxz | log size before it moves to a new file | 52428800 | 4096 or more |
-| banz_list | banned phrases (rows below) | 14 rows | at least 1, phrases unique |
-| safz_list | safe phrases that clear a `flag` phrase inside them | 100% cotton · 100% polyester · 100% wool | each 1 to 80 bytes, unique |
+| banz_list | banned phrases (rows below) | 14 rows | at least 1, unique after folding (`cure` = `CURE`) |
+| safz_list | safe phrases that clear a `flag` phrase inside them | 100% cotton · 100% polyester · 100% wool | each 1 to 80 bytes, unique, never equal to a banned phrase |
 
 ## Banned row (`banz_list`)
 | name | does | default | allowed |
 |---|---|---|---|
 | word | the phrase to catch, accents optional | none | 1 to 80 bytes, must hold a letter, digit, `%` or `#` |
-| sevz | level | flag | flag, bloc |
+| sevz | level | none (required) | flag, bloc |
 | note | why it is risky, shown with each hit | empty | up to 200 bytes |
 
 Default `bloc`: cure · cures · cured · chữa khỏi · chữa dứt điểm · fda approved.
