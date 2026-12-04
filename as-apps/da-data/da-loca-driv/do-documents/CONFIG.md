@@ -1,0 +1,64 @@
+# da-loca-driv settings
+
+## Program
+| | |
+|---|---|
+| File | `da-loca-driv.exe` (Windows) · `da-loca-driv` (Linux, macOS) |
+| Run | `da-loca-driv <command> [flags]` |
+| Output | Your files in Google Drive under `zzOWN-share/`; a status line or one JSON document |
+| Settings file | `aa-conf-main.json` beside the program, or `--conf <file>` |
+
+A setting name the program does not know stops it with `unknown config key`.
+
+## Settings
+| Name | Does | Default | Allowed |
+|---|---|---|---|
+| secr_loca_main | vault folder for your Google keys and login | `~/.zz-base-home-secr/as-apps/da-data/da-loca-driv` | a folder |
+| data_loca_wind · data_loca_unix | where the program keeps its list of sent files (Windows · others) | `E:\.zz-base-home-tena\as-apps\da-data\da-loca-driv` · `~/.zz-base-home-tena/as-apps/da-data/da-loca-driv` | a folder |
+| srcs_list | your folders (see below) | one folder `share` | list |
+| gdri_clie_idzz | Google client id (or save it in `clie-gdri-id.txt`) | empty | text |
+| gdri_apiz_urlz · shee_apiz_urlz | Google Drive · Sheets address | `https://www.googleapis.com` · `https://sheets.googleapis.com` | https address |
+| gdri_auth_urlz · gdri_toke_urlz | Google sign-in addresses | Google's | https address |
+| gdri_fold_namz | top folder name in your Drive | `zzOWN-share` | name without `/` |
+| auth_open_mode | open the browser by itself for `auth` | true | true, false |
+| auth_port_main | local port for the sign-in reply (0 = any free) | 0 | 0, 1024-65535 |
+| auth_wait_secs | how long `auth` waits for you | 300 | 1 or more |
+| chun_size_byte | piece size for big files | 8388608 (8 MB) | multiple of 262144, up to 64 MB |
+| tabl_maxx_byte | biggest table made into a Sheet | 20971520 (20 MB) | 1 KB-100 MB |
+| conv_maxx_byte | biggest office or Markdown file made into a Google file | 52428800 (50 MB) | 1 KB-100 MB |
+| shee_cell_maxz | most cells in one Sheet | 5000000 | 1-10000000 |
+| shee_batc_byte | size of one Sheet write | 1500000 | 65536-4000000 |
+| shee_gapp_msec | pause between Sheet calls | 1100 | 0-60000 |
+| sync_file_maxz · sync_byte_maxz | most files · bytes sent in one run | 200 · 2147483648 (2 GB) | 1-100000 · 1048576 or more |
+| dele_stop_perc · dele_stop_minz | hold removals when this % and at least this many files vanish at once | 50 · 10 | 1-100 · 0 or more |
+| quie_wait_secs | skip files changed in the last N seconds (still being written) | 30 | 0-3600 |
+| junk_name_list | names never sent (`*` and `?` allowed) | `.*` `~$*` `*.tmp` `*.part` `*.crdownload` `*.partial` `Thumbs.db` `desktop.ini` `zz-dele-auto` | list of patterns |
+| shar_mail_noti | email people when you share with them | false | true, false |
+| quot_stop_perc | stop when your Drive is this full | 95 | 50-100 |
+| retr_coun_maxz · retr_back_msec | tries per call · first wait between tries | 3 · 1000 | 1-9 · 100 or more |
+| time_secs | longest wait for one Google reply | 120 | 1 or more |
+| rand_seed_fixd | test setting, keep 0 | 0 | 0 |
+
+### One folder in `srcs_list`
+| Name | Does | Default | Allowed |
+|---|---|---|---|
+| namz | folder name in Drive | (required) | name, `/` for sub folders; not `zz-dele-auto`, not inside another source |
+| dirz_wind · dirz_unix | the folder on this computer (Windows · others) | (required) | a folder |
+| conv_mode | make tables and office files into Google files | auto | auto, none |
+| shar_mode | who can open it | priv | priv, link, mail |
+| mail_list | emails that can open it (with `mail`) | empty | emails |
+| colz_text | column names always kept as text | empty | names |
+
+## Input
+Every file in your folders except junk names. Tables: `.csv` `.tsv` `.ndj` `.ndjson` `.jsonl` (UTF-8). Made into Google files: `.xlsx` `.xls` `.ods` `.docx` `.doc` `.odt` `.rtf` `.md` `.pptx` `.ppt` `.odp`.
+
+## Output
+In Drive: `zzOWN-share/<namz>/<your sub folders>/<file>`. Removed files: `zzOWN-share/zz-dele-auto/<namz>/...`. Sheets and Google files lose the extension in their name.
+
+## Files
+| File | Where | What |
+|---|---|---|
+| `clie-gdri-id.txt` · `clie-gdri.txt` | vault | Google client id · secret (you make them) |
+| `tok-gdri.json` | vault | your saved login (made by `auth`) |
+| `index.db` | data folder | list of sent files and their Drive ids |
+| `driv.lock` | data folder | stops two runs at once |
