@@ -6,8 +6,8 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 ## Settings
 | name | does | default | allowed |
 |---|---|---|---|
-| data_loca_wind | data folder on Windows | `E:\.zz-base-home-tena\as-apps\ch-chat\zl-zalo-mess` | any path |
-| data_loca_unix | data folder on Linux and macOS | `~/.zz-base-home-tena/as-apps/ch-chat/zl-zalo-mess` | any path, `~` = home |
+| data_loca_wind | data folder on Windows | `E:\.zz-base-part\as-apps\ch-chat\zl-zalo-mess` | any path |
+| data_loca_unix | data folder on Linux and macOS | `~/.zz-base-part/as-apps/ch-chat/zl-zalo-mess` | any path, `~` = home |
 | outb_dirz_path | outbox folder (empty = `outb` in the data folder) | empty | any path |
 | brow_exec_path | Chrome or Edge program (empty = find it) | empty | file path |
 | brow_head_mode | true = no window (headless) | false | true, false |

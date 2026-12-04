@@ -33,7 +33,7 @@ E:\zz-base-home\as-apps\mk-mark\hr-prof-hour\zig-out\bin\hr-prof-hour.exe sync -
 The files land in the `outb` folder of your data folder.
 
 ## Where things go
-Your data folder is `E:\.zz-base-home-tena\as-apps\mk-mark\hr-prof-hour` (Linux and macOS: `~/.zz-base-home-tena/as-apps/mk-mark/hr-prof-hour`). It holds `hours.json`, the ledger of changes and the `outb` folder.
+Your data folder is `E:\.zz-base-part\as-apps\mk-mark\hr-prof-hour` (Linux and macOS: `~/.zz-base-part/as-apps/mk-mark/hr-prof-hour`). It holds `hours.json`, the ledger of changes and the `outb` folder.
 
 ## Next
 - [HOW-TO.md](HOW-TO.md) every step, including connecting Google

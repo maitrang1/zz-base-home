@@ -1,6 +1,6 @@
 {
-"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\da-data\\pn-part-dire",
-"data_dirz_unix": "~/.zz-base-home-tena/as-apps/da-data/pn-part-dire",
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\da-data\\pn-part-dire",
+"data_dirz_unix": "~/.zz-base-part/as-apps/da-data/pn-part-dire",
 "busy_msec": 5000,
 "sqli_sync_dire": "FULL",
 "sqli_sync_file": "NORMAL",

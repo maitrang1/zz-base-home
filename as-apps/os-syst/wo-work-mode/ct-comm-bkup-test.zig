@@ -28,7 +28,7 @@ test "list parse: comments and blanks skipped, joined under home, bad paths reje
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
-const got = (try bkup.listParse(allo, "h", "# note\n\n.zz-base-home-tena/ac-auto-task/config.json\r\n  dir/sub  \n")).?;
+const got = (try bkup.listParse(allo, "h", "# note\n\n.zz-base-part/ac-auto-task/config.json\r\n  dir/sub  \n")).?;
 try std.testing.expectEqual(@as(usize, 2), got.len);
 try std.testing.expect(std.mem.endsWith(u8, got[0], "config.json") and std.mem.startsWith(u8, got[0], "h"));
 try std.testing.expect(std.mem.indexOf(u8, got[1], "sub") != null);
@@ -60,7 +60,7 @@ var tmp = std.testing.tmpDir(.{});
 defer tmp.cleanup();
 const home = try make.homeOf(allo, &tmp);
 var cfgv: cfgz.Conf = .{};
-cfgv.bkup_list_file = try listMake(allo, &tmp, "# state\n.zz-base-home-tena/ac-auto-task/config.json\n");
+cfgv.bkup_list_file = try listMake(allo, &tmp, "# state\n.zz-base-part/ac-auto-task/config.json\n");
 var mck: mock.Mock = .{ .rule = &.{ GTOP, GLST, .{ .pref = &.{"restic"} } } };
 var buff: std.Io.Writer.Allocating = .init(allo);
 var ctxz = make.make(allo, &buff.writer, &mck, cfgv, home, true, false);

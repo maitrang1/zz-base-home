@@ -1,6 +1,6 @@
 #!/bin/sh
 # Cloud Run job wrapper: pull the db from the bucket, run sc-scra-webs, push the db back
-D=/home/scra/.zz-base-home-tena/as-apps/ws-webs/sc-scra
+D=/home/scra/.zz-base-part/as-apps/ws-webs/sc-scra
 B=/mnt/db
 F=scra-inde.db
 mkdir -p "$D"

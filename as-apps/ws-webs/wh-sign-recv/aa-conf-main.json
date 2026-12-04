@@ -1,8 +1,8 @@
 {
-"data_dirz_wind":"E:\\.zz-base-home-tena\\as-apps\\ws-webs\\wh-sign-recv",
-"data_dirz_unix":"~/.zz-base-home-tena/as-apps/ws-webs/wh-sign-recv",
-"secr_dirz_wind":"~\\.zz-base-home-secr\\as-apps\\ws-webs\\wh-sign-recv",
-"secr_dirz_unix":"~/.zz-base-home-secr/as-apps/ws-webs/wh-sign-recv",
+"data_dirz_wind":"E:\\.zz-base-part\\as-apps\\ws-webs\\wh-sign-recv",
+"data_dirz_unix":"~/.zz-base-part/as-apps/ws-webs/wh-sign-recv",
+"secr_dirz_wind":"~\\.zz-base-secr\\as-apps\\ws-webs\\wh-sign-recv",
+"secr_dirz_unix":"~/.zz-base-secr/as-apps/ws-webs/wh-sign-recv",
 "body_byte_maxz":1048576,
 "skew_secs_maxz":300,
 "ledg_byte_maxz":268435456,

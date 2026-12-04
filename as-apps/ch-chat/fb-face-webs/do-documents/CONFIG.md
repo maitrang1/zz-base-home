@@ -9,8 +9,8 @@ Missing keys use the defaults below. A name this program does not know (a typo) 
 | base_urlz_main | Facebook address | https://www.facebook.com | http(s) address |
 | base_bizz_main | Business Suite address | https://business.facebook.com | http(s) address |
 | path_* | Page paths jobs use (home, notifications, friends, messages, selling, events, stories, reels, profile) | Facebook defaults | paths |
-| data_loca_wind | Where fb keeps everything on Windows | E:\.zz-base-home-tena\as-apps\ch-chat\fb-face-webs | folder |
-| data_loca_unix | Same on Linux and macOS | ~/.zz-base-home-tena/as-apps/ch-chat/fb-face-webs | folder |
+| data_loca_wind | Where fb keeps everything on Windows | E:\.zz-base-part\as-apps\ch-chat\fb-face-webs | folder |
+| data_loca_unix | Same on Linux and macOS | ~/.zz-base-part/as-apps/ch-chat/fb-face-webs | folder |
 | brow_exec_path | Chrome or Edge file ("" = find it) | "" | file |
 | brow_head_mode | Hide the browser window | false | true/false |
 | brow_wind_widt | Visible window width, in Chrome units (0 = Chrome's own; set with the height) | 0 | 0 to 10000 |
@@ -45,7 +45,7 @@ Missing keys use the defaults below. A name this program does not know (a typo) 
 | acct_gap_secs | Wait between accounts when running `--acct all` (min, max seconds) | [240, 960] | numbers |
 | aliv_look_hour | Hours between the automatic read-only login looks of `fb-face-webs alive` (one account per run; 0 is refused) | 8 | 1 to 72 |
 | mone_spen_capz | Biggest budget a spend job may use (0 = none) | 0 | 0 and up |
-| secr_loca_main | Folder with your secrets file `user-acct.json` | ~/.zz-base-home-secr/as-apps/ch-chat/fb-face-webs | folder |
+| secr_loca_main | Folder with your secrets file `user-acct.json` | ~/.zz-base-secr/as-apps/ch-chat/fb-face-webs | folder |
 | base_deve_main | Developer console address | https://developers.facebook.com | http(s) address |
 | map_page_maxx | Pages `fb-face-webs map` visits per run | 25 | 1 to 200 |
 | map_deep_maxx | How many link steps from a start page | 2 | 0 to 3 |

@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ch-chat\sl-tick-time\zig-out\bin\sl-tick-time.exe stat
 ```
 Output (empty folder):
 ```
-sl-tick-time 0.1.0 | read-only | events 0 | chats 0 | waiting 0 | alerts 0 | data E:\.zz-base-home-tena\as-apps\ch-chat\sl-tick-time
+sl-tick-time 0.1.0 | read-only | events 0 | chats 0 | waiting 0 | alerts 0 | data E:\.zz-base-part\as-apps\ch-chat\sl-tick-time
 ```
 3. Record a customer message:
 ```

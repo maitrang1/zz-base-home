@@ -43,7 +43,7 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-webs\zig-out\bin\fb-face-webs.exe ask "p
 - Facebook does not allow automation. Your account can still be restricted. You accept this risk.
 - This version is tested on a practice copy of Facebook, not on the real site yet. Facebook's button names may differ for you: run `fb-face-webs doctor` and fix names in your settings.
 - Messages are in Vietnamese by default. Set `lang_main_code` to `en` for English.
-- Your data lives in one folder: `E:\.zz-base-home-tena\as-apps\ch-chat\fb-face-webs` (Windows).
+- Your data lives in one folder: `E:\.zz-base-part\as-apps\ch-chat\fb-face-webs` (Windows).
 
 ## License
 PolyForm Noncommercial 1.0.0. See LICENSE.

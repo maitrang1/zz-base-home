@@ -1,6 +1,6 @@
 {
-"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\sd-kocz-ship",
-"data_dirz_unix": "~/.zz-base-home-tena/as-apps/mk-mark/sd-kocz-ship",
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\mk-mark\\sd-kocz-ship",
+"data_dirz_unix": "~/.zz-base-part/as-apps/mk-mark/sd-kocz-ship",
 "busy_msec": 5000,
 "sqli_sync_mode": "FULL",
 "impo_batc_rows": 1000,

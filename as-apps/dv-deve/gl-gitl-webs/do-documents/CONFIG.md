@@ -18,7 +18,7 @@ An unknown name is refused (exit 2).
 | base_supp_main | Support site | https://support.gitlab.com | http(s) URL |
 | proj_name_main | Your default project path, like `acme/demo`; `--group` overrides it per run | empty | text |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
-| secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/dv-deve/gl-gitl-webs` | path |
+| secr_loca_main | Secret folder | `~/.zz-base-secr/as-apps/dv-deve/gl-gitl-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your GitLab login after the window closes (0 = off) | 7 | 0 to 365 |

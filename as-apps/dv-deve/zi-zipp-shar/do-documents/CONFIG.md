@@ -19,8 +19,8 @@ Flags: `--live` · `--dry-run` (default) · `--json` (stat, list) · `--out <fil
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| data_dirz_wind | data folder on Windows | `E:\.zz-base-home-tena\as-apps\dv-deve\zi-zipp-shar` | any path |
-| data_dirz_unix | data folder on Linux and macOS | `~/.zz-base-home-tena/as-apps/dv-deve/zi-zipp-shar` | any path, `~` allowed |
+| data_dirz_wind | data folder on Windows | `E:\.zz-base-part\as-apps\dv-deve\zi-zipp-shar` | any path |
+| data_dirz_unix | data folder on Linux and macOS | `~/.zz-base-part/as-apps/dv-deve/zi-zipp-shar` | any path, `~` allowed |
 | skip_dirz | folder names never packed | .git .zig-cache zig-out node_modules .share_zip zz-dele-auto __pycache__ .venv .claude | names, no `/` |
 | skip_nams | file names never packed | config.secrets.json .env Thumbs.db .DS_Store | names |
 | skip_extz | extensions never packed | .log .bak .tmp .part .lock .swp | start with `.` |

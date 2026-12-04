@@ -4,8 +4,8 @@ Settings live in `aa-conf-main.json` in the app folder. A missing key uses its d
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| `data_dirz_wind` | data folder on Windows | `E:\.zz-base-home-tena\as-apps\mk-mark\nc-cita-audi` | any path |
-| `data_dirz_unix` | data folder on Linux and macOS | `~/.zz-base-home-tena/as-apps/mk-mark/nc-cita-audi` | any path |
+| `data_dirz_wind` | data folder on Windows | `E:\.zz-base-part\as-apps\mk-mark\nc-cita-audi` | any path |
+| `data_dirz_unix` | data folder on Linux and macOS | `~/.zz-base-part/as-apps/mk-mark/nc-cita-audi` | any path |
 | `fetc_pick_main` | where a page comes from | `file` | `file` (saved pages) or `http` (own GET) |
 | `cite_file_namz` | citations file name | `cites.json` | a file name |
 | `page_dire_namz` | saved-pages folder name | `pages` | a folder name |

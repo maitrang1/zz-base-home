@@ -11,8 +11,8 @@
 ## Settings (`aa-conf-main.json`)
 | name | does | default | allowed |
 |---|---|---|---|
-| data_dirz_wind | data folder (Windows) | `E:\.zz-base-home-tena\as-apps\mn-moni\ah-acco-heal` | any path |
-| data_dirz_unix | data folder (Linux, macOS) | `~/.zz-base-home-tena/as-apps/mn-moni/ah-acco-heal` | any path, `~` ok |
+| data_dirz_wind | data folder (Windows) | `E:\.zz-base-part\as-apps\mn-moni\ah-acco-heal` | any path |
+| data_dirz_unix | data folder (Linux, macOS) | `~/.zz-base-part/as-apps/mn-moni/ah-acco-heal` | any path, `~` ok |
 | snap_byte_maxz | largest account-line file accepted, in bytes | 4194304 | 1 to 67108864 |
 | stat_byte_maxz | largest `acco-snap.json` | 8388608 | 4096 to 67108864 |
 | outb_byte_maxz | alert file size limit; past it live runs stop (exit 4) | 52428800 | 4096 or more |

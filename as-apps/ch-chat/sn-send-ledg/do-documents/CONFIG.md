@@ -10,8 +10,8 @@
 ## Settings
 | name | does | default | allowed |
 |---|---|---|---|
-| data_dirz_wind | folder for the ledger (Windows) | `E:\.zz-base-home-tena\as-apps\ch-chat\sn-send-ledg` | any path |
-| data_dirz_unix | folder for the ledger (Linux, macOS) | `~/.zz-base-home-tena/as-apps/ch-chat/sn-send-ledg` | any path, `~` ok |
+| data_dirz_wind | folder for the ledger (Windows) | `E:\.zz-base-part\as-apps\ch-chat\sn-send-ledg` | any path |
+| data_dirz_unix | folder for the ledger (Linux, macOS) | `~/.zz-base-part/as-apps/ch-chat/sn-send-ledg` | any path, `~` ok |
 | text_byte_maxz | longest text, in bytes | 8000 | 1 to 20000 |
 | ledg_byte_maxz | ledger size above which every send is refused | 268435456 | 4096 or more |
 | cmdz_secs_maxz | seconds each guard or sender call may take | 30 | 1 to 600 |

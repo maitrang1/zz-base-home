@@ -17,7 +17,7 @@
 | base_supp_main | Help center site | https://help.brevo.com | http(s) URL |
 | brev_main_name | One campaign you own, for `doctor`, `map`, `gaps` | empty | campaign name |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
-| secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/br-brev-webs` | path |
+| secr_loca_main | Secret folder | `~/.zz-base-secr/as-apps/in-inte/br-brev-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your Brevo login after the window closes (0 = off) | 7 | 0 to 365 |

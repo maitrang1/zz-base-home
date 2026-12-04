@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\mk-mark\sd-kocz-ship\zig-out\bin\sd-kocz-ship.exe stat
 ```
 Output (empty directory):
 ```
-sd-kocz-ship 0.1.0 | read-only | orders 0 | new 0 pack 0 ship 0 dlvd 0 canc 0 retn 0 lost 0 | late 0 | events pending 0 sent 0 | data E:\.zz-base-home-tena\as-apps\mk-mark\sd-kocz-ship
+sd-kocz-ship 0.1.0 | read-only | orders 0 | new 0 pack 0 ship 0 dlvd 0 canc 0 retn 0 lost 0 | late 0 | events pending 0 sent 0 | data E:\.zz-base-part\as-apps\mk-mark\sd-kocz-ship
 ```
 3. Practice loading orders (nothing is saved):
 ```

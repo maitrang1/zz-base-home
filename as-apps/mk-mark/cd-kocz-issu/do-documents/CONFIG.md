@@ -13,8 +13,8 @@ File `aa-conf-main.json`, next to the program or two folders up. Use `--conf <fi
 
 | Name | Default | What it does |
 |---|---|---|
-| `data_dirz_wind` | `E:\.zz-base-home-tena\as-apps\mk-mark\cd-kocz-issu` | Data folder on Windows |
-| `data_dirz_unix` | `~/.zz-base-home-tena/as-apps/mk-mark/cd-kocz-issu` | Data folder on Linux and macOS |
+| `data_dirz_wind` | `E:\.zz-base-part\as-apps\mk-mark\cd-kocz-issu` | Data folder on Windows |
+| `data_dirz_unix` | `~/.zz-base-part/as-apps/mk-mark/cd-kocz-issu` | Data folder on Linux and macOS |
 | `busy_msec` | 5000 | How long to wait for a busy database (100-600000) |
 | `sqli_sync_mode` | FULL | Database safety level (FULL is safest) |
 | `impo_batc_rows` | 1000 | Rows saved per step during a file load |

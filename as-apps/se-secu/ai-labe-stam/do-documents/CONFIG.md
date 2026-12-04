@@ -10,8 +10,8 @@
 ## Settings
 | name | does | default | allowed |
 |---|---|---|---|
-| data_dirz_wind | folder for the log (Windows) | `E:\.zz-base-home-tena\as-apps\se-secu\ai-labe-stam` | any path |
-| data_dirz_unix | folder for the log (Linux, macOS) | `~/.zz-base-home-tena/as-apps/se-secu/ai-labe-stam` | any path, `~` ok |
+| data_dirz_wind | folder for the log (Windows) | `E:\.zz-base-part\as-apps\se-secu\ai-labe-stam` | any path |
+| data_dirz_unix | folder for the log (Linux, macOS) | `~/.zz-base-part/as-apps/se-secu/ai-labe-stam` | any path, `~` ok |
 | text_byte_maxz | longest text accepted, in bytes | 65536 | 1 to 1048576 |
 | audi_byte_maxz | log size before it moves to a new file | 52428800 | 4096 or more |
 | lang_dflt | language when you pass none | viet | viet, engl |

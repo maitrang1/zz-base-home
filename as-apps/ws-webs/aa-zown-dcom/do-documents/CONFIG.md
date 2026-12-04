@@ -5,8 +5,8 @@ File `aa-conf-main.json` beside the program (or `--conf <file>`). Run `aa-zown-d
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| data_dirz_wind / data_dirz_unix | Data folder (site output, run lock) | `E:\.zz-base-home-tena\as-apps\ws-webs\aa-zown-dcom` / `~/.zz-base-home-tena/as-apps/ws-webs/aa-zown-dcom` | any path |
-| secr_dirz_wind / secr_dirz_unix | Secrets folder | `~\.zz-base-home-secr\as-apps\ws-webs\aa-zown-dcom` / `~/.zz-base-home-secr/as-apps/ws-webs/aa-zown-dcom` | any path |
+| data_dirz_wind / data_dirz_unix | Data folder (site output, run lock) | `E:\.zz-base-part\as-apps\ws-webs\aa-zown-dcom` / `~/.zz-base-part/as-apps/ws-webs/aa-zown-dcom` | any path |
+| secr_dirz_wind / secr_dirz_unix | Secrets folder | `~\.zz-base-secr\as-apps\ws-webs\aa-zown-dcom` / `~/.zz-base-secr/as-apps/ws-webs/aa-zown-dcom` | any path |
 | secr_file_name | Secrets file name | config.secrets.json | text |
 | site_urlz | Site address in links and the sitemap | https://zzown.com | https, no trailing slash |
 | site_wwwz | www address | https://www.zzown.com | https |

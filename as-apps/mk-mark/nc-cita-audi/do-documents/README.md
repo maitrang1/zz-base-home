@@ -34,7 +34,7 @@ E:\zz-base-home\as-apps\mk-mark\nc-cita-audi\zig-out\bin\nc-cita-audi.exe repo
 ```
 
 ## Where things go
-Your data folder is `E:\.zz-base-home-tena\as-apps\mk-mark\nc-cita-audi` (Linux and macOS: `~/.zz-base-home-tena/as-apps/mk-mark/nc-cita-audi`). It holds `cites.json`, the `pages` folder and `audit.ndj`.
+Your data folder is `E:\.zz-base-part\as-apps\mk-mark\nc-cita-audi` (Linux and macOS: `~/.zz-base-part/as-apps/mk-mark/nc-cita-audi`). It holds `cites.json`, the `pages` folder and `audit.ndj`.
 
 ## Next
 - [HOW-TO.md](HOW-TO.md) every step, including the live web mode

@@ -10,8 +10,8 @@
 Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing file means the defaults below. An unknown name stops the program.
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| data_dirz_wind | Data folder on Windows | `E:\.zz-base-home-tena\as-apps\ch-chat\rp-rule-matc` | any path, `~` ok |
-| data_dirz_unix | Data folder on Linux and macOS | `~/.zz-base-home-tena/as-apps/ch-chat/rp-rule-matc` | any path, `~` ok |
+| data_dirz_wind | Data folder on Windows | `E:\.zz-base-part\as-apps\ch-chat\rp-rule-matc` | any path, `~` ok |
+| data_dirz_unix | Data folder on Linux and macOS | `~/.zz-base-part/as-apps/ch-chat/rp-rule-matc` | any path, `~` ok |
 | busy_msec | How long to wait for a busy file | 5000 | 100-600000 |
 | sqli_sync_dire | How hard the file is flushed | FULL | NORMAL, FULL, EXTRA |
 | name_dflt | Name used when `--name` is empty | bạn | 1 to `name_byte_maxz` bytes |

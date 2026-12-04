@@ -2,7 +2,7 @@
 Hand steps for you: list your businesses and citations, save pages, check them, read the fix list. Live web fetching is a separate, optional step.
 
 ## Write your citations file
-1. Create `cites.json` in your data folder (`E:\.zz-base-home-tena\as-apps\mk-mark\nc-cita-audi`):
+1. Create `cites.json` in your data folder (`E:\.zz-base-part\as-apps\mk-mark\nc-cita-audi`):
 ```
 {"verz":1,"nap_list":[{"loca":"q3","name":"Pho Hoa Pasteur","addr":"260C Pasteur, Phuong 8, Quan 3, TP. Ho Chi Minh","phon":"028 3829 7943","webs":"https://phohoa.example"}],"cite_list":[{"loca":"q3","site":"yelp","urlz":"https://www.yelp.example/biz/pho-hoa"},{"loca":"q3","site":"foody","urlz":"https://www.foody.vn/ho-chi-minh/pho-hoa"}]}
 ```

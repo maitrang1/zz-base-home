@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const logz = @import("lo-logz-line.zig");
 const CF = .{ .maxz = 65536, .sync = @as([]const []const u8, &.{ "NORMAL", "FULL", "EXTRA" }) };
-pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\sd-kocz-ship", data_dirz_unix: []const u8 = "~/.zz-base-home-tena/as-apps/mk-mark/sd-kocz-ship", busy_msec: u32 = 5000, sqli_sync_mode: []const u8 = "FULL", impo_batc_rows: u32 = 1000, impo_rows_maxz: u32 = 2000000, impo_errs_maxz: u32 = 10000, impo_file_maxz: u64 = 536870912, text_byte_maxz: u32 = 4096, list_rows_dflt: u32 = 50, list_rows_maxz: u32 = 1000,
+pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-part\\as-apps\\mk-mark\\sd-kocz-ship", data_dirz_unix: []const u8 = "~/.zz-base-part/as-apps/mk-mark/sd-kocz-ship", busy_msec: u32 = 5000, sqli_sync_mode: []const u8 = "FULL", impo_batc_rows: u32 = 1000, impo_rows_maxz: u32 = 2000000, impo_errs_maxz: u32 = 10000, impo_file_maxz: u64 = 536870912, text_byte_maxz: u32 = 4096, list_rows_dflt: u32 = 50, list_rows_maxz: u32 = 1000,
 plat_list: []const []const u8 = &.{ "tiktok", "facebook", "instagram", "youtube" },
 carr_list: []const []const u8 = &.{ "ghn", "ghtk", "vtp", "jnt", "spx", "best", "hand", "othr" },
 cool_days: u32 = 90, orde_dayz_maxz: u32 = 50, qtyz_maxz: u32 = 5, cost_maxz: i64 = 500000, late_pack_days: u32 = 3, late_ship_days: u32 = 7, outb_dirz: []const u8 = "outbox", outb_evnt_maxz: u32 = 1000 };

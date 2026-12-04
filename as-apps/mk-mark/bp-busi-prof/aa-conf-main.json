@@ -1,7 +1,7 @@
 {
-"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\bp-busi-prof",
-"data_dirz_unix": "~/.zz-base-home-tena/as-apps/mk-mark/bp-busi-prof",
-"secr_loca_main": "~/.zz-base-home-secr/as-apps/mk-mark/bp-busi-prof",
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\mk-mark\\bp-busi-prof",
+"data_dirz_unix": "~/.zz-base-part/as-apps/mk-mark/bp-busi-prof",
+"secr_loca_main": "~/.zz-base-secr/as-apps/mk-mark/bp-busi-prof",
 "vend_pick_main": "outb",
 "gbpz_apiz_urlz": "https://mybusiness.googleapis.com",
 "gbpz_toke_urlz": "https://oauth2.googleapis.com/token",

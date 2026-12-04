@@ -1,6 +1,6 @@
 {
-"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\se-secu\\ap-queu-gate",
-"data_dirz_unix": "~/.zz-base-home-tena/as-apps/se-secu/ap-queu-gate",
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\se-secu\\ap-queu-gate",
+"data_dirz_unix": "~/.zz-base-part/as-apps/se-secu/ap-queu-gate",
 "body_byte_maxz": 262144,
 "ledg_byte_maxz": 268435456,
 "take_secs_maxz": 3600,

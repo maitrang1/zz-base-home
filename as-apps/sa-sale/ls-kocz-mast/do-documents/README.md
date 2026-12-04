@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\sa-sale\ls-kocz-mast\zig-out\bin\ls-kocz-mast.exe stat
 ```
 Output (empty directory):
 ```
-ls-kocz-mast 0.1.0 | read-only | creators 0 | pros 0 shor 0 cont 0 nego 0 actv 0 paus 0 done 0 drop 0 bloc 0 | deals 0 open 0 | inbox events 0 files 0 | events pending 0 sent 0 | data E:\.zz-base-home-tena\as-apps\sa-sale\ls-kocz-mast
+ls-kocz-mast 0.1.0 | read-only | creators 0 | pros 0 shor 0 cont 0 nego 0 actv 0 paus 0 done 0 drop 0 bloc 0 | deals 0 open 0 | inbox events 0 files 0 | events pending 0 sent 0 | data E:\.zz-base-part\as-apps\sa-sale\ls-kocz-mast
 ```
 3. Practice adding creators (nothing is saved):
 ```

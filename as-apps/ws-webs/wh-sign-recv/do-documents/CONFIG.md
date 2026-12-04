@@ -10,8 +10,8 @@
 ## Settings
 | key | default | what it does |
 |---|---|---|
-| data_dirz_wind / data_dirz_unix | `E:\.zz-base-home-tena\as-apps\ws-webs\wh-sign-recv` / `~/.zz-base-home-tena/...` | where events and bodies are saved |
-| secr_dirz_wind / secr_dirz_unix | `~\.zz-base-home-secr\as-apps\ws-webs\wh-sign-recv` | where key files live |
+| data_dirz_wind / data_dirz_unix | `E:\.zz-base-part\as-apps\ws-webs\wh-sign-recv` / `~/.zz-base-part/...` | where events and bodies are saved |
+| secr_dirz_wind / secr_dirz_unix | `~\.zz-base-secr\as-apps\ws-webs\wh-sign-recv` | where key files live |
 | body_byte_maxz | 1048576 | biggest body accepted (bytes, up to 16 MiB) |
 | skew_secs_maxz | 300 | how old or new a signed time may be (seconds) |
 | ledg_byte_maxz | 268435456 | event file bigger than this = refuse until archived |

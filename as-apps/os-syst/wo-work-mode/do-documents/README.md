@@ -28,7 +28,7 @@ skip	dril	none yet
 ## Key behavior
 - Exit code 0 = fine · 3 = something drifted · 4 = a check could not run · 1 = failed · 2 = wrong command.
 - Nothing changes until you add `--live`.
-- State is kept in `as-apps/os-syst/wo-work-mode` under the tena root (Windows `E:\.zz-base-home-tena`, other systems `~/.zz-base-home-tena`).
+- State is kept in `as-apps/os-syst/wo-work-mode` under the tena root (Windows `E:\.zz-base-part`, other systems `~/.zz-base-part`).
 
 ## Next
 - [HOW-TO.md](HOW-TO.md): every command, step by step

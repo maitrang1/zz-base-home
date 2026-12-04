@@ -18,12 +18,12 @@ File: aa-conf-main.json, next to aa-auto-task.json. Every key is optional. A mis
 | lock_list | lock name to the job or step ids that share it: an id or a prefix (`scra-` covers scra-raws, scra-cars). Same lock = one at a time | none (all `main`) | `{ "scra": ["scra-"], "cicd": ["cicd-", "home-doct"] }` · up to 32 ids in all · id ≤ 64 · name ≤ 32 · name `none` = run beside anything |
 | cmds_hist_maxz | commands kept in history | 64 | 1 to 10000 |
 | time_limi_seco | default time limit of a job, in seconds | 86400 | 1 to 86400 |
-| apps_data_loca_wind | data folder on Windows | E:\.zz-base-home-tena\ac-auto-task | absolute path, `~/name`, or a name under your user folder (max 260, no ..) |
-| apps_data_loca_unix | data folder on Linux/macOS | ~/.zz-base-home-tena/ac-auto-task | same |
+| apps_data_loca_wind | data folder on Windows | E:\.zz-base-part\ac-auto-task | absolute path, `~/name`, or a name under your user folder (max 260, no ..) |
+| apps_data_loca_unix | data folder on Linux/macOS | ~/.zz-base-part/ac-auto-task | same |
 | envi_mode | the environment (PATH and other variables) that commands run with. fresh: Windows picks up changes made after the program started (an install, setx, System Properties); other systems keep the launch environment. login: fresh, and on Linux/macOS the default shell runs as a login shell (-lc) so it reads your profile files. inherit: the launch environment, exactly as before | fresh | fresh, login, inherit |
 
 ## Your data
-Saved in the data folder (the apps_data_loca_wind / apps_data_loca_unix setting; Windows default E:\.zz-base-home-tena\ac-auto-task\), outside the program folder, so updates never touch it.
+Saved in the data folder (the apps_data_loca_wind / apps_data_loca_unix setting; Windows default E:\.zz-base-part\ac-auto-task\), outside the program folder, so updates never touch it.
 | File | Holds |
 |---|---|
 | config.json | settings, tabs, favorites |

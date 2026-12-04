@@ -10,8 +10,8 @@
 ## Settings
 | name | does | default | allowed |
 |---|---|---|---|
-| data_dirz_wind | folder for the ledger (Windows) | `E:\.zz-base-home-tena\as-apps\se-secu\cn-cons-ledg` | any path |
-| data_dirz_unix | folder for the ledger (Linux, macOS) | `~/.zz-base-home-tena/as-apps/se-secu/cn-cons-ledg` | any path, `~` ok |
+| data_dirz_wind | folder for the ledger (Windows) | `E:\.zz-base-part\as-apps\se-secu\cn-cons-ledg` | any path |
+| data_dirz_unix | folder for the ledger (Linux, macOS) | `~/.zz-base-part/as-apps/se-secu/cn-cons-ledg` | any path, `~` ok |
 | word_byte_maxz | longest consent wording, in bytes | 1000 | 1 to 8000 |
 | ledg_byte_maxz | ledger size above which every check says no | 268435456 | 4096 or more |
 | expi_dayz | days an opt-in stays valid (0 = never expires) | 0 | 0 to 36500 |

@@ -15,7 +15,7 @@ Changed: the job type chai is gone (19 types left). A job with ids is a chain; i
 
 ## 2026-11-21
 Changed: the job key `catchup` (`none` or `once`) is now `catc`, a number 0-9: how many missed runs to make up when the PC comes back. `1` is the old `once`. Cron jobs can make up several missed slots; once and chain jobs make up at most one. An old file with `"catchup":"once"` still loads and is saved as `"catc":1`.
-Changed: the data folder moved out of `~\.ac-auto-task` to the tena root: Windows `E:\.zz-base-home-tena\ac-auto-task`, Linux/macOS `~/.zz-base-home-tena/ac-auto-task`. The setting `apps_data_loca` is now two settings, `apps_data_loca_wind` and `apps_data_loca_unix`, and accepts a full path. To keep your history, tabs and job state, copy the old folder to the new place.
+Changed: the data folder moved out of `~\.ac-auto-task` to the tena root: Windows `E:\.zz-base-part\ac-auto-task`, Linux/macOS `~/.zz-base-part/ac-auto-task`. The setting `apps_data_loca` is now two settings, `apps_data_loca_wind` and `apps_data_loca_unix`, and accepts a full path. To keep your history, tabs and job state, copy the old folder to the new place.
 
 ## 2026-11-20
 Changed: this PC's job file is now `aa-auto-task-wi01.json` (was `aa-auto-task.json`); `aa-auto-task-li01.json` (Dev 02) is a copy of it. The startup script `ru-star-wind.vbs` starts the hub as `auto-task 4000 aa-auto-task-wi01.json`. Without a file name the hub still reads `aa-auto-task.json`.

@@ -7,7 +7,7 @@
 #      Silent + hidden. Re-run to restart clean. Stop: 01-server-zzown-stop.ps1
 # =====================================================================
 
-param([string]$DeployDir = 'E:\.zz-base-home-tena\as-apps\ws-webs\aa-zown-dcom\deploy')
+param([string]$DeployDir = 'E:\.zz-base-part\as-apps\ws-webs\aa-zown-dcom\deploy')
 
 $ErrorActionPreference = 'SilentlyContinue'
 

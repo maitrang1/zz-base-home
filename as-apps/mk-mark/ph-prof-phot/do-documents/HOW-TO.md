@@ -9,7 +9,7 @@ Hand steps for you: set up your place, add photos, connect Google (only for live
 ```
 
 ## Add photos
-1. Put your photos in the `photos` folder inside the data folder (`E:\.zz-base-home-tena\as-apps\mk-mark\ph-prof-phot\photos`). Sub-folders are fine. Use your own real photos only.
+1. Put your photos in the `photos` folder inside the data folder (`E:\.zz-base-part\as-apps\mk-mark\ph-prof-phot\photos`). Sub-folders are fine. Use your own real photos only.
 2. Create `photos.json` in the data folder:
 ```
 {"verz":1,"phot_list":[
@@ -74,7 +74,7 @@ fresh 1 locations | stale 0 | limit 30 days
 1. Ask Google for Business Profile API access for your Google Cloud project. Wait for the yes.
 2. In Google Cloud make an OAuth client (type: Web) and note the client id and secret.
 3. In the Google OAuth Playground, use your own client, ask for scope `https://www.googleapis.com/auth/business.manage`, sign in with the profile owner, and copy the refresh token.
-4. Make the secrets folder and a file `oauth.json` in it (`%USERPROFILE%\.zz-base-home-secr\as-apps\mk-mark\ph-prof-phot`):
+4. Make the secrets folder and a file `oauth.json` in it (`%USERPROFILE%\.zz-base-secr\as-apps\mk-mark\ph-prof-phot`):
 ```
 {"client_id":"...","client_secret":"...","refresh_token":"..."}
 ```

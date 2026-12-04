@@ -4,9 +4,9 @@ Settings live in `aa-conf-main.json` in the app folder. A missing key uses its d
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| `data_dirz_wind` | data folder on Windows | `E:\.zz-base-home-tena\as-apps\mk-mark\ph-prof-phot` | any path |
-| `data_dirz_unix` | data folder on Linux and macOS | `~/.zz-base-home-tena/as-apps/mk-mark/ph-prof-phot` | any path |
-| `secr_loca_main` | folder holding `oauth.json` | `~/.zz-base-home-secr/as-apps/mk-mark/ph-prof-phot` | any path |
+| `data_dirz_wind` | data folder on Windows | `E:\.zz-base-part\as-apps\mk-mark\ph-prof-phot` | any path |
+| `data_dirz_unix` | data folder on Linux and macOS | `~/.zz-base-part/as-apps/mk-mark/ph-prof-phot` | any path |
+| `secr_loca_main` | folder holding `oauth.json` | `~/.zz-base-secr/as-apps/mk-mark/ph-prof-phot` | any path |
 | `vend_pick_main` | where an upload goes | `outb` | `outb` (files) or `gbpz` (Google) |
 | `gbpz_apiz_urlz` | Google API address | `https://mybusiness.googleapis.com` | a URL |
 | `gbpz_toke_urlz` | Google sign-in address | `https://oauth2.googleapis.com/token` | a URL |

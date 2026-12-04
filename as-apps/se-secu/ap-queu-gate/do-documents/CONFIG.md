@@ -10,7 +10,7 @@
 ## Settings
 | key | default | what it does |
 |---|---|---|
-| data_dirz_wind / data_dirz_unix | `E:\.zz-base-home-tena\as-apps\se-secu\ap-queu-gate` / `~/.zz-base-home-tena/...` | where the ledger, actions and lock live |
+| data_dirz_wind / data_dirz_unix | `E:\.zz-base-part\as-apps\se-secu\ap-queu-gate` / `~/.zz-base-part/...` | where the ledger, actions and lock live |
 | body_byte_maxz | 262144 | biggest action accepted (bytes, up to 16 MiB) |
 | ledg_byte_maxz | 268435456 | ledger file bigger than this = refuse until archived |
 | take_secs_maxz | 3600 | how long a yes stays usable before it expires (60..86400 s) |

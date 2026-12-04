@@ -10,7 +10,7 @@ $ErrorActionPreference='Stop'
 function envzRead($keyz,$defa){ $valu=[Environment]::GetEnvironmentVariable($keyz); if($valu){ $valu }else{ $defa } }
 $CF=@{timeMsec=10000;helpArgz=@{'za-zalo-webs'='help'}}
 $CF.repo=envzRead 'SKIL_REPO' (Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent); $CF.srcz=Join-Path $CF.repo 'as-apps\ai-mind\sk-skil-tool'; $CF.dist=envzRead 'SKIL_DIST' 'windows-x86_64'
-$CF.binz=envzRead 'SKIL_BINZ' "$HOME\.zz-base-home-bin"; $CF.link=envzRead 'SKIL_LINK' "$HOME\.claude\skills"; $CF.stat=envzRead 'SKIL_STAT' (Join-Path (Split-Path $CF.repo -Parent) '.zz-base-home-tena\as-apps\ai-mind\sk-skil-tool')
+$CF.binz=envzRead 'SKIL_BINZ' "$HOME\.zz-base-bins"; $CF.link=envzRead 'SKIL_LINK' "$HOME\.claude\skills"; $CF.stat=envzRead 'SKIL_STAT' (Join-Path (Split-Path $CF.repo -Parent) '.zz-base-part\as-apps\ai-mind\sk-skil-tool')
 $CF.mapz=Join-Path $CF.srcz 'so-skil-tool.json'
 function fileHash($path){ try{ (Get-FileHash $path -Algorithm SHA256).Hash }catch{ $null } }
 function helpExec($exez,$argz){ $proc=New-Object Diagnostics.Process; $info=$proc.StartInfo; $info.FileName=$exez; $info.Arguments=$argz; $info.RedirectStandardOutput=$true; $info.RedirectStandardError=$true; $info.RedirectStandardInput=$true; $info.UseShellExecute=$false; $info.WorkingDirectory=$CF.binz; $info.CreateNoWindow=$true; [void]$proc.Start(); $proc.StandardInput.Close(); $outz=$proc.StandardOutput.ReadToEndAsync(); $errz=$proc.StandardError.ReadToEndAsync(); if(-not $proc.WaitForExit($CF.timeMsec)){ $proc.Kill(); return $null }; $text=(($outz.Result+$errz.Result) -replace "`r",'').Trim(); ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($text)))) -replace '-','' }

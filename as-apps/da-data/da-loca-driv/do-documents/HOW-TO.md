@@ -1,7 +1,7 @@
 # How to use da-loca-driv
 
 Short name used here: `drv` = `E:\zz-base-home\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe` (Linux and macOS: `~/zz-base-home/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv`).
-Vault folder (your private keys): `%USERPROFILE%\.zz-base-home-secr\as-apps\da-data\da-loca-driv\` (Linux and macOS: `~/.zz-base-home-secr/as-apps/da-data/da-loca-driv/`).
+Vault folder (your private keys): `%USERPROFILE%\.zz-base-secr\as-apps\da-data\da-loca-driv\` (Linux and macOS: `~/.zz-base-secr/as-apps/da-data/da-loca-driv/`).
 
 ## 1. Make the Google app (once)
 1. Open Google Cloud console → make a new project.

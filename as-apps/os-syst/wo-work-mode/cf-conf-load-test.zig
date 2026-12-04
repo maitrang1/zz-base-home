@@ -95,7 +95,7 @@ test "vault defaults: encr repo, PQ identity under secr, skip list keeps logs, b
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const cfgv = try cfgz.confParse(arna.allocator(), "{}");
-try std.testing.expectEqualStrings(".zz-base-home-encr", cfgv.vaul_gitd_name);
+try std.testing.expectEqualStrings(".zz-base-encr", cfgv.vaul_gitd_name);
 try std.testing.expectEqualStrings("as-apps/os-syst/wo-work-mode/vaul-id.txt", cfgv.vaul_idzz_loca);
 try std.testing.expectEqual(@as(usize, 50), cfgv.vaul_bigz_file);
 try std.testing.expectEqualStrings("base/", cfgv.vaul_excl_list[0]);

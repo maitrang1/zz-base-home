@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ch-chat\rp-rule-matc\zig-out\bin\rp-rule-matc.exe stat
 ```
 Output (empty folder):
 ```
-rp-rule-matc 0.1.0 | read-only | rules 0 | active 0 paused 0 | messages 0 | answered 0 missed 0 | data E:\.zz-base-home-tena\as-apps\ch-chat\rp-rule-matc
+rp-rule-matc 0.1.0 | read-only | rules 0 | active 0 paused 0 | messages 0 | answered 0 missed 0 | data E:\.zz-base-part\as-apps\ch-chat\rp-rule-matc
 ```
 3. Save your first rule (any of the keywords fits):
 ```

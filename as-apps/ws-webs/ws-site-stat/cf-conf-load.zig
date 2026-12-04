@@ -46,7 +46,7 @@ net_timeout_s: u32 = 20,
 run_budget_s: u32 = 1800,
 max_file_mib: u32 = 64,
 kit_dir: []const u8 = "",
-secrets_dir: []const u8 = "~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat",
+secrets_dir: []const u8 = "~/.zz-base-secr/as-apps/ws-webs/ws-site-stat",
 trash: Trash = .{},
 translate_providers: []const Provider = &.{},
 limits: Limits = .{},
@@ -98,7 +98,7 @@ if (c.net_timeout_s < 1 or c.net_timeout_s > CF.timeout_max) return bad(d, "net_
 if (c.run_budget_s < 60 or c.run_budget_s > CF.budget_max) return bad(d, "run_budget_s", "must be 60-86000 (below the hub tmoS) for key");
 if (c.max_file_mib < 1 or c.max_file_mib > CF.file_mib_max) return bad(d, "max_file_mib", "must be 1-1024 for key");
 if (c.wrangler_path.len == 0) return bad(d, "wrangler_path", "must not be empty for key");
-if (c.secrets_dir.len == 0) return bad(d, "secrets_dir", "must not be empty (default ~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat) for key");
+if (c.secrets_dir.len == 0) return bad(d, "secrets_dir", "must not be empty (default ~/.zz-base-secr/as-apps/ws-webs/ws-site-stat) for key");
 for (c.translate_providers, 0..) |p, i| {
 if (p.name.len == 0) return bad(d, "translate_providers.name", "must not be empty for key");
 if (!std.mem.eql(u8, p.kind, "openai") and !std.mem.eql(u8, p.kind, "nllb")) return bad(d, "translate_providers.kind", "must be openai or nllb for key");

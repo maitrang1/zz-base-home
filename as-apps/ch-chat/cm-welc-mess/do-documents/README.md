@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ch-chat\cm-welc-mess\zig-out\bin\cm-welc-mess.exe stat
 ```
 Output (empty folder):
 ```
-cm-welc-mess 0.1.0 | read-only | templates 0 | active 0 paused 0 | served 0 | fallbacks 0 | data E:\.zz-base-home-tena\as-apps\ch-chat\cm-welc-mess
+cm-welc-mess 0.1.0 | read-only | templates 0 | active 0 paused 0 | served 0 | fallbacks 0 | data E:\.zz-base-part\as-apps\ch-chat\cm-welc-mess
 ```
 3. Save your default welcome (the `*` source):
 ```

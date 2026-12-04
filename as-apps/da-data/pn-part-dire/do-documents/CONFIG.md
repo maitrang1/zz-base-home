@@ -12,8 +12,8 @@
 File `aa-conf-main.json`, next to the program or two folders up. Use `--conf <file>` to pick another. An unknown name stops the program.
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| data_dirz_wind | Data folder on Windows | `E:\.zz-base-home-tena\as-apps\da-data\pn-part-dire` | any path |
-| data_dirz_unix | Data folder on Linux and macOS | `~/.zz-base-home-tena/as-apps/da-data/pn-part-dire` | any path, `~` ok |
+| data_dirz_wind | Data folder on Windows | `E:\.zz-base-part\as-apps\da-data\pn-part-dire` | any path |
+| data_dirz_unix | Data folder on Linux and macOS | `~/.zz-base-part/as-apps/da-data/pn-part-dire` | any path, `~` ok |
 | busy_msec | How long to wait for another run | 5000 | 100 to 600000 |
 | sqli_sync_dire | How hard the partner list is saved | FULL | NORMAL, FULL, EXTRA |
 | sqli_sync_file | How hard each partner file is saved | NORMAL | NORMAL, FULL, EXTRA |

@@ -10,9 +10,9 @@
 | Name | Does | Default | Allowed |
 |---|---|---|---|
 | apps_data_loca | Folder for wo's own files, under the tena root | as-apps/os-syst/wo-work-mode | relative folder |
-| tena_loca_wind | The tena root on Windows | E:\.zz-base-home-tena | absolute path, or a folder under your home |
-| tena_loca_unix | The tena root on Linux and macOS | .zz-base-home-tena | same |
-| secr_home_loca | Folder in your home for secrets | .zz-base-home-secr | any folder name |
+| tena_loca_wind | The tena root on Windows | E:\.zz-base-part | absolute path, or a folder under your home |
+| tena_loca_unix | The tena root on Linux and macOS | .zz-base-part | same |
+| secr_home_loca | Folder in your home for secrets | .zz-base-secr | any folder name |
 | hook_path_main | Hooks folder the repo must use | ci-flow-sync | any path |
 | zigz_vers_pinz | Zig version the device must have | 0.17.0 | any version text |
 | wipz_ager_maxz | Longest allowed gap since the last saved work (seconds) | 1800 | whole number |
@@ -39,7 +39,7 @@
 | bkup_dbzz_list | SQLite files copied every night | none | file paths (under your home, or absolute) |
 | bkup_docs_list | Name starts of git-ignored docs that the 5-minute backup also saves | do-, aa-todo-, ag-agen, sk-skil-, rn-rena-hist, CLAUDE.md, AGENTS.md | text list |
 | bkup_tagz_stat / bkup_tagz_nigh | Restic labels for the two backup jobs | stat / nigh | text |
-| docs_gitd_name | Folder (under your home) holding the hidden git data of the private docs repo. `wo docs init` creates it, `wo docs sync` keeps the git-ignored docs (same name starts as `bkup_docs_list`) in step across devices | .zz-base-home-docs.git | folder name |
+| docs_gitd_name | Folder (under your home) holding the hidden git data of the private docs repo. `wo docs init` creates it, `wo docs sync` keeps the git-ignored docs (same name starts as `bkup_docs_list`) in step across devices | .zz-base-docs.git | folder name |
 | docs_remo_list | Remotes of the main repo that the docs repo also uses (same host and account, repo name + `-docs`) | origin, mirr | remote names |
 | rels_keyz_file | Public key (under your home) whose private half is loaded in ssh-agent; `wo rels sign TAG --live` signs the verified release hashes with it | .ssh/id_ed25519_sign.pub | file path |
 | beat_urlz_file | File (under your home) whose first line is the https ping address of an outside dead-man monitor such as Healthchecks.io. `wo beat --live` pings it, or pings `/fail` when a check below is stale. If the hub dies the pings stop and the monitor alerts you. Keep the file outside the repo | empty (off) | file path |
@@ -59,7 +59,7 @@
 | ci_test_list | Build files `wo ci test` runs `zig build test` on, from the repo root | wo + hub | text list |
 | dril_mirr_dirz | Folder of the mirror repo to verify | empty (skipped) | folder path |
 | kill_step_list | Commands `kill` runs, one list per command | gh variable set AGEN_ENAB --body false; sudo -n -u agen claude auth logout | lists of text |
-| vaul_gitd_name | Vault repo folder in your home | .zz-base-home-encr | folder name |
+| vaul_gitd_name | Vault repo folder in your home | .zz-base-encr | folder name |
 | vaul_remo_list | Vault remotes to fetch and push | origin, mirr | text list |
 | vaul_bran_main | Vault branch | main | text |
 | vaul_bund_name | Locked bundle file in the vault | bund-secr.tar.age | file name |
@@ -89,5 +89,5 @@ Lines of `state<TAB>name<TAB>note`. States: okay · drif (drifted) · bloc (coul
 - `<wo data>/nigh/<date>/`: the nightly database copies
 - `<wo data>/wipz.idx`: temporary work file
 - `<wo data>/dril-<date>/`: restored files from a drill
-- `~/.zz-base-home-secr/`: created by `wo secr init --live`; `base/mani.txt` = hashes of the last sync (no contents); `zz-dele-auto/` = copies that lost a clash or were moved away
-- `~/.zz-base-home-encr/`: the vault repo; holds only `bund-secr.tar.age`, `id.age`, `recipients.txt`, `.gitattributes`
+- `~/.zz-base-secr/`: created by `wo secr init --live`; `base/mani.txt` = hashes of the last sync (no contents); `zz-dele-auto/` = copies that lost a clash or were moved away
+- `~/.zz-base-encr/`: the vault repo; holds only `bund-secr.tar.age`, `id.age`, `recipients.txt`, `.gitattributes`

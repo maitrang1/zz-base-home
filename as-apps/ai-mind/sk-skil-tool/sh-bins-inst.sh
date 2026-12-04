@@ -6,7 +6,7 @@
 # Run: bash ~/zz-base-home/as-apps/ai-mind/sk-skil-tool/sh-bins-inst.sh [--dry] [--ack]
 # ===================================================================
 set -u
-CF_HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); CF_REPO=${SKIL_REPO:-$(cd "$CF_HERE/../../.." && pwd)}; CF_SRCZ=$CF_REPO/as-apps/ai-mind/sk-skil-tool; CF_DIST=${SKIL_DIST:-linux-x86_64}; CF_BINZ=${SKIL_BINZ:-$HOME/.zz-base-home-bin}; CF_LINK=${SKIL_LINK:-$HOME/.claude/skills}; CF_STAT=${SKIL_STAT:-$HOME/.zz-base-home-tena/as-apps/ai-mind/sk-skil-tool}; CF_MAPZ=$CF_SRCZ/so-skil-tool.json; CF_TIME=10
+CF_HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); CF_REPO=${SKIL_REPO:-$(cd "$CF_HERE/../../.." && pwd)}; CF_SRCZ=$CF_REPO/as-apps/ai-mind/sk-skil-tool; CF_DIST=${SKIL_DIST:-linux-x86_64}; CF_BINZ=${SKIL_BINZ:-$HOME/.zz-base-bins}; CF_LINK=${SKIL_LINK:-$HOME/.claude/skills}; CF_STAT=${SKIL_STAT:-$HOME/.zz-base-part/as-apps/ai-mind/sk-skil-tool}; CF_MAPZ=$CF_SRCZ/so-skil-tool.json; CF_TIME=10
 dryz=0; ackz=0
 for argz in "$@"; do case $argz in --dry) dryz=1 ;; --ack) ackz=1 ;; *) echo "sh-bins-inst.sh: bad flag: $argz" >&2; exit 2 ;; esac; done
 hash_file() { sha256sum "$1" | cut -d' ' -f1; }

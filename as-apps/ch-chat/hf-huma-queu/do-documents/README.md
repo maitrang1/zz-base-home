@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ch-chat\hf-huma-queu\zig-out\bin\hf-huma-queu.exe stat
 ```
 Output (empty folder):
 ```
-hf-huma-queu 0.1.0 | read-only | events 0 | open 0 | taken 0 | done 0 | notify 0 | data E:\.zz-base-home-tena\as-apps\ch-chat\hf-huma-queu
+hf-huma-queu 0.1.0 | read-only | events 0 | open 0 | taken 0 | done 0 | notify 0 | data E:\.zz-base-part\as-apps\ch-chat\hf-huma-queu
 ```
 3. Hand a chat to a human:
 ```

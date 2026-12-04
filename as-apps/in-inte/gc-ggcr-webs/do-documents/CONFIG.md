@@ -18,7 +18,7 @@
 | proj_main_name | Your project ID; added to console pages as `?project=` | empty | letters, digits, dot, dash, underscore |
 | svce_main_name | One Cloud Run service you own, for `doctor`, `map`, `gaps` | empty | service name |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
-| secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/gc-ggcr-webs` | path |
+| secr_loca_main | Secret folder | `~/.zz-base-secr/as-apps/in-inte/gc-ggcr-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your Google login after the window closes (0 = off) | 7 | 0 to 365 |

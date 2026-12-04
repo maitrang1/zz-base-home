@@ -9,7 +9,7 @@ Hand steps for you: set up folders, write offers, connect Google (only for live 
 ```
 
 ## Write your offers
-1. Create `offers.json` in the data folder (`E:\.zz-base-home-tena\as-apps\mk-mark\bp-busi-prof`):
+1. Create `offers.json` in the data folder (`E:\.zz-base-part\as-apps\mk-mark\bp-busi-prof`):
 ```
 {"verz":1,"offe_list":[{"idzz":"tet-2027","loca":"main","kind":"OFFER","titl":"Tet sale","text":"Ten percent off all week.","star":"2027-01-10","endz":"2027-02-05","acti":"ORDER","urlz":"https://example.com/order","code":"TET10"}]}
 ```
@@ -53,7 +53,7 @@ post live | due 1 | would 0 | sent 1 | blocked 0 | done 0 | failed 0 | unsure 0
 1. Ask Google for Business Profile API access for your Google Cloud project. Wait for the yes.
 2. In Google Cloud make an OAuth client (type: Web) and note the client id and secret.
 3. In the Google OAuth Playground, use your own client, ask for scope `https://www.googleapis.com/auth/business.manage`, sign in with the profile owner, and copy the refresh token.
-4. Make the secrets folder and a file `oauth.json` in it (`%USERPROFILE%\.zz-base-home-secr\as-apps\mk-mark\bp-busi-prof`):
+4. Make the secrets folder and a file `oauth.json` in it (`%USERPROFILE%\.zz-base-secr\as-apps\mk-mark\bp-busi-prof`):
 ```
 {"client_id":"...","client_secret":"...","refresh_token":"..."}
 ```

@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\mk-mark\cd-kocz-issu\zig-out\bin\cd-kocz-issu.exe stat
 ```
 Output (empty directory):
 ```
-cd-kocz-issu 0.1.0 | read-only | codes 0 | act 0 ret 0 | usage rows 0 | events pending 0 sent 0 | data E:\.zz-base-home-tena\as-apps\mk-mark\cd-kocz-issu
+cd-kocz-issu 0.1.0 | read-only | codes 0 | act 0 ret 0 | usage rows 0 | events pending 0 sent 0 | data E:\.zz-base-part\as-apps\mk-mark\cd-kocz-issu
 ```
 3. Practice issuing codes (nothing is saved):
 ```

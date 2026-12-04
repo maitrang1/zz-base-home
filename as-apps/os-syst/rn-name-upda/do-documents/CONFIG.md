@@ -19,8 +19,8 @@ Paths in lists may use `\` or `/`.
 | Name | Does | Default | Allowed |
 |---|---|---|---|
 | apps_data_loca | Folder for runs, copies and the journal, inside the data root | `as-apps/os-syst/rn-name-upda` | folder path |
-| tena_loca_wind | Data root on Windows | `E:\.zz-base-home-tena` | absolute path |
-| tena_loca_unix | Data root on Linux and macOS | `.zz-base-home-tena` | path, relative to your home |
+| tena_loca_wind | Data root on Windows | `E:\.zz-base-part` | absolute path |
+| tena_loca_unix | Data root on Linux and macOS | `.zz-base-part` | path, relative to your home |
 | scan_root_list | Folders to search for mentions. Empty means every fixed drive on Windows, `/` elsewhere | `[]` | list of paths |
 | scan_alls_driv | On Windows with an empty list, search every fixed drive. If false, only the drive of the old path | `true` | true, false |
 | scan_maxz | Biggest text file to read, in MB | `64` | whole number |
