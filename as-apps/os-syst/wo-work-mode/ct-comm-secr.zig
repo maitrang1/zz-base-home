@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: wo-work-mode secr: secret dir, vault setup, vault sync
-// Flo: init: secret dir > vault repo (git, remotes from the main repo, .gitattributes) > identity (new PQ key, or the human decrypts id.age) > recipients > human writes id.age > commit + push | sync|pull|push|stat > ct-comm-vaul | lend blocked
+// Flo: init: secret dir > vault repo (git, remotes from the main repo, .gitattributes) > identity (new PQ key, or the human decrypts id.age) > lock it (icacls / chmod 600, every run) > recipients > human writes id.age > commit + push | sync|pull|push|stat > ct-comm-vaul | lend blocked
 // I/O: Ctxz + init|lend|sync|pull|push|stat > facts, exit 0 ok / 1 failed / 2 usage / 3 drift / 4 blocked. Never reads or prints a secret value
 // ===================================================================
 const std = @import("std");
@@ -13,7 +13,7 @@ const gitz = @import("ru-vaul-gitz.zig");
 const vaul = @import("ct-comm-vaul.zig");
 const docs = @import("ct-comm-docs.zig");
 const perm: std.Io.Dir.Permissions = if (builtin.os.tag == .windows) .default_dir else @enumFromInt(0o700);
-const CF = .{ .suff = "-encr", .ownr = "*S-1-3-4:F", .keyz = [_][]const u8{ "user.name", "user.email", "core.sshCommand" } };
+const CF = .{ .suff = "-encr", .ownr = "*S-1-3-4:F", .mode = "600", .keyz = [_][]const u8{ "user.name", "user.email", "core.sshCommand" } };
 fn initDirz(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !void {
 const dirz = try std.fs.path.join(ctxz.allo, &.{ ctxz.home, ctxz.conf.secr_home_loca });
 if (std.Io.Dir.cwd().statFile(ctxz.iozz, dirz, .{})) |_| { try facts.append(ctxz.allo, cx.mkfa("init", .skip, try std.fmt.allocPrint(ctxz.allo, "exists: {s}", .{dirz}))); return; } else |_| {}
@@ -46,8 +46,8 @@ if (!(try gitz.gitStep(ctxz, facts, try std.fmt.allocPrint(ctxz.allo, "remo {s}"
 try std.Io.Dir.cwd().createDirPath(ctxz.iozz, gitd);
 return true;
 }
-fn aclLock(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), path: []const u8) !void {
-if (ctxz.ostg != .windows) return;
+fn idzzLock(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), path: []const u8) !void {
+if (ctxz.ostg != .windows) { _ = try ctxz.step(facts, "lock", &.{ "chmod", CF.mode, path }, &.{}); return; }
 _ = (try ctxz.step(facts, "acl grant", &.{ "icacls", path, "/grant:r", CF.ownr }, &.{})) orelse return;
 _ = try ctxz.step(facts, "acl lock", &.{ "icacls", path, "/inheritance:r" }, &.{});
 }
@@ -75,9 +75,9 @@ return;
 if (!ctxz.ladd.live) { try facts.append(ctxz.allo, cx.mkfa("idzz", .okay, try std.fmt.allocPrint(ctxz.allo, "dry-run: would make a post-quantum identity {s}", .{idzz}))); return; }
 if (std.fs.path.dirname(idzz)) |parn| try std.Io.Dir.cwd().createDirPath(ctxz.iozz, parn);
 _ = (try ctxz.step(facts, "idzz", &.{ "age-keygen", "-pq", "-o", idzz }, &.{})) orelse return;
-try aclLock(ctxz, facts, idzz);
 } else try facts.append(ctxz.allo, cx.mkfa("idzz", .skip, "vault identity exists"));
 if (!ctxz.ladd.live) return;
+try idzzLock(ctxz, facts, idzz);
 if (!gitz.exists(ctxz, reci)) { _ = (try ctxz.step(facts, "reci", &.{ "age-keygen", "-y", "-o", reci, idzz }, &.{})) orelse return; }
 if (!gitz.exists(ctxz, idag)) { try facts.append(ctxz.allo, cx.mkfa("idag", .bloc, try std.fmt.allocPrint(ctxz.allo, "human step: run  age -p -o \"{s}\" \"{s}\"  (new paper passphrase, 16+ chars, write it on paper), then rerun secr init --live", .{ idag, idzz }))); return; }
 if (!gitz.headOkay(ctxz, idag)) { try facts.append(ctxz.allo, cx.mkfa("idag", .fail, "id.age lacks the age header: not committed")); return; }

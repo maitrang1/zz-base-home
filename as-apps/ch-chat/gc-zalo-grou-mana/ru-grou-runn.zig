@@ -1,0 +1,21 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tool runner: fill an argument template, start the tool (no shell, no window), text on stdin when the template has no {text}, time limit, exit code > ok / fail / blocked
+// Flo: act > exe + template from config > whole-word slots replaced > spawn > drain output (capped) until exit or timeout > 0 ok, 4 blocked, else fail
+// I/O: Conf + Act (ru-grou-push) > Outc; starts sn-send-ledg or za-zalo-webs (tests: the system echo or a missing program)
+// ===================================================================
+const std = @import("std"); const logz = @import("lo-logz-line.zig"); const cfgz = @import("cf-conf-load.zig"); const plan = @import("ru-grou-plan.zig");
+const CF = .{ .outz = 262144, .bloc = 4 };
+pub const Outc = struct { okay: enum { okay, fail, bloc }, code: i64 };
+pub const Tmpl = struct { exec: []const u8, argz: []const []const u8 };
+pub fn tmplOf(conf: cfgz.Conf, kind: plan.Kind) Tmpl { return switch (kind) { .rule, .post => .{ .exec = conf.send_exec, .argz = conf.send_argz }, .pinm => .{ .exec = conf.zalo_exec, .argz = conf.pinm_argz }, .addm => .{ .exec = conf.zalo_exec, .argz = conf.addm_argz }, .delm => .{ .exec = conf.zalo_exec, .argz = conf.delm_argz }, .depu => .{ .exec = conf.zalo_exec, .argz = conf.depu_argz } }; }
+pub fn hasText(argz: []const []const u8) bool { for (argz) |word| { if (std.mem.eql(u8, word, "{text}")) return true; } return false; }
+// whole-word slots only: a word "{who}" becomes one argument, never split or joined
+pub fn argvOf(aren: std.mem.Allocator, tmpl: Tmpl, act: plan.Act) ![]const []const u8 { var outp: std.ArrayList([]const u8) = .empty; try outp.append(aren, tmpl.exec); for (tmpl.argz) |word| { const eql = std.mem.eql; const valu = if (eql(u8, word, "{idem}")) act.idem else if (eql(u8, word, "{gid}")) act.gidz else if (eql(u8, word, "{name}")) act.name else if (eql(u8, word, "{who}")) act.refz else if (eql(u8, word, "{text}")) act.text else if (eql(u8, word, "{acct}")) act.acct else word; try outp.append(aren, valu); } return outp.items; }
+fn runPipe(aren: std.mem.Allocator, iozz: std.Io, secs: u32, argv: []const []const u8, stdn: ?[]const u8) !std.process.Child.Term { var child = try std.process.spawn(iozz, .{ .argv = argv, .create_no_window = true, .stdin = if (stdn != null) .pipe else .ignore, .stdout = .pipe, .stderr = .pipe }); defer child.kill(iozz); if (stdn) |text| { child.stdin.?.writeStreamingAll(iozz, text) catch {}; child.stdin.?.close(iozz); child.stdin = null; }
+var bufz: std.Io.File.MultiReader.Buffer(2) = undefined; var mrdr: std.Io.File.MultiReader = undefined; mrdr.init(aren, iozz, bufz.toStreams(), &.{ child.stdout.?, child.stderr.? }); defer mrdr.deinit(); const tout: std.Io.Timeout = .{ .duration = .{ .raw = .fromMilliseconds(@as(i64, secs) * 1000), .clock = .awake } };
+while (mrdr.fill(64, tout)) |_| { if (mrdr.reader(0).buffered().len > CF.outz) mrdr.reader(0).tossBuffered(); if (mrdr.reader(1).buffered().len > CF.outz) mrdr.reader(1).tossBuffered(); } else |err3| switch (err3) { error.EndOfStream => {}, else => |erx| return erx } try mrdr.checkAnyError(); return child.wait(iozz); }
+pub fn runAct(aren: std.mem.Allocator, iozz: std.Io, conf: cfgz.Conf, act: plan.Act) Outc { const tmpl = tmplOf(conf, act.kind); const argv = argvOf(aren, tmpl, act) catch return .{ .okay = .fail, .code = -1 }; const term = runPipe(aren, iozz, conf.runz_secs_maxz, argv, if (hasText(tmpl.argz)) null else act.text) catch |err3| { logz.logz("runn", .warn, "tool did not run or ran too long", @errorName(err3), "check send_exec/zalo_exec and runz_secs_maxz"); return .{ .okay = .fail, .code = -1 }; };
+switch (term) { .exited => |code| { if (code == 0) return .{ .okay = .okay, .code = 0 }; if (code == CF.bloc) return .{ .okay = .bloc, .code = code }; logz.logz("runn", .warn, "tool said the action failed", argv[0], "run the tool by hand to see why"); return .{ .okay = .fail, .code = code }; }, else => { logz.logz("runn", .warn, "tool was stopped", argv[0], "check the tool"); return .{ .okay = .fail, .code = -1 }; } } }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

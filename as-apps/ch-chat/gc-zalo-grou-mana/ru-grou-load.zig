@@ -1,0 +1,26 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Members and posts in: read a JSONL file, plan (new, changed, repeat, clash), apply in one transaction
+// Flo: lines > check each (bad = name the line) > group must exist > member: new/changed/repeat > post: new/repeat/clash > apply all
+// I/O: file bytes or single lines + Dbzz (ct layer) > Plan; inserts/updates (caller holds the transaction)
+// ===================================================================
+const std = @import("std"); const logz = @import("lo-logz-line.zig"); const cfgz = @import("cf-conf-load.zig"); const vali = @import("ru-grou-vali.zig"); const sqli = @import("st-grou-sqli.zig"); const grst = @import("st-grou-grup.zig"); const mbst = @import("st-grou-memb.zig"); const psst = @import("st-grou-post.zig");
+pub const Mode = enum { new, chg, rept };
+pub const Step = struct { line: vali.Line, mode: Mode, have: []const u8 = "unkn" };
+pub const Plan = struct { step: []const Step, newz: usize = 0, chgz: usize = 0, repe: usize = 0 };
+fn clash(what: []const u8) error{Clash} { logz.logz("load", .erro, "same id with different data", what, "drop the old post and use a new id, or send the same data again"); return error.Clash; }
+fn lineBad(allo: std.mem.Allocator, numz: usize, err3: anyerror) anyerror { logz.logz("load", .erro, "bad line in the file", std.fmt.allocPrint(allo, "line {d}: {s}", .{ numz, @errorName(err3) }) catch "line ?", "fix that line; nothing was written"); return err3; }
+pub fn fileRead(allo: std.mem.Allocator, conf: cfgz.Conf, byte: []const u8, nowz: i64) ![]vali.Line { var outp: std.ArrayList(vali.Line) = .empty; var iter = std.mem.splitScalar(u8, byte, '\n'); var numz: usize = 0; while (iter.next()) |raw| { numz += 1; const text = std.mem.trim(u8, raw, " \t\r"); if (text.len == 0) continue; const line = vali.linePars(allo, text) catch |err3| return lineBad(allo, numz, err3); vali.lineChek(conf, line, nowz) catch |err3| return lineBad(allo, numz, err3); try outp.append(allo, line); } return outp.items; }
+fn isMemb(line: vali.Line) bool { return std.mem.eql(u8, line.type, "memb"); }
+fn keyOf(allo: std.mem.Allocator, line: vali.Line) ![]const u8 { return if (isMemb(line)) std.fmt.allocPrint(allo, "m|{s}|{s}", .{ line.gid, line.who }) else std.fmt.allocPrint(allo, "p|{s}", .{line.pid}); }
+fn sameLine(left: vali.Line, righ: vali.Line) bool { return std.mem.eql(u8, left.gid, righ.gid) and std.mem.eql(u8, left.who, righ.who) and std.mem.eql(u8, left.want, righ.want) and std.mem.eql(u8, left.have, righ.have) and std.mem.eql(u8, left.pid, righ.pid) and std.mem.eql(u8, left.text, righ.text) and left.when == righ.when; }
+fn membStep(allo: std.mem.Allocator, dbzz: *sqli.Dbzz, line: vali.Line) !Step { const oldz = try mbst.find(dbzz, allo, line.gid, line.who) orelse return .{ .line = line, .mode = .new, .have = if (line.have.len > 0) line.have else "unkn" }; const have = if (line.have.len > 0) line.have else oldz.have; const same = std.mem.eql(u8, oldz.want, line.want) and std.mem.eql(u8, oldz.have, have); return .{ .line = line, .mode = if (same) .rept else .chg, .have = have }; }
+// a purged post has no text left: compare the rest
+fn postStep(allo: std.mem.Allocator, dbzz: *sqli.Dbzz, line: vali.Line) !Step { const oldz = try psst.findPidz(dbzz, allo, line.pid) orelse return .{ .line = line, .mode = .new }; const same = std.mem.eql(u8, oldz.gidz, line.gid) and oldz.whnz == line.when and (oldz.purz != 0 or std.mem.eql(u8, oldz.text, line.text)); if (!same) return clash(line.pid); return .{ .line = line, .mode = .rept }; }
+pub fn plan(allo: std.mem.Allocator, dbzz: *sqli.Dbzz, lines: []const vali.Line) !Plan { var seen = std.StringHashMap(vali.Line).init(allo); var gids = std.StringHashMap(void).init(allo); var step: std.ArrayList(Step) = .empty; var outp: Plan = .{ .step = &.{} };
+for (lines) |line| { const keyz = try keyOf(allo, line); if (seen.get(keyz)) |prev| { if (!sameLine(prev, line)) return clash(keyz); outp.repe += 1; continue; } try seen.put(keyz, line);
+if (!gids.contains(line.gid)) { if (try grst.findGidz(dbzz, allo, line.gid) == null) { logz.logz("load", .erro, "no such group", line.gid, "add it with grup first"); return error.NoGrup; } try gids.put(line.gid, {}); }
+const one = if (isMemb(line)) try membStep(allo, dbzz, line) else try postStep(allo, dbzz, line); switch (one.mode) { .new => outp.newz += 1, .chg => outp.chgz += 1, .rept => outp.repe += 1 } if (one.mode != .rept) try step.append(allo, one); } outp.step = step.items; return outp; }
+pub fn apply(dbzz: *sqli.Dbzz, step: []const Step, runz: []const u8, nowz: i64) !void { for (step) |one| { const line = one.line; if (isMemb(line)) { if (one.mode == .new) { try mbst.insert(dbzz, .{ .gidz = line.gid, .whoz = line.who, .want = line.want, .have = one.have, .runz = runz, .cret = nowz }); } else _ = try mbst.setWish(dbzz, line.gid, line.who, line.want, one.have, nowz); } else try psst.insert(dbzz, .{ .pidz = line.pid, .gidz = line.gid, .text = line.text, .whnz = line.when, .runz = runz, .cret = nowz }); } }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

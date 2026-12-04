@@ -3,6 +3,7 @@
 ## 2026-12-04
 Added: a secrets vault. `wo secr init` now also sets up `~/.zz-base-home-encr` (a private git repo, remotes = your main repo names + `-encr`) and a post-quantum age key for this device. `wo secr sync` locks every file in `~/.zz-base-home-secr` into one age file and syncs it both ways with your other devices (newer edit wins; the older copy is kept in `secr/zz-dele-auto`). Also `secr pull`, `secr push` and `secr stat`. Logs, `*.db-wal`/`-shm`/`-journal` and files over 10 MB are never synced.
 Needs you once: create the private repo `zz-base-home-encr` on GitHub and GitLab, and write a paper passphrase that locks the key (`id.age`).
+Safety: `wo secr init --live` locks this device's key file to you alone (every run). A sync that stops before its commit puts the vault folder back to its last commit, so the next run starts clean. `--only` no longer makes other files look changed on the next full sync. A file whose path is too long for the bundle is held and reported, not synced.
 
 ## 2026-11-30
 Fixed: wo now finds `aa-conf-main.json` next to the program first, so it works from any folder (the hub runs it from its own folder, where another app's file of the same name used to be read).

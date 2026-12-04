@@ -1,0 +1,8 @@
+.{
+    .name = .gczg,
+    .version = "0.1.0",
+    .fingerprint = 0x5c1e7a9d00000000,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

@@ -1,0 +1,33 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Push planner (pure): what is due now and what waits (hours, run limit, paused, caps, gap, tries), in a fixed order
+// Flo: rules posts + pins per group > due posts by time > member gaps > each act runs or gets a "later: why", counters move as acts are taken
+// I/O: Conf + now + groups with today's counts + due posts + member gaps (ru-grou-push, ct layer) > []Act
+// ===================================================================
+const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const grst = @import("st-grou-grup.zig"); const mbst = @import("st-grou-memb.zig"); const psst = @import("st-grou-post.zig");
+pub const DAYZ: i64 = 86400000; pub const HOUR: i64 = 3600000; pub const MINZ: i64 = 60000;
+pub const Kind = enum { rule, pinm, post, addm, delm, depu };
+pub const Act = struct { kind: Kind, gidz: []const u8, name: []const u8, acct: []const u8, refz: []const u8, text: []const u8 = "", idem: []const u8 = "", seqz: i64 = 0, verz: i64 = 0, tryz: i64 = 0, vers: i64 = 0, run: bool = false, why: []const u8 = "" };
+pub const Grin = struct { grup: grst.Grup, posd: i64 = 0, last: i64 = 0, rufl: i64 = 0, pifl: i64 = 0 };
+pub const Acnt = struct { acct: []const u8, used: i64 };
+pub const Inpt = struct { grps: []Grin, post: []const psst.Post, memb: []const mbst.Memb, acnt: []Acnt };
+pub fn dayFrom(nowz: i64, conf: cfgz.Conf) i64 { return nowz - @mod(nowz + @as(i64, conf.tzon_mins) * MINZ, DAYZ); }
+pub fn hourOf(nowz: i64, conf: cfgz.Conf) i64 { return @divFloor(@mod(nowz + @as(i64, conf.tzon_mins) * MINZ, DAYZ), HOUR); }
+pub fn openNow(nowz: i64, conf: cfgz.Conf) bool { const hour = hourOf(nowz, conf); return hour >= conf.hour_open and hour < conf.hour_shut; }
+// the act a member gap needs; null = nothing to do
+pub fn membKind(memb: mbst.Memb) ?Kind { const eql = std.mem.eql; const away = eql(u8, memb.have, "unkn") or eql(u8, memb.have, "out"); if ((eql(u8, memb.want, "in") or eql(u8, memb.want, "depu")) and away) return .addm; if (eql(u8, memb.want, "depu") and eql(u8, memb.have, "in")) return .depu; if (eql(u8, memb.want, "out") and !eql(u8, memb.have, "out")) return .delm; return null; }
+// pin search text: first non-empty line of the rules, no leading marks, cut on a UTF-8 boundary
+pub fn pinSnip(rule: []const u8, maxz: u32) []const u8 { var iter = std.mem.splitScalar(u8, rule, '\n'); while (iter.next()) |raw| { const line = std.mem.trim(u8, raw, " \t\r-*#>"); if (line.len == 0) continue; if (line.len <= maxz) return line; var cutz: usize = maxz; while (cutz > 0 and (line[cutz] & 0xC0) == 0x80) cutz -= 1; return std.mem.trimEnd(u8, line[0..cutz], " \t"); } return ""; }
+fn grinOf(grps: []Grin, gidz: []const u8) ?*Grin { for (grps) |*one| { if (std.mem.eql(u8, one.grup.gidz, gidz)) return one; } return null; }
+fn acntOf(allo: std.mem.Allocator, lisz: *std.ArrayList(Acnt), acct: []const u8) !*Acnt { for (lisz.items) |*one| { if (std.mem.eql(u8, one.acct, acct)) return one; } try lisz.append(allo, .{ .acct = acct, .used = 0 }); return &lisz.items[lisz.items.len - 1]; }
+const Gate = struct { conf: cfgz.Conf, nowz: i64, open: bool, left: u32,
+fn take(self: *Gate, act: *Act, why: []const u8) void { if (!self.open) { act.why = "later: outside hours"; return; } if (why.len > 0) { act.why = why; return; } if (self.left == 0) { act.why = "later: run limit"; return; } self.left -= 1; act.run = true; act.why = "run"; }
+fn postWhy(self: *Gate, grin: *Grin) []const u8 { if (!std.mem.eql(u8, grin.grup.stat, "actv")) return "later: group paused"; if (grin.posd >= self.conf.post_cap_dayz) return "later: group daily post cap"; if (grin.last > 0 and self.nowz - grin.last < @as(i64, self.conf.post_gapz_mins) * MINZ) return "later: too soon after the last post"; return ""; }
+fn postTook(self: *Gate, grin: *Grin, act: *const Act) void { if (act.run) { grin.posd += 1; grin.last = self.nowz; } } };
+pub fn plan(allo: std.mem.Allocator, conf: cfgz.Conf, nowz: i64, limz: u32, inpt: Inpt) ![]Act { var outp: std.ArrayList(Act) = .empty; var gate: Gate = .{ .conf = conf, .nowz = nowz, .open = openNow(nowz, conf), .left = limz }; var acnt: std.ArrayList(Acnt) = .empty; try acnt.appendSlice(allo, inpt.acnt); const tryx: i64 = conf.tryz_maxz;
+for (inpt.grps) |*grin| { const grup = grin.grup; if (grup.rule.len == 0) continue; if (grup.rusv < grup.rulv) { var act: Act = .{ .kind = .rule, .gidz = grup.gidz, .name = grup.name, .acct = grup.acct, .refz = try std.fmt.allocPrint(allo, "v{d}", .{grup.rulv}), .text = grup.rule, .idem = try std.fmt.allocPrint(allo, "gc-rule-{s}-{d}", .{ grup.gidz, grup.rulv }), .vers = grup.rulv }; gate.take(&act, if (grin.rufl >= tryx) "later: tried tryz_maxz times today" else gate.postWhy(grin)); gate.postTook(grin, &act); try outp.append(allo, act); continue; }
+if (conf.rule_pinz_enab and grup.rupv < grup.rusv and grup.rusv == grup.rulv) { var act: Act = .{ .kind = .pinm, .gidz = grup.gidz, .name = grup.name, .acct = grup.acct, .refz = try std.fmt.allocPrint(allo, "v{d}", .{grup.rulv}), .text = pinSnip(grup.rule, conf.pinz_text_maxz), .vers = grup.rulv }; gate.take(&act, if (!std.mem.eql(u8, grup.stat, "actv")) "later: group paused" else if (grin.pifl >= tryx) "later: tried tryz_maxz times today" else if (act.text.len == 0) "later: rules have no text to pin" else ""); try outp.append(allo, act); } }
+for (inpt.post) |post| { const grin = grinOf(inpt.grps, post.gidz) orelse continue; var act: Act = .{ .kind = .post, .gidz = post.gidz, .name = grin.grup.name, .acct = grin.grup.acct, .refz = post.pidz, .text = post.text, .idem = try std.fmt.allocPrint(allo, "gc-{s}", .{post.pidz}), .seqz = post.seqz, .verz = post.verz, .tryz = post.tryz }; gate.take(&act, gate.postWhy(grin)); gate.postTook(grin, &act); try outp.append(allo, act); }
+for (inpt.memb) |memb| { const kind = membKind(memb) orelse continue; const grin = grinOf(inpt.grps, memb.gidz) orelse continue; const used = try acntOf(allo, &acnt, grin.grup.acct); var act: Act = .{ .kind = kind, .gidz = memb.gidz, .name = grin.grup.name, .acct = grin.grup.acct, .refz = memb.whoz, .seqz = memb.seqz, .verz = memb.verz, .tryz = memb.tryz }; gate.take(&act, if (!std.mem.eql(u8, grin.grup.stat, "actv")) "later: group paused" else if (used.used >= conf.memb_cap_dayz) "later: account daily member cap" else ""); if (act.run) used.used += 1; try outp.append(allo, act); } return outp.items; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

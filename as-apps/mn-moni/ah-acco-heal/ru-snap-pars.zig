@@ -1,0 +1,19 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: One account snapshot line: parse, refuse unknown fields, check every value
+// Flo: unknown key > typed parse > ids one line > status in the fixed list > card YYYY-MM > time not in the future > ts 0 = load time
+// I/O: one JSON line + now ms + line number (caller) > Snap (arena owned) or BadSnap with the reason on stderr
+// ===================================================================
+const std = @import("std"); const logz = @import("lo-logz-line.zig"); const cfgz = @import("cf-conf-load.zig");
+const CF = .{ .futu = 600000, .plat = 20, .acco = 80, .name = 120 };
+pub const STAT = [_][]const u8{ "active", "disabled", "closed", "unsettled", "review", "grace", "pending", "limited" };
+pub const Snap = struct { plat: []const u8, acco: []const u8, name: []const u8 = "", stat: []const u8, ts_ms: i64 = 0, spen_capz: ?u64 = null, spen_amou: ?u64 = null, fund_left: ?u64 = null, dail_spen: ?u64 = null, card_expi: []const u8 = "", paym_fail: bool = false, admi_coun: ?u32 = null, owne_busi: ?bool = null, veri_okay: ?bool = null, ads_disa: ?u32 = null, ads_limi: ?u32 = null };
+pub fn platOkay(text: []const u8) bool { if (text.len == 0 or text.len > CF.plat) return false; for (text) |chrz| { if (!(std.ascii.isLower(chrz) or std.ascii.isDigit(chrz) or chrz == '_' or chrz == '-')) return false; } return true; }
+pub fn lineOkay(text: []const u8, maxz: usize) bool { if (text.len > maxz or !std.unicode.utf8ValidateSlice(text)) return false; for (text) |chrz| { if (chrz < 0x20 or chrz == 0x7F) return false; } return true; } // ids land in state and outbox: one line, no control bytes
+pub fn statOkay(text: []const u8) bool { for (STAT) |item| { if (std.mem.eql(u8, item, text)) return true; } return false; }
+pub fn cardOkay(text: []const u8) bool { if (text.len == 0) return true; if (text.len != 7 or text[4] != '-') return false; for (text, 0..) |chrz, indx| { if (indx != 4 and !std.ascii.isDigit(chrz)) return false; } const year = std.fmt.parseInt(u16, text[0..4], 10) catch return false; const mont = std.fmt.parseInt(u8, text[5..7], 10) catch return false; return year >= 1970 and mont >= 1 and mont <= 12; }
+pub fn snapWhyz(snap: Snap, nowz: i64) ?[]const u8 { if (!platOkay(snap.plat)) return "plat: 1-20 of a-z 0-9 _ -"; if (snap.acco.len == 0 or !lineOkay(snap.acco, CF.acco)) return "acco: 1-80 bytes, one line"; if (!lineOkay(snap.name, CF.name)) return "name: max 120 bytes, one line"; if (!statOkay(snap.stat)) return "stat: active disabled closed unsettled review grace pending limited"; if (!cardOkay(snap.card_expi)) return "card_expi: YYYY-MM"; if (snap.ts_ms < 0 or snap.ts_ms > nowz + CF.futu) return "ts_ms: unix ms, not in the future"; return null; } // a future time would look fresh forever
+pub fn snapPars(allo: std.mem.Allocator, line: []const u8, nowz: i64, lnum: usize) !Snap { var buff: [32]u8 = undefined; const wher = std.fmt.bufPrint(&buff, "line {d}", .{lnum}) catch "line"; if (cfgz.keyzUnkn(Snap, allo, line)) |keyz| { logz.logz("snap", .erro, "unknown field", keyz, wher); return error.BadSnap; }
+var snap = std.json.parseFromSliceLeaky(Snap, allo, line, .{ .ignore_unknown_fields = false, .allocate = .alloc_always }) catch { logz.logz("snap", .erro, "not a JSON object, a required field is missing (plat, acco, stat) or a wrong value type", wher, "see do-documents/CONFIG.md"); return error.BadSnap; }; if (snapWhyz(snap, nowz)) |whyz| { logz.logz("snap", .erro, "bad value", whyz, wher); return error.BadSnap; } if (snap.ts_ms == 0) snap.ts_ms = nowz; return snap; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

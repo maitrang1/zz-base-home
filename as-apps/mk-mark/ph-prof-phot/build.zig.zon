@@ -1,0 +1,8 @@
+.{
+.name = .phph,
+.version = "0.1.0",
+.fingerprint = 0x60e975842ca927eb,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

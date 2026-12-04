@@ -10,8 +10,9 @@ const vaul = @import("ct-comm-vaul.zig");
 const mock = @import("te-mock-runn.zig");
 const fixz = @import("te-vaul-fixt.zig");
 const exit = @import("ct-exit-code.zig");
+const disk = @import("ru-vaul-disk.zig");
 fn farRules(fixt: *const fixz.Fixt, tar: []const u8, decr: u8, leak: u8, push: u8) ![]const mock.Rule {
-const list = [_]mock.Rule{ try fixz.rule(fixt, &.{"fetch"}, 0, ""), try fixz.rule(fixt, &.{ "rev-parse", "--verify", "-q", "HEAD" }, 0, "h1\n"), try fixz.rule(fixt, &.{ "rev-parse", "--verify", "-q" }, 0, "h1\n"), try fixz.rule(fixt, &.{ "cat-file", "-e" }, 0, ""), try fixz.rule(fixt, &.{ "cat-file", "blob" }, 0, fixz.AGEH), .{ .pref = &.{ "age", "-d" }, .code = decr, .outz = tar, .errz = "no identity matched" }, try fixz.encRule(fixt), try fixz.rule(fixt, &.{"add"}, 0, ""), .{ .pref = &.{"gitleaks"}, .code = leak }, try fixz.rule(fixt, &.{"-c"}, 0, ""), try fixz.rule(fixt, &.{"push"}, push, ""), try fixz.rule(fixt, &.{"ls-remote"}, 0, "h1\trefs/heads/main\n"), try fixz.rule(fixt, &.{"count-objects"}, 0, "size: 0\n"), try fixz.rule(fixt, &.{"merge"}, 0, "") };
+const list = [_]mock.Rule{ try fixz.rule(fixt, &.{"fetch"}, 0, ""), try fixz.rule(fixt, &.{ "rev-parse", "--verify", "-q", "HEAD" }, 0, "h1\n"), try fixz.rule(fixt, &.{ "rev-parse", "--verify", "-q" }, 0, "h1\n"), try fixz.rule(fixt, &.{ "cat-file", "-e" }, 0, ""), try fixz.rule(fixt, &.{ "cat-file", "blob" }, 0, fixz.AGEH), .{ .pref = &.{ "age", "-d" }, .code = decr, .outz = tar, .errz = "no identity matched" }, try fixz.encRule(fixt), try fixz.rule(fixt, &.{"add"}, 0, ""), .{ .pref = &.{"gitleaks"}, .code = leak }, try fixz.rule(fixt, &.{"-c"}, 0, ""), try fixz.rule(fixt, &.{"push"}, push, ""), try fixz.rule(fixt, &.{"ls-remote"}, 0, "h1\trefs/heads/main\n"), try fixz.rule(fixt, &.{"count-objects"}, 0, "size: 0\n"), try fixz.rule(fixt, &.{"merge"}, 0, ""), try fixz.rule(fixt, &.{"reset"}, 0, "") };
 return fixt.allo.dupe(mock.Rule, &list);
 }
 fn setup(allo: std.mem.Allocator, tmp: *const std.testing.TmpDir, buff: *std.Io.Writer.Allocating, mck: *mock.Mock) !fixz.Fixt {
@@ -60,7 +61,7 @@ try std.testing.expect(std.mem.indexOf(u8, buff.written(), "1 clash (near won 1,
 try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "age -e"));
 try std.testing.expectEqual(@as(u32, 3), (try fixz.baseGet(&fixt)).count());
 }
-test "leak in the vault repo: nothing committed, nothing pushed, device untouched" {
+test "leak in the vault repo: nothing committed, nothing pushed, work tree reset, device untouched" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
@@ -75,7 +76,26 @@ try std.testing.expectEqual(exit.Code.fail, try vaul.comm(&fixt.ctxz, .sync, &.{
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "LEAK in the vault repo") != null);
 try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "commit"));
 try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "push -q"));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "reset -q --hard HEAD"));
 try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "n.env")) == null);
+}
+test "pull --only one file: other paths keep their base hash for the next full sync" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try setup(allo, &tmp, &buff, &mck);
+const tar = try fixz.farTar(&fixt, &.{ .{ .path = "a.env", .mtim = 5, .data = "A2" }, .{ .path = "c.json", .mtim = 5, .data = "C2" } });
+mck.rule = try farRules(&fixt, tar, 0, 0, 0);
+try std.testing.expectEqual(exit.Code.okay, try vaul.comm(&fixt.ctxz, .pull, &.{ "--only", "a.env" }));
+try std.testing.expectEqualStrings("A2", fixz.fileGet(allo, try fixz.near(&fixt, "a.env")).?);
+try std.testing.expectEqualStrings("LOCAL", fixz.fileGet(allo, try fixz.near(&fixt, "c.json")).?);
+const base = try fixz.baseGet(&fixt);
+try std.testing.expectEqual(@as(u32, 2), base.count());
+try std.testing.expectEqualStrings(try disk.shaHex(allo, "C0"), base.get("c.json").?);
 }
 test "wrong key: decrypt fails, stopped, nothing written" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);

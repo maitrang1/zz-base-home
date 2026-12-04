@@ -38,7 +38,7 @@ if (newt.items.len > 1) try facts.append(ctxz.allo, cx.mkfa("tips", .drif, "the 
 return .{ .bund = bund, .newt = newt.items, .head = head };
 }
 pub fn ffwdOkay(ctxz: *const cx.Ctxz, farz: Farz) !bool { return farz.newt.len > 0 and (farz.head == null or try gitz.isAnce(ctxz, farz.head.?, farz.newt[0])); }
-pub fn mergeTips(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), farz: Farz) !bool {
+fn mergeTips(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), farz: Farz) !bool {
 if (farz.newt.len == 0) return false;
 var rest = farz.newt;
 if (try ffwdOkay(ctxz, farz)) { if (!(try gitz.gitStep(ctxz, facts, "ffwd", &.{ "merge", "--ff-only", "-q", farz.newt[0] }))) return error.MergeFail; rest = farz.newt[1..]; }
