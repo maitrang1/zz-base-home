@@ -1,6 +1,9 @@
 # Updates
 What changed, newest first.
 
+## 2026-12-03
+Added: id `tick-scan` (`sl-tick-time scan --live`: raises reply-time alerts for waiting chats) in both dispatchers, and the job `puls-01mi` (every minute, `tmo` 50) in `aa-auto-task-wi01.json`. It is off (`on:false`) until the owner turns it on.
+
 ## 2026-11-26
 Added: the play button on a chain-step row now runs that one step alone (`POST /step/run`). Before it sent the step id to the shell ("is not recognized"). The step goes through the normal queue, so `lock_list` and the worker cap apply, there is no retry, and the new row appears in the same tab. It is refused while its chain runs. Stop and pause work on it. See HOW-TO "Run one step of a chain by hand".
 Added: id `scra-inge` (`scra ingest --live`, social only). It is the last id of `thri-aday`, so fb and za data is ingested right after each scrape. `scra-cars` (`scra cars --live`, renamed from `scra-data`) stays in `once-aday`.

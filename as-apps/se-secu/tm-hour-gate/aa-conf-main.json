@@ -1,0 +1,10 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\se-secu\\tm-hour-gate",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/se-secu/tm-hour-gate",
+"ledg_byte_maxz": 268435456,
+"chan_list": [
+{ "chan_name": "zalo_oa", "open_hour": 8, "close_hour": 21, "tzof_mins": 420, "cap_count": 3, "cap_dayz": 7 },
+{ "chan_name": "messenger", "open_hour": 7, "close_hour": 22, "tzof_mins": 420, "cap_count": 7, "cap_dayz": 7 },
+{ "chan_name": "email", "open_hour": 6, "close_hour": 23, "tzof_mins": 420, "cap_count": 2, "cap_dayz": 7 }
+]
+}

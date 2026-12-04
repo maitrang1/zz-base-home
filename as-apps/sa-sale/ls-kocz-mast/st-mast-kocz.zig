@@ -1,0 +1,25 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Creator table: insert, read, fill, set status, page, counts
+// Flo: one SQL per function; the caller owns the transaction
+// I/O: Dbzz + Kocz (caller) > rows copied into the caller allocator
+// ===================================================================
+const std = @import("std"); const sqli = @import("st-mast-sqli.zig"); const type3 = @import("st-mast-type.zig");
+pub const Kocz = type3.Kocz;
+pub const Filt = struct { stat: []const u8 = "", plat: []const u8 = "", kind: []const u8 = "", tier: []const u8 = "", tagz: []const u8 = "" };
+pub const Cnts = struct { pros: i64 = 0, shor: i64 = 0, cont: i64 = 0, nego: i64 = 0, actv: i64 = 0, paus: i64 = 0, done: i64 = 0, drop: i64 = 0, bloc: i64 = 0 };
+const SEL = "SELECT keyz,plat,hand,name,kind,tier,agen,tags,foll,link,note,stat,cret,updt FROM kocz ";
+fn txtz(stmt: *sqli.Stmt, allo: std.mem.Allocator, indx: c_int) ![]const u8 { return allo.dupe(u8, stmt.colzText(indx)); }
+fn rowRead(stmt: *sqli.Stmt, allo: std.mem.Allocator) !Kocz { return .{ .keyz = stmt.colzIntz(0), .plat = try txtz(stmt, allo, 1), .hand = try txtz(stmt, allo, 2), .name = try txtz(stmt, allo, 3), .kind = try txtz(stmt, allo, 4), .tier = try txtz(stmt, allo, 5), .agen = try txtz(stmt, allo, 6), .tags = try txtz(stmt, allo, 7), .foll = stmt.colzIntz(8), .link = try txtz(stmt, allo, 9), .note = try txtz(stmt, allo, 10), .stat = try txtz(stmt, allo, 11), .cret = stmt.colzIntz(12), .updt = stmt.colzIntz(13) }; }
+pub fn getKeyz(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, keyz: i64) !?Kocz { var stmt = try dbzz.prep(SEL ++ "WHERE keyz=?1;"); defer stmt.fini(); try stmt.bindIntz(1, keyz); if (!try stmt.step()) return null; return try rowRead(&stmt, allo); }
+pub fn getPlha(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, plat: []const u8, hand: []const u8) !?Kocz { var stmt = try dbzz.prep(SEL ++ "WHERE plat=?1 AND hand=?2;"); defer stmt.fini(); try stmt.bindText(1, plat); try stmt.bindText(2, hand); if (!try stmt.step()) return null; return try rowRead(&stmt, allo); }
+fn bindAll(stmt: *sqli.Stmt, koc: Kocz) !void { try stmt.bindText(1, koc.plat); try stmt.bindText(2, koc.hand); try stmt.bindText(3, koc.name); try stmt.bindText(4, koc.kind); try stmt.bindText(5, koc.tier); try stmt.bindText(6, koc.agen); try stmt.bindText(7, koc.tags); try stmt.bindIntz(8, koc.foll); try stmt.bindText(9, koc.link); try stmt.bindText(10, koc.note); try stmt.bindText(11, koc.stat); }
+pub fn insert(dbzz: *sqli.Dbzz, koc: Kocz, nowz: i64) !i64 { var stmt = try dbzz.prep("INSERT INTO kocz(plat,hand,name,kind,tier,agen,tags,foll,link,note,stat,cret,updt) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?12) RETURNING keyz;"); defer stmt.fini(); try bindAll(&stmt, koc); try stmt.bindIntz(12, nowz); if (!try stmt.step()) return error.SqliStep; return stmt.colzIntz(0); }
+pub fn setFill(dbzz: *sqli.Dbzz, keyz: i64, koc: Kocz, nowz: i64) !void { var stmt = try dbzz.prep("UPDATE kocz SET name=?3,kind=?4,tier=?5,agen=?6,tags=?7,foll=?8,link=?9,note=?10,updt=?12 WHERE keyz=?13;"); defer stmt.fini(); try bindAll(&stmt, koc); try stmt.bindIntz(12, nowz); try stmt.bindIntz(13, keyz); _ = try stmt.step(); }
+pub fn setStat(dbzz: *sqli.Dbzz, keyz: i64, stat: []const u8, nowz: i64) !void { var stmt = try dbzz.prep("UPDATE kocz SET stat=?2,updt=?3 WHERE keyz=?1;"); defer stmt.fini(); try stmt.bindIntz(1, keyz); try stmt.bindText(2, stat); try stmt.bindIntz(3, nowz); _ = try stmt.step(); }
+pub fn touch(dbzz: *sqli.Dbzz, keyz: i64, nowz: i64) !void { var stmt = try dbzz.prep("UPDATE kocz SET updt=?2 WHERE keyz=?1;"); defer stmt.fini(); try stmt.bindIntz(1, keyz); try stmt.bindIntz(2, nowz); _ = try stmt.step(); }
+pub fn page(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, filt: Filt, lim: u32, skip: u32) ![]Kocz { var stmt = try dbzz.prep(SEL ++ "WHERE (?1='' OR stat=?1) AND (?2='' OR plat=?2) AND (?3='' OR kind=?3) AND (?4='' OR tier=?4) AND (?5='' OR (' '||tags||' ') LIKE ('% '||?5||' %')) ORDER BY updt DESC, keyz DESC LIMIT ?6 OFFSET ?7;"); defer stmt.fini(); try stmt.bindText(1, filt.stat); try stmt.bindText(2, filt.plat); try stmt.bindText(3, filt.kind); try stmt.bindText(4, filt.tier); try stmt.bindText(5, filt.tagz); try stmt.bindIntz(6, lim); try stmt.bindIntz(7, skip); var outp: std.ArrayList(Kocz) = .empty; while (try stmt.step()) try outp.append(allo, try rowRead(&stmt, allo)); return outp.items; }
+pub fn counts(dbzz: *sqli.Dbzz) !Cnts { var stmt = try dbzz.prep("SELECT stat,COUNT(*) FROM kocz GROUP BY stat;"); defer stmt.fini(); var outp: Cnts = .{}; while (try stmt.step()) { const word = stmt.colzText(0); const numb = stmt.colzIntz(1); inline for (@typeInfo(Cnts).@"struct".field_names) |fnam| { if (std.mem.eql(u8, word, fnam)) @field(outp, fnam) = numb; } } return outp; }
+pub fn countAll(dbzz: *sqli.Dbzz) !i64 { return dbzz.pragGet("SELECT COUNT(*) FROM kocz;"); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

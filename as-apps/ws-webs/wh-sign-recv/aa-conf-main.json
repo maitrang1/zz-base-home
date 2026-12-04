@@ -1,0 +1,16 @@
+{
+"data_dirz_wind":"E:\\.zz-base-home-tena\\as-apps\\ws-webs\\wh-sign-recv",
+"data_dirz_unix":"~/.zz-base-home-tena/as-apps/ws-webs/wh-sign-recv",
+"secr_dirz_wind":"~\\.zz-base-home-secr\\as-apps\\ws-webs\\wh-sign-recv",
+"secr_dirz_unix":"~/.zz-base-home-secr/as-apps/ws-webs/wh-sign-recv",
+"body_byte_maxz":1048576,
+"skew_secs_maxz":300,
+"ledg_byte_maxz":268435456,
+"keep_body":true,
+"src_list":[
+{"src_name":"github","sign_head":"X-Hub-Signature-256","sign_algo":"sha256","sign_enco":"hex","sign_pref":"sha256=","sign_tmpl":"{body}","time_head":"","time_pref":"","id_head":"X-GitHub-Delivery","evnt_name":"github.hook","secr_file":""},
+{"src_name":"meta","sign_head":"X-Hub-Signature-256","sign_algo":"sha256","sign_enco":"hex","sign_pref":"sha256=","sign_tmpl":"{body}","time_head":"","time_pref":"","id_head":"","evnt_name":"meta.hook","secr_file":""},
+{"src_name":"stripe","sign_head":"Stripe-Signature","sign_algo":"sha256","sign_enco":"hex","sign_pref":"v1=","sign_tmpl":"{time}.{body}","time_head":"","time_pref":"t=","id_head":"","evnt_name":"stripe.hook","secr_file":""},
+{"src_name":"generic","sign_head":"X-Signature","sign_algo":"sha256","sign_enco":"hex","sign_pref":"","sign_tmpl":"{time}.{body}","time_head":"X-Timestamp","time_pref":"","id_head":"X-Request-Id","evnt_name":"generic.hook","secr_file":""}
+]
+}

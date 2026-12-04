@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for st-tick-aler: highest level per wait, cursor pages, window counts
+// Flo: memory db > insert alerts > assert levlMax, page order + cursor, distinct-wait counts
+// I/O: memory db only
+// Run: zig build test -Dfile=st-tick-aler-test.zig
+// ===================================================================
+const std = @import("std"); const aler = @import("st-tick-aler.zig"); const fixt = @import("te-tick-fixt.zig");
+const B = fixt.BASE; const eq = std.testing.expectEqual;
+fn one(chan: []const u8, cidz: []const u8, wait: i64, levl: i64) aler.Aler { return .{ .seqz = 0, .chan = chan, .cidz = cidz, .wait = wait, .levl = levl, .elap = 1, .targ = 2, .timz = B, .runz = "t" }; }
+test "highest level per wait; another wait of the same chat is separate" { var dbzz = try fixt.memo(std.testing.allocator); defer dbzz.close(); try eq(@as(i64, 0), try aler.levlMax(&dbzz, "msgr", "c", B)); try aler.insert(&dbzz, one("msgr", "c", B, 1)); try aler.insert(&dbzz, one("msgr", "c", B, 3)); try eq(@as(i64, 3), try aler.levlMax(&dbzz, "msgr", "c", B)); try eq(@as(i64, 0), try aler.levlMax(&dbzz, "msgr", "c", B + 1)); try eq(@as(i64, 0), try aler.levlMax(&dbzz, "zalo", "c", B)); try std.testing.expectError(error.SqliStep, aler.insert(&dbzz, one("msgr", "c", B, 3))); }
+test "pages follow the cursor in order and keep every field" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); var dbzz = try fixt.memo(std.testing.allocator); defer dbzz.close(); try aler.insert(&dbzz, one("msgr", "a", B, 1)); try aler.insert(&dbzz, one("zalo", "b", B, 2)); try aler.insert(&dbzz, one("site", "c", B, 3)); const pag1 = try aler.listAfter(&dbzz, ar.allocator(), 0, 2); try eq(@as(usize, 2), pag1.len); try std.testing.expectEqualStrings("a", pag1[0].cidz); try eq(@as(i64, 2), pag1[1].levl); try std.testing.expectEqualStrings("t", pag1[1].runz); const pag2 = try aler.listAfter(&dbzz, ar.allocator(), pag1[1].seqz, 2); try eq(@as(usize, 1), pag2.len); try std.testing.expectEqualStrings("site", pag2[0].chan); try eq(@as(usize, 0), (try aler.listAfter(&dbzz, ar.allocator(), pag2[0].seqz, 2)).len); try eq(@as(i64, 3), try aler.countAll(&dbzz)); }
+test "window count: distinct waits at or above a level, start in [from, to), channel filter" { var dbzz = try fixt.memo(std.testing.allocator); defer dbzz.close(); try aler.insert(&dbzz, one("msgr", "a", B, 2)); try aler.insert(&dbzz, one("msgr", "a", B, 3)); try aler.insert(&dbzz, one("msgr", "b", B + 5, 1)); try aler.insert(&dbzz, one("zalo", "a", B + 9, 2)); try eq(@as(i64, 2), try aler.countWind(&dbzz, "", 2, B, B + 10)); try eq(@as(i64, 3), try aler.countWind(&dbzz, "", 1, B, B + 10)); try eq(@as(i64, 1), try aler.countWind(&dbzz, "", 2, B, B + 9)); try eq(@as(i64, 1), try aler.countWind(&dbzz, "zalo", 1, 0, B + 10)); try eq(@as(i64, 0), try aler.countWind(&dbzz, "", 1, B + 10, B + 20)); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

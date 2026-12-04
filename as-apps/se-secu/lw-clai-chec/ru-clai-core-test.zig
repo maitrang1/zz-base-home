@@ -1,0 +1,25 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for ru-clai-core: severity, safe-claim cover, word edges, accents
+// Flo: sample texts > chekText with default Conf > assert verdict and hits
+// I/O: scratch text only
+// Run: zig build test -Dfile=ru-clai-core-test.zig
+// ===================================================================
+const std = @import("std"); const tt = std.testing; const core = @import("ru-clai-core.zig"); const cfgz = @import("cf-conf-load.zig");
+fn arenaz() std.heap.ArenaAllocator { return std.heap.ArenaAllocator.init(tt.allocator); }
+fn codeOf(text: []const u8) !core.Vcod { var ar = arenaz(); defer ar.deinit(); return (try core.chekText(ar.allocator(), .{}, text)).code; }
+fn openCnt(verd: core.Verd) usize { var cntz: usize = 0; for (verd.hitz) |hit| { if (!hit.safe) cntz += 1; } return cntz; }
+test "clean text has no hits" { var ar = arenaz(); defer ar.deinit(); const verd = try core.chekText(ar.allocator(), .{}, "we sell nice shirts"); try tt.expectEqual(core.Vcod.clean, verd.code); try tt.expectEqual(@as(usize, 0), verd.hitz.len); }
+test "a bloc word blocks regardless of case" { var ar = arenaz(); defer ar.deinit(); const verd = try core.chekText(ar.allocator(), .{}, "This CURE works fast"); try tt.expectEqual(core.Vcod.blocked, verd.code); try tt.expectEqual(@as(usize, 1), verd.hitz.len); try tt.expect(!verd.hitz[0].safe); try tt.expectEqualStrings("this cure works fast", verd.fold); try tt.expectEqual(@as(usize, 5), verd.hitz[0].posi); }
+test "a flag word flags, not blocks" { try tt.expectEqual(core.Vcod.flagged, try codeOf("guaranteed results")); }
+test "a safe-claim phrase covers the banned word at that spot only" { var ar = arenaz(); defer ar.deinit(); const verd = try core.chekText(ar.allocator(), .{}, "made of 100% cotton"); try tt.expectEqual(core.Vcod.clean, verd.code); try tt.expectEqual(@as(usize, 1), verd.hitz.len); try tt.expect(verd.hitz[0].safe); const ver2 = try core.chekText(ar.allocator(), .{}, "100% cotton and 100% effective"); try tt.expectEqual(core.Vcod.flagged, ver2.code); try tt.expectEqual(@as(usize, 1), openCnt(ver2)); }
+test "one bloc hit outweighs many flag hits" { var ar = arenaz(); defer ar.deinit(); const verd = try core.chekText(ar.allocator(), .{}, "guaranteed, number 1, cure"); try tt.expectEqual(core.Vcod.blocked, verd.code); try tt.expectEqual(@as(usize, 3), verd.hitz.len); }
+test "every spot of a repeated banned word is found" { var ar = arenaz(); defer ar.deinit(); const verd = try core.chekText(ar.allocator(), .{}, "cure cure cure"); try tt.expectEqual(@as(usize, 3), verd.hitz.len); }
+test "word edges: a banned word inside a longer word does not hit" { try tt.expectEqual(core.Vcod.clean, try codeOf("secure checkout, procure parts")); try tt.expectEqual(core.Vcod.clean, try codeOf("so 10 mau moi")); try tt.expectEqual(core.Vcod.clean, try codeOf("1000% markup? no, #10 in line")); try tt.expectEqual(core.Vcod.blocked, try codeOf("cure.")); try tt.expectEqual(core.Vcod.flagged, try codeOf("(guaranteed)")); }
+test "Vietnamese accents fold: accented and plain text both hit" { try tt.expectEqual(core.Vcod.blocked, try codeOf("Kem này CHỮA KHỎI mụn")); try tt.expectEqual(core.Vcod.blocked, try codeOf("kem nay chua khoi mun")); try tt.expectEqual(core.Vcod.flagged, try codeOf("Cam kết hoàn tiền")); try tt.expectEqual(core.Vcod.flagged, try codeOf("Thương hiệu số 1 Việt Nam")); try tt.expectEqual(core.Vcod.flagged, try codeOf("tốt nhất thị trường")); }
+test "#1 and 100% keep their symbol" { try tt.expectEqual(core.Vcod.flagged, try codeOf("The #1 brand")); try tt.expectEqual(core.Vcod.flagged, try codeOf("100% effective")); try tt.expectEqual(core.Vcod.clean, try codeOf("top 1 of 100 items")); }
+test "a custom conf: own banned and safe phrases, accents in the rule" { var ar = arenaz(); defer ar.deinit(); const conf = try cfgz.confPars(ar.allocator(), "{\"banz_list\":[{\"word\":\"Thần Dược\"}],\"safz_list\":[\"không phải thần dược\"]}"); try tt.expectEqual(core.Vcod.flagged, (try core.chekText(ar.allocator(), conf, "đây là thần dược")).code); try tt.expectEqual(core.Vcod.clean, (try core.chekText(ar.allocator(), conf, "Đây KHÔNG PHẢI thần dược")).code); }
+test "a safe phrase never clears a bloc word, even at the same spot" { var ar = arenaz(); defer ar.deinit(); const conf = try cfgz.confPars(ar.allocator(), "{\"banz_list\":[{\"word\":\"cure\",\"sevz\":\"bloc\"},{\"word\":\"rate\"}],\"safz_list\":[\"cure rate\"]}"); const verd = try core.chekText(ar.allocator(), conf, "high cure rate"); try tt.expectEqual(core.Vcod.blocked, verd.code); try tt.expectEqual(@as(usize, 1), openCnt(verd)); }
+test "invalid UTF-8 is refused" { var ar = arenaz(); defer ar.deinit(); try tt.expectError(error.BadText, core.chekText(ar.allocator(), .{}, "ab\xff")); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

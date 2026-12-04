@@ -1,0 +1,23 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\se-secu\\lw-clai-chec",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/se-secu/lw-clai-chec",
+"text_byte_maxz": 65536,
+"audi_byte_maxz": 52428800,
+"banz_list": [
+{ "word": "cure", "sevz": "bloc", "note": "medical cure claim" },
+{ "word": "cures", "sevz": "bloc", "note": "medical cure claim" },
+{ "word": "cured", "sevz": "bloc", "note": "medical cure claim" },
+{ "word": "chữa khỏi", "sevz": "bloc", "note": "medical cure claim, Vietnamese" },
+{ "word": "chữa dứt điểm", "sevz": "bloc", "note": "medical cure claim, Vietnamese" },
+{ "word": "fda approved", "sevz": "bloc", "note": "approval claim needing real proof" },
+{ "word": "#1", "sevz": "flag", "note": "unverifiable ranking claim" },
+{ "word": "number 1", "sevz": "flag", "note": "unverifiable ranking claim" },
+{ "word": "số 1", "sevz": "flag", "note": "unverifiable ranking claim, Vietnamese" },
+{ "word": "guaranteed", "sevz": "flag", "note": "guarantee claim needs real proof" },
+{ "word": "cam kết", "sevz": "flag", "note": "guarantee claim, Vietnamese" },
+{ "word": "100%", "sevz": "flag", "note": "absolute claim needs real proof" },
+{ "word": "best in", "sevz": "flag", "note": "unverifiable superlative claim" },
+{ "word": "tốt nhất", "sevz": "flag", "note": "unverifiable superlative claim, Vietnamese" }
+],
+"safz_list": ["100% cotton", "100% polyester", "100% wool"]
+}

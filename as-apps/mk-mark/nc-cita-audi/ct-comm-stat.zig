@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: status: read-only health, no network
+// Flo: config summary > cites file counts > saved pages count > history count and last check > one line or JSON
+// I/O: Ctxz (caller) > stdout text or one JSON object; exit 0
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const cite = @import("ru-cite-load.zig"); const hist = @import("st-hist-file.zig");
+const Stat = struct { appz: []const u8, vers: []const u8, mode: []const u8, fetch: []const u8, data_path: []const u8, cites_have: bool, naps: usize, cites: usize, cites_bad: usize, pages_saved: u32, site_rules: usize, hist_rows: usize, hist_ok: bool, last_check: []const u8 };
+fn pageCount(ctx2: *const ctx3.Ctxz) u32 { const dirp = ctx3.pageDirz(ctx2) catch return 0; var dirz = std.Io.Dir.cwd().openDir(ctx2.iozz, dirp, .{ .iterate = true }) catch return 0; defer dirz.close(ctx2.iozz); var iter = dirz.iterate(); var cnt: u32 = 0; while (iter.next(ctx2.iozz) catch null) |item| { if (item.kind == .file and std.mem.endsWith(u8, item.name, ".html")) cnt += 1; } return cnt; }
+pub fn runzStat(ctx2: *ctx3.Ctxz) !u8 { const allo = ctx2.allo; var stat: Stat = .{ .appz = "nc-cita-audi", .vers = ctx3.VERS, .mode = "read-only", .fetch = ctx2.conf.fetc_pick_main, .data_path = ctx2.dirz, .cites_have = false, .naps = 0, .cites = 0, .cites_bad = 0, .pages_saved = pageCount(ctx2), .site_rules = ctx2.conf.site_list.len, .hist_rows = 0, .hist_ok = true, .last_check = "" };
+if (cite.load(allo, ctx2.iozz, ctx2.conf, try ctx3.citePath(ctx2)) catch null) |lodz| { stat.cites_have = true; stat.naps = lodz.naps.len; stat.cites = lodz.cites.len; stat.cites_bad = lodz.probs.len; } if (hist.load(allo, ctx2.iozz, try ctx3.histPath(ctx2))) |list| { stat.hist_rows = list.len; if (list.len > 0) stat.last_check = try ctx3.whenOf(allo, list[list.len - 1].tims, ctx2.conf.zone_offs_mins); } else |_| stat.hist_ok = false;
+const plai = try std.fmt.allocPrint(allo, "nc-cita-audi {s} | {s} | fetch {s} | cites file {s} (businesses {d}, citations {d}, bad {d}) | pages saved {d} | site rules {d} | history {d}{s} | last check {s} | data {s}", .{ stat.vers, stat.mode, stat.fetch, if (stat.cites_have) "yes" else "no", stat.naps, stat.cites, stat.cites_bad, stat.pages_saved, stat.site_rules, stat.hist_rows, if (stat.hist_ok) "" else " (unreadable)", if (stat.last_check.len > 0) stat.last_check else "-", stat.data_path }); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, stat, plai)); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

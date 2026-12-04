@@ -1,0 +1,8 @@
+.{
+    .name = .sltt,
+    .version = "0.1.0",
+    .fingerprint = 0x538ebfd28889a9c,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

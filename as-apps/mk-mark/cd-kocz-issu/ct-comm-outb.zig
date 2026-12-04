@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: outb command: write pending sample events (ship, dlvd, canc, retn, lost) to one outbox file for ls-kocz-mast
+// Des: outb command: write pending code events (issued, retired) to one outbox file for ls-kocz-mast
 // Flo: lock (live) > open db > write pending events (capped) > mark sent (live) or only report (dry) > print result
 // I/O: Ctxz (caller) > outbox ndj file (live) + stdout; exit 0
 // ===================================================================

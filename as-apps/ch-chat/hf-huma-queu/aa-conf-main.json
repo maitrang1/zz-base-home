@@ -1,0 +1,13 @@
+{
+"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\ch-chat\\hf-huma-queu",
+"data_dirz_unix": "~/.zz-base-home-tena/as-apps/ch-chat/hf-huma-queu",
+"busy_msec": 5000,
+"sqli_sync_dire": "FULL",
+"ctxz_byte_maxz": 300,
+"rsnz_byte_maxz": 80,
+"ownr_byte_maxz": 64,
+"idzz_byte_maxz": 128,
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000,
+"outb_rows_maxz": 500
+}

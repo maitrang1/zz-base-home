@@ -1,0 +1,29 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Shared fixture for the exe contract tests: scratch conf, raw actions, run helpers, hand-made ledger rows
+// Flo: scratch tree under .zig-cache/tmp > conf with a scratch data dir > write action files > spawn the built exe > read ledger and files back
+// I/O: used by te-exez-askz-test.zig and te-exez-deci-test.zig; never touches the live data dir
+// ===================================================================
+const std = @import("std"); const builtin = @import("builtin");
+pub const Resu = struct { code: u8, outp: []const u8, errz: []const u8 };
+pub const Opt = struct { extra: []const u8 = "" };
+pub const Fx = struct { ar: std.heap.ArenaAllocator, tmpz: std.testing.TmpDir, exez: []const u8, conf: []const u8, rel: []const u8, datr: []const u8, numz: u32 = 0,
+pub fn init(self: *Fx, opt: Opt) !void { self.tmpz = std.testing.tmpDir(.{}); self.ar = std.heap.ArenaAllocator.init(std.testing.allocator); self.numz = 0; const aa = self.ar.allocator(); const cwdz = try std.process.currentPathAlloc(std.testing.io, aa); self.exez = try std.fs.path.join(aa, &.{ cwdz, "zig-out", "bin", if (builtin.os.tag == .windows) "ap-queu-gate.exe" else "ap-queu-gate" }); self.rel = try std.fmt.allocPrint(aa, ".zig-cache/tmp/{s}", .{self.tmpz.sub_path}); const root = try std.fs.path.join(aa, &.{ cwdz, self.rel }); const datz = try std.fs.path.join(aa, &.{ root, "data" }); self.datr = try std.fmt.allocPrint(aa, "{s}/data", .{self.rel}); self.conf = try std.fs.path.join(aa, &.{ root, "conf.json" }); const qd = try std.json.Stringify.valueAlloc(aa, datz, .{}); const body = try std.fmt.allocPrint(aa, "{{\"data_dirz_wind\":{s},\"data_dirz_unix\":{s}{s}}}", .{ qd, qd, opt.extra }); try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = try std.fmt.allocPrint(aa, "{s}/conf.json", .{self.rel}), .data = body }); }
+pub fn fini(self: *Fx) void { self.ar.deinit(); self.tmpz.cleanup(); }
+pub fn spawn(self: *Fx, args: []const []const u8, withConf: bool) !Resu { const aa = self.ar.allocator(); var argv: std.ArrayList([]const u8) = .empty; try argv.append(aa, self.exez); try argv.appendSlice(aa, args); if (withConf) { try argv.append(aa, "--conf"); try argv.append(aa, self.conf); } const res = try std.process.run(aa, std.testing.io, .{ .argv = argv.items }); const code: u8 = switch (res.term) { .exited => |cc| cc, else => 255 }; return .{ .code = code, .outp = res.stdout, .errz = res.stderr }; }
+pub fn run(self: *Fx, args: []const []const u8) !Resu { return self.spawn(args, true); }
+pub fn runRaw(self: *Fx, args: []const []const u8) !Resu { return self.spawn(args, false); }
+pub fn put(self: *Fx, body: []const u8) ![]const u8 { const aa = self.ar.allocator(); self.numz += 1; const path = try std.fmt.allocPrint(aa, "{s}/a{d}.bin", .{ self.rel, self.numz }); try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = path, .data = body }); return path; }
+pub fn ask(self: *Fx, kind: []const u8, from: []const u8, body: []const u8, tail: []const []const u8) !Resu { const aa = self.ar.allocator(); var argv: std.ArrayList([]const u8) = .empty; try argv.appendSlice(aa, &.{ "ask", "--kind", kind, "--from", from, "--file", try self.put(body) }); try argv.appendSlice(aa, tail); return self.run(argv.items); }
+pub fn askLive(self: *Fx, body: []const u8) ![]const u8 { const res = try self.ask("money", "job", body, &.{ "--live", "--json" }); if (res.code != 0) return error.AskFailed; return (try self.json(res.outp)).object.get("id").?.string; }
+pub fn take(self: *Fx, id: []const u8, from: []const u8, body: []const u8, tail: []const []const u8) !Resu { const aa = self.ar.allocator(); var argv: std.ArrayList([]const u8) = .empty; try argv.appendSlice(aa, &.{ "take", "--id", id, "--from", from, "--file", try self.put(body) }); try argv.appendSlice(aa, tail); return self.run(argv.items); }
+pub fn ledg(self: *Fx) []const u8 { const aa = self.ar.allocator(); const full = std.fmt.allocPrint(aa, "{s}/queu-ledg.ndjson", .{self.datr}) catch return ""; return std.Io.Dir.cwd().readFileAlloc(std.testing.io, full, aa, .limited(1 << 20)) catch ""; }
+pub fn ledgPut(self: *Fx, text: []const u8) !void { const aa = self.ar.allocator(); try std.Io.Dir.cwd().createDirPath(std.testing.io, try std.fmt.allocPrint(aa, "{s}/body", .{self.datr})); try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = try std.fmt.allocPrint(aa, "{s}/queu-ledg.ndjson", .{self.datr}), .data = text }); }
+pub fn bodyPut(self: *Fx, hash: []const u8, body: []const u8) !void { const aa = self.ar.allocator(); try std.Io.Dir.cwd().createDirPath(std.testing.io, try std.fmt.allocPrint(aa, "{s}/body", .{self.datr})); try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = try std.fmt.allocPrint(aa, "{s}/body/{s}.bin", .{ self.datr, hash }), .data = body }); }
+pub fn dataHas(self: *Fx) bool { var dirz = std.Io.Dir.cwd().openDir(std.testing.io, self.datr, .{ .iterate = true }) catch return false; defer dirz.close(std.testing.io); var iter = dirz.iterate(); while (iter.next(std.testing.io) catch return true) |_| return true; return false; }
+pub fn json(self: *Fx, text: []const u8) !std.json.Value { return std.json.parseFromSliceLeaky(std.json.Value, self.ar.allocator(), std.mem.trim(u8, text, " \r\n"), .{}); }
+pub fn codeOf(self: *Fx, res: Resu) []const u8 { const doc = self.json(res.outp) catch return ""; const valu = doc.object.get("code") orelse return ""; return valu.string; } };
+pub fn rowsOf(fx: *Fx) usize { return std.mem.count(u8, fx.ledg(), "\n"); }
+pub fn hashOf(body: []const u8) [64]u8 { var dige: [32]u8 = undefined; std.crypto.hash.sha2.Sha256.hash(body, &dige, .{}); return std.fmt.bytesToHex(dige, .lower); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

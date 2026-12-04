@@ -1,0 +1,26 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for ru-hour-core: row parse, hours window (wrap-safe), rolling cap count, verdict
+// Flo: build rows by hand > assert parse/seq checks, hour math, cap counting, chekOf outcomes
+// I/O: none (pure core, in-memory)
+// Run: zig build test -Dfile=ru-hour-core-test.zig
+// ===================================================================
+const std = @import("std"); const core = @import("ru-hour-core.zig"); const cfgz = @import("cf-conf-load.zig");
+const allo = std.testing.allocator;
+fn arenaz() std.heap.ArenaAllocator { return std.heap.ArenaAllocator.init(allo); }
+test "rowOf round-trips through JSON" { var ar = arenaz(); defer ar.deinit(); const a2 = ar.allocator(); const row: core.Row = .{ .seq = 1, .ts_ms = 1000, .run = "r1", .cont = "u1", .chan = "zalo_oa" }; const txt = try core.rowzMake(a2, row); const back = try core.rowOf(a2, std.mem.trim(u8, txt, "\n")); try std.testing.expectEqual(row.seq, back.seq); try std.testing.expectEqualStrings(row.cont, back.cont); }
+test "rowsAll rejects a seq that does not match its line number" { var ar = arenaz(); defer ar.deinit(); const a2 = ar.allocator(); try std.testing.expectError(error.LedgerBad, core.rowsAll(a2, "{\"seq\":2,\"ts_ms\":1,\"run\":\"r\",\"cont\":\"u\",\"chan\":\"c\"}\n")); const rows = try core.rowsAll(a2, "{\"seq\":1,\"ts_ms\":1,\"run\":\"r\",\"cont\":\"u\",\"chan\":\"c\"}\n{\"seq\":2,\"ts_ms\":2,\"run\":\"r\",\"cont\":\"u\",\"chan\":\"c\"}\n"); try std.testing.expectEqual(@as(usize, 2), rows.len); }
+test "rowsAll tolerates blank lines and CRLF, rejects a damaged row" { var ar = arenaz(); defer ar.deinit(); const a2 = ar.allocator(); const rows = try core.rowsAll(a2, "\r\n{\"seq\":1,\"ts_ms\":1,\"run\":\"r\",\"cont\":\"u\",\"chan\":\"c\"}\r\n\n"); try std.testing.expectEqual(@as(usize, 1), rows.len); try std.testing.expectError(error.LedgerBad, core.rowsAll(a2, "not json\n")); }
+test "hourOkay same-day window" { try std.testing.expect(core.hourOkay(8, 21, 8)); try std.testing.expect(core.hourOkay(8, 21, 20)); try std.testing.expect(!core.hourOkay(8, 21, 21)); try std.testing.expect(!core.hourOkay(8, 21, 7)); try std.testing.expect(!core.hourOkay(8, 21, 23)); }
+test "hourOkay wraps past midnight" { try std.testing.expect(core.hourOkay(21, 6, 22)); try std.testing.expect(core.hourOkay(21, 6, 0)); try std.testing.expect(core.hourOkay(21, 6, 5)); try std.testing.expect(!core.hourOkay(21, 6, 6)); try std.testing.expect(!core.hourOkay(21, 6, 20)); }
+test "hourOkay open equals close means always open" { try std.testing.expect(core.hourOkay(9, 9, 0)); try std.testing.expect(core.hourOkay(9, 9, 23)); }
+test "localHour applies the timezone offset and wraps the day" { try std.testing.expectEqual(@as(u8, 7), core.localHour(0, 420)); try std.testing.expectEqual(@as(u8, 0), core.localHour(0, 0)); try std.testing.expectEqual(@as(u8, 23), core.localHour(0, -60)); }
+fn rowz(cont: []const u8, chan: []const u8, ts_ms: i64) core.Row { return .{ .seq = 1, .ts_ms = ts_ms, .run = "r", .cont = cont, .chan = chan }; }
+test "capCount only counts the exact contact + channel pair inside the window" { const rows = [_]core.Row{ rowz("u1", "zalo_oa", 1000), rowz("u1", "zalo_oa", 2000), rowz("u1", "email", 1500), rowz("u2", "zalo_oa", 1500) }; try std.testing.expectEqual(@as(u32, 2), core.capCount(&rows, "u1", "zalo_oa", 5000, 7)); }
+test "capCount excludes a row exactly at the window edge (tie falls outside)" { const windowMs: i64 = 7 * 86400000; const rows = [_]core.Row{rowz("u1", "zalo_oa", 0)}; try std.testing.expectEqual(@as(u32, 0), core.capCount(&rows, "u1", "zalo_oa", windowMs, 7)); try std.testing.expectEqual(@as(u32, 1), core.capCount(&rows, "u1", "zalo_oa", windowMs - 1, 7)); }
+test "capCount ignores a row with a future timestamp (negative age)" { const rows = [_]core.Row{rowz("u1", "zalo_oa", 5000)}; try std.testing.expectEqual(@as(u32, 0), core.capCount(&rows, "u1", "zalo_oa", 1000, 7)); }
+test "chekOf: outside hours wins over the cap" { const chan: cfgz.Chan = .{ .chan_name = "zalo_oa", .open_hour = 8, .close_hour = 21, .tzof_mins = 0, .cap_count = 3, .cap_dayz = 7 }; const verd = core.chekOf(chan, &.{}, "u1", 0); try std.testing.expectEqual(core.Vcod.outside_hours, verd.code); }
+test "chekOf: inside hours, under cap, allowed" { const chan: cfgz.Chan = .{ .chan_name = "zalo_oa", .open_hour = 0, .close_hour = 0, .tzof_mins = 0, .cap_count = 3, .cap_dayz = 7 }; const verd = core.chekOf(chan, &.{}, "u1", 0); try std.testing.expectEqual(core.Vcod.allowed, verd.code); try std.testing.expectEqual(@as(u32, 0), verd.coun); }
+test "chekOf: inside hours, at cap, cap_hit" { const chan: cfgz.Chan = .{ .chan_name = "zalo_oa", .open_hour = 0, .close_hour = 0, .tzof_mins = 0, .cap_count = 2, .cap_dayz = 7 }; const rows = [_]core.Row{ rowz("u1", "zalo_oa", 1000), rowz("u1", "zalo_oa", 2000) }; const verd = core.chekOf(chan, &rows, "u1", 3000); try std.testing.expectEqual(core.Vcod.cap_hit, verd.code); try std.testing.expectEqual(@as(u32, 2), verd.coun); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
