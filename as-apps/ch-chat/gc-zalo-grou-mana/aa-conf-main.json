@@ -31,5 +31,6 @@
 "addm_argz": ["run", "addmember", "{name}", "{who}", "--acct", "{acct}", "--live", "--force"],
 "delm_argz": ["run", "delmember", "{name}", "{who}", "--acct", "{acct}", "--live", "--force"],
 "depu_argz": ["run", "deputy", "{name}", "{who}", "--acct", "{acct}", "--live", "--force"],
-"pinm_argz": ["run", "pinmsg", "{name}", "{text}", "--acct", "{acct}", "--live"]
+"pinm_argz": ["run", "pinmsg", "{name}", "{text}", "--acct", "{acct}", "--live"],
+"rely_argz": ["run", "send", "{name}", "{text}", "--acct", "{acct}", "--live", "--force"]
 }

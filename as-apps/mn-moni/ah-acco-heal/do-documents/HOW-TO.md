@@ -25,6 +25,7 @@ A wrong line stops the whole load and names the line number. Nothing is half loa
 ah-acco-heal chek
 ```
 Add `--plat meta` or `--acco act_123` to check only some accounts.
+To check a file without saving anything: `ah-acco-heal chek --file C:pathsnap.jsonl` (no alerts are written).
 | finding | means | severity |
 |---|---|---|
 | snap_old | the account line is older than `snap_maxz_hour` | critical |

@@ -7,3 +7,4 @@ Added: `chek` warns about disabled or reviewed accounts, failed payments, spendi
 Added: old account data (over 26 hours) is critical, so a stopped feed never looks healthy.
 Added: `chek --live` saves alert events once, with a reminder every 24 hours; `outb` lists them for a message tool.
 Added: `drop` to stop watching an account, `acco` and `stat` to see what is loaded.
+Added: `chek --file` checks a file of account lines without saving anything.
