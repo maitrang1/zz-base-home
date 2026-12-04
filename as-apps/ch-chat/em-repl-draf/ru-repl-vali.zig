@@ -9,7 +9,7 @@ pub const CF = .{ .minz = 1767225600000, .skew = 300000 };
 pub const Line = struct { evid: []const u8, kind: []const u8, chan: []const u8, cid: []const u8, text: []const u8 = "", star: u8 = 0, ctx: []const u8 = "", at: i64 };
 pub const CHAT = [_][]const u8{ "msgr", "zalo", "site", "mail" };
 pub const REVI = [_][]const u8{ "gbiz", "fbpg", "shop" };
-pub const STAT = [_][]const u8{ "new", "draf", "sent", "drop", "late" };
+pub const STAT = [_][]const u8{ "open", "new", "draf", "sent", "drop", "late" };
 fn inLis(lisz: []const []const u8, word: []const u8) bool { for (lisz) |item| if (std.mem.eql(u8, item, word)) return true; return false; }
 pub fn isChat(kind: []const u8) bool { return std.mem.eql(u8, kind, "chat"); }
 pub fn kindChek(kind: []const u8) !void { if (!isChat(kind) and !std.mem.eql(u8, kind, "revi")) return error.BadKind; }

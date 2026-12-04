@@ -1,0 +1,8 @@
+.{
+    .name = .emrd,
+    .version = "0.1.0",
+    .fingerprint = 0x3a653e6b0369a329,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}
