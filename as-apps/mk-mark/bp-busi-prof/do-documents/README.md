@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\mk-mark\bp-busi-prof\zig-out\bin\bp-busi-prof.exe status
 ```
 Output (no offers yet):
 ```
-bp-busi-prof 0.1.0 | read-only | vend outb | locations 0 | offers 0 (bad 0) | ledger sent 0 pend 0 unsu 0 fail 0 | signin no | window open | data E:\.zz-base-home-tena\as-apps\mk-mark\bp-busi-prof
+bp-busi-prof 0.1.0 | read-only | vend outb | locations 0 | offers 0 (bad 0) | ledger sent 0 pend 0 unsu 0 fail 0 | signin no | window open | data E:\.zz-base-part\as-apps\mk-mark\bp-busi-prof
 ```
 3. Add your place and offers: see HOW-TO.md.
 

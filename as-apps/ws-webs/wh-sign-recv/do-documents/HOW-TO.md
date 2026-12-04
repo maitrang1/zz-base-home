@@ -4,7 +4,7 @@ Short name used below: `wh-sign-recv` = `E:\zz-base-home\as-apps\ws-webs\wh-sign
 
 ## Add a service's secret (hand task)
 1. Copy the webhook signing secret from the service's dashboard (GitHub: repo settings, Webhooks, Secret · Meta: App secret · Stripe: the `whsec_...` value of the endpoint).
-2. Save it alone on one line in the key file `srcs` names, in `%USERPROFILE%\.zz-base-home-secr\as-apps\ws-webs\wh-sign-recv\` (for example `github.key`).
+2. Save it alone on one line in the key file `srcs` names, in `%USERPROFILE%\.zz-base-secr\as-apps\ws-webs\wh-sign-recv\` (for example `github.key`).
 3. Check: `wh-sign-recv srcs` shows `key set`.
 To change a secret without downtime, put the new one on line 1 and keep the old one on line 2 until the service uses the new one, then remove line 2.
 

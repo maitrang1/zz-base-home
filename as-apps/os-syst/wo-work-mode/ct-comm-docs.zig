@@ -11,13 +11,15 @@ const exit = @import("ct-exit-code.zig");
 const runm = @import("ru-cmdz-runn.zig");
 const bkup = @import("ct-comm-bkup.zig");
 const merg = @import("ct-comm-merg.zig");
-const CF = .{ .leak = 9, .tryz = 3, .futz = 300, .base = "zz-base-home", .suff = "-docs", .bran = "main", .keyz = [_][]const u8{ "user.name", "user.email", "core.sshCommand" } };
+const CF = .{ .leak = 9, .tryz = 3, .futz = 300, .base = "zz-base-home", .stem = "zz-base", .suff = "-docs", .bran = "main", .keyz = [_][]const u8{ "user.name", "user.email", "core.sshCommand" } };
 pub fn urlMake(allo: std.mem.Allocator, url: []const u8) !?[]const u8 { return urlSuff(allo, url, CF.suff); }
 pub fn urlSuff(allo: std.mem.Allocator, url: []const u8, suff: []const u8) !?[]const u8 {
+const name = try std.mem.concat(allo, u8, &.{ CF.stem, suff });
+if (std.mem.indexOf(u8, url, name) != null) return url;
 const indx = std.mem.lastIndexOf(u8, url, CF.base) orelse return null;
-const tail = url[indx + CF.base.len ..];
-if (std.mem.startsWith(u8, tail, suff)) return url;
-return try std.mem.concat(allo, u8, &.{ url[0 .. indx + CF.base.len], suff, tail });
+var tail = url[indx + CF.base.len ..];
+if (std.mem.startsWith(u8, tail, suff)) tail = tail[suff.len..];
+return try std.mem.concat(allo, u8, &.{ url[0..indx], name, tail });
 }
 fn gitdPath(ctxz: *const cx.Ctxz) ![]u8 { return std.fs.path.join(ctxz.allo, &.{ ctxz.home, ctxz.conf.docs_gitd_name }); }
 fn topFind(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !?[]const u8 {

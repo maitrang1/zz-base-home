@@ -1,6 +1,6 @@
 {
-"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\ch-chat\\sl-tick-time",
-"data_dirz_unix": "~/.zz-base-home-tena/as-apps/ch-chat/sl-tick-time",
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\ch-chat\\sl-tick-time",
+"data_dirz_unix": "~/.zz-base-part/as-apps/ch-chat/sl-tick-time",
 "busy_msec": 5000,
 "sqli_sync_dire": "FULL",
 "tzon_mins": 420,

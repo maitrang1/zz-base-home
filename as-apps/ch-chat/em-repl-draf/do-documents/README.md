@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ch-chat\em-repl-draf\zig-out\bin\em-repl-draf.exe stat
 ```
 Output (empty folder):
 ```
-em-repl-draf 0.1.0 | read-only | ai off (0/50 today) | items 0 | new 0 | draft 0 | sent 0 | drop 0 | late 0 | notify 0 | data E:\.zz-base-home-tena\as-apps\ch-chat\em-repl-draf
+em-repl-draf 0.1.0 | read-only | ai off (0/50 today) | items 0 | new 0 | draft 0 | sent 0 | drop 0 | late 0 | notify 0 | data E:\.zz-base-part\as-apps\ch-chat\em-repl-draf
 ```
 3. Add a review that needs a reply:
 ```

@@ -35,7 +35,7 @@ set "ZLZ=%R%\as-apps\ch-chat\zl-zalo-mess\zig-out\bin\zl-zalo-mess.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
 set "DRZ=%R%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"
 set "SLZ=%R%\as-apps\ch-chat\sl-tick-time\zig-out\bin\sl-tick-time.exe"
-set "SEED=%R%\..\.zz-base-home-tena\as-apps\ws-webs\sc-scra\seeds.txt"
+set "SEED=%R%\..\.zz-base-part\as-apps\ws-webs\sc-scra\seeds.txt"
 rem no labels in this file: an LF-only copy makes cmd lose them (garbled lines, "unknown task id")
 if exist "%~dp0aa-conf-main.env" for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%~dp0aa-conf-main.env") do (
 if /i "%%a"=="CMDS_MISE" if not defined CMDS_MISE set "CMDS_MISE=%%b"

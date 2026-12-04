@@ -45,7 +45,7 @@ var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer ar.deinit();
 const a = ar.allocator();
 const sep = std.fs.path.sep_str;
-try std.testing.expectEqualStrings("/h" ++ sep ++ ".zz-base-home-secr/as-apps/ws-webs/ws-site-stat", zsrc.secrDir(a, "~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat", "/h").?);
+try std.testing.expectEqualStrings("/h" ++ sep ++ ".zz-base-secr/as-apps/ws-webs/ws-site-stat", zsrc.secrDir(a, "~/.zz-base-secr/as-apps/ws-webs/ws-site-stat", "/h").?);
 try std.testing.expectEqualStrings("/h", zsrc.secrDir(a, "~", "/h").?);
 try std.testing.expectEqualStrings("/tmp/secr", zsrc.secrDir(a, "/tmp/secr", null).?);
 try std.testing.expect(zsrc.secrDir(a, "~/x", null) == null);

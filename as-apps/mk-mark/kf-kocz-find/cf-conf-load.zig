@@ -8,7 +8,7 @@ const std = @import("std"); const logz = @import("lo-logz-line.zig");
 const CF = .{ .maxz = 65536, .sync = @as([]const []const u8, &.{ "NORMAL", "FULL", "EXTRA" }) };
 pub const Tier = struct { tier: []const u8, foll_from: i64 };
 pub const Bnch = struct { plat: []const u8, tier: []const u8, medi_bpsz: i64 };
-pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\kf-kocz-find", data_dirz_unix: []const u8 = "~/.zz-base-home-tena/as-apps/mk-mark/kf-kocz-find", busy_msec: u32 = 5000, sqli_sync_mode: []const u8 = "FULL", impo_batc_rows: u32 = 1000, impo_rows_maxz: u32 = 2000000, impo_errs_maxz: u32 = 10000, impo_file_maxz: u64 = 536870912, text_byte_maxz: u32 = 4096, list_rows_dflt: u32 = 50, list_rows_maxz: u32 = 1000,
+pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-part\\as-apps\\mk-mark\\kf-kocz-find", data_dirz_unix: []const u8 = "~/.zz-base-part/as-apps/mk-mark/kf-kocz-find", busy_msec: u32 = 5000, sqli_sync_mode: []const u8 = "FULL", impo_batc_rows: u32 = 1000, impo_rows_maxz: u32 = 2000000, impo_errs_maxz: u32 = 10000, impo_file_maxz: u64 = 536870912, text_byte_maxz: u32 = 4096, list_rows_dflt: u32 = 50, list_rows_maxz: u32 = 1000,
 plat_list: []const []const u8 = &.{ "tiktok", "facebook", "instagram", "youtube" },
 tier_list: []const Tier = &.{ .{ .tier = "tiny", .foll_from = 0 }, .{ .tier = "nano", .foll_from = 1000 }, .{ .tier = "micr", .foll_from = 10000 }, .{ .tier = "macr", .foll_from = 100000 } },
 bnch_list: []const Bnch = &.{ .{ .plat = "tiktok", .tier = "nano", .medi_bpsz = 1618 }, .{ .plat = "facebook", .tier = "nano", .medi_bpsz = 924 } },

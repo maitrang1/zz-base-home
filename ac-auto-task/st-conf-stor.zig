@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin"); const fres = @import("st-envi-fres.zig");
 const CF = .{ .maxz = 8 * 1024 * 1024, .empt = "{}", .envw = "USERPROFILE", .envp = "HOME", .bakz = ".bak", .part = ".bak.part", .conf_file = "aa-conf-main.json", .conf_maxz = 64 * 1024, .data_maxz = 260 };
-pub const Tune = struct { port: u16 = 4000, workers: u32 = 4, hist_maxz: u32 = 64, tmoz_seco: u32 = 86400, data: []const u8 = ".zz-base-home-tena/ac-auto-task", envi_fres: bool = true, envi_logi: bool = false };
+pub const Tune = struct { port: u16 = 4000, workers: u32 = 4, hist_maxz: u32 = 64, tmoz_seco: u32 = 86400, data: []const u8 = ".zz-base-part/ac-auto-task", envi_fres: bool = true, envi_logi: bool = false };
 pub var tune: Tune = .{}; var data_bufz: [CF.data_maxz]u8 = undefined;
 const LOCK = .{ .maxz_cnt = 32, .maxz_key = 64, .maxz_val = 32, .defa = "main" }; var lock_keyz: [LOCK.maxz_cnt][LOCK.maxz_key]u8 = undefined; var lock_valz: [LOCK.maxz_cnt][LOCK.maxz_val]u8 = undefined; var lock_kenz: [LOCK.maxz_cnt]u8 = undefined; var lock_venz: [LOCK.maxz_cnt]u8 = undefined; var lock_coun: usize = 0;
 pub fn lockOf(iden: []const u8) []const u8 { var bind: usize = LOCK.maxz_cnt; var best: usize = 0; for (0..lock_coun) |indx| { const keyz = lock_keyz[indx][0..lock_kenz[indx]]; if (keyz.len > best and std.mem.startsWith(u8, iden, keyz)) { best = keyz.len; bind = indx; } } return if (bind == LOCK.maxz_cnt) LOCK.defa else lock_valz[bind][0..lock_venz[bind]]; }

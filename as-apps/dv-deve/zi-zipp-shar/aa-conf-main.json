@@ -1,6 +1,6 @@
 {
-"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\dv-deve\\zi-zipp-shar",
-"data_dirz_unix": "~/.zz-base-home-tena/as-apps/dv-deve/zi-zipp-shar",
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\dv-deve\\zi-zipp-shar",
+"data_dirz_unix": "~/.zz-base-part/as-apps/dv-deve/zi-zipp-shar",
 "skip_dirz": [".git", ".zig-cache", "zig-out", "node_modules", ".share_zip", "zz-dele-auto", "__pycache__", ".venv", ".claude"],
 "skip_nams": ["config.secrets.json", ".env", "Thumbs.db", ".DS_Store"],
 "skip_extz": [".log", ".bak", ".tmp", ".part", ".lock", ".swp"],

@@ -22,7 +22,7 @@ Nothing is deleted. A replaced zip moves to a `zz-dele-auto` folder.
 ```
 3. Add `--live` to copy it. Fix any `FIND` line in the copy, then run `pack ... --live` and `list`. Steps are in HOW-TO.
 
-Your zips land in `~/.zz-base-home-tena/as-apps/dv-deve/zi-zipp-shar/share-zip/` (Windows: `E:\.zz-base-home-tena\...`).
+Your zips land in `~/.zz-base-part/as-apps/dv-deve/zi-zipp-shar/share-zip/` (Windows: `E:\.zz-base-part\...`).
 
 ## Next
 - [HOW-TO.md](HOW-TO.md) every command, step by step

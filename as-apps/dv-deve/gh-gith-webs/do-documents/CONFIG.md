@@ -18,7 +18,7 @@
 | user_name_main | Your GitHub name (pages of your own profile) | empty | text |
 | repo_main_name | One repository you own, for `doctor`, `map`, `gaps` | empty | `owner/name` |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
-| secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/dv-deve/gh-gith-webs` | path |
+| secr_loca_main | Secret folder | `~/.zz-base-secr/as-apps/dv-deve/gh-gith-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your GitHub login after the window closes (0 = off) | 7 | 0 to 365 |

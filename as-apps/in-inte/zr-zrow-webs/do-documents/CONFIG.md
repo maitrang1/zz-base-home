@@ -15,7 +15,7 @@
 | base_appz_main | Dashboard site | https://app.zenrows.com | http(s) URL |
 | base_docz_main | Docs site | https://docs.zenrows.com | http(s) URL |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
-| secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/zr-zrow-webs` | path |
+| secr_loca_main | Secret folder | `~/.zz-base-secr/as-apps/in-inte/zr-zrow-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | brow_time_seco | Page wait | 60 | 1 and up |

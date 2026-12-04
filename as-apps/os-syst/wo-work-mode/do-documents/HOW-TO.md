@@ -61,7 +61,7 @@ It restores your latest backup into a new folder in the wo data folder, checks e
 It runs every step listed in `kill_step_list` and never stops at the first failure.
 
 ## Sync your secrets across devices
-First, once: create an empty private repo named `zz-base-home-encr` on GitHub and on GitLab.
+First, once: create an empty private repo named `zz-base-encr` on GitHub and on GitLab.
 1. Run `wo secr init --live`. On the first device it makes this device's key and stops with a human step.
 2. Do that step: `age -p -o <vault>/id.age <secret folder>/as-apps/os-syst/wo-work-mode/vaul-id.txt`. Type a long passphrase and keep it on paper.
 3. Run `wo secr init --live` again: it commits and pushes the key files.
@@ -86,10 +86,10 @@ Add `--json` to any command: `wo doct --json`
 | `ci stat`: `no GitLab compute minutes left` (exit 4) | GitLab's free minutes are used up, so its pipeline never started. Wait for the reset or add minutes. GitHub is the source of truth. |
 | `wo: config unreadable` | The `--conf` path is wrong or the file is not valid JSON. |
 | `no upstream` | Set an upstream branch for your repo. |
-| `cannot fetch origin: create the private repo zz-base-home-encr first` | Create the private vault repo on GitHub and GitLab, then run `wo secr init --live` again. |
+| `cannot fetch origin: create the private repo zz-base-encr first` | Create the private vault repo on GitHub and GitLab, then run `wo secr init --live` again. |
 | `no vault identity on this device` | Run `wo secr init --live` and do the human step it prints. |
 | `over 50 files on one side` | Look at the dry-run, then add `--bigz`. |
-| `LEAK in the vault repo` | A plain secret got into `~/.zz-base-home-encr`. Move it out; only `.age` files belong there. |
+| `LEAK in the vault repo` | A plain secret got into `~/.zz-base-encr`. Move it out; only `.age` files belong there. |
 
 ## Verify a release yourself
 

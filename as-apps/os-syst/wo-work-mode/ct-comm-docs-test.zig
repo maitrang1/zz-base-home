@@ -28,7 +28,7 @@ if (std.fs.path.dirname(path)) |dirz| try std.Io.Dir.cwd().createDirPath(std.tes
 try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = path, .data = body });
 }
 fn gitdMake(allo: std.mem.Allocator, home: []const u8) !void {
-try fileMake(try std.fs.path.join(allo, &.{ home, ".zz-base-home-docs.git", "HEAD" }), "ref: refs/heads/main\n");
+try fileMake(try std.fs.path.join(allo, &.{ home, ".zz-base-docs.git", "HEAD" }), "ref: refs/heads/main\n");
 }
 fn envHas(mck: *const mock.Mock, part: []const u8) bool {
 for (mck.envz.items) |line| { if (std.mem.indexOf(u8, line, part) != null) return true; }
@@ -38,9 +38,10 @@ test "urlMake derives the docs repo url, keeps ssh and https shapes, refuses unk
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
-try std.testing.expectEqualStrings("https://github.com/u/zz-base-home-docs.git", (try docs.urlMake(allo, "https://github.com/u/zz-base-home.git")).?);
-try std.testing.expectEqualStrings("git@gitlab.com:u/zz-base-home-docs.git", (try docs.urlMake(allo, "git@gitlab.com:u/zz-base-home.git")).?);
-try std.testing.expectEqualStrings("git@gitlab.com:u/zz-base-home-docs.git", (try docs.urlMake(allo, "git@gitlab.com:u/zz-base-home-docs.git")).?);
+try std.testing.expectEqualStrings("https://github.com/u/zz-base-docs.git", (try docs.urlMake(allo, "https://github.com/u/zz-base-home.git")).?);
+try std.testing.expectEqualStrings("git@gitlab.com:u/zz-base-docs.git", (try docs.urlMake(allo, "git@gitlab.com:u/zz-base-home.git")).?);
+try std.testing.expectEqualStrings("git@gitlab.com:u/zz-base-docs.git", (try docs.urlMake(allo, "git@gitlab.com:u/zz-base-docs.git")).?);
+try std.testing.expectEqualStrings("git@gitlab.com:u/zz-base-docs.git", (try docs.urlMake(allo, "git@gitlab.com:u/zz-base-home-docs.git")).?);
 try std.testing.expect((try docs.urlMake(allo, "git@gitlab.com:u/other.git")) == null);
 }
 test "usage: one of init or sync, nothing else" {
@@ -116,7 +117,7 @@ const ctxz = make.make(allo, &buff.writer, &mck, .{}, home, true, false);
 try std.testing.expectEqual(exit.Code.okay, try docs.comm(&ctxz, &.{"sync"}));
 try std.testing.expectEqual(@as(usize, 1), countCall(&mck, "gitleaks dir --redact --no-banner --exit-code 9"));
 try std.testing.expect(hasCall(&mck, "a.txt") and hasCall(&mck, "git -c commit.gpgsign=false commit -q -m docs devb"));
-try std.testing.expect(envHas(&mck, "GIT_AUTHOR_DATE=1700000000 +0000") and envHas(&mck, "GIT_DIR=") and envHas(&mck, ".zz-base-home-docs.git"));
+try std.testing.expect(envHas(&mck, "GIT_AUTHOR_DATE=1700000000 +0000") and envHas(&mck, "GIT_DIR=") and envHas(&mck, ".zz-base-docs.git"));
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "1 changed file(s) clean") != null);
 }
 test "a leak unstages everything and stops before any commit or push" {
@@ -329,9 +330,9 @@ var buf2: std.Io.Writer.Allocating = .init(allo);
 const live = make.make(allo, &buf2.writer, &mck2, .{}, home, true, false);
 try std.testing.expectEqual(exit.Code.okay, try docs.comm(&live, &.{"init"}));
 try std.testing.expect(hasCall(&mck2, "git init --bare -q"));
-try std.testing.expect(hasCall(&mck2, "remote add origin git@gitlab.com:u/zz-base-home-docs.git"));
-try std.testing.expect(hasCall(&mck2, "remote add mirr git@gitlab.com:u/zz-base-home-docs.git"));
-const excl = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, try std.fs.path.join(allo, &.{ home, ".zz-base-home-docs.git", "info", "exclude" }), allo, .limited(64));
+try std.testing.expect(hasCall(&mck2, "remote add origin git@gitlab.com:u/zz-base-docs.git"));
+try std.testing.expect(hasCall(&mck2, "remote add mirr git@gitlab.com:u/zz-base-docs.git"));
+const excl = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, try std.fs.path.join(allo, &.{ home, ".zz-base-docs.git", "info", "exclude" }), allo, .limited(64));
 try std.testing.expectEqualStrings("*\n", excl);
 }
 test "init: ls-remote exit 2 means no docs yet (skip), any other failure is reported, never skipped silently" {
@@ -341,7 +342,7 @@ const allo = arna.allocator();
 var tmp = std.testing.tmpDir(.{});
 defer tmp.cleanup();
 const home = try make.homeOf(allo, &tmp);
-const gitd = try std.fs.path.join(allo, &.{ home, ".zz-base-home-docs.git" });
+const gitd = try std.fs.path.join(allo, &.{ home, ".zz-base-docs.git" });
 const lsr: []const []const u8 = &.{ "git", "--git-dir", gitd, "ls-remote" };
 var mck: mock.Mock = .{ .rule = &.{ gtop("top"), .{ .pref = &.{ "git", "remote", "get-url" }, .outz = "git@gitlab.com:u/zz-base-home.git\n" }, .{ .pref = lsr, .code = 2 }, .{ .pref = &.{"git"} } } };
 var buff: std.Io.Writer.Allocating = .init(allo);

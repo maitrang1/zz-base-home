@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\mk-mark\kf-kocz-find\zig-out\bin\kf-kocz-find.exe stat
 ```
 Output (empty directory):
 ```
-kf-kocz-find 0.1.0 | read-only | creators 0 | briefs 0 | scores new 0 shor 0 rejc 0 | events pending 0 sent 0 | data E:\.zz-base-home-tena\as-apps\mk-mark\kf-kocz-find
+kf-kocz-find 0.1.0 | read-only | creators 0 | briefs 0 | scores new 0 shor 0 rejc 0 | events pending 0 sent 0 | data E:\.zz-base-part\as-apps\mk-mark\kf-kocz-find
 ```
 3. Practice saving a brief (nothing is saved):
 ```

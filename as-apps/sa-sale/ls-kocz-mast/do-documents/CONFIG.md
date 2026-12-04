@@ -11,8 +11,8 @@
 ## Settings
 | Key | Default | Meaning |
 |---|---|---|
-| data_dirz_wind | `E:\.zz-base-home-tena\as-apps\sa-sale\ls-kocz-mast` | Data folder on Windows |
-| data_dirz_unix | `~/.zz-base-home-tena/as-apps/sa-sale/ls-kocz-mast` | Data folder on Linux/macOS |
+| data_dirz_wind | `E:\.zz-base-part\as-apps\sa-sale\ls-kocz-mast` | Data folder on Windows |
+| data_dirz_unix | `~/.zz-base-part/as-apps/sa-sale/ls-kocz-mast` | Data folder on Linux/macOS |
 | busy_msec | 5000 | How long to wait for the db lock before giving up |
 | sqli_sync_mode | FULL | SQLite durability mode |
 | impo_batc_rows | 1000 | Rows per commit while importing a file |

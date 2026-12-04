@@ -9,8 +9,8 @@
 | Name | Does | Default | Allowed |
 |---|---|---|---|
 | apps_data_loca | Data folder under the tena root | as-apps/os-syst/id-edit-iden | path |
-| tena_loca_wind | Tena root on Windows | E:\\.zz-base-home-tena | path |
-| tena_loca_unix | Tena root on Linux and macOS (under home) | .zz-base-home-tena | path |
+| tena_loca_wind | Tena root on Windows | E:\\.zz-base-part | path |
+| tena_loca_unix | Tena root on Linux and macOS (under home) | .zz-base-part | path |
 | repo_root | Repo folder; empty = find it | "" | path or empty |
 | hubz_dirz | Hub folder in the repo | ac-auto-task | folder name |
 | hubz_conf_name | Hub config file name | aa-conf-main.json | file name |

@@ -17,7 +17,7 @@
 | base_supp_main | Site for the FAQ and member pages | https://cron-job.org | http(s) URL |
 | cjob_main_name | One cron job you own, for `doctor`, `map`, `gaps` | empty | cron job title |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
-| secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/in-inte/cj-cjob-webs` | path |
+| secr_loca_main | Secret folder | `~/.zz-base-secr/as-apps/in-inte/cj-cjob-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your cron-job.org login after the window closes (0 = off) | 7 | 0 to 365 |

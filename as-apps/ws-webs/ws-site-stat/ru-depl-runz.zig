@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Deploy a built site to Cloudflare with wrangler
-// Flo: site (pages/workers, .build-ok) > token (env var NAME, else <secrets_dir>/<site>.env, default ~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat) > key = sha(build + project + branch) > ledger: done ? replay : pending ? unsure (stop) > dry-run ? plan : pending row > git push (optional) > wrangler > done|failed|unsure > smoke test
+// Flo: site (pages/workers, .build-ok) > token (env var NAME, else <secrets_dir>/<site>.env, default ~/.zz-base-secr/as-apps/ws-webs/ws-site-stat) > key = sha(build + project + branch) > ledger: done ? replay : pending ? unsure (stop) > dry-run ? plan : pending row > git push (optional) > wrangler > done|failed|unsure > smoke test
 // I/O: deploy [--site <id>|all] [--stage] [--live [--prod]] [--yes] [--secrets path] · setup <site> [--live] > stdout plan / result line (smoke n/n); failed smoke checks listed; summary only for 2+ sites; exit 0 | 1 failed or unsure | 2 usage | 3 not built | 4 token missing | 5 partial (smoke failed)
 // ===================================================================
 pub const std = @import("std");

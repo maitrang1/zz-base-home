@@ -8,8 +8,8 @@ const std = @import("std");
 const CF = .{ .maxz = 1024 * 1024, .name = "aa-conf-main.json", .nest = "as-apps/os-syst/id-edit-iden/aa-conf-main.json" };
 pub const Conf = struct {
 apps_data_loca: []const u8 = "as-apps/os-syst/id-edit-iden",
-tena_loca_wind: []const u8 = "E:\\.zz-base-home-tena",
-tena_loca_unix: []const u8 = ".zz-base-home-tena",
+tena_loca_wind: []const u8 = "E:\\.zz-base-part",
+tena_loca_unix: []const u8 = ".zz-base-part",
 repo_root: []const u8 = "",
 hubz_dirz: []const u8 = "ac-auto-task",
 hubz_conf_name: []const u8 = "aa-conf-main.json",

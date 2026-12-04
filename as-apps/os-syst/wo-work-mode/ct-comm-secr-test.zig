@@ -58,7 +58,7 @@ try std.testing.expectEqual(exit.Code.drif, try secr.comm(&fixt.ctxz, &.{"init"}
 const outz = buff.written();
 try std.testing.expect(has(outz, "bloc\tidag\thuman step: run  age -p -o"));
 try std.testing.expect(has(outz, "no such remote in the main repo"));
-try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "remote add origin git@github.com:me/zz-base-home-encr.git"));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "remote add origin git@github.com:me/zz-base-encr.git"));
 try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "age-keygen -pq -o"));
 try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "fetch -q origin"));
 var grnt: ?usize = null;
@@ -81,7 +81,7 @@ var fetz = try fixz.rule(&fixt, &.{ "fetch", "-q", "origin" }, 128, "");
 fetz.errz = "repository not found";
 mck.rule = &.{ fetz, try fixz.rule(&fixt, &.{ "rev-parse", "--verify", "-q" }, 1, ""), try fixz.rule(&fixt, &.{}, 0, ""), .{ .pref = &.{ "git", "remote", "get-url" }, .outz = "git@github.com:me/zz-base-home.git\n" }, .{ .pref = &.{ "git", "config", "--get" }, .code = 1 }, .{ .pref = &.{"git"} } };
 try std.testing.expectEqual(exit.Code.bloc, try secr.comm(&fixt.ctxz, &.{"init"}));
-try std.testing.expect(has(buff.written(), "cannot fetch origin: create the private repo zz-base-home-encr first"));
+try std.testing.expect(has(buff.written(), "cannot fetch origin: create the private repo zz-base-encr first"));
 try std.testing.expect(has(buff.written(), "repository not found"));
 try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "age-keygen"));
 try std.testing.expect(!gitz.exists(&fixt.ctxz, try gitz.idzzPath(&fixt.ctxz)));
@@ -138,8 +138,8 @@ test "urlSuff derives the vault remote and leaves an already derived url alone" 
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
-try std.testing.expectEqualStrings("https://github.com/me/zz-base-home-encr.git", (try docs.urlSuff(allo, "https://github.com/me/zz-base-home.git", "-encr")).?);
-try std.testing.expectEqualStrings("git@gitlab.com:me/zz-base-home-encr.git", (try docs.urlSuff(allo, "git@gitlab.com:me/zz-base-home-encr.git", "-encr")).?);
+try std.testing.expectEqualStrings("https://github.com/me/zz-base-encr.git", (try docs.urlSuff(allo, "https://github.com/me/zz-base-home.git", "-encr")).?);
+try std.testing.expectEqualStrings("git@gitlab.com:me/zz-base-encr.git", (try docs.urlSuff(allo, "git@gitlab.com:me/zz-base-encr.git", "-encr")).?);
 try std.testing.expect((try docs.urlSuff(allo, "https://x/other.git", "-encr")) == null);
 }
 // =======================___THIS_IS_THE_END___=======================

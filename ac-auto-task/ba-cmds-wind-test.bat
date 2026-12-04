@@ -25,7 +25,7 @@ set "SCX=%T%\as-apps\ws-webs\sc-scra-webs\zig-out\bin\sc-scra-webs.exe"
 type nul > "%LOGZ%"
 set "WO_DEVI_NAME=" & set "CMDS_MISE=%T%\fake-mise.bat"
 call "%DISP%" scra-raws
-> "%T%\exp.txt" echo mise exec -- "%SCX%" run --seed-file "%T%\..\.zz-base-home-tena\as-apps\ws-webs\sc-scra\seeds.txt" --follow 800 --live
+> "%T%\exp.txt" echo mise exec -- "%SCX%" run --seed-file "%T%\..\.zz-base-part\as-apps\ws-webs\sc-scra\seeds.txt" --follow 800 --live
 findstr /b /c:"mise exec -- \"%SCX%\" run" "%LOGZ%" > "%T%\got.txt"
 fc "%T%\exp.txt" "%T%\got.txt" >nul && call :ok "scra-raws runs scra run with the tena seeds" || call :bad "scra-raws runs scra run with the tena seeds"
 call :runsc scra-cars "cars --live"

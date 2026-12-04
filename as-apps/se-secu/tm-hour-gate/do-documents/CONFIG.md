@@ -10,7 +10,7 @@
 ## Settings
 | key | default | what it does |
 |---|---|---|
-| data_dirz_wind / data_dirz_unix | `E:\.zz-base-home-tena\as-apps\se-secu\tm-hour-gate` / `~/.zz-base-home-tena/...` | where the ledger and lock live |
+| data_dirz_wind / data_dirz_unix | `E:\.zz-base-part\as-apps\se-secu\tm-hour-gate` / `~/.zz-base-part/...` | where the ledger and lock live |
 | ledg_byte_maxz | 268435456 | ledger file bigger than this = refuse until archived |
 | chan_list | zalo_oa, messenger, email | rows below |
 

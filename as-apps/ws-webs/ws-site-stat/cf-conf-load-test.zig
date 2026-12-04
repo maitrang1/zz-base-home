@@ -44,7 +44,7 @@ try std.testing.expectEqual(def.run_budget_s, shipped.run_budget_s);
 try std.testing.expectEqual(def.max_file_mib, shipped.max_file_mib);
 try std.testing.expectEqualStrings(def.kit_dir, shipped.kit_dir);
 try std.testing.expectEqualStrings(def.secrets_dir, shipped.secrets_dir);
-try std.testing.expectEqualStrings("~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat", def.secrets_dir);
+try std.testing.expectEqualStrings("~/.zz-base-secr/as-apps/ws-webs/ws-site-stat", def.secrets_dir);
 try std.testing.expectEqualStrings(def.account_root, shipped.account_root);
 try std.testing.expectEqualStrings(def.trash.dir, shipped.trash.dir);
 try std.testing.expectEqual(@as(usize, 1), shipped.translate_providers.len);

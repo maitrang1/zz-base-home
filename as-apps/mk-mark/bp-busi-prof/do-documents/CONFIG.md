@@ -6,8 +6,8 @@ Commands: status · offers · post · ledg · sett · help.
 An unknown name stops the program with exit 2.
 | name | does | default | allowed |
 |---|---|---|---|
-| data_dirz_wind / data_dirz_unix | folder for offers, record, outbox | `E:\.zz-base-home-tena\as-apps\mk-mark\bp-busi-prof` / `~/.zz-base-home-tena/...` | any folder |
-| secr_loca_main | folder holding oauth.json | `~/.zz-base-home-secr/as-apps/mk-mark/bp-busi-prof` | any folder |
+| data_dirz_wind / data_dirz_unix | folder for offers, record, outbox | `E:\.zz-base-part\as-apps\mk-mark\bp-busi-prof` / `~/.zz-base-part/...` | any folder |
+| secr_loca_main | folder holding oauth.json | `~/.zz-base-secr/as-apps/mk-mark/bp-busi-prof` | any folder |
 | vend_pick_main | where posts go | outb | outb (files) or gbpz (Google) |
 | gbpz_apiz_urlz | Google API address | https://mybusiness.googleapis.com | web address |
 | gbpz_toke_urlz | Google token address | https://oauth2.googleapis.com/token | web address |

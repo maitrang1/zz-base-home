@@ -21,18 +21,18 @@ You write posts in plain text (Markdown) and, if you want, design your own landi
 
 ## Quick Start
 
-1. Pick the folder that keeps your sites, for example `E:\.zz-base-home-tena\as-apps\ws-webs\ws-site-stat`.
+1. Pick the folder that keeps your sites, for example `E:\.zz-base-part\as-apps\ws-webs\ws-site-stat`.
 2. Create a site:
 ```
-E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe new shop.example.com --account-root E:\.zz-base-home-tena\as-apps\ws-webs\ws-site-stat
+E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe new shop.example.com --account-root E:\.zz-base-part\as-apps\ws-webs\ws-site-stat
 ```
 ```
 ok: new site shop.example.com, 5 files, switched off (run: ws-site-stat on shop.example.com)
 ```
 3. Switch it on and build it:
 ```
-E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe on shop.example.com --account-root E:\.zz-base-home-tena\as-apps\ws-webs\ws-site-stat
-E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe build --account-root E:\.zz-base-home-tena\as-apps\ws-webs\ws-site-stat
+E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe on shop.example.com --account-root E:\.zz-base-part\as-apps\ws-webs\ws-site-stat
+E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe build --account-root E:\.zz-base-part\as-apps\ws-webs\ws-site-stat
 ```
 ```
 ok: shop.example.com: build 12 files (12 written, 0 unchanged, 0 kept, 0 moved to the trash)
@@ -40,7 +40,7 @@ build: 1 sites ok
 ```
 4. Look at it in your browser:
 ```
-E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe serve --site shop.example.com --account-root E:\.zz-base-home-tena\as-apps\ws-webs\ws-site-stat
+E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe serve --site shop.example.com --account-root E:\.zz-base-part\as-apps\ws-webs\ws-site-stat
 ```
 Open the address it prints, for example `http://127.0.0.1:33545/`.
 

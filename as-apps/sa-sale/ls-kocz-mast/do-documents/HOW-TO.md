@@ -26,7 +26,7 @@ ls inbx --live
 ```
 With no path, this reads the three folders in `inbx_dirz_wind`/`inbx_dirz_unix` (set in `CONFIG.md` to `kf-kocz-find`, `sd-kocz-ship` and `cd-kocz-issu`'s outbox folders). Pass one `.ndj` file or one folder to read just that:
 ```
-ls inbx E:\.zz-base-home-tena\as-apps\mk-mark\cd-kocz-issu\outbox --live
+ls inbx E:\.zz-base-part\as-apps\mk-mark\cd-kocz-issu\outbox --live
 ```
 A file already read in full (same size as last time) is skipped. Shortlisted, sampled and issued events move a creator's status forward automatically; a `drop` event before any shortlist is ignored (the creator was never really on the list).
 

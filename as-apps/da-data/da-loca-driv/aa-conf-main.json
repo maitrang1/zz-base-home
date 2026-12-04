@@ -1,9 +1,9 @@
 {
-"secr_loca_main": "~/.zz-base-home-secr/as-apps/da-data/da-loca-driv",
-"data_loca_wind": "E:\\.zz-base-home-tena\\as-apps\\da-data\\da-loca-driv",
-"data_loca_unix": "~/.zz-base-home-tena/as-apps/da-data/da-loca-driv",
+"secr_loca_main": "~/.zz-base-secr/as-apps/da-data/da-loca-driv",
+"data_loca_wind": "E:\\.zz-base-part\\as-apps\\da-data\\da-loca-driv",
+"data_loca_unix": "~/.zz-base-part/as-apps/da-data/da-loca-driv",
 "srcs_list": [
-{ "namz": "share", "dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\da-data\\da-loca-driv\\share", "dirz_unix": "~/.zz-base-home-tena/as-apps/da-data/da-loca-driv/share", "conv_mode": "auto", "shar_mode": "priv", "mail_list": [], "colz_text": [] }
+{ "namz": "share", "dirz_wind": "E:\\.zz-base-part\\as-apps\\da-data\\da-loca-driv\\share", "dirz_unix": "~/.zz-base-part/as-apps/da-data/da-loca-driv/share", "conv_mode": "auto", "shar_mode": "priv", "mail_list": [], "colz_text": [] }
 ],
 "gdri_clie_idzz": "",
 "gdri_apiz_urlz": "https://www.googleapis.com",

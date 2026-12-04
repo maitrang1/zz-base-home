@@ -1,6 +1,6 @@
 # How To
 
-Every task, step by step. See `README.md` first for the quick start. In the commands below `EXE` is `E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe` and `ROOT` is your sites folder, for example `E:\.zz-base-home-tena\as-apps\ws-webs\ws-site-stat`.
+Every task, step by step. See `README.md` first for the quick start. In the commands below `EXE` is `E:\zz-base-home\as-apps\ws-webs\ws-site-stat\zig-out\bin\ws-site-stat.exe` and `ROOT` is your sites folder, for example `E:\.zz-base-part\as-apps\ws-webs\ws-site-stat`.
 
 ---
 
@@ -81,7 +81,7 @@ It lists broken links and how full the host limits are, and writes nothing.
 
 ## Publish on Cloudflare
 1. Install wrangler once: `npm install -g wrangler`.
-2. Make a Cloudflare API token with "Cloudflare Pages: Edit" and save it in `~/.zz-base-home-secr/as-apps/ws-webs/ws-site-stat/shop.example.com.env` as `CLOUDFLARE_API_TOKEN=<YOUR_TOKEN>` (and `CLOUDFLARE_ACCOUNT_ID=<YOUR_ACCOUNT_ID>`).
+2. Make a Cloudflare API token with "Cloudflare Pages: Edit" and save it in `~/.zz-base-secr/as-apps/ws-webs/ws-site-stat/shop.example.com.env` as `CLOUDFLARE_API_TOKEN=<YOUR_TOKEN>` (and `CLOUDFLARE_ACCOUNT_ID=<YOUR_ACCOUNT_ID>`).
 3. First time: `EXE setup shop.example.com --live --account-root ROOT`, then add your domain in the dashboard as it says.
 4. Preview: `EXE deploy --site shop.example.com --live --account-root ROOT`.
 5. Real site: `EXE deploy --site shop.example.com --live --prod --account-root ROOT`.

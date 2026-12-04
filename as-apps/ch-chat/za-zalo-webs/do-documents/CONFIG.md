@@ -6,8 +6,8 @@ Missing keys use the defaults below. A name this program does not know (a typo) 
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| data_loca_wind | Data root on Windows (profile in `prof`, notes in `stat`) | E:\.zz-base-home-tena\as-apps\ch-chat\za-zalo-webs | folder |
-| data_loca_unix | Data root on Linux and macOS | ~/.zz-base-home-tena/as-apps/ch-chat/za-zalo-webs | folder |
+| data_loca_wind | Data root on Windows (profile in `prof`, notes in `stat`) | E:\.zz-base-part\as-apps\ch-chat\za-zalo-webs | folder |
+| data_loca_unix | Data root on Linux and macOS | ~/.zz-base-part/as-apps/ch-chat/za-zalo-webs | folder |
 | brow_exec_path | Chrome or Edge file ("" = find it) | "" | file |
 | brow_head_mode | true = hidden browser window | false | true, false |
 | brow_wind_widt | Visible window width, in Chrome units (0 = Chrome's own; set with the height) | 0 | 0 to 10000 |
@@ -22,7 +22,7 @@ Missing keys use the defaults below. A name this program does not know (a typo) 
 | acct_maxx_coun | Most accounts in `user-acct.json` | 5 | 1 to 20 |
 | acct_gap_secs | Wait between accounts with `--acct all` (min, max seconds) | [240, 960] | numbers |
 | aliv_look_hour | Hours between the automatic read-only login looks of `za-zalo-webs alive` (one account per run; 0 is refused) | 8 | 1 to 72 |
-| secr_loca_main | Folder with `user-acct.json` | ~/.zz-base-home-secr/as-apps/ch-chat/za-zalo-webs | folder |
+| secr_loca_main | Folder with `user-acct.json` | ~/.zz-base-secr/as-apps/ch-chat/za-zalo-webs | folder |
 | capz_send_hour | Sends per hour | 20 | 1 or more, ≤ day cap |
 | capz_send_dayz | Sends per day | 120 | 1 or more |
 | capz_newc_dayz | New-contact actions per day | 5 | 0 or more |

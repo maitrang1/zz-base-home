@@ -56,7 +56,7 @@ if ((try gitz.revSha(ctxz, "HEAD")) != null) return true;
 if (ctxz.conf.vaul_remo_list.len == 0) { try facts.append(ctxz.allo, cx.mkfa("remo", .bloc, "vaul_remo_list is empty")); return false; }
 const frst = ctxz.conf.vaul_remo_list[0];
 const fetz = (try gitz.git(ctxz, &.{ "fetch", "-q", frst })) orelse { try facts.append(ctxz.allo, cx.mkfa("fetz", .bloc, "git absent")); return false; };
-if (fetz.code != 0) { try facts.append(ctxz.allo, cx.mkfa("fetz", .bloc, try std.fmt.allocPrint(ctxz.allo, "cannot fetch {s}: create the private repo zz-base-home-encr first; no new identity is made while the remote is unknown: {s}", .{ frst, cx.clip(cx.trim(fetz.errz)) }))); return false; }
+if (fetz.code != 0) { try facts.append(ctxz.allo, cx.mkfa("fetz", .bloc, try std.fmt.allocPrint(ctxz.allo, "cannot fetch {s}: create the private repo zz-base-encr first; no new identity is made while the remote is unknown: {s}", .{ frst, cx.clip(cx.trim(fetz.errz)) }))); return false; }
 const tip = (try gitz.revSha(ctxz, try gitz.tipRef(ctxz, frst))) orelse return true;
 return gitz.gitStep(ctxz, facts, "ffwd", &.{ "merge", "--ff-only", "-q", tip });
 }
@@ -87,7 +87,7 @@ if (!(try gitz.gitStep(ctxz, facts, "stag", &.{ "add", "--", ctxz.conf.vaul_idzz
 if (!(try gitz.gitStep(ctxz, facts, "comm", &.{ "-c", "commit.gpgsign=false", "commit", "-q", "-m", try std.fmt.allocPrint(ctxz.allo, "secr init {s}", .{ctxz.devi}) }))) return;
 for (ctxz.conf.vaul_remo_list) |remo| {
 const push = (try gitz.git(ctxz, &.{ "push", "-q", remo, try std.fmt.allocPrint(ctxz.allo, "HEAD:refs/heads/{s}", .{ctxz.conf.vaul_bran_main}) })) orelse return;
-if (push.code != 0) try facts.append(ctxz.allo, cx.mkfa(try std.fmt.allocPrint(ctxz.allo, "push {s}", .{remo}), .fail, try std.fmt.allocPrint(ctxz.allo, "create the private repo zz-base-home-encr, then rerun: {s}", .{cx.clip(cx.trim(push.errz))}))) else try facts.append(ctxz.allo, cx.mkfa(try std.fmt.allocPrint(ctxz.allo, "push {s}", .{remo}), .okay, ""));
+if (push.code != 0) try facts.append(ctxz.allo, cx.mkfa(try std.fmt.allocPrint(ctxz.allo, "push {s}", .{remo}), .fail, try std.fmt.allocPrint(ctxz.allo, "create the private repo zz-base-encr, then rerun: {s}", .{cx.clip(cx.trim(push.errz))}))) else try facts.append(ctxz.allo, cx.mkfa(try std.fmt.allocPrint(ctxz.allo, "push {s}", .{remo}), .okay, ""));
 }
 }
 fn initRun(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !void {

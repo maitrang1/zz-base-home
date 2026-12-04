@@ -54,7 +54,7 @@ chek: 0 unresolved tokens, 0 translation gaps, 0 stray folders
 
 ## Publish to Cloudflare Pages
 1. Build first: `aa-zown-dcom build --live`.
-2. Put your token and account id in the secrets file `~/.zz-base-home-secr/as-apps/ws-webs/aa-zown-dcom/config.secrets.json` as `"cfApiToken"` and `"cfAccountId"`, or set the env vars `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+2. Put your token and account id in the secrets file `~/.zz-base-secr/as-apps/ws-webs/aa-zown-dcom/config.secrets.json` as `"cfApiToken"` and `"cfAccountId"`, or set the env vars `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 3. See the plan: `aa-zown-dcom depl`. Nothing is sent.
 ```
 dry-run (nothing sent; add --live) project zzown branch main: 476 files, 9597400 bytes, manifest 35d9f369e3fb7eacc6f2c0b43fb053f2

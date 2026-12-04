@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\da-data\pn-part-dire\zig-out\bin\pn-part-dire.exe stat
 ```
 Output (empty directory):
 ```
-pn-part-dire 0.1.0 | read-only | partners 0 | pending 0 active 0 suspended 0 deleted 0 | data E:\.zz-base-home-tena\as-apps\da-data\pn-part-dire
+pn-part-dire 0.1.0 | read-only | partners 0 | pending 0 active 0 suspended 0 deleted 0 | data E:\.zz-base-part\as-apps\da-data\pn-part-dire
 ```
 3. Practice an anew (nothing is saved):
 ```

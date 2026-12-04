@@ -4,7 +4,7 @@
 # Run: powershell -NoProfile -ExecutionPolicy Bypass -File ~/zz-base-home/as-apps/ws-webs/aa-zown-dcom/funcs/06-zzown-gitpush-deploy.ps1 -RepoDir <repo root> [-DeployDir <built site folder>]   (new way: the hub pushes, then `aa-zown-dcom depl --live`)
 # =====================================================================
 
-param([Parameter(Mandatory = $true)][string]$RepoDir, [string]$DeployDir = 'E:\.zz-base-home-tena\as-apps\ws-webs\aa-zown-dcom\deploy')
+param([Parameter(Mandatory = $true)][string]$RepoDir, [string]$DeployDir = 'E:\.zz-base-part\as-apps\ws-webs\aa-zown-dcom\deploy')
 
 $ErrorActionPreference = 'Stop'
 

@@ -6,7 +6,7 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 ## Settings
 | name | does | default | allowed |
 |---|---|---|---|
-| secr_loca_main | vault folder: key, logins | `~/.zz-base-home-secr/as-apps/da-data/da-loca-clou` | any path |
+| secr_loca_main | vault folder: key, logins | `~/.zz-base-secr/as-apps/da-data/da-loca-clou` | any path |
 | srcs_list | folders to send: name, Windows path, Linux path | one entry `zalo` (the reader's outbox) | list; name 1 to 20 letters without `/ \ . :` or space |
 | vend_pick_main | cloud service | `gdri` | `gdri` (Google Drive), `oned` (OneDrive), `drop` (Dropbox) |
 | gdri_clie_idzz / oned_clie_idzz / drop_clie_idzz | your client id for that service | empty | text |

@@ -11,16 +11,16 @@ You write the pages and posts. One command makes the whole site in 41 languages,
 ## Quick start
 1. Check the site files: `~/zz-base-home/as-apps/ws-webs/aa-zown-dcom/zig-out/bin/aa-zown-dcom stat`
 ```
-aa-zown-dcom 0.1.0: 41/41 langs, 7 posts, 4 pages, out ~/.zz-base-home-tena/as-apps/ws-webs/aa-zown-dcom/deploy (missing), secrets found
+aa-zown-dcom 0.1.0: 41/41 langs, 7 posts, 4 pages, out ~/.zz-base-part/as-apps/ws-webs/aa-zown-dcom/deploy (missing), secrets found
 ```
 2. See what a build would make: `~/zz-base-home/as-apps/ws-webs/aa-zown-dcom/zig-out/bin/aa-zown-dcom build`
 ```
-dry-run (nothing written; add --live) 41 langs: 123 pages + 287 posts, sitemap 410 urls, 404 41, assets 23 -> 455 files, 9086162 bytes, out ~/.zz-base-home-tena/as-apps/ws-webs/aa-zown-dcom/deploy
+dry-run (nothing written; add --live) 41 langs: 123 pages + 287 posts, sitemap 410 urls, 404 41, assets 23 -> 455 files, 9086162 bytes, out ~/.zz-base-part/as-apps/ws-webs/aa-zown-dcom/deploy
 ```
 3. Make the site: `~/zz-base-home/as-apps/ws-webs/aa-zown-dcom/zig-out/bin/aa-zown-dcom build --live`
 4. Look at it on your computer: `~/zz-base-home/as-apps/ws-webs/aa-zown-dcom/zig-out/bin/aa-zown-dcom serve` and open http://127.0.0.1:4100/ (Ctrl-C stops it)
 
-The site lands in `~/.zz-base-home-tena/as-apps/ws-webs/aa-zown-dcom/deploy`.
+The site lands in `~/.zz-base-part/as-apps/ws-webs/aa-zown-dcom/deploy`.
 
 ## Key behavior
 - Same files in, same site out.

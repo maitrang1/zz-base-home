@@ -1,7 +1,7 @@
 {
-"secr_loca_main": "~/.zz-base-home-secr/as-apps/da-data/da-loca-clou",
+"secr_loca_main": "~/.zz-base-secr/as-apps/da-data/da-loca-clou",
 "srcs_list": [
-{ "namz": "as-apps/ch-chat/zl-zalo-mess", "dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\ch-chat\\zl-zalo-mess\\outb", "dirz_unix": "~/.zz-base-home-tena/as-apps/ch-chat/zl-zalo-mess/outb" }
+{ "namz": "as-apps/ch-chat/zl-zalo-mess", "dirz_wind": "E:\\.zz-base-part\\as-apps\\ch-chat\\zl-zalo-mess\\outb", "dirz_unix": "~/.zz-base-part/as-apps/ch-chat/zl-zalo-mess/outb" }
 ],
 "vend_pick_main": "gdri",
 "gdri_clie_idzz": "",

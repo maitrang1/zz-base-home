@@ -21,7 +21,7 @@ An unknown name or a bad value stops the program with exit 2.
 | proj_name_main | Your default project (`--group` overrides it per run) | empty | text, spaces ok |
 | repo_main_name | One repository you own, for `doctor`, `map`, `gaps` | empty | text |
 | data_loca_wind / data_loca_unix | Data folder | tena root of this app | path, `~` ok |
-| secr_loca_main | Secret folder | `~/.zz-base-home-secr/as-apps/dv-deve/ad-azur-webs` | path |
+| secr_loca_main | Secret folder | `~/.zz-base-secr/as-apps/dv-deve/ad-azur-webs` | path |
 | brow_exec_path | Chrome path | empty (auto) | path |
 | brow_head_mode | Hide the window (headless) | false | true, false |
 | sess_keep_dayz | Days to keep your login after the window closes (0 = off) | 7 | 0 to 365 |

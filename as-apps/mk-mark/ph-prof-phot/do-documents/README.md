@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\mk-mark\ph-prof-phot\zig-out\bin\ph-prof-phot.exe status
 ```
 Output (nothing set up yet):
 ```
-ph-prof-phot 0.1.0 | read-only | vend outb | locations 0 | photos 0 (bad 0) | folder no | ledger sent 0 pend 0 unsu 0 fail 0 | signin no | caps 2/day 5/week | data E:\.zz-base-home-tena\as-apps\mk-mark\ph-prof-phot
+ph-prof-phot 0.1.0 | read-only | vend outb | locations 0 | photos 0 (bad 0) | folder no | ledger sent 0 pend 0 unsu 0 fail 0 | signin no | caps 2/day 5/week | data E:\.zz-base-part\as-apps\mk-mark\ph-prof-phot
 ```
 3. Add your place and photos: see HOW-TO.md.
 

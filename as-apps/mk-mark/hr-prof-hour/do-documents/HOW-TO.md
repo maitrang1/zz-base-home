@@ -9,7 +9,7 @@ Hand steps for you: set up your place, write your hours, practice, then change t
 ```
 
 ## Write your hours
-1. Create `hours.json` in your data folder (`E:\.zz-base-home-tena\as-apps\mk-mark\hr-prof-hour`):
+1. Create `hours.json` in your data folder (`E:\.zz-base-part\as-apps\mk-mark\hr-prof-hour`):
 ```
 {"verz":1,"prof_list":[{"loca":"main","week":{"mon":"08:00-21:00","tue":"08:00-21:00","wed":"08:00-21:00","thu":"08:00-21:00","fri":"08:00-21:00","sat":"09:00-17:00","sun":"closed"},"spec_list":[{"star":"2027-02-05","endz":"2027-02-12","slot":"closed","note":"Tet"}],"attr_list":[{"name":"has_wheelchair_accessible_entrance","valu":true}]}]}
 ```
@@ -62,7 +62,7 @@ sync live | locations 1 | would 0 | sent 3 | in sync 0 | blocked 0 | failed 0 | 
 3. In the Google OAuth Playground use your own client, ask for scope `https://www.googleapis.com/auth/business.manage`, sign in as the profile owner and copy the refresh token.
 4. Find your location number: in the Playground send `GET https://mybusinessaccountmanagement.googleapis.com/v1/accounts`, then `GET https://mybusinessbusinessinformation.googleapis.com/v1/accounts/<account number>/locations?readMask=name,title`. The `name` is `locations/` and digits.
 5. Find attribute names for your business type: send `GET https://mybusinessbusinessinformation.googleapis.com/v1/attributes?parent=locations/<number>&showAll=true`. Each `name` looks like `attributes/has_wifi`. Use the part after `attributes/` in `attr_list`.
-6. Make the secrets folder and a file `oauth.json` in it (`%USERPROFILE%\.zz-base-home-secr\as-apps\mk-mark\hr-prof-hour`):
+6. Make the secrets folder and a file `oauth.json` in it (`%USERPROFILE%\.zz-base-secr\as-apps\mk-mark\hr-prof-hour`):
 ```
 {"client_id":"...","client_secret":"...","refresh_token":"..."}
 ```

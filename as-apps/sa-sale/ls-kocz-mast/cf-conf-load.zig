@@ -6,12 +6,12 @@
 // ===================================================================
 const std = @import("std"); const logz = @import("lo-logz-line.zig");
 const CF = .{ .maxz = 65536, .sync = @as([]const []const u8, &.{ "NORMAL", "FULL", "EXTRA" }) };
-pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-home-tena\\as-apps\\sa-sale\\ls-kocz-mast", data_dirz_unix: []const u8 = "~/.zz-base-home-tena/as-apps/sa-sale/ls-kocz-mast", busy_msec: u32 = 5000, sqli_sync_mode: []const u8 = "FULL", impo_batc_rows: u32 = 1000, impo_rows_maxz: u32 = 2000000, impo_errs_maxz: u32 = 10000, impo_file_maxz: u64 = 536870912, text_byte_maxz: u32 = 4096, list_rows_dflt: u32 = 50, list_rows_maxz: u32 = 1000,
+pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-part\\as-apps\\sa-sale\\ls-kocz-mast", data_dirz_unix: []const u8 = "~/.zz-base-part/as-apps/sa-sale/ls-kocz-mast", busy_msec: u32 = 5000, sqli_sync_mode: []const u8 = "FULL", impo_batc_rows: u32 = 1000, impo_rows_maxz: u32 = 2000000, impo_errs_maxz: u32 = 10000, impo_file_maxz: u64 = 536870912, text_byte_maxz: u32 = 4096, list_rows_dflt: u32 = 50, list_rows_maxz: u32 = 1000,
 plat_list: []const []const u8 = &.{ "tiktok", "facebook", "instagram", "youtube", "xiaohongshu" },
 tier_list: []const []const u8 = &.{ "tiny", "nano", "micr", "midz", "macr", "mega" },
 fee_maxz: i64 = 1000000000000, dlvr_maxz: u32 = 1000, dues_days_dflt: u32 = 30, hist_rows_view: u32 = 20,
-inbx_dirz_wind: []const []const u8 = &.{ "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\kf-kocz-find\\outbox", "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\sd-kocz-ship\\outbox", "E:\\.zz-base-home-tena\\as-apps\\mk-mark\\cd-kocz-issu\\outbox" },
-inbx_dirz_unix: []const []const u8 = &.{ "~/.zz-base-home-tena/as-apps/mk-mark/kf-kocz-find/outbox", "~/.zz-base-home-tena/as-apps/mk-mark/sd-kocz-ship/outbox", "~/.zz-base-home-tena/as-apps/mk-mark/cd-kocz-issu/outbox" },
+inbx_dirz_wind: []const []const u8 = &.{ "E:\\.zz-base-part\\as-apps\\mk-mark\\kf-kocz-find\\outbox", "E:\\.zz-base-part\\as-apps\\mk-mark\\sd-kocz-ship\\outbox", "E:\\.zz-base-part\\as-apps\\mk-mark\\cd-kocz-issu\\outbox" },
+inbx_dirz_unix: []const []const u8 = &.{ "~/.zz-base-part/as-apps/mk-mark/kf-kocz-find/outbox", "~/.zz-base-part/as-apps/mk-mark/sd-kocz-ship/outbox", "~/.zz-base-part/as-apps/mk-mark/cd-kocz-issu/outbox" },
 outb_dirz: []const u8 = "outbox", outb_evnt_maxz: u32 = 1000 };
 pub fn confLoad(allo: std.mem.Allocator, iozz: std.Io, path: []const u8) !Conf { const byte = std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(CF.maxz)) catch |err3| { if (err3 == error.FileNotFound) return .{}; return err3; }; return confPars(allo, byte); }
 pub fn confKeyz(allo: std.mem.Allocator, byte: []const u8) ?[]const u8 { const valu = std.json.parseFromSliceLeaky(std.json.Value, allo, byte, .{}) catch return null; if (valu != .object) return null; var iter = valu.object.iterator(); while (iter.next()) |item| { var known = false; inline for (@typeInfo(Conf).@"struct".field_names) |fnam| { if (std.mem.eql(u8, fnam, item.key_ptr.*)) known = true; } if (!known) return item.key_ptr.*; } return null; }

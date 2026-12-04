@@ -11,8 +11,8 @@
 ## Settings (`aa-conf-main.json`)
 | name | does | default | allowed |
 |---|---|---|---|
-| data_dirz_wind | data folder (Windows) | `E:\.zz-base-home-tena\as-apps\se-secu\lw-disc-chec` | any path |
-| data_dirz_unix | data folder (Linux, macOS) | `~/.zz-base-home-tena/as-apps/se-secu/lw-disc-chec` | any path, `~` ok |
+| data_dirz_wind | data folder (Windows) | `E:\.zz-base-part\as-apps\se-secu\lw-disc-chec` | any path |
+| data_dirz_unix | data folder (Linux, macOS) | `~/.zz-base-part/as-apps/se-secu/lw-disc-chec` | any path, `~` ok |
 | text_byte_maxz | longest caption accepted, in bytes | 65536 | 1 to 1048576 |
 | ledg_byte_maxz | ledger size limit; past it live runs stop (exit 4) | 52428800 | 4096 or more |
 | disc_head_maxz | the disclosure must fully sit in the first N characters | 125 | 0 (anywhere) to 65536 |

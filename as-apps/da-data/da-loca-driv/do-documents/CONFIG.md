@@ -13,8 +13,8 @@ A setting name the program does not know stops it with `unknown config key`.
 ## Settings
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| secr_loca_main | vault folder for your Google keys and login | `~/.zz-base-home-secr/as-apps/da-data/da-loca-driv` | a folder |
-| data_loca_wind · data_loca_unix | where the program keeps its list of sent files (Windows · others) | `E:\.zz-base-home-tena\as-apps\da-data\da-loca-driv` · `~/.zz-base-home-tena/as-apps/da-data/da-loca-driv` | a folder |
+| secr_loca_main | vault folder for your Google keys and login | `~/.zz-base-secr/as-apps/da-data/da-loca-driv` | a folder |
+| data_loca_wind · data_loca_unix | where the program keeps its list of sent files (Windows · others) | `E:\.zz-base-part\as-apps\da-data\da-loca-driv` · `~/.zz-base-part/as-apps/da-data/da-loca-driv` | a folder |
 | srcs_list | your folders (see below) | one folder `share` | list |
 | gdri_clie_idzz | Google client id (or save it in `clie-gdri-id.txt`) | empty | text |
 | gdri_apiz_urlz · shee_apiz_urlz | Google Drive · Sheets address | `https://www.googleapis.com` · `https://sheets.googleapis.com` | https address |

@@ -1,6 +1,6 @@
 {
-"data_dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\se-secu\\tm-hour-gate",
-"data_dirz_unix": "~/.zz-base-home-tena/as-apps/se-secu/tm-hour-gate",
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\se-secu\\tm-hour-gate",
+"data_dirz_unix": "~/.zz-base-part/as-apps/se-secu/tm-hour-gate",
 "ledg_byte_maxz": 268435456,
 "chan_list": [
 { "chan_name": "zalo_oa", "open_hour": 8, "close_hour": 21, "tzof_mins": 420, "cap_count": 3, "cap_dayz": 7 },
