@@ -1,14 +1,15 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: wo-work-mode vault far side: fetch, load tips, merge, build bundle, push + verify heads
-// Flo: fetch each remote > far = new tips (folded newest-wins) or HEAD bundle > ff or ours-merge > push HEAD:main > ls-remote check
-// I/O: Ctxz + facts > Farz / Bund / bool (null = stop, facts say why)
+// Des: Vault far side: fetch, tips, merge, push, reset
+// Flo: fetch each remote > far = new tips (folded newest-wins) or HEAD bundle > ff or ours-merge > new bundle > gitleaks > commit > push HEAD:main > ls-remote check | failed commit > reset the work tree to HEAD
+// I/O: Ctxz + facts > Farz / Bund / bool; mergeTips true = ours-merge staged; farPush null = stop, false = rejected (retry)
 // ===================================================================
 const std = @import("std");
 const cx = @import("ct-ctrl-ctxz.zig");
 const fcts = @import("ob-fact-rept.zig");
 const plan = @import("ru-vaul-plan.zig");
 const gitz = @import("ru-vaul-gitz.zig");
+const CF = .{ .leak = "9", .code = 9 };
 pub const Farz = struct { bund: gitz.Bund, newt: [][]const u8, head: ?[]const u8 };
 pub fn fetchAll(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !bool {
 for (ctxz.conf.vaul_remo_list) |remo| { if (!(try gitz.gitStep(ctxz, facts, try std.fmt.allocPrint(ctxz.allo, "fetz {s}", .{remo}), &.{ "fetch", "-q", remo }))) return false; }
@@ -37,7 +38,6 @@ if (newt.items.len > 1) try facts.append(ctxz.allo, cx.mkfa("tips", .drif, "the 
 return .{ .bund = bund, .newt = newt.items, .head = head };
 }
 pub fn ffwdOkay(ctxz: *const cx.Ctxz, farz: Farz) !bool { return farz.newt.len > 0 and (farz.head == null or try gitz.isAnce(ctxz, farz.head.?, farz.newt[0])); }
-// true = an ours-merge is staged and needs a commit
 pub fn mergeTips(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), farz: Farz) !bool {
 if (farz.newt.len == 0) return false;
 var rest = farz.newt;
@@ -59,7 +59,6 @@ try files.put(act.path, .{ .path = act.path, .mtim = item.mtim, .data = data.get
 }
 return .{ .files = files, .tombs = try std.mem.concat(ctxz.allo, plan.Tomb, &.{ oldf.tombs, tombs }) };
 }
-// null = stop now · false = rejected, retry · true = remotes hold HEAD
 pub fn farPush(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), last: bool) !?bool {
 const head = (try gitz.revSha(ctxz, "HEAD")) orelse return true;
 var pshn: usize = 0;
@@ -76,6 +75,18 @@ if (lsrm.code != 0 or !std.mem.startsWith(u8, cx.trim(lsrm.outz), head)) { try f
 }
 try facts.append(ctxz.allo, cx.mkfa("push", .okay, if (pshn > 0) try std.fmt.allocPrint(ctxz.allo, "pushed to {d} remote(s), heads verified", .{pshn}) else "already in step, heads verified"));
 return true;
+}
+pub fn farCommit(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), farz: Farz, newf: *const gitz.Bund, fchg: bool) !bool {
+const ours = mergeTips(ctxz, facts, farz) catch |err| switch (err) { error.MergeFail => return false, else => return err };
+if (fchg) { if (!(try gitz.encWrit(ctxz, facts, try gitz.bundMake(ctxz.allo, newf)))) return false; if (!(try gitz.gitStep(ctxz, facts, "stag", &.{ "add", "--", ctxz.conf.vaul_bund_name }))) return false; }
+if (!fchg and !ours) return true;
+const scnz = (try ctxz.tool(&.{ "gitleaks", "dir", "--redact", "--no-banner", "--exit-code", CF.leak, try gitz.gitdPath(ctxz) }, &.{})) orelse { try facts.append(ctxz.allo, cx.mkfa("scan", .bloc, "gitleaks absent: vault sync stopped, nothing committed")); return false; };
+if (scnz.code != 0) { try facts.append(ctxz.allo, cx.mkfa("scan", .fail, if (scnz.code == CF.code) "LEAK in the vault repo: stopped, nothing committed" else "gitleaks failed: stopped, nothing committed")); return false; }
+return gitz.gitStep(ctxz, facts, "comm", &.{ "-c", "commit.gpgsign=false", "commit", "-q", "-m", try std.fmt.allocPrint(ctxz.allo, "secr {s}", .{ctxz.devi}) });
+}
+pub fn treeReset(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !void {
+if ((try gitz.revSha(ctxz, "HEAD")) == null) return;
+if (try gitz.gitStep(ctxz, facts, "rset", &.{ "reset", "-q", "--hard", "HEAD" })) try facts.append(ctxz.allo, cx.mkfa("rset", .okay, "vault work tree reset to the last commit: nothing half-merged left"));
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

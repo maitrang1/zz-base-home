@@ -12,7 +12,7 @@ const plan = @import("ru-vaul-plan.zig");
 const disk = @import("ru-vaul-disk.zig");
 const gitz = @import("ru-vaul-gitz.zig");
 const fars = @import("ru-vaul-farz.zig");
-const CF = .{ .leak = 9, .pathz = 8 };
+const CF = .{ .pathz = 8 };
 const Opts = struct { bigz: bool = false, only: ?[]const u8 = null };
 fn optsParse(args: []const []const u8) !Opts {
 var opts: Opts = .{};
@@ -63,9 +63,11 @@ if (save.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("lose", .okay, try s
 if (race.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("race", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) changed during the sync, left alone: {s}", .{ race.items.len, try joinFew(ctxz, race.items) })));
 if (kept.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("tomb", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} moved-away path(s) edited here, kept local and never pushed: {s}", .{ kept.items.len, try joinFew(ctxz, kept.items) })));
 }
-fn baseSave(ctxz: *const cx.Ctxz, opts: Opts, skip: []const []const u8, root: []const u8, newf: *const gitz.Bund) !void {
+fn baseSave(ctxz: *const cx.Ctxz, opts: Opts, skip: []const []const u8, root: []const u8, newf: *const gitz.Bund, bful: *const std.StringHashMap([]const u8)) !void {
 const scan = try disk.scan(ctxz.allo, ctxz.iozz, root, skip, ctxz.conf.vaul_file_maxz);
 var base = std.StringHashMap([]const u8).init(ctxz.allo);
+var bit = bful.iterator();
+while (bit.next()) |ent| { if (!disk.listMatch(ent.key_ptr.*, skip) and passThru(opts, skip, scan.hold, ent.key_ptr.*)) try base.put(ent.key_ptr.*, ent.value_ptr.*); }
 for (scan.items) |item| {
 if (passThru(opts, skip, scan.hold, item.path)) continue;
 const entr = newf.files.get(item.path) orelse continue;
@@ -93,27 +95,20 @@ while (bit.next()) |ent| { if (!passThru(opts, skip, scan.hold, ent.key_ptr.*)) 
 const plnz = try plan.plan(ctxz.allo, .{ .near = nlst.items, .far = flst.items, .base = &base, .tombs = farz.bund.tombs, .mode = mode, .tiez = ctxz.conf.vaul_tiez_secz, .minz = ctxz.conf.vaul_move_minz });
 var nwri: usize = 0;
 var fwri: usize = 0;
-var cnts: [9]usize = @splat(0);
-for (plnz.acts) |act| { cnts[@intFromEnum(act.kind)] += 1; if (plan.nearWrite(act.kind)) nwri += 1; if (plan.farWrite(act.kind)) fwri += 1; }
+var cnts = std.EnumArray(plan.Kind, usize).initFill(0);
+for (plnz.acts) |act| { cnts.getPtr(act.kind).* += 1; if (plan.nearWrite(act.kind)) nwri += 1; if (plan.farWrite(act.kind)) fwri += 1; }
 if (scan.hold.len > 0) try facts.append(ctxz.allo, cx.mkfa("hold", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) held (too big, unreadable or unsafe name), never synced or overwritten: {s}", .{ scan.hold.len, try joinFew(ctxz, scan.hold) })));
-const summ = try std.fmt.allocPrint(ctxz.allo, "{s}: {d} same, {d} to far, {d} to near, {d} clash (near won {d}, far won {d}), {d} move, {d} tomb", .{ @tagName(mode), cnts[0], cnts[1], cnts[2], cnts[3] + cnts[4], cnts[3], cnts[4], cnts[5], cnts[6] + cnts[7] });
+const summ = try std.fmt.allocPrint(ctxz.allo, "{s}: {d} same, {d} to far, {d} to near, {d} clash (near won {d}, far won {d}), {d} move, {d} tomb", .{ @tagName(mode), cnts.get(.same), cnts.get(.tofar), cnts.get(.tonear), cnts.get(.wonnear) + cnts.get(.wonfar), cnts.get(.wonnear), cnts.get(.wonfar), cnts.get(.move), cnts.get(.aside) + cnts.get(.keep) });
 if ((nwri > ctxz.conf.vaul_bigz_file or fwri > ctxz.conf.vaul_bigz_file) and !opts.bigz) { try facts.append(ctxz.allo, cx.mkfa("bigz", .bloc, try std.fmt.allocPrint(ctxz.allo, "{s}; over {d} files on one side: review, then rerun with --bigz", .{ summ, ctxz.conf.vaul_bigz_file }))); return true; }
 if (!ctxz.ladd.live) { try facts.append(ctxz.allo, cx.mkfa("plan", .okay, try std.fmt.allocPrint(ctxz.allo, "dry-run (last fetch): would {s}", .{summ}))); return true; }
 const newf = if (mode == .pull) farz.bund else try fars.farBuild(ctxz, plnz.acts, plnz.tombs, &farz.bund, &near, &scan.data);
 if (mode != .pull) {
-const ours = fars.mergeTips(ctxz, facts, farz) catch |err| switch (err) { error.MergeFail => return true, else => return err };
-const fchg = fwri > 0 or plnz.tombs.len > 0;
-if (fchg) { if (!(try gitz.encWrit(ctxz, facts, try gitz.bundMake(ctxz.allo, &newf)))) return true; if (!(try gitz.gitStep(ctxz, facts, "stag", &.{ "add", "--", ctxz.conf.vaul_bund_name }))) return true; }
-if (fchg or ours) {
-const scnz = (try ctxz.tool(&.{ "gitleaks", "dir", "--redact", "--no-banner", "--exit-code", "9", try gitz.gitdPath(ctxz) }, &.{})) orelse { try facts.append(ctxz.allo, cx.mkfa("scan", .bloc, "gitleaks absent: vault sync stopped, nothing committed")); return true; };
-if (scnz.code != 0) { try facts.append(ctxz.allo, cx.mkfa("scan", .fail, if (scnz.code == CF.leak) "LEAK in the vault repo: stopped, nothing committed" else "gitleaks failed: stopped, nothing committed")); return true; }
-if (!(try gitz.gitStep(ctxz, facts, "comm", &.{ "-c", "commit.gpgsign=false", "commit", "-q", "-m", try std.fmt.allocPrint(ctxz.allo, "secr {s}", .{ctxz.devi}) }))) return true;
-}
+if (!(try fars.farCommit(ctxz, facts, farz, &newf, fwri > 0 or plnz.tombs.len > 0))) { try fars.treeReset(ctxz, facts); return true; }
 const pshd = (try fars.farPush(ctxz, facts, last)) orelse return true;
 if (!pshd) return false;
-} else if (try fars.ffwdOkay(ctxz, farz)) _ = try gitz.gitStep(ctxz, facts, "ffwd", &.{ "merge", "--ff-only", "-q", farz.newt[0] });
+} else if (try fars.ffwdOkay(ctxz, farz)) { if (!(try gitz.gitStep(ctxz, facts, "ffwd", &.{ "merge", "--ff-only", "-q", farz.newt[0] }))) return true; }
 try nearApply(ctxz, facts, plnz.acts, &near, &farz.bund, &newf, root);
-try baseSave(ctxz, opts, skip, root, &newf);
+try baseSave(ctxz, opts, skip, root, &newf, &bful);
 try facts.append(ctxz.allo, cx.mkfa("sync", .okay, summ));
 if (try gitz.sizeOver(ctxz)) |byts| try facts.append(ctxz.allo, cx.mkfa("size", .drif, try std.fmt.allocPrint(ctxz.allo, "vault repo is {d} MB (over vaul_repo_maxz): commit less often", .{byts / (1024 * 1024)})));
 try ctxz.stamPut("secr", .{ .when = ctxz.nowz(), .okay = true, .note = @tagName(mode) });
@@ -125,7 +120,7 @@ var facts: std.ArrayList(fcts.Fact) = .empty;
 if (try ready(ctxz, &facts)) {
 var tryn: u32 = 0;
 const tryz = @max(ctxz.conf.vaul_tryz_maxz, 1);
-while (tryn < tryz) : (tryn += 1) { if (try syncOnce(ctxz, &facts, mode, opts, tryn + 1 == tryz)) break; }
+while (tryn < tryz) : (tryn += 1) { facts.clearRetainingCapacity(); if (try syncOnce(ctxz, &facts, mode, opts, tryn + 1 == tryz)) break; }
 }
 return ctxz.emit(facts.items);
 }
