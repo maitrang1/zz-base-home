@@ -3,4 +3,7 @@
 useDefault = true
 [[allowlists]]
 description = "vendored third-party sources"
-paths = ['''^vd-vend-deps/''']
+paths = ['''^vd-vend-deps/''', '''^as-apps/ws-webs/ws-site-stat/vendor/''']
+[[allowlists]]
+description = "secret-scanner tests: fake keys on purpose"
+paths = ['''^as-apps/dv-deve/zi-zipp-shar/(ru-pack-scan|te-exez-pack)-test\.zig$''']
