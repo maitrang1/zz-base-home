@@ -26,8 +26,9 @@ pub fn haveChek(have: []const u8) !void { if (!inLis(&HAVE, have)) return error.
 pub fn acctChek(acct: []const u8) !void { if (!cfgz.acctOkay(acct)) return error.BadAcct; }
 pub fn statChek(stat: []const u8) !void { if (!std.mem.eql(u8, stat, "actv") and !std.mem.eql(u8, stat, "paus")) return error.BadKind; }
 pub fn listChek(kind: []const u8) !void { if (!inLis(&LIST, kind)) return error.BadKind; }
-pub fn textChek(text: []const u8, conf: cfgz.Conf) !void { if (!plainOkay(text, conf.text_byte_maxz) or std.mem.trim(u8, text, " \t\r\n").len == 0) return error.BadText; }
-pub fn ruleChek(rule: []const u8, conf: cfgz.Conf) !void { if (!plainOkay(rule, conf.rule_byte_maxz)) return error.BadRule; }
+// text reaches the Zalo agent as one argument: a leading "--" would read as a flag there
+pub fn textChek(text: []const u8, conf: cfgz.Conf) !void { if (!plainOkay(text, conf.text_byte_maxz) or std.mem.trim(u8, text, " \t\r\n").len == 0 or std.mem.startsWith(u8, text, "--")) return error.BadText; }
+pub fn ruleChek(rule: []const u8, conf: cfgz.Conf) !void { if (!plainOkay(rule, conf.rule_byte_maxz) or std.mem.startsWith(u8, rule, "--")) return error.BadRule; }
 pub fn timzChek(timz: i64, nowz: i64) !void { if (timz < CF.minz or timz > nowz + CF.skew) return error.BadTimz; }
 pub fn whenChek(when: i64, nowz: i64, conf: cfgz.Conf) !void { if (when < CF.minz or when > nowz + @as(i64, conf.when_days_maxz) * CF.dayz) return error.BadWhen; }
 pub fn lineChek(conf: cfgz.Conf, line: Line, nowz: i64) !void { try gidzChek(line.gid, conf); if (std.mem.eql(u8, line.type, "memb")) { try whozChek(line.who, conf); try wantChek(line.want); if (line.have.len > 0) try haveChek(line.have); if (line.pid.len > 0 or line.text.len > 0 or line.when != 0) return error.BadLine; return; } if (std.mem.eql(u8, line.type, "post")) { try pidzChek(line.pid, conf); try textChek(line.text, conf); try whenChek(line.when, nowz, conf); if (line.who.len > 0 or line.want.len > 0 or line.have.len > 0) return error.BadLine; return; } return error.BadLine; }
