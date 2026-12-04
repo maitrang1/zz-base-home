@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the Google photo list reader
+// Flo: two pages joined, videos dropped > page cap marks the list cut > Google trouble is a typed error > never writes
+// I/O: nt-gbpz-list.zig + te-mock-serv.zig + te-fixt-send.zig
+// Run: zig build test -Dfile=nt-gbpz-list-test.zig
+// ===================================================================
+const std = @import("std"); const glis = @import("nt-gbpz-list.zig"); const fixt = @import("te-fixt-send.zig");
+test "two pages are joined, videos dropped, categories and dates kept" { var fx: fixt.Fx = undefined; try fx.init(true, "RT1", .{}); defer fx.fini(); const got = try glis.list(fx.vctx, fixt.LOCA); try std.testing.expect(!got.more); try std.testing.expectEqual(@as(usize, 2), got.items.len); try std.testing.expectEqualStrings("COVER", got.items[0].cate); try std.testing.expectEqualStrings("INTERIOR", got.items[1].cate); try std.testing.expectEqualStrings("2001-09-05T03:00:00.123Z", got.items[1].crea); try std.testing.expectEqual(@as(u32, 2), fx.mk.lsts); try std.testing.expectEqual(@as(u32, 0), fx.mk.made + fx.mk.star + fx.mk.byts); }
+test "the page cap stops early and says the list was cut" { var fx: fixt.Fx = undefined; try fx.init(true, "RT1", .{ .list_page_maxz = 1 }); defer fx.fini(); const got = try glis.list(fx.vctx, fixt.LOCA); try std.testing.expect(got.more); try std.testing.expectEqual(@as(usize, 1), got.items.len); try std.testing.expectEqual(@as(u32, 1), fx.mk.lsts); }
+test "an empty location is an empty list" { var fx: fixt.Fx = undefined; try fx.init(true, "RT1", .{}); defer fx.fini(); fx.mk.page1 = "{}"; const got = try glis.list(fx.vctx, fixt.LOCA); try std.testing.expectEqual(@as(usize, 0), got.items.len); }
+test "Google trouble and sign-in trouble are typed errors" { var fx: fixt.Fx = undefined; try fx.init(true, "RT1", .{}); defer fx.fini(); fx.mk.mode = .deny; try std.testing.expectError(error.Denied, glis.list(fx.vctx, fixt.LOCA)); fx.mk.mode = .rate; try std.testing.expectError(error.Throttle, glis.list(fx.vctx, fixt.LOCA)); fx.mk.mode = .down; try std.testing.expectError(error.Server, glis.list(fx.vctx, fixt.LOCA)); fx.mk.mode = .junk; try std.testing.expectError(error.BadReply, glis.list(fx.vctx, fixt.LOCA)); var fy: fixt.Fx = undefined; try fy.init(true, "", .{}); defer fy.fini(); try std.testing.expectError(error.NeedSecr, glis.list(fy.vctx, fixt.LOCA)); try std.testing.expectEqual(@as(u32, 0), fy.mk.hits); var fz: fixt.Fx = undefined; try fz.init(true, "RT-WRONG", .{}); defer fz.fini(); try std.testing.expectError(error.Unauth, glis.list(fz.vctx, fixt.LOCA)); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -7,6 +7,7 @@
 // ===================================================================
 const std = @import("std");
 pub const KB12: usize = 12288;
+pub fn junk(allo: std.mem.Allocator, size: usize) ![]u8 { const outp = try allo.alloc(u8, size); @memset(outp, 'x'); return outp; }
 pub fn png(allo: std.mem.Allocator, widt: u32, heig: u32, size: usize) ![]u8 { const outp = try allo.alloc(u8, @max(size, 24)); @memset(outp, 0); @memcpy(outp[0..8], "\x89PNG\r\n\x1a\n"); std.mem.writeInt(u32, outp[8..12], 13, .big); @memcpy(outp[12..16], "IHDR"); std.mem.writeInt(u32, outp[16..20], widt, .big); std.mem.writeInt(u32, outp[20..24], heig, .big); return outp; }
 fn sofz(outp: []u8, at: usize, mark: u8, widt: u16, heig: u16) usize { const segm = [_]u8{ 0xFF, mark, 0x00, 0x11, 0x08 }; @memcpy(outp[at .. at + 5], &segm); std.mem.writeInt(u16, outp[at + 5 ..][0..2], heig, .big); std.mem.writeInt(u16, outp[at + 7 ..][0..2], widt, .big); outp[at + 9] = 3; return at + 19; }
 pub fn jpg(allo: std.mem.Allocator, widt: u16, heig: u16, size: usize) ![]u8 { return jpgDeep(allo, widt, heig, size, 0, 0xC0); }
