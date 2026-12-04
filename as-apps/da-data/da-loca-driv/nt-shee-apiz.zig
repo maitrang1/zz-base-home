@@ -1,0 +1,24 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Google Sheets calls on the app's own data tab only
+// Flo: list tabs > add the data tab if gone > name, freeze and size the grid > write values RAW in batches > bold header, filter, fit columns
+// I/O: Ctx + spreadsheet id + tab id + JSON rows (caller) > tabs, new tab id; every call paced by shee_gapp_msec; typed errors
+// ===================================================================
+const std = @import("std"); const base = @import("nt-driv-base.zig"); const http = @import("nt-http-clie.zig");
+pub const TITL = "data";
+pub const Shet = struct { id: i64, title: []const u8, rows: i64, cols: i64 };
+const Grid = struct { rowCount: i64 = 0, columnCount: i64 = 0 };
+const Prop = struct { sheetId: i64 = 0, title: []const u8 = "", gridProperties: Grid = .{} };
+const Info = struct { sheets: []const struct { properties: Prop = .{} } = &.{} };
+const Repl = struct { replies: []const struct { addSheet: ?struct { properties: Prop = .{} } = null } = &.{} };
+fn urlOf(ctx: *base.Ctx, sid: []const u8, tail: []const u8) ![]u8 { return std.fmt.allocPrint(ctx.aren, "{s}/v4/spreadsheets/{s}{s}", .{ ctx.cfg.shee_apiz_urlz, try http.urlEnc(ctx.aren, sid), tail }); }
+pub fn sheets(ctx: *base.Ctx, sid: []const u8) ![]Shet { base.pace(ctx); const body = try base.call(ctx, .GET, try urlOf(ctx, sid, "?fields=sheets.properties(sheetId%2Ctitle%2CgridProperties(rowCount%2CcolumnCount))"), &.{}, "", ""); const inf = std.json.parseFromSliceLeaky(Info, ctx.aren, body, base.Jopt) catch return error.BadReply; const out = try ctx.aren.alloc(Shet, inf.sheets.len); for (inf.sheets, 0..) |sht, idx| out[idx] = .{ .id = sht.properties.sheetId, .title = sht.properties.title, .rows = sht.properties.gridProperties.rowCount, .cols = sht.properties.gridProperties.columnCount }; return out; }
+pub fn batch(ctx: *base.Ctx, sid: []const u8, reqs: []const u8) ![]u8 { base.pace(ctx); const body = try std.fmt.allocPrint(ctx.aren, "{{\"requests\":[{s}]}}", .{reqs}); return base.call(ctx, .POST, try urlOf(ctx, sid, ":batchUpdate"), &.{}, "application/json; charset=UTF-8", body); }
+pub fn addData(ctx: *base.Ctx, sid: []const u8) !i64 { const body = try batch(ctx, sid, "{\"addSheet\":{\"properties\":{\"title\":\"" ++ TITL ++ "\",\"index\":0}}}"); const rep = std.json.parseFromSliceLeaky(Repl, ctx.aren, body, base.Jopt) catch return error.BadReply; if (rep.replies.len == 0 or rep.replies[0].addSheet == null) return error.BadReply; return rep.replies[0].addSheet.?.properties.sheetId; }
+pub fn gridReq(allo: std.mem.Allocator, shid: i64, rows: usize, cols: usize) ![]u8 { return std.fmt.allocPrint(allo, "{{\"updateSheetProperties\":{{\"properties\":{{\"sheetId\":{d},\"gridProperties\":{{\"rowCount\":{d},\"columnCount\":{d}}}}},\"fields\":\"gridProperties(rowCount,columnCount)\"}}}}", .{ shid, @max(rows, 1), @max(cols, 1) }); }
+pub fn gridSet(ctx: *base.Ctx, sid: []const u8, shid: i64, rows: usize, cols: usize) !void { _ = try batch(ctx, sid, try gridReq(ctx.aren, shid, rows, cols)); }
+pub fn setupFirst(ctx: *base.Ctx, sid: []const u8, shid: i64, rows: usize, cols: usize) !void { const reqs = try std.fmt.allocPrint(ctx.aren, "{{\"updateSheetProperties\":{{\"properties\":{{\"sheetId\":{d},\"title\":\"" ++ TITL ++ "\",\"gridProperties\":{{\"frozenRowCount\":1}}}},\"fields\":\"title,gridProperties.frozenRowCount\"}}}},{s}", .{ shid, try gridReq(ctx.aren, shid, rows, cols) }); _ = try batch(ctx, sid, reqs); }
+pub fn valuesPut(ctx: *base.Ctx, sid: []const u8, row1: usize, rows_json: []const u8) !void { base.pace(ctx); const rng = try std.fmt.allocPrint(ctx.aren, TITL ++ "!A{d}", .{row1}); const tail = try std.fmt.allocPrint(ctx.aren, "/values/{s}?valueInputOption=RAW", .{try http.urlEnc(ctx.aren, rng)}); const body = try std.fmt.allocPrint(ctx.aren, "{{\"majorDimension\":\"ROWS\",\"values\":{s}}}", .{rows_json}); _ = try base.call(ctx, .PUT, try urlOf(ctx, sid, tail), &.{}, "application/json; charset=UTF-8", body); }
+pub fn styleFirst(ctx: *base.Ctx, sid: []const u8, shid: i64, cols: usize) !void { const reqs = try std.fmt.allocPrint(ctx.aren, "{{\"repeatCell\":{{\"range\":{{\"sheetId\":{d},\"startRowIndex\":0,\"endRowIndex\":1}},\"cell\":{{\"userEnteredFormat\":{{\"textFormat\":{{\"bold\":true}}}}}},\"fields\":\"userEnteredFormat.textFormat.bold\"}}}},{{\"setBasicFilter\":{{\"filter\":{{\"range\":{{\"sheetId\":{d}}}}}}}}},{{\"autoResizeDimensions\":{{\"dimensions\":{{\"sheetId\":{d},\"dimension\":\"COLUMNS\",\"startIndex\":0,\"endIndex\":{d}}}}}}}", .{ shid, shid, shid, @max(cols, 1) }); _ = try batch(ctx, sid, reqs); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

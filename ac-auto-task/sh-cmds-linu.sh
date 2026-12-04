@@ -5,7 +5,7 @@
 # I/O: task id (argv 1, from the scheduler) + optional aa-conf-main.env (CMDS_MISE, WO_DEVI_NAME) > command exit code, or stderr + exit 2
 # Run: bash "~/zz-base-home/ac-auto-task/sh-cmds-linu.sh" <task-id>
 # ===================================================================
-dirz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); R=$(cd "$dirz/.." && pwd); WOZ=$R/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode; SCRA=$R/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs; FBZ=$R/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs; ZAZ=$R/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs; ZLZ=$R/as-apps/ch-chat/zl-zalo-mess-read/zig-out/bin/zl-zalo-mess-read; DAZ=$R/as-apps/da-data/da-loca-clou-sync/zig-out/bin/da-loca-clou-sync; SLZ=$R/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time; SEED=$HOME/.zz-base-home-tena/as-apps/ws-webs/sc-scra/seeds.txt;SSS=$R/as-apps/os-syst/ss-star-shut
+dirz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); R=$(cd "$dirz/.." && pwd); WOZ=$R/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode; SCRA=$R/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs; FBZ=$R/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs; ZAZ=$R/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs; ZLZ=$R/as-apps/ch-chat/zl-zalo-mess/zig-out/bin/zl-zalo-mess; DAZ=$R/as-apps/da-data/da-loca-clou/zig-out/bin/da-loca-clou; SLZ=$R/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time; SEED=$HOME/.zz-base-home-tena/as-apps/ws-webs/sc-scra/seeds.txt;SSS=$R/as-apps/os-syst/ss-star-shut
 GLZ=$R/as-apps/dv-deve/gl-gitl-webs/zig-out/bin/gl-gitl-webs
 GHZ=$R/as-apps/dv-deve/gh-gith-webs/zig-out/bin/gh-gith-webs
 GCZ=$R/as-apps/in-inte/gc-ggcr-webs/zig-out/bin/gc-ggcr-webs
@@ -89,7 +89,7 @@ ad-watc) exec "$CMDS_MISE" exec -- "$ADZ" alive --live ;;
 ad-doct) exec "$CMDS_MISE" exec -- "$ADZ" doctor ;;
 zalo-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
 zalo-data) exec "$CMDS_MISE" exec -- "$ZLZ" watch --max-checks 1 ;;
-loca-clou-sync) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
+loca-clou) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
 tick-scan) exec "$CMDS_MISE" exec -- "$SLZ" scan --live ;;
 face-scra) exec "$CMDS_MISE" exec -- "$FBZ" read feed --live --acct all ;;
 zalo-scra) "$CMDS_MISE" exec -- "$ZAZ" run read --live --acct all; rc1=$?; "$CMDS_MISE" exec -- "$ZAZ" feed --live --acct all; rc2=$?; [ "$rc2" = 3 ] && rc2=0; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;

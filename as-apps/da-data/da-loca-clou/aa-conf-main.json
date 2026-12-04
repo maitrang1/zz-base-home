@@ -1,0 +1,31 @@
+{
+"secr_loca_main": "~/.zz-base-home-secr/as-apps/da-data/da-loca-clou",
+"srcs_list": [
+{ "namz": "as-apps/ch-chat/zl-zalo-mess", "dirz_wind": "E:\\.zz-base-home-tena\\as-apps\\ch-chat\\zl-zalo-mess\\outb", "dirz_unix": "~/.zz-base-home-tena/as-apps/ch-chat/zl-zalo-mess/outb" }
+],
+"vend_pick_main": "gdri",
+"gdri_clie_idzz": "",
+"gdri_apiz_urlz": "https://www.googleapis.com",
+"gdri_auth_urlz": "https://accounts.google.com/o/oauth2/v2/auth",
+"gdri_toke_urlz": "https://oauth2.googleapis.com/token",
+"gdri_fold_namz": "APPs-zzOWN.com",
+"oned_clie_idzz": "",
+"oned_apiz_urlz": "https://graph.microsoft.com/v1.0",
+"oned_auth_urlz": "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize",
+"oned_toke_urlz": "https://login.microsoftonline.com/consumers/oauth2/v2.0/token",
+"drop_clie_idzz": "",
+"drop_apiz_urlz": "https://api.dropboxapi.com",
+"drop_cont_urlz": "https://content.dropboxapi.com",
+"drop_auth_urlz": "https://www.dropbox.com/oauth2/authorize",
+"drop_toke_urlz": "https://api.dropboxapi.com/oauth2/token",
+"auth_open_mode": true,
+"auth_port_main": 0,
+"auth_wait_secs": 300,
+"segm_maxx_byte": 3145728,
+"sync_batc_maxz": 50,
+"quot_stop_perc": 95,
+"retr_coun_maxz": 3,
+"retr_back_msec": 1000,
+"time_secs": 60,
+"rand_seed_fixd": 0
+}
