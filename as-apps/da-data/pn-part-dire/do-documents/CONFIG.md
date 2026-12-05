@@ -43,7 +43,7 @@ The built-in list, used when `fiel_list` is not set. A key outside the list, or 
 |---|---|
 | Identity | kind · lega_name · trad_name · disp_name · alia_list · sour_name · dupe_keyz |
 | Legal | lega_form · regi_ctry · regi_numb · taxz_iden · vatz_iden · leiz_iden · duns_iden · foun_date (date) · indu_code · size_band · webs_urlz |
-| Person | firs_name · last_name · nick_name · birt_date (date) · gend · titl · salu · role · empl_iden · lang · phot_urlz · docu_numb |
+| Person | firs_name · midd_name · last_name · nick_name · birt_date (date) · gend · titl · salu · role · empl_iden · lang · phot_urlz · docu_numb |
 | Address | addr_regi · addr_bill · addr_ship (all obje) |
 | Contact | chat_iden · soci_urlz (list) · pref_chan · pers_list (list) |
 | Hierarchy | pare_iden · root_iden · repo_iden · chil_list · bran_list · memb_list · owne_list (lists) |

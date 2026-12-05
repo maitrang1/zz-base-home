@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-05
+Added: the extra-data key `midd_name` (middle name).
+Changed: `list` shows the "N partner(s)" line first.
+Changed: every partner line now reads name, email, status, version, ID (it was ID first).
+
 ## 2026-12-02
 Added: first release (0.1.0).
 Added: `anew`, `edit` and `upse` for one partner, `view`, `list` and `stat` to read.
