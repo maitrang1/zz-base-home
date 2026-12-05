@@ -5,7 +5,7 @@
 // I/O: Prov (vendor urls + client id) > Tok (access, refresh, expiry ms); errors AuthWait AuthState Denied Unauth BadReply
 // ===================================================================
 const std = @import("std"); const net = std.Io.net; const builtin = @import("builtin"); const http = @import("nt-http-clie.zig");
-const CF = .{ .vlen = 43, .back = 100, .tokf = "tok-", .slak = 60000 };
+const CF = .{ .vlen = 43, .back = 100, .tokf = "au-toke-", .slak = 60000 };
 pub const Prov = struct { auth: []const u8, toke: []const u8, clie: []const u8, secr: []const u8 = "", scop: []const u8, extr: []const u8 = "", host: []const u8 = "127.0.0.1", port: u16 = 0 };
 pub const Tok = struct { acce: []const u8 = "", refr: []const u8 = "", expi: i64 = 0 };
 pub const Pend = struct { url: []const u8, redi: []const u8, state: [32]u8, veri: [CF.vlen]u8, serv: net.Server };

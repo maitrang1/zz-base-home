@@ -16,7 +16,7 @@ dacs key show --yes
 
 ## 3. Create the vendor app (once, you only)
 You need a client id from the service you picked in `vend_pick_main` (default Google).
-- Google: Google Cloud console → new project → APIs: turn on Google Drive API → OAuth consent screen (External, publish to "In production") → Credentials → OAuth client ID → type Desktop app. Copy the client id into `gdri_clie_idzz`. If Google also gives a client secret, put it alone in a file `clie-gdri.txt` in the vault folder (CONFIG.md, Files).
+- Google: Google Cloud console → new project → APIs: turn on Google Drive API → OAuth consent screen (External, publish to "In production") → Credentials → OAuth client ID → type Desktop app. Copy the client id into `gdri_clie_idzz`. If Google also gives a client secret, put it alone in a file `sk-clie-gdri-secr.txt` in the vault folder (CONFIG.md, Files).
 - Microsoft: Entra admin center → App registrations → account type "Personal Microsoft accounts" → Authentication → add "Mobile and desktop" with `http://localhost` → API permissions: Files.ReadWrite.AppFolder, offline_access. Copy the application id into `oned_clie_idzz`.
 - Dropbox: App console → Scoped access → App folder → permissions files.content.write and files.metadata.read → redirect `http://localhost:53682/cb`. Copy the app key into `drop_clie_idzz`.
 Until you publish and verify the app, other people see a "not verified" screen and only 100 people can sign in.

@@ -12,7 +12,7 @@ pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, erro
 pub fn mesgAny(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or argument", .fixz = "run: da-loca-driv help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has an unknown key or a bad value", .fixz = "fix the key named above (CONFIG.md lists them all)" },
-error.NoClient => .{ .what = "no client id", .whyz = "gdri_clie_idzz is empty and clie-gdri-id.txt is missing", .fixz = "make the Google app once and save its client id (HOW-TO step 2)" },
+error.NoClient => .{ .what = "no client id", .whyz = "gdri_clie_idzz is empty and id-clie-gdri-iden.txt is missing", .fixz = "make the Google app once and save its client id (HOW-TO step 2)" },
 error.NoToken => .{ .what = "not signed in", .whyz = "no saved Google login", .fixz = "run: da-loca-driv auth" },
 error.Unauth => .{ .what = "login rejected", .whyz = "Google refused the token", .fixz = "run: da-loca-driv auth" },
 error.Denied => .{ .what = "access denied", .whyz = "Google refused this call", .fixz = "check the app's Drive and Sheets APIs are on, then run auth again" },
