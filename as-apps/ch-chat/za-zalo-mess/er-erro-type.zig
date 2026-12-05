@@ -10,7 +10,7 @@ pub const Erro = error{ NoConsent, Busy, BadUsage, BadConfig, NoPart, Halted, Ne
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart => CF.usag, error.NoBridge, error.BadRecord => CF.find, error.Halted, error.NeedLogin, error.NoConsent, error.Busy, error.HandTask => CF.bloc, else => CF.fail }; }
 pub fn mesgAny(erro: anyerror) Mesg { return switch (erro) {
-error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command or flag", .fixz = "run: za-zalo-mess help" },
+error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or account", .fixz = "run: za-zalo-mess help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has an unknown key or a bad value", .fixz = "fix the key or remove the file for defaults" },
 error.NoPart => .{ .what = "partner not set", .whyz = "part_iden and part_mail pick the data folder", .fixz = "set both in aa-conf-main.json (the pn-part-dire id and email)" },
 error.NoConsent => .{ .what = "risk not accepted", .whyz = "Zalo does not allow automation; you must accept the risk once", .fixz = "run: za-zalo-mess setup --yes" },
