@@ -44,6 +44,8 @@ zl backfill
 ```
 It reads old messages from Zalo's local data, 20 chats at a time, slowly. Run it again until it reports `0 conv(s)`. Use `--days 30` to take only the last 30 days.
 
+To read the whole history again (fills names and links of messages stored earlier), add `--force`. It reads up to `fill_page_maxz` of the newest messages per chat, so raise that setting (up to 5000) for a big chat. Then run `zl names --live` and `zl seal --force`.
+
 ## Write the message files now
 ```
 zl seal --force
@@ -65,6 +67,16 @@ Dry-run: it counts what would move from the old folder (`<data root>\as-apps\ch-
 zl migr --live --acct a001
 ```
 It copies the old message rows into `data/st-mess-rawz.db`, moves the Chrome profile to `prof/<acct>/` and the old files to `ndjs/yyyy/mm/`. Nothing is deleted: the old `mess.db` stays where it was. Run it only while `watch` is stopped.
+
+## Fill the missing names
+```
+zl names
+```
+Dry-run: it counts how many blank sender names it can fill (from the same person's other messages) and how many messages it would send again as an `edit` line, so every file line carries the names. To do it for real (stop `watch` first):
+```
+zl names --live
+```
+It runs once; `--force` repeats it. It never reads the page.
 
 ## See what media messages look like
 ```

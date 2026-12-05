@@ -12,3 +12,8 @@ Added: several accounts (`acct_list`, `--acct`), media links on photo, video, vo
 Changed: the data folder moved into shard folders: `pn-part-data/<part_fold>/<part_iden>/APPs-zzOWN.com/ch-chat/za-zalo-mess/` (no email in the path). The new setting `part_fold` (the `fold` from `pn-part-dire view <email>`, like `a000/b000/c000`) replaces `part_mail`; an old config with `part_mail` is refused, so remove it. Move your existing partner folder into its fold folder once, with the app stopped.
 Changed: `login` now waits for the QR page to go, for your chat list to load, and 10 more seconds before it closes the window.
 Fixed: photo links now read the real Zalo fields (`oriUrl`, `normalUrl`, `thumbUrl`), so photos keep their links and thumbnails.
+Fixed: sender names now come from the message itself (`dName`), so they are no longer blank. Group names come from Zalo's local group store. A blank name never replaces a known one. Thread names refresh every cycle.
+Changed: when a name changes, the message gets one new `edit` line (up to `name_edit_maxz` per run). A link found later for a photo or card also gets one `edit` line.
+Added: card messages (`card`, link card, mini-app card) keep their text and link. New command `names [--live] [--force]` fills old blank names and sends every old message again as an edit, once.
+Added: `backfill --force` reads the whole history again and fills names and links of messages stored earlier.
+Fixed: the group-store search no longer depends on the 1.5 s module scan, so group names are found on the real page.
