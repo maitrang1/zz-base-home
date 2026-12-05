@@ -37,7 +37,7 @@ try std.Io.Dir.cwd().createDirPath(std.testing.io, try std.fs.path.join(allo, &.
 const info = try std.Io.Dir.cwd().statFile(std.testing.io, try std.fs.path.join(allo, &.{ home, "a/one.txt" }), .{});
 return .{ .home = home, .mtim = info.mtime.toSeconds() };
 }
-const Opt = struct { stat: []const u8 = " M a/one.txt\x00?? b/two.txt\x00", bran: []const u8 = "main\n", lead: []const u8 = "1\n", anci: u8 = 0, ffwd: bool = false, commc: u8 = 0, mrgc: u8 = 0, pushc: u8 = 0, incoming: []const u8 = "", added: []const u8 = "", unmerged: []const u8 = "", head: []const u8 = "abc\n", remo: []const u8 = "abc\n" };
+const Opt = struct { stat: []const u8 = " M a/one.txt\x00?? b/two.txt\x00", bran: []const u8 = "main\n", lead: []const u8 = "1\n", anci: u8 = 0, ffwd: bool = false, commc: u8 = 0, mrgc: u8 = 0, pushc: u8 = 0, incoming: []const u8 = "", added: []const u8 = "", unmerged: []const u8 = "", head: []const u8 = "abc\n", remo: []const u8 = "abc\n", trac: []const u8 = "a\x00b\x00c\x00d\x00e\x00" };
 fn rules(allo: std.mem.Allocator, home: []const u8, opt: Opt) ![]const mock.Rule {
 var out: std.ArrayList(mock.Rule) = .empty;
 try out.append(allo, .{ .pref = &.{ "git", "rev-parse", "--show-toplevel" }, .outz = home });
@@ -53,6 +53,7 @@ try out.append(allo, .{ .pref = &.{ "git", "diff", "--name-only", "--diff-filter
 try out.append(allo, .{ .pref = &.{ "git", "diff", "--name-only", "--diff-filter=U" }, .outz = opt.unmerged });
 try out.append(allo, .{ .pref = &.{ "git", "diff", "--name-only" }, .outz = opt.incoming });
 try out.append(allo, .{ .pref = &.{ "git", "log", "-1" }, .outz = "100\n" });
+try out.append(allo, .{ .pref = &.{ "git", "ls-files", "-z" }, .outz = opt.trac });
 try out.append(allo, .{ .pref = &.{ "git", "ls-files" }, .outz = "" });
 try out.append(allo, .{ .pref = &.{ "git", "merge", "--abort" } });
 try out.append(allo, .{ .pref = &.{ "git", "-c", "commit.gpgsign=false", "merge" }, .code = opt.mrgc, .errz = "CONFLICT" });
@@ -158,6 +159,28 @@ try std.testing.expectEqual(exit.Code.okay, try run(allo, env, .{ .stat = "R  a/
 try std.testing.expect(hasCall(&mck, "git add -A -f -- a/one.txt") and !hasCall(&mck, "add -A -f -- a/one.txt old"));
 try std.testing.expect(hasCall(&mck, "git rm --cached --ignore-unmatch -q -- old/gone.txt old/two.txt"));
 try std.testing.expect(hasCall(&mck, "-- a/one.txt old/gone.txt old/two.txt"));
+}
+test "a mass delete trips the brake: nothing staged or committed; --bigz lets it through; other args are usage" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const env = try envMake(allo, &tmp);
+var mck: mock.Mock = undefined;
+var buff: std.Io.Writer.Allocating = .init(allo);
+const opt: Opt = .{ .stat = "D  old/one.txt\x00D  old/two.txt\x00D  old/six.txt\x00", .trac = "x\x00y\x00z\x00w\x00" };
+try std.testing.expectEqual(exit.Code.bloc, try run(allo, env, opt, .{}, true, env.mtim + 1000, &buff, &mck));
+try std.testing.expect(std.mem.indexOf(u8, buff.written(), "3 tracked file(s) gone of 4") != null);
+try std.testing.expect(!hasCall(&mck, "git rm") and !hasCall(&mck, "commit") and !hasCall(&mck, "git push"));
+mck = .{ .rule = try rules(allo, env.home, opt) };
+fakeNow = env.mtim + 1000;
+var buf2: std.Io.Writer.Allocating = .init(allo);
+var ctxz = make.make(allo, &buf2.writer, &mck, .{}, env.home, true, false);
+ctxz.nowf = fakeNowFn;
+try std.testing.expectEqual(exit.Code.okay, try sync.comm(&ctxz, &.{"--bigz"}));
+try std.testing.expect(hasCall(&mck, "git rm --cached --ignore-unmatch -q -- old/one.txt old/two.txt old/six.txt"));
+try std.testing.expectError(exit.Erro.Usag, sync.comm(&ctxz, &.{"--force"}));
 }
 test "quiet window: files edited a moment ago are held, nothing to commit" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);

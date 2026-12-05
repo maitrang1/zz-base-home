@@ -29,7 +29,7 @@ It copies your work to one private backup branch per device (`refs/wipz/<device>
 1. Create the private repo once on your git host, named like the main repo plus `-docs`, and add the same remote names the main repo has (`origin`, `mirr`).
 2. Practice run: `wo docs init`, then `wo docs sync`
 3. Real run: `wo docs init --live` on each device (it restores the docs on a new device), then `wo docs sync --live` (every 4 minutes; only changed files are scanned, so it is cheap)
-Edits to different lines of a doc are merged. If both devices changed the same lines, the newer edit wins and there is only ONE version on every device; the losing text is saved once in `zz-dele-auto/_docs-<stamp>/` (and stays in the docs repo history). A doc deleted on one device but edited on the other is kept. A leak stops the sync before anything is committed. Deleted docs are not deleted on the other device.
+Edits to different lines of a doc are merged. If both devices changed the same lines, the newer edit wins and there is only ONE version on every device; the losing text is saved once in `zz-dele-auto/_docs-<stamp>/` (and stays in the docs repo history). A doc deleted (or renamed) on one device is deleted on the others too; if the other device edited it meanwhile, the delete wins and the edited copy is saved in `zz-dele-auto/_docs-<stamp>/`. A leak stops the sync before anything is committed. More than 50 docs (or half of them) gone at once stops the sync: check, then `wo docs sync --live --bigz`.
 
 ## Get an alarm when the hub dies
 1. Make a free check at an outside monitor (for example Healthchecks.io): period 15 minutes, grace 15 minutes, with an email alert.
@@ -67,7 +67,7 @@ First, once: create an empty private repo named `zz-base-encr` on GitHub and on 
 3. Run `wo secr init --live` again: it commits and pushes the key files.
 4. See what would change: `wo secr sync`. Then do it: `wo secr sync --live` (add `--bigz` the first time if you have more than 50 files).
 On each other device: pull the code, build, run `wo secr init --live`, then the step it prints: `age -d -o <secret folder>/as-apps/os-syst/wo-work-mode/vaul-id.txt <vault>/id.age` (your paper passphrase), then `wo secr init --live` and `wo secr sync --live`.
-Rules: the newer edit wins; the older copy goes to `<secret folder>/zz-dele-auto/`. A file deleted on one device comes back from the other (nothing is ever deleted). A renamed file is renamed on the other devices too. `wo secr pull` takes the vault's copy on a clash, `wo secr push` keeps yours. `wo secr stat` shows what changed. Sync only matching files: `--only PATTERN`.
+Rules: one version of every file. The newer edit wins; the older copy goes to `<secret folder>/zz-dele-auto/`. A file you delete or rename on one device is deleted or renamed on the others too (their copy goes to `zz-dele-auto/`, never really deleted). If another device edited it meanwhile, the delete still wins and that edit is saved in `zz-dele-auto/`. A file that never synced before is never treated as deleted. `wo secr pull` takes the vault's copy on a clash, `wo secr push` keeps yours. `wo secr stat` shows what changed. Sync only matching files: `--only PATTERN`.
 `wo secr lend` is not ready yet. It says so and exits with 4.
 
 ## Get machine-readable output
@@ -89,6 +89,7 @@ Add `--json` to any command: `wo doct --json`
 | `cannot fetch origin: create the private repo zz-base-encr first` | Create the private vault repo on GitHub and GitLab, then run `wo secr init --live` again. |
 | `no vault identity on this device` | Run `wo secr init --live` and do the human step it prints. |
 | `over 50 files on one side` | Look at the dry-run, then add `--bigz`. |
+| `delete(s) of ... over 50 files or 50%` · `secr is empty but the vault has` · `tracked file(s) gone` | Many files vanished at once (missing drive, wrong folder, mass delete). If you meant it, run the same command with `--bigz`; if not, put the files back first. |
 | `LEAK in the vault repo` | A plain secret got into `~/.zz-base-encr`. Move it out; only `.age` files belong there. |
 
 ## Verify a release yourself

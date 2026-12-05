@@ -115,5 +115,21 @@ try std.testing.expect(std.mem.indexOf(u8, outz, "okay\tremo origin\tin step") !
 try std.testing.expect(std.mem.indexOf(u8, outz, "2 file(s) in secr, 1 changed since the last sync, 0 held") != null);
 try std.testing.expect(std.mem.indexOf(u8, outz, "never synced on this device") != null);
 }
+test "bundle round trip keeps a delete tombstone (empty new name) and a rename tombstone; unsafe names are dropped" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+const SHA: []const u8 = &@as([64]u8, @splat('a'));
+var files = std.StringHashMap(@import("ut-tarz-pack.zig").Entr).init(allo);
+try files.put("k.env", .{ .path = "k.env", .mtim = 7, .data = "K" });
+const tombs = [_]@import("ru-vaul-plan.zig").Tomb{ .{ .shaz = SHA, .oldp = "gone.env", .newp = "" }, .{ .shaz = SHA, .oldp = "a/old.env", .newp = "a/new.env" }, .{ .shaz = SHA, .oldp = "../bad", .newp = "" } };
+const bund: gitz.Bund = .{ .files = files, .tombs = try allo.dupe(@import("ru-vaul-plan.zig").Tomb, &tombs) };
+const back = try gitz.bundRead(allo, try gitz.bundMake(allo, &bund));
+try std.testing.expectEqual(@as(u32, 1), back.files.count());
+try std.testing.expectEqual(@as(usize, 2), back.tombs.len);
+try std.testing.expectEqualStrings("gone.env", back.tombs[0].oldp);
+try std.testing.expectEqualStrings("", back.tombs[0].newp);
+try std.testing.expectEqualStrings("a/new.env", back.tombs[1].newp);
+}
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

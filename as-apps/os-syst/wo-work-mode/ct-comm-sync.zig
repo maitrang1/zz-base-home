@@ -1,8 +1,8 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: wo-work-mode sync: keep devices and remotes on one version
-// Flo: gates > commit idle files (hooks scan) > fetch > merge each remote tip (ff, else merge, clash: newer edit wins, loser saved) > push > verify HEAD == every remote
-// I/O: Ctxz (dry-run default, --live acts) > facts, exit 0 ok / 1 failed / 3 clash resolved / 4 blocked
+// Flo: gates + delete brake > commit idle files (hooks scan) > fetch > merge each remote tip (ff, else merge, clash: newer edit wins, a delete beats an edit, loser saved) > push > verify HEAD == every remote
+// I/O: Ctxz + [--bigz] (dry-run default, --live acts) > facts, exit 0 ok / 1 failed / 3 clash resolved / 4 blocked
 // ===================================================================
 const std = @import("std");
 const cx = @import("ct-ctrl-ctxz.zig");

@@ -1,5 +1,10 @@
 # What changed
 
+## 2026-12-05
+Changed: one version of every file, everywhere. A file you delete or rename on one device is now deleted or renamed on your other devices too, in the vault (`secr sync`), the docs (`docs sync`) and the code (`sync`). Before, the vault brought a renamed file back under its old name. If another device edited the file meanwhile, the delete wins and that edit is saved in `zz-dele-auto/`. Nothing is ever really deleted: every removed copy goes to `zz-dele-auto/` (or stays in git history).
+Fixed: a file renamed to two different names on two devices no longer stops the code and docs sync every run; the newer edit keeps its name, the other copy is saved aside.
+Safety: if many files vanish at once (more than 50, or half), or the secret folder is empty, the sync stops and changes nothing until you check and rerun with `--bigz`. New settings: `vaul_dele_pcnt`, `sync_dele_file`, `sync_dele_pcnt`.
+
 ## 2026-12-04
 Changed: the folders outside the repo dropped `-home`: data `~/.zz-base-part` (Windows `E:\.zz-base-part`), secrets `~/.zz-base-secr`, vault `~/.zz-base-encr`, tools `~/.zz-base-bins`, docs git `~/.zz-base-docs.git`. The docs and wipz repos are now `zz-base-docs` and `zz-base-wipz`; the main repo keeps its name.
 Added: a secrets vault. `wo secr init` now also sets up `~/.zz-base-encr` (a private git repo, remotes = your main repo addresses with the repo name `zz-base-encr`) and a post-quantum age key for this device. `wo secr sync` locks every file in `~/.zz-base-secr` into one age file and syncs it both ways with your other devices (newer edit wins; the older copy is kept in `secr/zz-dele-auto`). Also `secr pull`, `secr push` and `secr stat`. Logs, `*.db-wal`/`-shm`/`-journal` and files over 10 MB are never synced.

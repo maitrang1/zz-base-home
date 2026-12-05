@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: wo-work-mode secr sync|pull|push|stat: secr <> encr vault
-// Flo: checks > fetch (live) > far = new remote tips or HEAD bundle > scan secr > plan > big rail > dry-run stop | merge tips > new bundle (age) > scan > commit > push both, verify heads > far first, then near writes (losers to zz-dele-auto) > base hashes > stamp
+// Flo: checks > fetch (live) > far = new remote tips or HEAD bundle > scan secr > plan > big rail + delete brake > dry-run stop | merge tips > new bundle (age) > scan > commit > push both, verify heads > far first, then near writes (losers to zz-dele-auto) > base hashes > stamp
 // I/O: Ctxz + mode + [--bigz] [--only PATT] > facts, exit 0 ok / 1 failed / 3 drift / 4 blocked (sy-sync-rule.txt)
 // ===================================================================
 const std = @import("std");

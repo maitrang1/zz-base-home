@@ -1,8 +1,8 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: wo-work-mode docs: sync git-ignored docs via a private repo
-// Flo: init: hidden git dir > exclude all > remotes from the main repo > restore | sync: stage docs > scan changed files > commit (author date = edit time) > fetch + merge (newer edit wins a clash, loser saved aside) > push, retry > stamp
-// I/O: Ctxz + init|sync (dry-run default, --live acts) > facts, exit 0 ok / 1 failed / 4 blocked
+// Flo: init: hidden git dir > exclude all > remotes from the main repo > restore | sync: stage docs + drop tracked docs gone from disk > delete brake > scan changed files > commit (author date = edit time) > fetch + merge (newer edit wins a clash, a delete beats an edit, loser saved aside) > push, retry > stamp
+// I/O: Ctxz + init|sync [--bigz] (dry-run default, --live acts) > facts, exit 0 ok / 1 failed / 4 blocked
 // ===================================================================
 const std = @import("std");
 const cx = @import("ct-ctrl-ctxz.zig");
@@ -102,6 +102,14 @@ var argv: std.ArrayList([]const u8) = .empty;
 try argv.appendSlice(ctxz.allo, &.{ "git", "add", "-f", "-A", "--" });
 try argv.appendSlice(ctxz.allo, pick);
 _ = (try ctxz.step(facts, "stag", argv.items, envp)) orelse return;
+const lost = (try ctxz.tool(&.{ "git", "ls-files", "--deleted", "-z" }, envp)) orelse return;
+const lsts = try merg.splitNul(ctxz.allo, lost.outz);
+if (lost.code == 0 and lsts.len > 0) {
+var rmzz: std.ArrayList([]const u8) = .empty;
+try rmzz.appendSlice(ctxz.allo, &.{ "git", "rm", "--cached", "-q", "--ignore-unmatch", "--" });
+for (lsts) |file| try rmzz.append(ctxz.allo, try std.fs.path.join(ctxz.allo, &.{ top, file }));
+_ = (try ctxz.step(facts, "gone", rmzz.items, envp)) orelse return;
+}
 const chg = (try ctxz.tool(&.{ "git", "diff", "--cached", "--name-only", "-z" }, envp)) orelse return;
 if (chg.code != 0) { try facts.append(ctxz.allo, cx.mkfa("diff", .fail, "git diff failed")); return; }
 const files = try merg.splitNul(ctxz.allo, chg.outz);

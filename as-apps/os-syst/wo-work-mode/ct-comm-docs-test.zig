@@ -309,6 +309,23 @@ try std.testing.expect(fileHas(allo, try std.fs.path.join(allo, &.{ top, "zz-del
 try std.testing.expect(fileHas(allo, try std.fs.path.join(allo, &.{ top, "c.txt" }), "theirs"));
 try std.testing.expectEqual(@as(usize, 1), countCall(&mck, "git -c commit.gpgsign=false commit --no-edit -q"));
 }
+test "a tracked doc gone from disk (its folder renamed) is dropped from the docs repo, so the old name does not linger" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const home = try make.homeOf(allo, &tmp);
+try gitdMake(allo, home);
+const top = try std.fs.path.join(allo, &.{ home, "repo" });
+var mck: mock.Mock = .{ .rule = &.{ gtop(top), GLST, .{ .pref = &.{ "git", "ls-files", "--deleted", "-z" }, .outz = "do-old/a.txt\x00" }, DELZ, .{ .pref = &.{ "git", "diff", "--cached" } }, .{ .pref = &.{"git"} }, .{ .pref = &.{"gitleaks"} } } };
+var buff: std.Io.Writer.Allocating = .init(allo);
+var cfgv: cfgz.Conf = .{};
+cfgv.docs_remo_list = &.{"origin"};
+const ctxz = make.make(allo, &buff.writer, &mck, cfgv, home, true, false);
+try std.testing.expectEqual(exit.Code.okay, try docs.comm(&ctxz, &.{"sync"}));
+try std.testing.expect(hasCall(&mck, "git rm --cached -q --ignore-unmatch -- ") and hasCall(&mck, "do-old/a.txt"));
+}
 test "a mass delete trips the brake: nothing committed, index reset; --bigz lets it through" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests for vault live paths: pull, clash, leak, bad key, push rejected
+// Des: Tests for vault live paths: pull, clash, leak, bad key, push rejected, delete spread, brake
 // Flo: scratch vault home + far bundle > mock git/age > run secr pull|sync --live > check files, losers, calls
 // I/O: scratch dir under .zig-cache/tmp > pass or fail
 // Run: zig build test --build-file E:\zz-base-home\as-apps\os-syst\wo-work-mode\build.zig
@@ -70,7 +70,7 @@ defer tmp.cleanup();
 var mck: mock.Mock = .{ .rule = &.{} };
 var buff: std.Io.Writer.Allocating = .init(allo);
 const fixt = try setup(allo, &tmp, &buff, &mck);
-const tar = try fixz.farTar(&fixt, &.{ .{ .path = "a.env", .mtim = 5, .data = "A1" }, .{ .path = "n.env", .mtim = 5, .data = "N1" } });
+const tar = try fixz.farTar(&fixt, &.{ .{ .path = "a.env", .mtim = 5, .data = "A1" }, .{ .path = "c.json", .mtim = 5, .data = "C0" }, .{ .path = "n.env", .mtim = 5, .data = "N1" } });
 mck.rule = try farRules(&fixt, tar, 0, 9, 0);
 try std.testing.expectEqual(exit.Code.fail, try vaul.comm(&fixt.ctxz, .sync, &.{}));
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "LEAK in the vault repo") != null);
@@ -131,6 +131,59 @@ try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "n.env")) == null
 try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/c.json")) == null);
 const base = try fixz.baseGet(&fixt);
 try std.testing.expectEqual(@as(u32, 2), base.count());
+}
+fn padSet(fixt: *const fixz.Fixt) !void { for ([_][]const u8{ "s1.env", "s2.env", "s3.env" }) |name| try fixz.fileSet(try fixz.near(fixt, name), "S"); }
+test "deletes spread: gone here drops from the vault, delete beats a far edit (saved here), gone far moves the local copy aside" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, true);
+try padSet(&fixt);
+try fixz.fileSet(try fixz.near(&fixt, "keep.env"), "K");
+try fixz.fileSet(try fixz.near(&fixt, "dir/new.env"), "N-EDITED");
+try fixz.fileSet(try fixz.near(&fixt, "x.env"), "X-EDIT");
+try fixz.baseSet(&fixt, &.{ .{ "keep.env", "K" }, .{ "dir/old.env", "N" }, .{ "gone.env", "G" }, .{ "x.env", "X0" }, .{ "s1.env", "S" }, .{ "s2.env", "S" }, .{ "s3.env", "S" } });
+const tar = try fixz.farTar(&fixt, &.{ .{ .path = "keep.env", .mtim = 5, .data = "K" }, .{ .path = "dir/old.env", .mtim = 5, .data = "N" }, .{ .path = "gone.env", .mtim = 5, .data = "G2" }, .{ .path = "s1.env", .mtim = 5, .data = "S" }, .{ .path = "s2.env", .mtim = 5, .data = "S" }, .{ .path = "s3.env", .mtim = 5, .data = "S" } });
+mck.rule = try farRules(&fixt, tar, 0, 0, 0);
+try std.testing.expectEqual(exit.Code.okay, try vaul.comm(&fixt.ctxz, .sync, &.{}));
+try std.testing.expect(std.mem.indexOf(u8, buff.written(), "1 to far, 0 to near, 0 clash (near won 0, far won 0), 0 move, 2 drop, 1 aside, 0 kept") != null);
+try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "dir/old.env")) == null);
+try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "gone.env")) == null);
+try std.testing.expectEqualStrings("G2", fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/gone.env")).?);
+try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "x.env")) == null);
+try std.testing.expectEqualStrings("X-EDIT", fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/x.env")).?);
+try std.testing.expectEqualStrings("N-EDITED", fixz.fileGet(allo, try fixz.near(&fixt, "dir/new.env")).?);
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "age -e"));
+const base = try fixz.baseGet(&fixt);
+try std.testing.expect(base.contains("dir/new.env") and !base.contains("dir/old.env") and !base.contains("gone.env") and !base.contains("x.env"));
+}
+test "brake: too many deletes or an empty secr blocks before any write; --bigz lets it through" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+var mck: mock.Mock = .{ .rule = &.{} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+const fixt = try fixz.init(allo, &tmp, &buff.writer, &mck, .{}, true, true);
+try fixz.baseSet(&fixt, &.{ .{ "a.env", "A" }, .{ "b.env", "B" }, .{ "c.env", "C" } });
+const tar = try fixz.farTar(&fixt, &.{ .{ .path = "a.env", .mtim = 5, .data = "A" }, .{ .path = "b.env", .mtim = 5, .data = "B" }, .{ .path = "c.env", .mtim = 5, .data = "C" } });
+mck.rule = try farRules(&fixt, tar, 0, 0, 0);
+try std.testing.expectEqual(exit.Code.bloc, try vaul.comm(&fixt.ctxz, .sync, &.{}));
+try std.testing.expect(std.mem.indexOf(u8, buff.written(), "secr is empty but the vault has 3 file(s)") != null);
+try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "age -e"));
+try fixz.fileSet(try fixz.near(&fixt, "a.env"), "A");
+buff.clearRetainingCapacity();
+try std.testing.expectEqual(exit.Code.bloc, try vaul.comm(&fixt.ctxz, .sync, &.{}));
+try std.testing.expect(std.mem.indexOf(u8, buff.written(), "2 delete(s) of 3 file(s)") != null);
+try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "age -e"));
+buff.clearRetainingCapacity();
+try std.testing.expectEqual(exit.Code.okay, try vaul.comm(&fixt.ctxz, .sync, &.{"--bigz"}));
+try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "age -e"));
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

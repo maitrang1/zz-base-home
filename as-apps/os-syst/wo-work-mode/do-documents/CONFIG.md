@@ -52,6 +52,8 @@
 | sync_file_cntz | More files than this to commit stops the run | 200 | whole number |
 | sync_file_maxz | A file bigger than this is kept out of the commit and reported (the run goes on) | 10485760 | bytes |
 | sync_tryz_maxz | Fetch, merge and push attempts per run | 3 | whole number |
+| sync_dele_file | More tracked files gone than this stops `sync` and `docs sync` until `--bigz` | 50 | whole number |
+| sync_dele_pcnt | More than this share of tracked files gone stops `sync` and `docs sync` until `--bigz` | 50 | percent |
 | ci_bran_main | Branch the CI watchers read | main | branch name |
 | ci_gitl_proj | GitLab project path for the public pipelines API (slash written as %2F) | dinhthimaitrang1%2Fzz-base-home | text |
 | ci_mirr_grac | Seconds GitHub and GitLab main may differ before `wo ci stat` fails | 900 | seconds |
@@ -71,13 +73,14 @@
 | vaul_reti_list | Retired paths, never synced again | empty | patterns |
 | vaul_tiez_secz | Two edits closer than this count as a tie (the other device wins) | 120 | seconds |
 | vaul_bigz_file | More file changes than this on one side need `--bigz` | 50 | number |
+| vaul_dele_pcnt | More than this share of vault files deleted in one run needs `--bigz` (more than `vaul_bigz_file` deletes too) | 50 | percent |
 | vaul_move_minz | Matches needed to treat a gone file as renamed | 1 | number |
 | vaul_file_maxz | Files bigger than this are held (never synced) | 10485760 | bytes |
 | vaul_repo_maxz | Warn when the vault repo grows past this | 524288000 | bytes |
 | vaul_tryz_maxz | Push tries before giving up | 3 | number |
 
 ## Input
-Command line flags: `--json` `--live` `--force` `--conf FILE` `--prof t0|box|ci`. `secr sync|pull|push` also take `--bigz` and `--only PATTERN`.
+Command line flags: `--json` `--live` `--force` `--conf FILE` `--prof t0|box|ci`. `secr sync|pull|push` also take `--bigz` and `--only PATTERN`; `sync` and `docs sync` take `--bigz`.
 
 ## Output
 Lines of `state<TAB>name<TAB>note`. States: okay · drif (drifted) · bloc (could not run) · fail · skip.
