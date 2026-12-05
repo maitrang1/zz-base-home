@@ -28,6 +28,7 @@ Open `aa-conf-main.json` beside the exe. In `srcs_list`, one entry per folder:
 - `namz`: the folder name in Drive (inside `zzOWN-share`).
 - `dirz_wind` / `dirz_unix`: the folder on this computer.
 - `shar_mode`: `priv` (only you), `link` (anyone with the link can view) or `mail` (only the emails in `mail_list`).
+- `shar_root` (optional): the folder that gets the sharing, when you want one share for several sources. It is the start of `namz`, for example `namz` `p1/APPs/shop/cars` with `shar_root` `p1/APPs`. Sources with one `shar_root` need the same `shar_mode` and `mail_list`. No source may sit under a shared folder without the same `shar_root`.
 - `conv_mode`: `auto` (tables → Sheets, office files → Google files) or `none` (all as they are).
 - `colz_text`: column names that always stay text, like `zip`.
 

@@ -13,6 +13,7 @@ const cfgz = @import("cf-conf-load.zig");
 const exit = @import("ct-exit-code.zig");
 const STMP = "20231114-221320";
 const GLST: mock.Rule = .{ .pref = &.{ "git", "-C" }, .outz = "do-plan-core/\x00ac-auto-task/do-docs-deve/\x00aa-todo-note/\x00CLAUDE.md\x00ac-auto-task/CLAUDE.md\x00zig-out/\x00as-apps/ai-mind/ag-agen-code/\x00node_modules/\x00" };
+const DELZ: mock.Rule = .{ .pref = &.{ "git", "diff", "--cached", "--name-only", "--diff-filter=D" } };
 fn gtop(top: []const u8) mock.Rule { return .{ .pref = &.{ "git", "rev-parse" }, .outz = top }; }
 fn hasCall(mck: *const mock.Mock, part: []const u8) bool {
 for (mck.call.items) |line| { if (std.mem.indexOf(u8, line, part) != null) return true; }
@@ -29,6 +30,10 @@ try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = path, .data = body
 }
 fn gitdMake(allo: std.mem.Allocator, home: []const u8) !void {
 try fileMake(try std.fs.path.join(allo, &.{ home, ".zz-base-docs.git", "HEAD" }), "ref: refs/heads/main\n");
+}
+fn fileHas(allo: std.mem.Allocator, path: []const u8, body: []const u8) bool {
+const data = std.Io.Dir.cwd().readFileAlloc(std.testing.io, path, allo, .limited(1024)) catch return false;
+return std.mem.eql(u8, data, body);
 }
 fn envHas(mck: *const mock.Mock, part: []const u8) bool {
 for (mck.envz.items) |line| { if (std.mem.indexOf(u8, line, part) != null) return true; }
@@ -111,7 +116,7 @@ const home = try make.homeOf(allo, &tmp);
 try gitdMake(allo, home);
 const top = try std.fs.path.join(allo, &.{ home, "repo" });
 try fileMake(try std.fs.path.join(allo, &.{ top, "do-plan-core", "a.txt" }), "x");
-var mck: mock.Mock = .{ .rule = &.{ gtop(top), GLST, .{ .pref = &.{ "git", "diff", "--cached" }, .outz = "do-plan-core/a.txt\x00" }, .{ .pref = &.{"git"} }, .{ .pref = &.{"gitleaks"} } } };
+var mck: mock.Mock = .{ .rule = &.{ gtop(top), GLST, DELZ, .{ .pref = &.{ "git", "diff", "--cached" }, .outz = "do-plan-core/a.txt\x00" }, .{ .pref = &.{"git"} }, .{ .pref = &.{"gitleaks"} } } };
 var buff: std.Io.Writer.Allocating = .init(allo);
 const ctxz = make.make(allo, &buff.writer, &mck, .{}, home, true, false);
 try std.testing.expectEqual(exit.Code.okay, try docs.comm(&ctxz, &.{"sync"}));
@@ -130,7 +135,7 @@ const home = try make.homeOf(allo, &tmp);
 try gitdMake(allo, home);
 const top = try std.fs.path.join(allo, &.{ home, "repo" });
 try fileMake(try std.fs.path.join(allo, &.{ top, "do-plan-core", "a.txt" }), "x");
-var mck: mock.Mock = .{ .rule = &.{ gtop(top), GLST, .{ .pref = &.{ "git", "diff", "--cached" }, .outz = "do-plan-core/a.txt\x00" }, .{ .pref = &.{"git"} }, .{ .pref = &.{"gitleaks"}, .code = 9 } } };
+var mck: mock.Mock = .{ .rule = &.{ gtop(top), GLST, DELZ, .{ .pref = &.{ "git", "diff", "--cached" }, .outz = "do-plan-core/a.txt\x00" }, .{ .pref = &.{"git"} }, .{ .pref = &.{"gitleaks"}, .code = 9 } } };
 var buff: std.Io.Writer.Allocating = .init(allo);
 const ctxz = make.make(allo, &buff.writer, &mck, .{}, home, true, false);
 try std.testing.expectEqual(exit.Code.fail, try docs.comm(&ctxz, &.{"sync"}));
@@ -147,7 +152,7 @@ const home = try make.homeOf(allo, &tmp);
 try gitdMake(allo, home);
 const top = try std.fs.path.join(allo, &.{ home, "repo" });
 try fileMake(try std.fs.path.join(allo, &.{ top, "do-plan-core", "a.txt" }), "x");
-var mck: mock.Mock = .{ .rule = &.{ gtop(top), GLST, .{ .pref = &.{ "git", "diff", "--cached" }, .outz = "do-plan-core/a.txt\x00" }, .{ .pref = &.{"git"} } } };
+var mck: mock.Mock = .{ .rule = &.{ gtop(top), GLST, DELZ, .{ .pref = &.{ "git", "diff", "--cached" }, .outz = "do-plan-core/a.txt\x00" }, .{ .pref = &.{"git"} } } };
 var buff: std.Io.Writer.Allocating = .init(allo);
 const ctxz = make.make(allo, &buff.writer, &mck, .{}, home, true, false);
 try std.testing.expectEqual(exit.Code.bloc, try docs.comm(&ctxz, &.{"sync"}));
@@ -232,7 +237,7 @@ const fut = make.make(allo, &buf2.writer, &mck2, cfgv, home, true, false);
 try std.testing.expectEqual(exit.Code.okay, try docs.comm(&fut, &.{"sync"}));
 try std.testing.expect(hasCall(&mck2, "git checkout --ours -- ") and !hasCall(&mck2, "git checkout --theirs -- "));
 }
-test "edit versus delete keeps the file, whichever side deleted it, and saves nothing for the deleted side" {
+test "edit versus delete: the delete wins, the edited copy is moved aside, the path is dropped, no checkout" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
@@ -241,12 +246,14 @@ defer tmp.cleanup();
 const home = try make.homeOf(allo, &tmp);
 try gitdMake(allo, home);
 const top = try std.fs.path.join(allo, &.{ home, "repo" });
+try fileMake(try std.fs.path.join(allo, &.{ top, "a.txt" }), "their edit");
 var mck: mock.Mock = .{ .rule = &.{
 gtop(top), GLST,
 .{ .pref = &.{ "git", "-c", "commit.gpgsign=false", "merge" }, .code = 1 },
 .{ .pref = &.{ "git", "diff", "--name-only", "--diff-filter=U" }, .outz = "a.txt\x00" },
 .{ .pref = &.{ "git", "cat-file", "-e", "HEAD:a.txt" }, .code = 128 },
-.{ .pref = &.{ "git", "log", "-1", "--format=%at" }, .outz = "1700000100\n" },
+.{ .pref = &.{ "git", "merge-base", "HEAD" }, .outz = "base1\n" },
+DELZ,
 .{ .pref = &.{ "git", "diff", "--cached" } },
 .{ .pref = &.{"git"} },
 } };
@@ -255,7 +262,77 @@ var cfgv: cfgz.Conf = .{};
 cfgv.docs_remo_list = &.{"origin"};
 const ctxz = make.make(allo, &buff.writer, &mck, cfgv, home, true, false);
 try std.testing.expectEqual(exit.Code.okay, try docs.comm(&ctxz, &.{"sync"}));
-try std.testing.expect(hasCall(&mck, "git checkout --theirs -- ") and !hasCall(&mck, "git restore"));
+try std.testing.expect(hasCall(&mck, "git rm --cached -q --ignore-unmatch -- ") and !hasCall(&mck, "git checkout --") and !hasCall(&mck, "git restore"));
+try std.testing.expect(fileHas(allo, try std.fs.path.join(allo, &.{ top, "zz-dele-auto", "_docs-" ++ STMP, "a.txt" }), "their edit"));
+try std.testing.expect(!fileHas(allo, try std.fs.path.join(allo, &.{ top, "a.txt" }), "their edit"));
+try std.testing.expect(std.mem.indexOf(u8, buff.written(), "a delete beats an edit (1)") != null);
+}
+test "renamed to two names on two devices: the newer edit keeps its name, the other is moved aside, the old path dropped" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const home = try make.homeOf(allo, &tmp);
+try gitdMake(allo, home);
+const top = try std.fs.path.join(allo, &.{ home, "repo" });
+try fileMake(try std.fs.path.join(allo, &.{ top, "b.txt" }), "mine");
+try fileMake(try std.fs.path.join(allo, &.{ top, "c.txt" }), "theirs");
+const refm = "refs/remotes/origin/main";
+var mck: mock.Mock = .{ .rule = &.{
+gtop(top), GLST,
+.{ .pref = &.{ "git", "-c", "commit.gpgsign=false", "merge" }, .code = 1 },
+.{ .pref = &.{ "git", "diff", "--name-only", "--diff-filter=U" }, .outz = "a.txt\x00b.txt\x00c.txt\x00" },
+.{ .pref = &.{ "git", "cat-file", "-e", "HEAD:a.txt" }, .code = 128 },
+.{ .pref = &.{ "git", "cat-file", "-e", refm ++ ":a.txt" }, .code = 128 },
+.{ .pref = &.{ "git", "cat-file", "-e", refm ++ ":b.txt" }, .code = 128 },
+.{ .pref = &.{ "git", "cat-file", "-e", "base1:b.txt" }, .code = 128 },
+.{ .pref = &.{ "git", "cat-file", "-e", "HEAD:c.txt" }, .code = 128 },
+.{ .pref = &.{ "git", "cat-file", "-e", "base1:c.txt" }, .code = 128 },
+.{ .pref = &.{ "git", "merge-base", "HEAD" }, .outz = "base1\n" },
+.{ .pref = &.{ "git", "diff", "-M", "--name-status", "-z", "--diff-filter=R", "base1", "HEAD" }, .outz = "R100\x00a.txt\x00b.txt\x00" },
+.{ .pref = &.{ "git", "diff", "-M", "--name-status", "-z", "--diff-filter=R", "base1", refm }, .outz = "R090\x00a.txt\x00c.txt\x00" },
+.{ .pref = &.{ "git", "log", "-1", "--format=%at", "HEAD", "--", "b.txt" }, .outz = "1700000100\n" },
+.{ .pref = &.{ "git", "log", "-1", "--format=%at", refm, "--", "c.txt" }, .outz = "1700000200\n" },
+DELZ,
+.{ .pref = &.{ "git", "diff", "--cached" } },
+.{ .pref = &.{"git"} },
+} };
+var buff: std.Io.Writer.Allocating = .init(allo);
+var cfgv: cfgz.Conf = .{};
+cfgv.docs_remo_list = &.{"origin"};
+const ctxz = make.make(allo, &buff.writer, &mck, cfgv, home, true, false);
+try std.testing.expectEqual(exit.Code.okay, try docs.comm(&ctxz, &.{"sync"}));
+try std.testing.expectEqual(@as(usize, 2), countCall(&mck, "git rm --cached -q --ignore-unmatch -- "));
+try std.testing.expect(hasCall(&mck, "git checkout --theirs -- ") and hasCall(&mck, "c.txt") and !hasCall(&mck, "git checkout --ours -- "));
+try std.testing.expect(fileHas(allo, try std.fs.path.join(allo, &.{ top, "zz-dele-auto", "_docs-" ++ STMP, "b.txt" }), "mine"));
+try std.testing.expect(fileHas(allo, try std.fs.path.join(allo, &.{ top, "c.txt" }), "theirs"));
+try std.testing.expectEqual(@as(usize, 1), countCall(&mck, "git -c commit.gpgsign=false commit --no-edit -q"));
+}
+test "a mass delete trips the brake: nothing committed, index reset; --bigz lets it through" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const home = try make.homeOf(allo, &tmp);
+try gitdMake(allo, home);
+const top = try std.fs.path.join(allo, &.{ home, "repo" });
+const rules = [_]mock.Rule{ gtop(top), GLST, .{ .pref = &.{ "git", "diff", "--cached", "--name-only", "--diff-filter=D" }, .outz = "a\x00b\x00" }, .{ .pref = &.{ "git", "diff", "--cached" }, .outz = "a\x00b\x00" }, .{ .pref = &.{ "git", "ls-files", "-z" }, .outz = "a\x00b\x00c\x00" }, .{ .pref = &.{"git"} }, .{ .pref = &.{"gitleaks"} } };
+var mck: mock.Mock = .{ .rule = &rules };
+var buff: std.Io.Writer.Allocating = .init(allo);
+var cfgv: cfgz.Conf = .{};
+cfgv.docs_remo_list = &.{"origin"};
+const ctxz = make.make(allo, &buff.writer, &mck, cfgv, home, true, false);
+try std.testing.expectEqual(exit.Code.bloc, try docs.comm(&ctxz, &.{"sync"}));
+try std.testing.expect(hasCall(&mck, "git reset -q") and !hasCall(&mck, "commit") and !hasCall(&mck, "git push"));
+try std.testing.expect(std.mem.indexOf(u8, buff.written(), "2 tracked file(s) gone of 3") != null);
+var mck2: mock.Mock = .{ .rule = &rules };
+var buf2: std.Io.Writer.Allocating = .init(allo);
+const big = make.make(allo, &buf2.writer, &mck2, cfgv, home, true, false);
+try std.testing.expectEqual(exit.Code.okay, try docs.comm(&big, &.{ "sync", "--bigz" }));
+try std.testing.expect(hasCall(&mck2, "commit") and hasCall(&mck2, "git push"));
+try std.testing.expectError(exit.Erro.Usag, docs.comm(&big, &.{ "init", "--bigz" }));
 }
 test "a failed loser save aborts the merge, pushes nothing, writes no stamp" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);

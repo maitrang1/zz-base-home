@@ -90,7 +90,7 @@ return false;
 }
 return true;
 }
-fn syncRun(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact)) !void {
+fn syncRun(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), bigz: bool) !void {
 const top = (try topFind(ctxz, facts)) orelse return;
 const gitd = try gitdPath(ctxz);
 if (!gitdExist(ctxz, gitd)) { try facts.append(ctxz.allo, cx.mkfa("init", .bloc, "docs git dir missing: run wo-work-mode docs init --live")); return; }
@@ -105,6 +105,8 @@ _ = (try ctxz.step(facts, "stag", argv.items, envp)) orelse return;
 const chg = (try ctxz.tool(&.{ "git", "diff", "--cached", "--name-only", "-z" }, envp)) orelse return;
 if (chg.code != 0) { try facts.append(ctxz.allo, cx.mkfa("diff", .fail, "git diff failed")); return; }
 const files = try merg.splitNul(ctxz.allo, chg.outz);
+const delz = (try ctxz.tool(&.{ "git", "diff", "--cached", "--name-only", "--diff-filter=D", "-z" }, envp)) orelse return;
+if (try merg.deleBrake(ctxz, facts, envp, (try merg.splitNul(ctxz.allo, delz.outz)).len, bigz)) { _ = try ctxz.tool(&.{ "git", "reset", "-q" }, envp); return; }
 if (files.len > 0) {
 var edit: i64 = 0;
 for (files) |file| {
@@ -140,10 +142,11 @@ if (allp) { try facts.append(ctxz.allo, cx.mkfa("push", .okay, "")); try ctxz.st
 }
 pub fn comm(ctxz: *const cx.Ctxz, args: []const []const u8) !exit.Code {
 var init = false;
-if (args.len != 1) return exit.Erro.Usag;
+const bigz = args.len == 2 and std.mem.eql(u8, args[0], "sync") and std.mem.eql(u8, args[1], "--bigz");
+if (args.len != 1 and !bigz) return exit.Erro.Usag;
 if (std.mem.eql(u8, args[0], "init")) init = true else if (!std.mem.eql(u8, args[0], "sync")) return exit.Erro.Usag;
 var facts: std.ArrayList(fcts.Fact) = .empty;
-if (init) try initRun(ctxz, &facts) else try syncRun(ctxz, &facts);
+if (init) try initRun(ctxz, &facts) else try syncRun(ctxz, &facts, bigz);
 return ctxz.emit(facts.items);
 }
 // =======================___THIS_IS_THE_END___=======================

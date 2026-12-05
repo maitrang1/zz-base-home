@@ -42,10 +42,11 @@ A setting name the program does not know stops it with `unknown config key`.
 ### One folder in `srcs_list`
 | Name | Does | Default | Allowed |
 |---|---|---|---|
-| namz | folder name in Drive | (required) | name, `/` for sub folders; not `zz-dele-auto`, not inside another source |
+| namz | folder name in Drive | (required) | name up to 200 characters, `/` for sub folders; not `zz-dele-auto`, not inside another source |
 | dirz_wind · dirz_unix | the folder on this computer (Windows · others) | (required) | a folder |
 | conv_mode | make tables and office files into Google files | auto | auto, none |
 | shar_mode | who can open it | priv | priv, link, mail |
+| shar_root | the Drive folder that gets the sharing, so several sources share one folder | empty (the source's own folder) | the start of `namz`, whole folders only, such as `pn-part-data/p1--a@b.co/APPs` for `namz` `p1--a@b.co/APPs/ch-chat/zl-zalo-mess` |
 | mail_list | emails that can open it (with `mail`) | empty | emails |
 | colz_text | column names always kept as text | empty | names |
 

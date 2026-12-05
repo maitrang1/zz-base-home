@@ -1,6 +1,8 @@
 # What changed
 
 ## 2026-12-05
+Added: `shar_root` for a source. Several folders can now share through one parent folder in Drive, so a person gets one share for all of them.
+Changed: a source name can be up to 200 characters (was 80).
 Changed: vault files have new names. `tok-gdri.json` → `au-toke-gdri.json`, `clie-gdri-id.txt` → `id-clie-gdri-iden.txt`, `clie-gdri.txt` → `sk-clie-gdri-secr.txt`. Rename your old files once; nothing else changes.
 
 ## 2026-12-04

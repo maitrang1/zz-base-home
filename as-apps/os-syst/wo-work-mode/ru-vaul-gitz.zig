@@ -54,7 +54,7 @@ var part = std.mem.splitScalar(u8, line, '\t');
 const shaz = part.next() orelse continue;
 const oldp = part.next() orelse continue;
 const newp = part.next() orelse continue;
-if (shaz.len != disk.CF.shal or !tarz.pathSafe(oldp) or !tarz.pathSafe(newp)) continue;
+if (shaz.len != disk.CF.shal or !tarz.pathSafe(oldp) or (newp.len > 0 and !tarz.pathSafe(newp))) continue;
 try outz.append(allo, .{ .shaz = shaz, .oldp = oldp, .newp = newp });
 }
 return outz.toOwnedSlice(allo);

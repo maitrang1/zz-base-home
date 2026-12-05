@@ -49,9 +49,11 @@ const stmp = try disk.stamShort(ctxz.allo, ctxz.nowz());
 var race: std.ArrayList([]const u8) = .empty;
 var save: std.ArrayList([]const u8) = .empty;
 var kept: std.ArrayList([]const u8) = .empty;
+var drop: std.ArrayList([]const u8) = .empty;
 for (acts) |act| {
 if (act.kind == .keep) { try kept.append(ctxz.allo, act.path); continue; }
-if (act.kind == .wonnear) { if (oldf.files.get(act.path)) |lose| { _ = try disk.asideWrit(ctxz.allo, ctxz.iozz, root, act.path, lose.data, stmp); try save.append(ctxz.allo, act.path); } continue; }
+if (act.kind == .drop) { try drop.append(ctxz.allo, act.path); continue; }
+if (act.kind == .wonnear or act.kind == .dropwon) { if (act.kind == .dropwon) try drop.append(ctxz.allo, act.path); if (oldf.files.get(act.path)) |lose| { _ = try disk.asideWrit(ctxz.allo, ctxz.iozz, root, act.path, lose.data, stmp); try save.append(ctxz.allo, act.path); } continue; }
 if (!plan.nearWrite(act.kind)) continue;
 if (!(try disk.raceFree(ctxz.allo, ctxz.iozz, root, act.path, near.get(act.path)))) { try race.append(ctxz.allo, act.path); continue; }
 if (act.kind == .wonfar or act.kind == .aside) { _ = try disk.asideMove(ctxz.allo, ctxz.iozz, root, act.path, stmp); try save.append(ctxz.allo, act.path); }
@@ -59,9 +61,17 @@ if (act.kind == .aside) continue;
 const entr = newf.files.get(act.path) orelse continue;
 try disk.atomWrit(ctxz.allo, ctxz.iozz, try std.fs.path.join(ctxz.allo, &.{ root, act.path }), entr.data);
 }
+if (drop.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("dele", .okay, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) gone here, dropped from the vault (other devices move their copy aside): {s}", .{ drop.items.len, try joinFew(ctxz, drop.items) })));
 if (save.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("lose", .okay, try std.fmt.allocPrint(ctxz.allo, "{d} loser(s) saved under {s}/zz-dele-auto: {s}", .{ save.items.len, ctxz.conf.secr_home_loca, try joinFew(ctxz, save.items) })));
 if (race.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("race", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) changed during the sync, left alone: {s}", .{ race.items.len, try joinFew(ctxz, race.items) })));
 if (kept.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("tomb", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} moved-away path(s) edited here, kept local and never pushed: {s}", .{ kept.items.len, try joinFew(ctxz, kept.items) })));
+}
+fn brake(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), summ: []const u8, acts: []const plan.Act, nown: usize, totl: usize) !bool {
+var dels: usize = 0;
+for (acts) |act| { if (plan.isDele(act.kind)) dels += 1; }
+if (nown == 0 and totl > 0 and dels > 0) { try facts.append(ctxz.allo, cx.mkfa("brak", .bloc, try std.fmt.allocPrint(ctxz.allo, "{s}; secr is empty but the vault has {d} file(s) (missing drive or wrong home?): review, then rerun with --bigz", .{ summ, totl }))); return true; }
+if (dels > ctxz.conf.vaul_bigz_file or dels * 100 > ctxz.conf.vaul_dele_pcnt * totl) { try facts.append(ctxz.allo, cx.mkfa("brak", .bloc, try std.fmt.allocPrint(ctxz.allo, "{s}; {d} delete(s) of {d} file(s), over {d} files or {d}%: review, then rerun with --bigz", .{ summ, dels, totl, ctxz.conf.vaul_bigz_file, ctxz.conf.vaul_dele_pcnt }))); return true; }
+return false;
 }
 fn baseSave(ctxz: *const cx.Ctxz, opts: Opts, skip: []const []const u8, root: []const u8, newf: *const gitz.Bund, bful: *const std.StringHashMap([]const u8)) !void {
 const scan = try disk.scan(ctxz.allo, ctxz.iozz, root, skip, ctxz.conf.vaul_file_maxz);
@@ -98,8 +108,9 @@ var fwri: usize = 0;
 var cnts = std.EnumArray(plan.Kind, usize).initFill(0);
 for (plnz.acts) |act| { cnts.getPtr(act.kind).* += 1; if (plan.nearWrite(act.kind)) nwri += 1; if (plan.farWrite(act.kind)) fwri += 1; }
 if (scan.hold.len > 0) try facts.append(ctxz.allo, cx.mkfa("hold", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) held (too big, unreadable or unsafe name), never synced or overwritten: {s}", .{ scan.hold.len, try joinFew(ctxz, scan.hold) })));
-const summ = try std.fmt.allocPrint(ctxz.allo, "{s}: {d} same, {d} to far, {d} to near, {d} clash (near won {d}, far won {d}), {d} move, {d} tomb", .{ @tagName(mode), cnts.get(.same), cnts.get(.tofar), cnts.get(.tonear), cnts.get(.wonnear) + cnts.get(.wonfar), cnts.get(.wonnear), cnts.get(.wonfar), cnts.get(.move), cnts.get(.aside) + cnts.get(.keep) });
+const summ = try std.fmt.allocPrint(ctxz.allo, "{s}: {d} same, {d} to far, {d} to near, {d} clash (near won {d}, far won {d}), {d} move, {d} drop, {d} aside, {d} kept", .{ @tagName(mode), cnts.get(.same), cnts.get(.tofar), cnts.get(.tonear), cnts.get(.wonnear) + cnts.get(.wonfar), cnts.get(.wonnear), cnts.get(.wonfar), cnts.get(.move), cnts.get(.drop) + cnts.get(.dropwon), cnts.get(.aside), cnts.get(.keep) });
 if ((nwri > ctxz.conf.vaul_bigz_file or fwri > ctxz.conf.vaul_bigz_file) and !opts.bigz) { try facts.append(ctxz.allo, cx.mkfa("bigz", .bloc, try std.fmt.allocPrint(ctxz.allo, "{s}; over {d} files on one side: review, then rerun with --bigz", .{ summ, ctxz.conf.vaul_bigz_file }))); return true; }
+if (!opts.bigz) { if (try brake(ctxz, facts, summ, plnz.acts, nlst.items.len, @max(flst.items.len, base.count()))) return true; }
 if (!ctxz.ladd.live) { try facts.append(ctxz.allo, cx.mkfa("plan", .okay, try std.fmt.allocPrint(ctxz.allo, "dry-run (last fetch): would {s}", .{summ}))); return true; }
 const newf = if (mode == .pull) farz.bund else try fars.farBuild(ctxz, plnz.acts, plnz.tombs, &farz.bund, &near, &scan.data);
 if (mode != .pull) {

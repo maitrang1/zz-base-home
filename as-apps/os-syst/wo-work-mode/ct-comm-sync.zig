@@ -113,7 +113,8 @@ if (!std.mem.eql(u8, revOf(ctxz, ref), head)) { try facts.append(ctxz.allo, cx.m
 return .done;
 }
 pub fn comm(ctxz: *const cx.Ctxz, args: []const []const u8) !exit.Code {
-if (args.len != 0) return exit.Erro.Usag;
+const bigz = args.len == 1 and std.mem.eql(u8, args[0], "--bigz");
+if (args.len != 0 and !bigz) return exit.Erro.Usag;
 const conf = ctxz.conf;
 var facts: std.ArrayList(fcts.Fact) = .empty;
 const topp = (try ctxz.tool(&.{ "git", "rev-parse", "--show-toplevel" }, &.{})) orelse { try facts.append(ctxz.allo, cx.mkfa("top", .bloc, "git absent")); return ctxz.emit(facts.items); };
@@ -146,7 +147,8 @@ try picks.append(ctxz.allo, path);
 }
 if (bigs.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("bigf", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) over {d} bytes kept out, never published: {s}", .{ bigs.items.len, conf.sync_file_maxz, cx.clip(try std.mem.join(ctxz.allo, ", ", bigs.items)) })));
 if (picks.items.len > conf.sync_file_cntz) { try facts.append(ctxz.allo, cx.mkfa("many", .bloc, try std.fmt.allocPrint(ctxz.allo, "{d} files to commit, limit {d}: commit by hand", .{ picks.items.len, conf.sync_file_cntz }))); return ctxz.emit(facts.items); }
-const note = try std.fmt.allocPrint(ctxz.allo, "{d} to commit, {d} held (edited in the last {d}s), {d} kept out", .{ picks.items.len, held, conf.sync_quie_secz, rest.items.len - held });
+if (try merg.deleBrake(ctxz, &facts, &.{}, gone.items.len, bigz)) return ctxz.emit(facts.items);
+const note =try std.fmt.allocPrint(ctxz.allo, "{d} to commit, {d} held (edited in the last {d}s), {d} kept out", .{ picks.items.len, held, conf.sync_quie_secz, rest.items.len - held });
 if (!ctxz.ladd.live) { try facts.append(ctxz.allo, cx.mkfa("sync", .okay, try std.fmt.allocPrint(ctxz.allo, "dry-run: {s}", .{note}))); return ctxz.emit(facts.items); }
 if (conf.sync_remo_list.len == 0) { try facts.append(ctxz.allo, cx.mkfa("remo", .bloc, "sync_remo_list is empty")); return ctxz.emit(facts.items); }
 if (picks.items.len > 0) {

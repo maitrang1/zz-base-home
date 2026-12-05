@@ -54,10 +54,11 @@ var files = try oldf.files.clone();
 for (acts) |act| {
 if (!plan.farWrite(act.kind)) continue;
 if (act.kind == .move) _ = files.remove(act.oldp);
+if (act.kind == .drop or act.kind == .dropwon) { _ = files.remove(act.path); continue; }
 const item = near.get(act.path) orelse continue;
 try files.put(act.path, .{ .path = act.path, .mtim = item.mtim, .data = data.get(act.path).? });
 }
-return .{ .files = files, .tombs = try std.mem.concat(ctxz.allo, plan.Tomb, &.{ oldf.tombs, tombs }) };
+return .{ .files = files, .tombs = try plan.tombTidy(ctxz.allo, try std.mem.concat(ctxz.allo, plan.Tomb, &.{ oldf.tombs, tombs }), &files) };
 }
 pub fn farPush(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), last: bool) !?bool {
 const head = (try gitz.revSha(ctxz, "HEAD")) orelse return true;
