@@ -16,7 +16,7 @@ A setting name the program does not know stops it with `unknown config key`.
 | secr_loca_main | vault folder for your Google keys and login | `~/.zz-base-secr/as-apps/da-data/da-loca-driv` | a folder |
 | data_loca_wind · data_loca_unix | where the program keeps its list of sent files (Windows · others) | `E:\.zz-base-part\as-apps\da-data\da-loca-driv` · `~/.zz-base-part/as-apps/da-data/da-loca-driv` | a folder |
 | srcs_list | your folders (see below) | one folder `share` | list |
-| gdri_clie_idzz | Google client id (or save it in `clie-gdri-id.txt`) | empty | text |
+| gdri_clie_idzz | Google client id (or save it in `id-clie-gdri-iden.txt`) | empty | text |
 | gdri_apiz_urlz · shee_apiz_urlz | Google Drive · Sheets address | `https://www.googleapis.com` · `https://sheets.googleapis.com` | https address |
 | gdri_auth_urlz · gdri_toke_urlz | Google sign-in addresses | Google's | https address |
 | gdri_fold_namz | top folder name in your Drive | `zzOWN-share` | name without `/` |
@@ -58,7 +58,7 @@ In Drive: `zzOWN-share/<namz>/<your sub folders>/<file>`. Removed files: `zzOWN-
 ## Files
 | File | Where | What |
 |---|---|---|
-| `clie-gdri-id.txt` · `clie-gdri.txt` | vault | Google client id · secret (you make them) |
-| `tok-gdri.json` | vault | your saved login (made by `auth`) |
+| `id-clie-gdri-iden.txt` · `sk-clie-gdri-secr.txt` | vault | Google client id · secret (you make them) |
+| `au-toke-gdri.json` | vault | your saved login (made by `auth`) |
 | `index.db` | data folder | list of sent files and their Drive ids |
 | `driv.lock` | data folder | stops two runs at once |

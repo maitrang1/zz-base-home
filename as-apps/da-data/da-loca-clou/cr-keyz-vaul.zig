@@ -2,10 +2,10 @@
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Encryption key in the vault dir and its recovery code
 // Flo: create key once (never overwrite) > load > code = base32 of key + 4-byte check, groups of 6 > parse code back
-// I/O: vault dir (caller) > 32-byte key file key.bin (0600 on POSIX); recovery text; errors NoKey KeyExists BadKey
+// I/O: vault dir (caller) > 32-byte key file cr-keyz-main.bin (0600 on POSIX); recovery text; errors NoKey KeyExists BadKey
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin");
-const CF = .{ .file = "key.bin", .abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", .rawz = 36, .chrs = 58, .grpz = 6 };
+const CF = .{ .file = "cr-keyz-main.bin", .abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", .rawz = 36, .chrs = 58, .grpz = 6 };
 pub fn keyPath(allo: std.mem.Allocator, vault: []const u8) ![]u8 { return std.fs.path.join(allo, &.{ vault, CF.file }); }
 fn perm() std.Io.File.Permissions { if (builtin.os.tag == .windows) return .default_file; return std.Io.File.Permissions.fromMode(0o600); }
 pub fn keyLoad(allo: std.mem.Allocator, iozz: std.Io, vault: []const u8) !?[32]u8 { const path = try keyPath(allo, vault); defer allo.free(path); const raw = std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(64)) catch |err| { if (err == error.FileNotFound) return null; return err; }; defer allo.free(raw); if (raw.len != 32) return error.BadKey; var key: [32]u8 = undefined; @memcpy(&key, raw); return key; }

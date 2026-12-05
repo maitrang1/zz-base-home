@@ -10,7 +10,7 @@ Vault folder (your private keys): `%USERPROFILE%\.zz-base-secr\as-apps\da-data\d
 4. Credentials → Create OAuth client ID → type **Desktop app**.
 
 ## 2. Save the client id
-Put the client id alone in `clie-gdri-id.txt` in the vault folder. If Google also shows a client secret, put it alone in `clie-gdri.txt` in the same folder.
+Put the client id alone in `id-clie-gdri-iden.txt` in the vault folder. If Google also shows a client secret, put it alone in `sk-clie-gdri-secr.txt` in the same folder.
 Check:
 ```
 drv check

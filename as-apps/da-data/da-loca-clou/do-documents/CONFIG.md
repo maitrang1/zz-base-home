@@ -32,4 +32,4 @@ Files `<yyyymm>-t<12 letters>-<6 digits>.ndj` in each source folder.
 In your cloud: `<app>/<yyyy>/<mm>/<thread>-<seq>-<hash8>.seg` inside the top folder. On your PC: sent files move to the `sent` folder beside the outbox. Exit codes 0 ok · 1 failed · 2 usage · 3 finding · 4 blocked.
 
 ## Files
-Vault folder: `key.bin` (your key), `tok-gdri.json` / `tok-oned.json` / `tok-drop.json` (your logins), `clie-<service>.txt` (client secret, only if the service asks for one).
+Vault folder: `cr-keyz-main.bin` (your key), `au-toke-gdri.json` / `au-toke-oned.json` / `au-toke-drop.json` (your logins), `sk-clie-<service>-secr.txt` (client secret, only if the service asks for one).
