@@ -304,8 +304,14 @@ FIXTURE_CF_TOKEN=tok-123 X deploy --site "$S" --live > "$W/out" 2>&1; has "same 
 [ "$(wc -l < "$W/wr.log")" = 1 ] && ok "a replay calls wrangler no second time" || bad "a replay calls wrangler no second time" "$(wc -l < "$W/wr.log") calls"
 mkdir -p "$R/.secrets"; printf 'FIXTURE_CF_TOKEN=tok-999\n' > "$R/.secrets/$S.env"
 X deploy --site "$S" --live --prod --json > "$W/out" 2>/dev/null; want "<root>/.secrets is never read" 4 $?
-has "the token error names secrets_dir" "$W/out" "$W/secr"
+has "the token error names the exact file in secrets_dir" "$W/out" "$W/secr/$S.env"
+X deploy --site "$S" --live --prod --json --secrets "$W/none.env" > "$W/out" 2>/dev/null; want "--secrets file without the token exits 4" 4 $?
+has "the token error names the --secrets file itself" "$W/out" "in $W/none.env"
+hasnt "a --secrets file is not used as a folder" "$W/out" "$W/none.env/"
+X check --site "$S" > "$W/out" 2>&1; has "check: token not set yet" "$W/out" "deploy token not set"
 mkdir -p "$W/secr"; printf 'FIXTURE_CF_TOKEN=tok-456\n' > "$W/secr/$S.env"
+X check --site "$S" > "$W/out" 2>&1; has "check sees the token in secrets_dir" "$W/out" "deploy token set"
+hasnt "check never prints the token" "$W/out" "tok-456"
 X deploy --site "$S" --live --prod > "$W/out" 2>&1; want "production deploy with the token from secrets_dir" 0 $?
 has "production branch" "$W/wr.log" '"--branch","main"'
 printf '\nOne more line.\n' >> "$P"; X build > /dev/null 2>&1

@@ -14,7 +14,7 @@ pub const er = @import("pc-exec-runz.zig");
 pub const cb = @import("cm-comm-buil.zig");
 const zhome = @import("ru-depl-runz.zig");
 const CF = zhome.CF;
-const secret = zhome.secret;
+const sx = zhome.sx;
 const childEnv = zhome.childEnv;
 const Outcome = zhome.Outcome;
 const deployOne = zhome.deployOne;
@@ -80,8 +80,8 @@ if (!c.live) {
 out.say(c.io, "dry-run: nothing created (add --live to run step 1)", .{});
 return 0;
 }
-const token = secret(c, id, site.deploy.token_env) orelse return out.fail(c.io, 4, "dead_session", "no Cloudflare token: set env var {s} or put {s}=<token> in {s}{c}{s}.env", .{ site.deploy.token_env, site.deploy.token_env, zhome.secrPath(c), std.fs.path.sep, id });
-var env = childEnv(c, token, secret(c, id, site.deploy.account_env)) catch return 1;
+const token = sx.secret(c, id, site.deploy.token_env) orelse return out.fail(c.io, 4, "dead_session", "{s}", .{sx.missMsg(c, id, site.deploy.token_env)});
+var env = childEnv(c, token, sx.secret(c, id, site.deploy.account_env)) catch return 1;
 const r = er.run(c.io, a, &.{ c.cfg.wrangler_path, "pages", "project", "create", project, "--production-branch", site.deploy.prod_branch }, CF.setup_timeout_s, &env, "");
 if (r.missing) return out.fail(c.io, 1, "down", "wrangler not found ({s})", .{c.cfg.wrangler_path});
 if (r.code != 0) {

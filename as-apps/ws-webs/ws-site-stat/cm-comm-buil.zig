@@ -10,6 +10,7 @@ const out = @import("io-outp-text.zig");
 const sr = @import("st-site-regi.zig");
 const jl = @import("pa-json-load.zig");
 const br = @import("bu-buil-runz.zig");
+const sx = @import("ru-depl-secr.zig");
 pub const Pick = struct { ids: []const []const u8 = &.{}, code: u8 = 0 };
 pub fn pickSites(c: ctxm.Ctx, allow_off: bool) Pick {
 var d = jl.Diag{};
@@ -133,7 +134,7 @@ for (broken) |f| out.say(c.io, "{s}: broken link {s} on {s}", .{ r.id, f.link, f
 for (r.limits) |l| if (!std.mem.eql(u8, l.level, "ok")) out.say(c.io, "{s}: {s} {s}: {d} of {d} ({d}%)", .{ r.id, l.level, l.what, l.used, l.limit, l.pct });
 var d = jl.Diag{};
 var token_set = false;
-if (sr.loadSite(c.io, c.a, c.root, r.id, &d)) |s| token_set = c.envGet(s.deploy.token_env) != null else |_| {}
+if (sr.loadSite(c.io, c.a, c.root, r.id, &d)) |s| token_set = sx.secret(c, r.id, s.deploy.token_env) != null else |_| {}
 out.say(c.io, "{s}: {d} files, {d} broken links, deploy token {s}", .{ r.id, r.files, broken.len, if (token_set) "set" else "not set (needed only for deploy)" });
 rows.append(c.a, .{ .id = r.id, .ok = broken.len == 0, .msg = "", .broken = broken, .limits = r.limits, .token_set = token_set, .warns = r.warns }) catch {};
 }

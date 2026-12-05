@@ -17,38 +17,8 @@ pub const br = @import("bu-buil-runz.zig");
 pub const sm = @import("bu-site-maps.zig");
 pub const cb = @import("cm-comm-buil.zig");
 pub const smk = @import("ru-depl-smok.zig");
+pub const sx = @import("ru-depl-secr.zig");
 pub const CF = .{ .git_timeout_s = @as(u32, 300), .setup_timeout_s = @as(u32, 120), .token_var = "CLOUDFLARE_API_TOKEN", .account_var = "CLOUDFLARE_ACCOUNT_ID" };
-pub fn fromFile(a: std.mem.Allocator, text: []const u8, name: []const u8) ?[]const u8 {
-var it = std.mem.splitScalar(u8, text, '\n');
-while (it.next()) |raw| {
-const l = std.mem.trim(u8, raw, " \t\r");
-if (l.len == 0 or l[0] == '#') continue;
-const eq = std.mem.indexOfScalar(u8, l, '=') orelse continue;
-if (!std.mem.eql(u8, std.mem.trim(u8, l[0..eq], " "), name)) continue;
-const v = std.mem.trim(u8, l[eq + 1 ..], " \"'");
-return a.dupe(u8, v) catch null;
-}
-return null;
-}
-pub fn secrDir(a: std.mem.Allocator, raw: []const u8, home: ?[]const u8) ?[]const u8 {
-if (!std.mem.eql(u8, raw, "~") and !std.mem.startsWith(u8, raw, "~/") and !std.mem.startsWith(u8, raw, "~\\")) return raw;
-const h = home orelse return null;
-if (h.len == 0) return null;
-return if (raw.len == 1) h else std.fs.path.join(a, &.{ h, raw[2..] }) catch null;
-}
-pub fn secrHome(c: ctxm.Ctx) ?[]const u8 {
-return if (@import("builtin").os.tag == .windows) c.envGet("USERPROFILE") orelse c.envGet("HOME") else c.envGet("HOME");
-}
-pub fn secrPath(c: ctxm.Ctx) []const u8 {
-return c.args.get("secrets") orelse secrDir(c.a, c.cfg.secrets_dir, secrHome(c)) orelse c.cfg.secrets_dir;
-}
-pub fn secret(c: ctxm.Ctx, id: []const u8, name: []const u8) ?[]const u8 {
-if (c.envGet(name)) |v| if (v.len > 0) return v;
-const sp = c.args.get("secrets") orelse secrDir(c.a, c.cfg.secrets_dir, secrHome(c)) orelse return null;
-const file = if (fa.isDir(c.io, sp)) (std.fs.path.join(c.a, &.{ sp, std.mem.concat(c.a, u8, &.{ id, ".env" }) catch return null }) catch return null) else sp;
-const text = (fa.readOpt(c.io, c.a, file, 64 << 10) catch return null) orelse return null;
-return fromFile(c.a, text, name);
-}
 pub fn urlIn(text: []const u8) []const u8 {
 var best: []const u8 = "";
 var i: usize = 0;
@@ -169,13 +139,13 @@ out.say(c.io, "plan: {s}: {s} (token from env {s}, branch {s}{s})", .{ id, line.
 o.msg = "dry-run";
 return o;
 }
-const token = secret(c, id, site.deploy.token_env) orelse {
+const token = sx.secret(c, id, site.deploy.token_env) orelse {
 o.code = 4;
 o.class = "dead_session";
-o.msg = std.fmt.allocPrint(a, "no Cloudflare token: set env var {s} or put {s}=<token> in {s}{c}{s}.env", .{ site.deploy.token_env, site.deploy.token_env, secrPath(c), std.fs.path.sep, id }) catch "";
+o.msg = sx.missMsg(c, id, site.deploy.token_env);
 return o;
 };
-const account = secret(c, id, site.deploy.account_env);
+const account = sx.secret(c, id, site.deploy.account_env);
 ledgerSet(c, id, o.key, t, branch, c.prod, "pending", "", "") catch {
 o.code = 1;
 o.class = "down";
