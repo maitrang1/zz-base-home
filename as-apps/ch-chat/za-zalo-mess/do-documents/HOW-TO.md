@@ -36,7 +36,7 @@ It runs until you stop it. To stop it from another window:
 ```
 zl stop
 ```
-The hub chain `zalo-clou` is off until the sync apps read the new `ndjs` folder (HOW-TO of `ac-auto-task`).
+The hub chain `data-flow` is off until the sync apps read the new `ndjs` folder (HOW-TO of `ac-auto-task`).
 
 ## Pull in old messages
 ```

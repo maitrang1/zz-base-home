@@ -88,7 +88,7 @@ or-doct) exec "$CMDS_MISE" exec -- "$ORZ" doctor ;;
 ad-watc) exec "$CMDS_MISE" exec -- "$ADZ" alive --live ;;
 ad-doct) exec "$CMDS_MISE" exec -- "$ADZ" doctor ;;
 zalo-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
-zalo-data) exec "$CMDS_MISE" exec -- "$ZLZ" watch --max-checks 1 ;;
+zalo-mess) exec "$CMDS_MISE" exec -- "$ZLZ" watch --max-checks 1 ;;
 loca-clou) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
 loca-driv) exec "$CMDS_MISE" exec -- "$DRZ" sync --live ;;
 tick-scan) exec "$CMDS_MISE" exec -- "$SLZ" scan --live ;;

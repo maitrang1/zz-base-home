@@ -36,7 +36,7 @@ set "FBX=%T%\as-apps\ch-chat\fb-face-webs\zig-out\bin\fb-face-webs.exe" & set "Z
 call :runapp face-watc "%FBX%" "alive --acct all"
 call :runapp zalo-watc "%ZAX%" "alive --acct all"
 set "ZLX=%T%\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe" & set "DAX=%T%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
-call :runapp zalo-data "%ZLX%" "watch --max-checks 1"
+call :runapp zalo-mess "%ZLX%" "watch --max-checks 1"
 call :runapp loca-clou "%DAX%" "sync --live"
 set "DRX=%T%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"
 call :runapp loca-driv "%DRX%" "sync --live"

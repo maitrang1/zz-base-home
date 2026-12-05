@@ -27,7 +27,7 @@ fbx="$tmpz/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs"; zax="$tmpz/as
 run face-watc; chk "face-watc runs fb alive" grep -q -x "mise exec -- $fbx alive --acct all" "$logz"
 run zalo-watc; chk "zalo-watc runs za alive" grep -q -x "mise exec -- $zax alive --acct all" "$logz"
 zlx="$tmpz/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess"; dax="$tmpz/as-apps/da-data/da-loca-clou/zig-out/bin/da-loca-clou"
-run zalo-data; chk "zalo-data runs zl watch" grep -q -x "mise exec -- $zlx watch --max-checks 1" "$logz"
+run zalo-mess; chk "zalo-mess runs zl watch" grep -q -x "mise exec -- $zlx watch --max-checks 1" "$logz"
 run loca-clou; chk "loca-clou runs da sync live" grep -q -x "mise exec -- $dax sync --live" "$logz"
 drx="$tmpz/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv"; run loca-driv; chk "loca-driv runs driv sync live" grep -q -x "mise exec -- $drx sync --live" "$logz"
 slx="$tmpz/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time"; run tick-scan; chk "tick-scan runs sl scan live" grep -q -x "mise exec -- $slx scan --live" "$logz"
