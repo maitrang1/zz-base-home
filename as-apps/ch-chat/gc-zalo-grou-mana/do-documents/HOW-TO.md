@@ -6,9 +6,9 @@ Every command below starts with `E:\zz-base-home\as-apps\ch-chat\gc-zalo-grou-ma
 2. In Zalo on your phone, set each group to "only leaders and deputies may post" if you want that. Zalo Web cannot change it.
 3. Add a `zalo_grou` channel to `sn-send-ledg`'s `aa-conf-main.json` (`chan_list`), so posts can reach groups:
 ```
-{"chan_name":"zalo_grou","kind_list":["post"],"cap_dayz":10,"gard_list":[],"send_argv":["gc-zalo-grou-mana","relay","--gid","{cont}","--text","{text}","--live"]}
+{"chan_name":"zalo_grou","kind_list":["post"],"cap_dayz":10,"gard_list":[["lw-clai-chec","chek","--text","{text}"]],"send_argv":["gc-zalo-grou-mana","relay","--gid","{cont}","--text","{text}","--live"]}
 ```
-Put your guards (`lw-clai-chec`, `tm-hour-gate` and so on) in `gard_list`. Use the full path to `gc-zalo-grou-mana.exe` if it is not on your PATH. In the same file set `"cmdz_secs_maxz":300`: a post through Zalo Web takes longer than the default 30 seconds, and a timeout leaves the send "unsure" until you settle it by hand.
+`lw-clai-chec` blocks banned ad claims (add `--conf <its aa-conf-main.json>` to use your own lists). Don't add `ai-labe-stam` here: it has no `zalo_grou` channel and would block every post. Use the full path to `gc-zalo-grou-mana.exe` if it is not on your PATH. In the same file set `"cmdz_secs_maxz":300`: a post through Zalo Web takes longer than the default 30 seconds, and a timeout leaves the send "unsure" until you settle it by hand.
 4. Check it: `sn-send-ledg chan` lists `zalo_grou`.
 
 ## Add or change a group
