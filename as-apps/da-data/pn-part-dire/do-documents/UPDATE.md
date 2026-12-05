@@ -1,6 +1,11 @@
 # UPDATE
 
 ## 2026-12-05
+Added: a work diary and a backlog for every partner: `diar add|list` and `back add|list`. Entries are only added (never changed or removed), there is no limit on how many, and a text that starts with `-` goes after `--`. They live in the partner's private file.
+Added: the extra-data keys `task_next` `task_done` (one item: the last task done) `pers_note` `shor_dema` `long_dema` `buyi_stag` `date_next`.
+Added: the setting `logz_byte_maxz` (longest single diary or backlog entry, default 65536 bytes).
+Changed: a revive (`anew` on a deleted email) carries the diary and the backlog over to the new private file; the old file still moves to the repo trash with them in it.
+Changed: private partner files are now version 2 (new tables `diar` and `back`). An older file upgrades itself the first time it is opened. Nothing to do by hand.
 Added: the extra-data key `midd_name` (middle name).
 Added: `anew` with the email of a deleted partner brings the same partner back (`revived`): same ID, version +1, new name, phone and data, and the old private file moves to the repo `zz-dele-auto/` folder.
 Changed: `list` hides deleted partners. `list --stat deleted` shows them.

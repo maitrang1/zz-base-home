@@ -30,6 +30,7 @@ File `aa-conf-main.json`, next to the program or two folders up. Use `--conf <fi
 | list_rows_dflt | Partners shown by `list` | 50 | 1 up to the max below |
 | list_rows_maxz | Most partners per `list` | 1000 | 1 and up |
 | fold_size_maxz | Most partners per private-file folder; a full folder makes the next partner start a new one | 1000 | 1 to 100000 |
+| logz_byte_maxz | Longest single diary or backlog entry, in bytes (how many entries there are is never limited) | 65536 | 1 to 1048576 |
 | fiel_list | Extra-data keys a partner may have, with the type of each value | the built-in list below | an object of `key: type`; a key is 4-letter words joined by `_`; a type is `text` `inte` `real` `bool` `date` `list` `obje` |
 
 ## Input
@@ -55,13 +56,16 @@ The built-in list, used when `fiel_list` is not set. A key outside the list, or 
 | Contract | agre_iden · slaz · terr · star_date · stop_date · rene_date (dates) · pric_list · sign_list (lists) |
 | Compliance | kycz_stat · sanc_stat · peps_stat · medi_stat · taxf_form · form_cert · insu_cert · sanc_date · insu_date · rete_date (dates) · bene_list · lice_list (lists) · risk_scor (real) · cons_flag (bool) |
 | Activity | last_cont (date) · orde_coun · tick_coun (inte) · trai_stat · rati (real) · note · tags (list) · atta_list (list) |
+| Work | task_next (list) · task_done (list, at most one item: the last task done) · pers_note · shor_dema (short-term demand) · long_dema (long-term demand) · buyi_stag (deal stage) · date_next (date, next follow-up) |
+
+The work diary and the backlog are not extra-data keys: they have no size limit, so they live in the partner's private file (commands `diar` and `back`, see HOW-TO.md). If you set `fiel_list` in the settings file it replaces the built-in list, so add the Work keys to it too.
 
 ## Files
 In the data folder:
 | File | What it is |
 |---|---|
 | `data.db` | The partner list and the history |
-| `part-0000/<folder>/<id>.db` | One private file per partner. The folder name is 4 random letters and digits, and each folder holds up to `fold_size_maxz` partners |
+| `part-0000/<folder>/<id>.db` | One private file per partner. The folder name is 4 random letters and digits, and each folder holds up to `fold_size_maxz` partners. It holds the partner's work diary and backlog: entries are only added, never changed or removed |
 | `part.lock` | Present while a write runs |
 | `import-<id>.ckpt` | Where a saved import stopped |
 | `import-<id>.errs.txt` | Rows the last import refused |

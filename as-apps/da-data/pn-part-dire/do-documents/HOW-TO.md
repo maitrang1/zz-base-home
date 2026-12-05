@@ -84,11 +84,41 @@ pn-part-dire anew --mail foo@example.com --full_name "Foo Bar" --live
 ```
 revived | Foo Bar | foo@example.com | active | v3 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | live | file ready
 ```
-1. The name, phone, host and extra data are replaced by what you type now. Nothing from before is kept.
-2. The old private file of the partner is moved to the `zz-dele-auto/` folder of the repo, under `as-apps/da-data/pn-part-dire/part-0000/<folder>/` (the folder named in `trsh_dirz_*`). A new one is made.
+1. The name, phone, host and extra data are replaced by what you type now. Nothing from before is kept, except the work diary and the backlog (see below).
+2. The old private file of the partner is moved to the `zz-dele-auto/` folder of the repo, under `as-apps/da-data/pn-part-dire/part-0000/<folder>/` (the folder named in `trsh_dirz_*`). A new one is made, and the diary and backlog entries are copied into it.
 3. The version goes up by 1.
 4. Without `--live` you only get a preview (`revived … dry-run`).
 5. To bring the partner back with its old data instead: `edit … --ver N --stat active`.
+
+## Keep a work diary and a backlog
+Each partner has two lists that only grow: `diar` (work diary) and `back` (backlog). An entry is plain text with the time added for you. You cannot change or remove an entry: to fix one, add a new one. There is no limit on how many entries. One entry can be up to `logz_byte_maxz` bytes (65536 by default). Both commands work the same way. Below, use `back` in place of `diar` for the backlog.
+1. Practice first (nothing is saved):
+```
+pn-part-dire diar add foo@example.com "Called, wants 2 cars in March"
+```
+```
+added | Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | dry-run (add --live to apply)
+```
+2. Save it:
+```
+pn-part-dire diar add foo@example.com "Called, wants 2 cars in March" --live
+```
+```
+added | Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | #1 | live
+```
+3. Read it back, newest first. `--limit` and `--skip` page through it:
+```
+pn-part-dire diar list foo@example.com --limit 20 --skip 0
+```
+```
+1 of 1 entry(s)
+#1 | 2026-12-05 09:30:12 | Called, wants 2 cars in March
+```
+The first line is the entries shown, then the total. A new line inside an entry is shown as `\n`. Times are UTC. The partner can be given by email or by ID.
+4. A text that starts with `-` must come after `--`, and `--live` goes before it: `pn-part-dire diar add foo@example.com --live -- "- sent the offer"`.
+5. A deleted partner can still be read, but nothing can be added to it (exit 4). Adding to a partner that has no private file yet makes the file.
+6. Adding an entry does not change the partner's version.
+7. The short notes live in the extra data instead (`--meta`): `task_next` (list), `task_done` (a list of at most one item, the last task done), `pers_note`, `shor_dema`, `long_dema`, `buyi_stag` and `date_next` (`YYYY-MM-DD`). Example: `pn-part-dire edit foo@example.com --ver 1 --meta '{"task_done":["Sent offer"],"date_next":"2026-12-20"}' --live`.
 
 ## Import a file
 1. Make a CSV file. The first row names the columns. `mail` is required; `full_name`, `phon`, `meta` and `host` are optional.
@@ -143,6 +173,8 @@ Add `--json` to any command. You get one JSON document with `ok`, `cmd` and `exi
 | edit needs --ver - an edit must say which version it read | Add `--ver N` |
 | partner is deleted - a deleted partner keeps its email reserved (`upse`, `edit --new-mail`) | `anew` brings it back with fresh data, or `edit … --ver N --stat active` keeps the old data |
 | export file exists - expo never overwrites a file | Pick a new file name, or add `--again` |
+| bad log entry - empty, longer than logz_byte_maxz, control characters or not UTF-8 | Pass plain text of 1 to `logz_byte_maxz` bytes |
+| bad meta - key keeps only the last item, got more (`task_done`) | Send a list of one item |
 | bad email - not a plain ASCII address | Use a plain address like `name@example.com` |
 | another run is active | Wait for it to end, then run again |
 | unknown flag | Run `pn-part-dire help` |
