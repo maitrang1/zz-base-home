@@ -7,6 +7,7 @@ Changed: `list` hides deleted partners. `list --stat deleted` shows them.
 Changed: the `help` text now says so for `list` and `anew`.
 Changed: `list` shows the "N partner(s)" line first.
 Changed: every partner line now reads name, email, status, version, ID (it was ID first).
+Changed: the partner list file is now `data.db` (it was `dire.db`). Rename the old file, plus its `-wal` and `-shm`, in your data folder before the next run.
 
 ## 2026-12-02
 Added: first release (0.1.0).

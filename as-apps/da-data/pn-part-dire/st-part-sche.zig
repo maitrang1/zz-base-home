@@ -5,7 +5,7 @@
 // I/O: path + config (caller) > open Dbzz with tables ready; FileClash if the file is not ours
 // ===================================================================
 const std = @import("std"); const sqli = @import("st-part-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
-pub const CF = .{ .appd = 0x70617264, .appp = 0x70617274, .dire = "dire.db" };
+pub const CF = .{ .appd = 0x70617264, .appp = 0x70617274, .dire = "data.db" };
 const STED = [_][:0]const u8{ "CREATE TABLE part(keyz INTEGER PRIMARY KEY, pubi TEXT NOT NULL UNIQUE, emal TEXT NOT NULL, emky TEXT NOT NULL UNIQUE, canv INTEGER NOT NULL DEFAULT 1, name TEXT NOT NULL DEFAULT '', meta TEXT NOT NULL DEFAULT '{}', stat TEXT NOT NULL CHECK(stat IN ('pending','active','suspended','deleted')), host TEXT NOT NULL DEFAULT '', verz INTEGER NOT NULL DEFAULT 1, cret INTEGER NOT NULL, updt INTEGER NOT NULL) STRICT; CREATE INDEX part_stat ON part(stat, keyz); CREATE TABLE audi(seqz INTEGER PRIMARY KEY AUTOINCREMENT, keyz INTEGER NOT NULL, actn TEXT NOT NULL, timz INTEGER NOT NULL, runz TEXT NOT NULL DEFAULT '', befo TEXT NOT NULL, afte TEXT NOT NULL) STRICT; CREATE INDEX audi_keyz ON audi(keyz);", "ALTER TABLE part ADD COLUMN phon TEXT NOT NULL DEFAULT '';" };
 const STEP = [_][:0]const u8{ "CREATE TABLE info(pubi TEXT PRIMARY KEY, cret INTEGER NOT NULL) STRICT;" };
 fn idzzOkay(dbzz: *sqli.Dbzz, want: i64) !i64 { const have = try dbzz.pragGet("PRAGMA application_id;"); if (have != 0 and have != want) return error.FileClash; return have; }

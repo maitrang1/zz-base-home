@@ -57,7 +57,7 @@ The built-in list, used when `fiel_list` is not set. A key outside the list, or 
 In the data folder:
 | File | What it is |
 |---|---|
-| `dire.db` | The partner list and the history |
+| `data.db` | The partner list and the history |
 | `part/<2 letters>/<id>.db` | One private file per partner |
 | `part.lock` | Present while a write runs |
 | `import-<id>.ckpt` | Where a saved import stopped |
