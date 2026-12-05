@@ -7,6 +7,8 @@ Changed: `list` hides deleted partners. `list --stat deleted` shows them.
 Changed: the `help` text now says so for `list` and `anew`.
 Changed: `list` shows the "N partner(s)" line first.
 Changed: every partner line now reads name, email, status, version, ID (it was ID first).
+Changed: private partner files now sit in random 4-character folders, up to 1000 partners each (`fold_size_maxz`). The folder is saved in the partner list, so the path no longer comes from the ID. An older `data.db` upgrades itself the first time any command opens it, and its partners keep their old 2-character folders.
+Changed: the private partner files now sit under `part-0000/` in the data folder (it was `part/`). Rename that folder once on an existing install.
 Changed: the partner list file is now `data.db` (it was `dire.db`). Rename the old file, plus its `-wal` and `-shm`, in your data folder before the next run.
 
 ## 2026-12-02
