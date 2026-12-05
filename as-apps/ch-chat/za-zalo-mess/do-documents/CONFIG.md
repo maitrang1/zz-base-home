@@ -26,6 +26,7 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 | msgs_page_maxz | messages read per page | 60 | 1 to 500 |
 | fill_conv_maxz | chats handled per first sync or backfill run | 20 | 1 and up |
 | fill_page_maxz | messages per chat per backfill run | 200 | 1 to 5000 |
+| name_edit_maxz | name-only updates (a new `edit` line each) per run | 500 | 1 to 5000 |
 | fill_gaps_secs | wait between chats in backfill | [2, 6] | [1 and up, max not below min] |
 | seal_msgs_minz | write a file when a chat has this many new lines | 50 | 1 and up |
 | seal_wait_mins | or when its oldest new line is this old | 30 | 1 and up |

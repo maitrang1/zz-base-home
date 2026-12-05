@@ -18,8 +18,8 @@ var m = req.c[keys[i]]; if (!m || !m.exports) continue; var ex = m.exports; if (
 var cd = Object.getOwnPropertyDescriptor(ex, 'ConvInfoDataManager'); if (cd && !H.convs) { try { var cv = 'value' in cd ? cd.value : cd.get.call(ex); if (has(cv, ['getAllConvSync'])) H.convs = cv; } catch (e) {} }
 function dbConv(v) { if (typeof v !== 'function') return null; var g = Object.getOwnPropertyDescriptor(v, 'getInstance'); if (!g || typeof g.value !== 'function' || Function.prototype.toString.call(g.value).length > 300) return null; var inst = null; try { inst = v.getInstance(); } catch (e) { return null; } var C = inst && inst.Core && inst.Core.Conversation; if (!C || typeof C.getAll !== 'function' || !inst.Core.Message) return null; return { getAllConvSync: function() { return C.getAll({ from: '', to: '', excludeFrom: false, excludeTo: false }, {}); } }; }
 var ns = Object.getOwnPropertyNames(ex);
-for (var j = 0; j < ns.length; j++) { var v = safe(ex, ns[j]); if (!H.convs) { var dc = dbConv(v); if (dc) H.convs = dc; } if (!H.msgs && has(v, ['getLastMessageFrom', 'getOldestValidMessage'])) H.msgs = v; else if (!H.names && has(v, ['getDName', 'getAliasName', 'getProfileByIdFromCache'])) H.names = v; }
-if (H.msgs && H.names && H.convs) break;
+for (var j = 0; j < ns.length; j++) { var v = safe(ex, ns[j]); if (!H.convs) { var dc = dbConv(v); if (dc) H.convs = dc; } if (!H.msgs && has(v, ['getLastMessageFrom', 'getOldestValidMessage'])) H.msgs = v; else if (!H.names && has(v, ['getDName', 'getAliasName', 'getProfileByIdFromCache'])) H.names = v; else if (!H.grps && has(v, ['getGroupsByIds', 'getAllGroupInfo'])) H.grps = v; }
+if (H.msgs && H.names && H.convs && H.grps) break;
 }
 var miss = []; if (!H.msgs) miss.push('messages'); if (!H.names) miss.push('names'); if (!H.convs) miss.push('convs');
 W.__zlrd = { ok: miss.length === 0, H: H, nc: {} };

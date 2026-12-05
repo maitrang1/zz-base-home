@@ -20,6 +20,7 @@
 "msgs_page_maxz": 60,
 "fill_conv_maxz": 20,
 "fill_page_maxz": 200,
+"name_edit_maxz": 500,
 "fill_gaps_secs": [2, 6],
 "seal_msgs_minz": 50,
 "seal_wait_mins": 30,
