@@ -85,7 +85,7 @@ pn-part-dire anew --mail foo@example.com --full_name "Foo Bar" --live
 revived | Foo Bar | foo@example.com | active | v3 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | live | file ready
 ```
 1. The name, phone, host and extra data are replaced by what you type now. Nothing from before is kept, except the work diary and the backlog (see below).
-2. The old private file of the partner is moved to the `zz-dele-auto/` folder of the repo, under `as-apps/da-data/pn-part-dire/part-0000/<folder>/` (the folder named in `trsh_dirz_*`). A new one is made, and the diary and backlog entries are copied into it.
+2. The old private file of the partner is moved to the `zz-dele-auto/` folder of the repo, under `as-apps/da-data/pn-part-dire/<folder>/` (for example `a000/b000/c000`). The trash folder is the one named in `trsh_dirz_*`. A new one is made, and the diary and backlog entries are copied into it.
 3. The version goes up by 1.
 4. Without `--live` you only get a preview (`revived … dry-run`).
 5. To bring the partner back with its old data instead: `edit … --ver N --stat active`.
