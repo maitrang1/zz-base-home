@@ -29,7 +29,7 @@ if [[ -r $dirz/aa-conf-main.env ]]; then while IFS='=' read -r key val; do case 
 [[ -z ${WO_DEVI_NAME-} ]] || export WO_DEVI_NAME
 cd "$R" || exit 1
 case "$1" in
-home-wipz) exec "$CMDS_MISE" exec -- "$WOZ" wipz --live ;;
+wipz-sync) exec "$CMDS_MISE" exec -- "$WOZ" wipz --live ;;
 docs-sync) exec "$CMDS_MISE" exec -- "$WOZ" docs sync --live ;;
 secr-sync) exec "$CMDS_MISE" exec -- "$WOZ" secr sync --live ;;
 code-sync) exec "$CMDS_MISE" exec -- "$WOZ" sync --live ;;

@@ -17,7 +17,7 @@ printf '#!/usr/bin/env bash\necho "mise $*" >> "%s"\necho "dev=${WO_DEVI_NAME:-}
 printf 'echo "guar $*" >> "%s"\n' "$logz" > "$tmpz/as-apps/os-syst/ss-star-shut/ru-shut-guar.sh"
 run() { : > "$logz"; env -u WO_DEVI_NAME -u CMDS_MISE CMDS_MISE="$tmpz/mise" bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" "$@"; }
 echo "-- cmds-linu"
-for pair in "home-wipz|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps"; do id=${pair%%|*}; args=${pair#*|}; run "$id"; chk "$id runs wo $args" grep -q -x "mise exec -- $wo $args" "$logz"; done
+for pair in "wipz-sync|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps"; do id=${pair%%|*}; args=${pair#*|}; run "$id"; chk "$id runs wo $args" grep -q -x "mise exec -- $wo $args" "$logz"; done
 scr="$tmpz/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs"; run scra-raws; chk "scra-raws runs scra run" grep -q -x "mise exec -- $scr run --seed-file $HOME/.zz-base-part/as-apps/ws-webs/sc-scra/seeds.txt --follow 800 --live" "$logz"
 run scra-cars; chk "scra-cars runs scra cars" grep -q -x "mise exec -- $scr cars --live" "$logz"
 run scra-inge; chk "scra-inge runs scra ingest" grep -q -x "mise exec -- $scr ingest --live" "$logz"
@@ -38,16 +38,16 @@ FAKE_RC_FEED=3 run zalo-scra; chk "zalo-scra: feed with nothing new (3) is ok" t
 FAKE_RC_FEED=1 run zalo-scra; chk "zalo-scra: a feed failure (1) still fails" test $? -eq 1
 run linu-shut-nigh; chk "linu-shut-nigh runs the guard tick" grep -q -x "guar tick" "$logz"
 mkdir -p "$tmpz/as-apps/ai-mind/sk-skil-tool"; printf 'echo skil >> "%s"\nexit 3\n' "$logz" > "$tmpz/as-apps/ai-mind/sk-skil-tool/sh-bins-inst.sh"; run skil-copy; rc=$?; chk "skil-copy runs the skill installer" grep -q -x "skil" "$logz"; chk "skil-copy exit code passes through" test $rc -eq 3
-run home-wipz; chk "task runs from the repo root" grep -q -x "cwd=$tmpz" "$logz"
+run wipz-sync; chk "task runs from the repo root" grep -q -x "cwd=$tmpz" "$logz"
 run nope-nope 2>"$tmpz/err.txt"; rc=$?; chk "unknown id exits 2" test $rc -eq 2
 chk "unknown id says so" grep -q "unknown task id: nope-nope" "$tmpz/err.txt"
 run 2>/dev/null; chk "no id exits 2" test $? -eq 2
 FAKE_RC=7 run home-doct; chk "exit code passes through" test $? -eq 7
 printf '# private\nWO_DEVI_NAME=dev9\nCMDS_MISE=%s\n' "$tmpz/mise" > "$tmpz/ac-auto-task/aa-conf-main.env"
-: > "$logz"; env -u WO_DEVI_NAME -u CMDS_MISE bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" home-wipz; chk "aa-conf-main.env sets the device name" grep -q -x "dev=dev9" "$logz"
+: > "$logz"; env -u WO_DEVI_NAME -u CMDS_MISE bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" wipz-sync; chk "aa-conf-main.env sets the device name" grep -q -x "dev=dev9" "$logz"
 chk "aa-conf-main.env sets the mise command" grep -q "^mise exec -- " "$logz"
-: > "$logz"; env -u CMDS_MISE WO_DEVI_NAME=envwins bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" home-wipz; chk "env var beats the file" grep -q -x "dev=envwins" "$logz"
-rm -f "$tmpz/ac-auto-task/aa-conf-main.env"; : > "$logz"; env -u WO_DEVI_NAME -u CMDS_MISE HOME="$tmpz/home" PATH="/usr/bin:/bin" bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" home-wipz 2>/dev/null
+: > "$logz"; env -u CMDS_MISE WO_DEVI_NAME=envwins bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" wipz-sync; chk "env var beats the file" grep -q -x "dev=envwins" "$logz"
+rm -f "$tmpz/ac-auto-task/aa-conf-main.env"; : > "$logz"; env -u WO_DEVI_NAME -u CMDS_MISE HOME="$tmpz/home" PATH="/usr/bin:/bin" bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" wipz-sync 2>/dev/null
 if PATH="/usr/bin:/bin" command -v mise >/dev/null 2>&1; then echo "SKIP  mise fallback (a real mise is on PATH)"; else chk "no mise on PATH: falls back to ~/.local/bin/mise" grep -q "^mise exec -- " "$logz"; fi
 echo; echo "$pass passed, $fail failed"
 test "$fail" -eq 0

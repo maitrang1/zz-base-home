@@ -43,7 +43,7 @@ if /i "%%a"=="WO_DEVI_NAME" if not defined WO_DEVI_NAME set "WO_DEVI_NAME=%%b"
 )
 if not defined CMDS_MISE set "CMDS_MISE=mise"
 cd /d "%R%"
-if "%~1"=="home-wipz" call "%CMDS_MISE%" exec -- "%WOZ%" wipz --live & call exit /b %%errorlevel%%
+if "%~1"=="wipz-sync" call "%CMDS_MISE%" exec -- "%WOZ%" wipz --live & call exit /b %%errorlevel%%
 if "%~1"=="docs-sync" call "%CMDS_MISE%" exec -- "%WOZ%" docs sync --live & call exit /b %%errorlevel%%
 if "%~1"=="secr-sync" call "%CMDS_MISE%" exec -- "%WOZ%" secr sync --live & call exit /b %%errorlevel%%
 if "%~1"=="code-sync" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live & call exit /b %%errorlevel%%

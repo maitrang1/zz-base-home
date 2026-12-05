@@ -20,7 +20,7 @@ set "LOGZ=%T%\calls.log" & set "WOX=%T%\as-apps\os-syst\wo-work-mode\zig-out\bin
 >> "%T%\fake-mise.bat" echo exit /b %%FAKE_RC%%
 set "FAKE_RC=0"
 echo -- cmds-wind
-for %%P in ("home-wipz|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps") do for /f "tokens=1,2 delims=|" %%A in ("%%~P") do call :runid "%%A" "%%B"
+for %%P in ("wipz-sync|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps") do for /f "tokens=1,2 delims=|" %%A in ("%%~P") do call :runid "%%A" "%%B"
 set "SCX=%T%\as-apps\ws-webs\sc-scra-webs\zig-out\bin\sc-scra-webs.exe"
 type nul > "%LOGZ%"
 set "WO_DEVI_NAME=" & set "CMDS_MISE=%T%\fake-mise.bat"
@@ -53,7 +53,7 @@ call "%DISP%" zalo-scra
 if "%errorlevel%"=="1" (call :ok "zalo-scra: a feed failure (1) still fails") else (call :bad "zalo-scra: a feed failure (1) still fails")
 set "FAKE_RC_FEED="
 set "WO_DEVI_NAME=" & set "CMDS_MISE=%T%\fake-mise.bat"
-call "%DISP%" home-wipz
+call "%DISP%" wipz-sync
 findstr /b /c:"cwd=%T%" "%LOGZ%" >nul && call :ok "task runs from the repo root" || call :bad "task runs from the repo root"
 call "%DISP%" nope-nope 2>"%T%\err.txt"
 if errorlevel 2 (call :ok "unknown id exits 2") else (call :bad "unknown id exits 2")
@@ -67,12 +67,12 @@ set "CMDS_MISE=" & set "WO_DEVI_NAME="
 >> "%T%\ac-auto-task\aa-conf-main.env" echo WO_DEVI_NAME=dev9
 >> "%T%\ac-auto-task\aa-conf-main.env" echo CMDS_MISE=%T%\fake-mise.bat
 type nul > "%LOGZ%"
-call "%DISP%" home-wipz
+call "%DISP%" wipz-sync
 findstr /x /c:"dev=dev9" "%LOGZ%" >nul && call :ok "aa-conf-main.env sets the device name" || call :bad "aa-conf-main.env sets the device name"
 findstr /b /c:"mise exec -- " "%LOGZ%" >nul && call :ok "aa-conf-main.env sets the mise command" || call :bad "aa-conf-main.env sets the mise command"
 set "CMDS_MISE=" & set "WO_DEVI_NAME=envwins"
 type nul > "%LOGZ%"
-call "%DISP%" home-wipz
+call "%DISP%" wipz-sync
 findstr /x /c:"dev=envwins" "%LOGZ%" >nul && call :ok "env var beats the file" || call :bad "env var beats the file"
 mkdir "%T%\as-apps\ai-mind\sk-skil-tool" >nul
 > "%T%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" echo Set-Content "%T%\skil.log" 'ran'; exit 3
