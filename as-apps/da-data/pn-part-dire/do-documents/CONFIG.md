@@ -14,6 +14,8 @@ File `aa-conf-main.json`, next to the program or two folders up. Use `--conf <fi
 |---|---|---|---|
 | data_dirz_wind | Data folder on Windows | `E:\.zz-base-part\as-apps\da-data\pn-part-dire` | any path |
 | data_dirz_unix | Data folder on Linux and macOS | `~/.zz-base-part/as-apps/da-data/pn-part-dire` | any path, `~` ok |
+| trsh_dirz_wind | Trash folder on Windows: where the old private file of a revived partner is moved (the one `zz-dele-auto` of the repo) | `E:\zz-base-home\zz-dele-auto` | any path |
+| trsh_dirz_unix | Trash folder on Linux and macOS | `~/zz-base-home/zz-dele-auto` | any path, `~` ok |
 | busy_msec | How long to wait for another run | 5000 | 100 to 600000 |
 | sqli_sync_dire | How hard the partner list is saved | FULL | NORMAL, FULL, EXTRA |
 | sqli_sync_file | How hard each partner file is saved | NORMAL | NORMAL, FULL, EXTRA |

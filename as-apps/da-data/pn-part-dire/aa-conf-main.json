@@ -1,6 +1,8 @@
 {
 "data_dirz_wind": "E:\\.zz-base-part\\as-apps\\da-data\\pn-part-dire",
 "data_dirz_unix": "~/.zz-base-part/as-apps/da-data/pn-part-dire",
+"trsh_dirz_wind": "E:\\zz-base-home\\zz-dele-auto",
+"trsh_dirz_unix": "~/zz-base-home/zz-dele-auto",
 "busy_msec": 5000,
 "sqli_sync_dire": "FULL",
 "sqli_sync_file": "NORMAL",
