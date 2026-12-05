@@ -13,5 +13,6 @@
 "name_byte_maxz": 200,
 "keyz_retr_maxz": 8,
 "list_rows_dflt": 50,
-"list_rows_maxz": 1000
+"list_rows_maxz": 1000,
+"fold_size_maxz": 1000
 }
