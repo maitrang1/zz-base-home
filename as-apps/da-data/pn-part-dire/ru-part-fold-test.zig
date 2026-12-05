@@ -5,7 +5,7 @@
 // I/O: Part values (tests) > pass or fail
 // Run: zig build test -Dfile=ru-part-fold-test.zig
 // ===================================================================
-const std = @import("std"); const fold = @import("ru-part-fold.zig"); const rows = @import("st-part-rows.zig"); const pubi = @import("id-pubi-keyz.zig"); const fixt = @import("te-part-fixt.zig"); const sqli = @import("st-part-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
+const std = @import("std"); const fold = @import("ru-part-fold.zig"); const rows = @import("st-part-rows.zig"); const fixt = @import("te-part-fixt.zig"); const sqli = @import("st-part-sqli.zig");
 const allo = std.testing.allocator;
 fn mkPart(keyz: i64, fldz: []const u8) rows.Part { return .{ .keyz = keyz, .pubi = "pa_x", .emal = "e", .emky = "e", .canv = 1, .name = "", .meta = "{}", .stat = "active", .host = "", .verz = 1, .cret = 1, .updt = 1, .fold = fldz }; }
 fn addz(dbzz: *sqli.Dbzz, keyz: i64, fldz: []const u8) !void { var buf: [40]u8 = undefined; const text = try std.fmt.bufPrint(&buf, "p{d}", .{keyz}); var part = mkPart(keyz, fldz); part.pubi = text; part.emky = text; part.emal = text; try rows.insert(dbzz, part); }

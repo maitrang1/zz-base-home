@@ -174,6 +174,8 @@ Add `--json` to any command. You get one JSON document with `ok`, `cmd` and `exi
 | partner is deleted - a deleted partner keeps its email reserved (`upse`, `edit --new-mail`) | `anew` brings it back with fresh data, or `edit … --ver N --stat active` keeps the old data |
 | export file exists - expo never overwrites a file | Pick a new file name, or add `--again` |
 | bad log entry - empty, longer than logz_byte_maxz, control characters or not UTF-8 | Pass plain text of 1 to `logz_byte_maxz` bytes |
+| bad partner folder name - the saved folder is not `aNNN/bNNN/cNNN` (an old random name, or a hand edit) | Restore `data.db` from a backup, or move the folder to `a000/b000/c000` and fix the `fold` of that partner |
+| partner folders full - every level holds `fold_size_maxz` entries and `a999/b999/c999` is full | Raise `fold_size_maxz` (at most 1000) |
 | bad meta - key keeps only the last item, got more (`task_done`) | Send a list of one item |
 | bad email - not a plain ASCII address | Use a plain address like `name@example.com` |
 | another run is active | Wait for it to end, then run again |
