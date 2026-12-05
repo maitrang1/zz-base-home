@@ -28,7 +28,7 @@ var aren0 = std.heap.ArenaAllocator.init(ses.gpaz); defer aren0.deinit(); try lo
 while (true) { var aren = std.heap.ArenaAllocator.init(ses.gpaz); defer aren.deinit(); const nowz = nowMs(ses.iozz); lock.touch(ses.iozz, dirs.lock, nowz);
 if (lock.flagOn(aren.allocator(), ses.iozz, dirs.stop)) { res.why = .stopped; return res; } if (dead > 0 and nowz - t0 >= dead) { res.why = .deadline; return res; }
 try ses.ensure(aren.allocator(), 0); const chk = checkOnce(ses, sto, aren.allocator(), nowz) catch |err| blk: { fails += 1; logz.logz("watc", .warn, "check failed", @errorName(err), "retry next round"); if (fails >= ses.cfg.fail_strk_maxz) { res.why = .failed; return err; } break :blk Check{}; };
-if (chk.convs > 0) fails = 0; res.checks += 1; res.newm += chk.newm; const sl = seal.sealAll(ses.gpaz, ses.iozz, sto, ses.cfg, dirs.outb, nowz, false) catch |err| blk2: { logz.logz("seal", .warn, "seal failed", @errorName(err), "retry next round"); break :blk2 seal.Seal{}; }; res.files += sl.files;
+if (chk.convs > 0) fails = 0; res.checks += 1; res.newm += chk.newm; const sl = seal.sealAll(ses.gpaz, ses.iozz, sto, ses.cfg, dirs.ndjs, nowz, false) catch |err| blk2: { logz.logz("seal", .warn, "seal failed", @errorName(err), "retry next round"); break :blk2 seal.Seal{}; }; res.files += sl.files;
 if (max_checks > 0 and res.checks >= max_checks) { res.why = .limit; return res; } std.Io.sleep(ses.iozz, .fromMilliseconds(@as(i64, rndRange(ses.iozz, ses.cfg.chek_gaps_secs[0], ses.cfg.chek_gaps_secs[1])) * CF.secz), .awake) catch {}; } }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -3,7 +3,7 @@
 Sends your files to your own cloud folder (Google Drive, OneDrive or Dropbox), locked with your own key first. The cloud only sees scrambled files. No server of ours is involved.
 
 ## What it does
-Apps like `zl-zalo-mess` drop finished files into an "outbox" folder. This tool locks each file with your key and uploads it into one folder of your cloud account. After the cloud confirms, the local file moves to a `sent` folder. Nothing is deleted.
+Apps like `za-zalo-mess` drop finished files into an "outbox" folder. This tool locks each file with your key and uploads it into one folder of your cloud account. After the cloud confirms, the local file moves to a `sent` folder. Nothing is deleted.
 
 ## Requirements
 - Windows or Linux
