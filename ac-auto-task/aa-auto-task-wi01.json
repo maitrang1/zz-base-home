@@ -2,7 +2,7 @@
 
 {"type":"puls","sche":"99h","id":"chai-draf","on":false,"ids":["scra-raws","scra-cars","scra-cont","scra-sync","skil-copy","face-watc","zalo-watc"]},
 
-{"type":"puls","sche":"4m","plus":["y","m","d","h","m",[8]],"id":"zalo-clou","on":false,"tmo":200,"kind":"shell","ids":["zalo-data","loca-clou"]},
+{"type":"puls","sche":"4m","plus":["y","m","d","h","m",[8]],"id":"zalo-clou","on":true,"tmo":200,"kind":"shell","ids":["zalo-data","loca-clou"]},
 
 {"type":"puls","sche":"15m","plus":["y","m","d","h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"kind":"shell","ids":["code-sync","docs-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele"]},
 
