@@ -5,7 +5,7 @@
 |---|---|
 | File | `da-loca-driv.exe` (Windows) · `da-loca-driv` (Linux, macOS) |
 | Run | `da-loca-driv <command> [flags]` |
-| Output | Your files in Google Drive under `zzOWN-share/`; a status line or one JSON document |
+| Output | Your files in Google Drive under the top folder `gdri_fold_namz` (shipped: `pn-part-data/`); a status line or one JSON document |
 | Settings file | `aa-conf-main.json` beside the program, or `--conf <file>` |
 
 A setting name the program does not know stops it with `unknown config key`.
@@ -19,7 +19,7 @@ A setting name the program does not know stops it with `unknown config key`.
 | gdri_clie_idzz | Google client id (or save it in `id-clie-gdri-iden.txt`) | empty | text |
 | gdri_apiz_urlz · shee_apiz_urlz | Google Drive · Sheets address | `https://www.googleapis.com` · `https://sheets.googleapis.com` | https address |
 | gdri_auth_urlz · gdri_toke_urlz | Google sign-in addresses | Google's | https address |
-| gdri_fold_namz | top folder name in your Drive | `zzOWN-share` | name without `/` |
+| gdri_fold_namz | top folder name in your Drive | `zzOWN-share` (the shipped file sets `pn-part-data`, the partner tree) | name without `/` |
 | auth_open_mode | open the browser by itself for `auth` | true | true, false |
 | auth_port_main | local port for the sign-in reply (0 = any free) | 0 | 0, 1024-65535 |
 | auth_wait_secs | how long `auth` waits for you | 300 | 1 or more |
@@ -46,7 +46,7 @@ A setting name the program does not know stops it with `unknown config key`.
 | dirz_wind · dirz_unix | the folder on this computer (Windows · others) | (required) | a folder |
 | conv_mode | make tables and office files into Google files | auto | auto, none |
 | shar_mode | who can open it | priv | priv, link, mail |
-| shar_root | the Drive folder that gets the sharing, so several sources share one folder | empty (the source's own folder) | the start of `namz`, whole folders only, such as `pn-part-data/p1--a@b.co/APPs` for `namz` `p1--a@b.co/APPs/ch-chat/zl-zalo-mess` |
+| shar_root | the Drive folder that gets the sharing, so several sources share one folder | empty (the source's own folder) | the start of `namz`, whole folders only, such as `a000/b000/c000/pa_x/APPs-zzOWN.com/ch-chat` for `namz` `a000/b000/c000/pa_x/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs`. Under the `drive.file` scope Google refused the share on `…/APPs-zzOWN.com` and above (403 "write access to all of the children"), so the live config shares at `…/ch-chat` |
 | mail_list | emails that can open it (with `mail`) | empty | emails |
 | colz_text | column names always kept as text | empty | names |
 
@@ -54,7 +54,7 @@ A setting name the program does not know stops it with `unknown config key`.
 Every file in your folders except junk names. Tables: `.csv` `.tsv` `.ndj` `.ndjson` `.jsonl` (UTF-8). Made into Google files: `.xlsx` `.xls` `.ods` `.docx` `.doc` `.odt` `.rtf` `.md` `.pptx` `.ppt` `.odp`.
 
 ## Output
-In Drive: `zzOWN-share/<namz>/<your sub folders>/<file>`. Removed files: `zzOWN-share/zz-dele-auto/<namz>/...`. Sheets and Google files lose the extension in their name.
+In Drive: `<gdri_fold_namz>/<namz>/<your sub folders>/<file>`. Removed files: `<gdri_fold_namz>/zz-dele-auto/<namz>/...`. Sheets and Google files lose the extension in their name.
 
 ## Files
 | File | Where | What |

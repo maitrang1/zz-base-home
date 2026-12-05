@@ -11,7 +11,7 @@ It opens its own Chrome window, you scan the Zalo QR once, and from then on it c
 - You accept that Zalo does not allow automation (see "Key behavior")
 
 ## Quick start
-0. Fill `part_iden` and `part_mail` in `aa-conf-main.json` (see CONFIG.md). Then:
+0. Fill `part_iden` and `part_fold` in `aa-conf-main.json` (see CONFIG.md). Then:
 1. Accept the risk once:
 ```
 E:\zz-base-home\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe setup --yes

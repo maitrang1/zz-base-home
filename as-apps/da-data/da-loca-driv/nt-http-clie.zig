@@ -5,7 +5,7 @@
 // I/O: method + url + headers + body (caller) > Resp (code, body, Location and Range headers, all owned by caller); classify maps code to Unauth Denied QuotaFull NotFound Conflict Throttle Server HttpFail
 // ===================================================================
 const std = @import("std"); const http = std.http; const fla2 = std.compress.flate;
-const CF = .{ .redb = 4096, .trnb = 8192, .maxb = 4194304, .poll = 15 };
+const CF = .{ .redb = 4096, .trnb = 8192, .maxb = 4194304, .poll = 15, .whyb = 240 };
 pub const Hdr = struct { name: []const u8, valu: []const u8 };
 pub const Resp = struct { code: u16, body: []u8, loca: []u8 = &.{}, rang: []u8 = &.{}, pub fn free(self: Resp, allo: std.mem.Allocator) void { allo.free(self.body); allo.free(self.loca); allo.free(self.rang); } };
 const Job = struct { allo: std.mem.Allocator, iozz: std.Io, meth: http.Method, url: []u8, heds: []http.Header, ctyp: []u8, body: []u8, auth: []u8, stat: std.atomic.Value(u8) = .init(0), resz: anyerror!Resp = error.Timeout,
@@ -21,6 +21,9 @@ const urd = try allo.dupe(u8, url); errdefer allo.free(urd); const ctd = try all
 pub fn request(allo: std.mem.Allocator, iozz: std.Io, meth: http.Method, url: []const u8, heds: []const Hdr, ctyp: []const u8, body: []const u8, auth: []const u8, mill: u32) !Resp { const job = try jobMake(allo, iozz, meth, url, heds, ctyp, body, auth); const thr = std.Thread.spawn(.{}, work, .{job}) catch { job.release(); return error.HttpFail; }; thr.detach();
 var waited: u32 = 0; while (job.stat.load(.acquire) != 1) { if (waited >= mill) { if (job.stat.cmpxchgStrong(0, 2, .acq_rel, .acquire) == null) return error.Timeout; break; } std.Io.sleep(iozz, .fromMilliseconds(CF.poll), .awake) catch {}; waited += CF.poll; }
 const out = job.resz; job.release(); if (out) |resp| return resp else |err| return err; }
-pub fn classify(code: u16, body: []const u8) !void { if (code >= 200 and code < 300) return; if (code == 401) return error.Unauth; if (code == 403) { if (std.mem.indexOf(u8, body, "uota") != null or std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Denied; } if (code == 404) return error.NotFound; if (code == 409) { if (std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Conflict; } if (code == 429) return error.Throttle; if (code == 507) return error.QuotaFull; if (code >= 500) return error.Server; return error.HttpFail; }
+var whyb: [CF.whyb]u8 = undefined; var whyn: usize = 0;
+pub fn whyLast() []const u8 { return whyb[0..whyn]; }
+fn whyKeep(body: []const u8) void { whyn = 0; var gap = true; for (body) |chr| { if (whyn >= whyb.len) break; const spc = chr == ' ' or chr == '\n' or chr == '\r' or chr == '\t'; if (spc and gap) continue; whyb[whyn] = if (spc) ' ' else chr; whyn += 1; gap = spc; } }
+pub fn classify(code: u16, body: []const u8) !void { if (code >= 200 and code < 300) return; whyKeep(body); if (code == 401) return error.Unauth; if (code == 403) { if (std.mem.indexOf(u8, body, "uota") != null or std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Denied; } if (code == 404) return error.NotFound; if (code == 409) { if (std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Conflict; } if (code == 429) return error.Throttle; if (code == 507) return error.QuotaFull; if (code >= 500) return error.Server; return error.HttpFail; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

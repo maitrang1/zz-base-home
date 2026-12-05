@@ -46,8 +46,9 @@ By email or by ID:
 pn-part-dire view foo@example.com
 ```
 ```
-Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | meta {}
+Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | fold a000/b000/c000 | meta {}
 ```
+The `fold` is the partner's shard folder. Other apps put it in their config as `part_fold` and keep that partner's data under `pn-part-data/<fold>/<pa_id>/`. It never changes.
 The number after the status (`v1`) is the version. List them all, a page at a time:
 ```
 pn-part-dire list --limit 20 --skip 0

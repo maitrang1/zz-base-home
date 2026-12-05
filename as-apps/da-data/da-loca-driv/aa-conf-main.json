@@ -3,14 +3,14 @@
 "data_loca_wind": "E:\\.zz-base-part\\as-apps\\da-data\\da-loca-driv",
 "data_loca_unix": "~/.zz-base-part/as-apps/da-data/da-loca-driv",
 "srcs_list": [
-{ "namz": "share", "dirz_wind": "E:\\.zz-base-part\\as-apps\\da-data\\da-loca-driv\\share", "dirz_unix": "~/.zz-base-part/as-apps/da-data/da-loca-driv/share", "conv_mode": "auto", "shar_mode": "priv", "mail_list": [], "colz_text": [] }
+{ "namz": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "dirz_wind": "E:\\.zz-base-part\\pn-part-data\\a000\\b000\\c000\\pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze\\APPs-zzOWN.com\\ch-chat\\za-zalo-mess\\ndjs", "dirz_unix": "~/.zz-base-part/pn-part-data/a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "conv_mode": "none", "shar_mode": "mail", "shar_root": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat", "mail_list": ["luuchilinh@gmail.com"], "colz_text": [] }
 ],
 "gdri_clie_idzz": "",
 "gdri_apiz_urlz": "https://www.googleapis.com",
 "shee_apiz_urlz": "https://sheets.googleapis.com",
 "gdri_auth_urlz": "https://accounts.google.com/o/oauth2/v2/auth",
 "gdri_toke_urlz": "https://oauth2.googleapis.com/token",
-"gdri_fold_namz": "zzOWN-share",
+"gdri_fold_namz": "pn-part-data",
 "auth_open_mode": true,
 "auth_port_main": 0,
 "auth_wait_secs": 300,

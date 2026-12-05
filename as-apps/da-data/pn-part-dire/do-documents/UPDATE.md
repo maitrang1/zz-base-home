@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-06
+Added: `view` and every `--json` partner object now show the partner's `fold` (`aNNN/bNNN/cNNN`), the shard folder other apps use for the partner's data tree.
+
 ## 2026-12-05
 Added: a work diary and a backlog for every partner: `diar add|list` and `back add|list`. Entries are only added (never changed or removed), there is no limit on how many, and a text that starts with `-` goes after `--`. They live in the partner's private file.
 Changed: private partner files now sit in numbered folders: `a000/b000/c000/<id>.db` under the data folder. A `c` folder holds up to 1000 files, a `b` folder up to 1000 `c` folders, an `a` folder up to 1000 `b` folders. When one is full the next is made (`c001`, then `b001/c000`, then `a001/b000/c000`). The setting `fold_size_maxz` (1 to 1000) is that limit for every level, so a smaller value also means less room in total (the value to the 4th power). When every level is full, the command stops with exit 4.
