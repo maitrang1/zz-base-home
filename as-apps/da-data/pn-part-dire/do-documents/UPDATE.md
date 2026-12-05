@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 Added: the extra-data key `midd_name` (middle name).
+Added: `anew` with the email of a deleted partner brings the same partner back (`revived`): same ID, version +1, new name, phone and data, and the old private file moves to `zz-dele-auto/`.
+Changed: `list` hides deleted partners. `list --stat deleted` shows them.
 Changed: `list` shows the "N partner(s)" line first.
 Changed: every partner line now reads name, email, status, version, ID (it was ID first).
 

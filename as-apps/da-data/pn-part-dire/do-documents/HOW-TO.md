@@ -18,7 +18,7 @@ pn-part-dire 0.1.0 | read-only | partners 0 | pending 0 active 0 suspended 0 del
 pn-part-dire anew --mail foo@example.com --full_name "Foo Bar"
 ```
 ```
-created | pa_jteq07vhqnjgx54621r858hnc6nqvkt35 | foo@example.com | Foo Bar | pending | v1 | dry-run (add --live to apply)
+created | Foo Bar | foo@example.com | pending | v1 | pa_jteq07vhqnjgx54621r858hnc6nqvkt35 | dry-run (add --live to apply)
 ```
 The ID in a practice run is not kept. A real one is made when you save.
 2. Save it:
@@ -26,7 +26,7 @@ The ID in a practice run is not kept. A real one is made when you save.
 pn-part-dire anew --mail foo@example.com --full_name "Foo Bar" --live
 ```
 ```
-created | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live | file ready
+created | Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | live | file ready
 ```
 Extra options: `--host eu1` and `--meta '{"tier":"pro"}'` (a small JSON object; the keys are fixed, see CONFIG.md).
 
@@ -36,7 +36,7 @@ Extra options: `--host eu1` and `--meta '{"tier":"pro"}'` (a small JSON object; 
 pn-part-dire upse --mail FOO@example.com --full_name "Foo Bar" --live
 ```
 ```
-same | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | live
+same | Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | live
 ```
 For `--meta`: new keys are added, same keys replaced, and `null` removes a key. Example: `--meta '{"tier":null,"note":"vip"}'`.
 
@@ -46,12 +46,18 @@ By email or by ID:
 pn-part-dire view foo@example.com
 ```
 ```
-pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | foo@example.com | Foo Bar | active | v1 | meta {}
+Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | meta {}
 ```
-The last number (`v1`) is the version. List them all, a page at a time:
+The number after the status (`v1`) is the version. List them all, a page at a time:
 ```
 pn-part-dire list --limit 20 --skip 0
 ```
+```
+2 partner(s)
+Foo Bar | foo@example.com | active | v1 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77
+Ann Lee | ann@example.com | active | v1 | pa_n8r9tm47gjanv57snx88kscp0kbcx2zq7
+```
+The first line is the count. Deleted partners are hidden. To see them, add `--stat deleted`.
 Only one status: add `--stat active` (or `pending`, `suspended`, `deleted`).
 
 ## Change a partner
@@ -68,7 +74,21 @@ Nothing is deleted. Mark the partner:
 ```
 pn-part-dire edit foo@example.com --ver 1 --stat deleted --live
 ```
-The email stays reserved. To bring the partner back: `edit … --stat active` with the current version.
+A deleted partner is hidden from `list`. The email stays reserved, so `upse` and `edit --new-mail` cannot take it.
+
+## Add a deleted partner again
+Run `anew` with the same email. The same partner comes back, with the same ID and history:
+```
+pn-part-dire anew --mail foo@example.com --full_name "Foo Bar" --live
+```
+```
+revived | Foo Bar | foo@example.com | active | v3 | pa_sgq1pzw39zy4aes6da9fb9gn6tjqeav77 | live | file ready
+```
+1. The name, phone, host and extra data are replaced by what you type now. Nothing from before is kept.
+2. The old private file of the partner is moved to `zz-dele-auto/` in your data folder (same path inside). A new one is made.
+3. The version goes up by 1.
+4. Without `--live` you only get a preview (`revived … dry-run`).
+5. To bring the partner back with its old data instead: `edit … --ver N --stat active`.
 
 ## Import a file
 1. Make a CSV file. The first row names the columns. `mail` is required; `full_name`, `phon`, `meta` and `host` are optional.
@@ -121,7 +141,7 @@ Add `--json` to any command. You get one JSON document with `ok`, `cmd` and `exi
 | partner already exists - anew never overwrites | Use `upse` or `edit` |
 | stale version - the partner changed since you read it | Run `view`, repeat with the new `--ver` |
 | edit needs --ver - an edit must say which version it read | Add `--ver N` |
-| partner is deleted - a deleted partner keeps its email reserved | `edit … --ver N --stat active` |
+| partner is deleted - a deleted partner keeps its email reserved (`upse`, `edit --new-mail`) | `anew` brings it back with fresh data, or `edit … --ver N --stat active` keeps the old data |
 | export file exists - expo never overwrites a file | Pick a new file name, or add `--again` |
 | bad email - not a plain ASCII address | Use a plain address like `name@example.com` |
 | another run is active | Wait for it to end, then run again |

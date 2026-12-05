@@ -2,7 +2,7 @@
 Keep a clean list of partners. Add one, change one, or load a whole file of them. Safe to repeat.
 
 ## What it does
-pn-part-dire stores each partner once, by email. Every partner gets a random ID that starts with `pa_`. A typo in the ID is caught before anything is looked up. You can add a partner, change a partner, or import a CSV or JSONL file. Every change is written to a history. Nothing is ever deleted: "delete" only marks the partner. Every write is a practice run until you add `--live`.
+pn-part-dire stores each partner once, by email. Every partner gets a random ID that starts with `pa_`. A typo in the ID is caught before anything is looked up. You can add a partner, change a partner, or import a CSV or JSONL file. Every change is written to a history. Nothing is ever deleted: "delete" only marks the partner, hides it from `list`, and `anew` with the same email brings it back. Every write is a practice run until you add `--live`.
 
 ## Requirements
 Windows, Linux or macOS, 64-bit. Zig 0.17.0 to build it. No internet needed.
