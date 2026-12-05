@@ -69,6 +69,8 @@
 | vaul_reci_name | Public key file in the vault | recipients.txt | file name |
 | vaul_idzz_loca | This device's key, inside the secret folder | as-apps/os-syst/wo-work-mode/vaul-id.txt | path |
 | vaul_base_loca | Folder in the secret folder that keeps the last-sync hashes | base | folder name |
+| trsh_loca_wind | The one trash folder on Windows: vault losers go to its `_secr/` folder | `E:\zz-base-home\zz-dele-auto` | any path |
+| trsh_loca_unix | The one trash folder on Linux and macOS, from your home folder | `zz-base-home/zz-dele-auto` | a path, or an absolute path |
 | vaul_excl_list | Never synced | base/, tree-base/, zz-dele-auto/, vaul-id*, **/logs/, *.log, *.db-wal, *.db-shm, *.db-journal, *.part | patterns |
 | vaul_reti_list | Retired paths, never synced again | empty | patterns |
 | vaul_tiez_secz | Two edits closer than this count as a tie (the other device wins) | 120 | seconds |
@@ -92,5 +94,5 @@ Lines of `state<TAB>name<TAB>note`. States: okay · drif (drifted) · bloc (coul
 - `<wo data>/nigh/<date>/`: the nightly database copies
 - `<wo data>/wipz.idx`: temporary work file
 - `<wo data>/dril-<date>/`: restored files from a drill
-- `~/.zz-base-secr/`: created by `wo secr init --live`; `base/mani.txt` = hashes of the last sync (no contents); `zz-dele-auto/` = copies that lost a clash or were moved away
+- `~/.zz-base-secr/`: created by `wo secr init --live`; `base/mani.txt` = hashes of the last sync (no contents); copies that lost a clash or were moved away go to the repo trash (`zz-dele-auto/_secr/`), never to a folder inside the secret folder
 - `~/.zz-base-encr/`: the vault repo; holds only `bund-secr.tar.age`, `id.age`, `recipients.txt`, `.gitattributes`

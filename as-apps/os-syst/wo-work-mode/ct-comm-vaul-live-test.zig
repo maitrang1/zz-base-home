@@ -37,7 +37,8 @@ try std.testing.expectEqual(exit.Code.okay, try vaul.comm(&fixt.ctxz, .pull, &.{
 try std.testing.expectEqualStrings("A2", fixz.fileGet(allo, try fixz.near(&fixt, "a.env")).?);
 try std.testing.expectEqualStrings("C2", fixz.fileGet(allo, try fixz.near(&fixt, "c.json")).?);
 try std.testing.expectEqualStrings("N1", fixz.fileGet(allo, try fixz.near(&fixt, "n/new.env")).?);
-try std.testing.expectEqualStrings("LOCAL", fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/c.json")).?);
+try std.testing.expectEqualStrings("LOCAL", fixz.fileGet(allo, try fixz.trsh(&fixt, "c.json")).?);
+try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/c.json")) == null);
 try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "push -q"));
 try std.testing.expectEqual(@as(usize, 0), fixz.called(&mck, "commit"));
 try std.testing.expectEqual(@as(u32, 3), (try fixz.baseGet(&fixt)).count());
@@ -55,7 +56,7 @@ const tar = try fixz.farTar(&fixt, &.{ .{ .path = "a.env", .mtim = 5, .data = "A
 mck.rule = try farRules(&fixt, tar, 0, 0, 0);
 try std.testing.expectEqual(exit.Code.okay, try vaul.comm(&fixt.ctxz, .sync, &.{}));
 try std.testing.expectEqualStrings("LOCAL", fixz.fileGet(allo, try fixz.near(&fixt, "c.json")).?);
-try std.testing.expectEqualStrings("C2", fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/c.json")).?);
+try std.testing.expectEqualStrings("C2", fixz.fileGet(allo, try fixz.trsh(&fixt, "c.json")).?);
 try std.testing.expectEqualStrings("N1", fixz.fileGet(allo, try fixz.near(&fixt, "n.env")).?);
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "1 clash (near won 1, far won 0)") != null);
 try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "age -e"));
@@ -128,7 +129,7 @@ try std.testing.expectEqual(exit.Code.fail, try vaul.comm(&fixt.ctxz, .sync, &.{
 try std.testing.expectEqual(@as(usize, 3), fixz.called(&mck, "push -q origin"));
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "rejected 3 times, device untouched") != null);
 try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "n.env")) == null);
-try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/c.json")) == null);
+try std.testing.expect(fixz.fileGet(allo, try fixz.trsh(&fixt, "c.json")) == null);
 const base = try fixz.baseGet(&fixt);
 try std.testing.expectEqual(@as(u32, 2), base.count());
 }
@@ -153,9 +154,9 @@ try std.testing.expectEqual(exit.Code.okay, try vaul.comm(&fixt.ctxz, .sync, &.{
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "1 to far, 0 to near, 0 clash (near won 0, far won 0), 0 move, 2 drop, 1 aside, 0 kept") != null);
 try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "dir/old.env")) == null);
 try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "gone.env")) == null);
-try std.testing.expectEqualStrings("G2", fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/gone.env")).?);
+try std.testing.expectEqualStrings("G2", fixz.fileGet(allo, try fixz.trsh(&fixt, "gone.env")).?);
 try std.testing.expect(fixz.fileGet(allo, try fixz.near(&fixt, "x.env")) == null);
-try std.testing.expectEqualStrings("X-EDIT", fixz.fileGet(allo, try fixz.near(&fixt, "zz-dele-auto/x.env")).?);
+try std.testing.expectEqualStrings("X-EDIT", fixz.fileGet(allo, try fixz.trsh(&fixt, "x.env")).?);
 try std.testing.expectEqualStrings("N-EDITED", fixz.fileGet(allo, try fixz.near(&fixt, "dir/new.env")).?);
 try std.testing.expectEqual(@as(usize, 1), fixz.called(&mck, "age -e"));
 const base = try fixz.baseGet(&fixt);

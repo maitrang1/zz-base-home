@@ -32,6 +32,7 @@ try fileSet(try gitz.gitdFile(&ctxz, cfgv.vaul_reci_name), "age1pq1fake\n");
 return fixt;
 }
 pub fn near(fixt: *const Fixt, rel: []const u8) ![]u8 { return std.fs.path.join(fixt.allo, &.{ fixt.secr, rel }); }
+pub fn trsh(fixt: *const Fixt, rel: []const u8) ![]u8 { return std.fs.path.join(fixt.allo, &.{ fixt.home, "trsh", disk.CF.tras, rel }); }
 pub fn baseSet(fixt: *const Fixt, pairs: []const [2][]const u8) !void {
 var mapz = std.StringHashMap([]const u8).init(fixt.allo);
 for (pairs) |pair| try mapz.put(pair[0], try disk.shaHex(fixt.allo, pair[1]));

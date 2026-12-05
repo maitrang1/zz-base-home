@@ -1,6 +1,7 @@
 # What changed
 
 ## 2026-12-05
+Changed: the secrets vault no longer makes a `zz-dele-auto/` inside the secret folder. Losers and moved-away copies go to the one trash of the repo, `zz-dele-auto/_secr/` (keys `trsh_loca_wind`, `trsh_loca_unix`). Files already in the old folder stay there; move them by hand.
 Changed: one version of every file, everywhere. A file you delete or rename on one device is now deleted or renamed on your other devices too, in the vault (`secr sync`), the docs (`docs sync`) and the code (`sync`). Before, the vault brought a renamed file back under its old name. If another device edited the file meanwhile, the delete wins and that edit is saved in `zz-dele-auto/`. Nothing is ever really deleted: every removed copy goes to `zz-dele-auto/` (or stays in git history).
 Fixed: a file renamed to two different names on two devices no longer stops the code and docs sync every run; the newer edit keeps its name, the other copy is saved aside.
 Safety: if many files vanish at once (more than 50, or half), or the secret folder is empty, the sync stops and changes nothing until you check and rerun with `--bigz`. New settings: `vaul_dele_pcnt`, `sync_dele_file`, `sync_dele_pcnt`.

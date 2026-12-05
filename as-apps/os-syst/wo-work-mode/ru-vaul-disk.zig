@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Vault disk side: scan secr, base hashes, safe writes
-// Flo: scan secr (skip list, size cap, safe names) > sha256 > base mani read/write > atomic .part write > losers moved or written under zz-dele-auto, never deleted
+// Flo: scan secr (skip list, size cap, safe names) > sha256 > base mani read/write > atomic .part write > losers moved or written under <repo trash>/_secr (the one zz-dele-auto, never one in secr), never deleted
 // I/O: secr root + lists > Scan {items, data, hold}; files under secr; nothing removed (sy-sync-rule.txt §4)
 // ===================================================================
 const std = @import("std");
@@ -9,7 +9,7 @@ const builtin = @import("builtin");
 const plan = @import("ru-vaul-plan.zig");
 const tarz = @import("ut-tarz-pack.zig");
 const PERM: std.Io.File.Permissions = if (builtin.os.tag == .windows) .default_file else @enumFromInt(0o600);
-pub const CF = .{ .tras = "zz-dele-auto", .part = ".part", .tryz = 99, .shal = 64, .manz = 64 * 1024 * 1024 };
+pub const CF = .{ .tras = "_secr", .part = ".part", .tryz = 99, .shal = 64, .manz = 64 * 1024 * 1024 };
 pub const Scan = struct { items: []plan.Item, data: std.StringHashMap([]const u8), hold: [][]const u8 };
 fn globMatch(patt: []const u8, text: []const u8) bool {
 var pidx: usize = 0;
@@ -95,27 +95,27 @@ const mday = yday.calculateMonthDay();
 const dsec = secs.getDaySeconds();
 return std.fmt.allocPrint(allo, "_{d:0>2}{d:0>2}{d:0>2}_{d:0>2}{d:0>2}{d:0>2}", .{ @as(u16, yday.year) % 100, @intFromEnum(mday.month), mday.day_index + 1, dsec.getHoursIntoDay(), dsec.getMinutesIntoHour(), dsec.getSecondsIntoMinute() });
 }
-fn trasName(allo: std.mem.Allocator, root: []const u8, rel: []const u8, stmp: []const u8, tryn: usize) ![]u8 {
-const base = try std.fs.path.join(allo, &.{ root, CF.tras, rel });
+fn trasName(allo: std.mem.Allocator, trsh: []const u8, rel: []const u8, stmp: []const u8, tryn: usize) ![]u8 {
+const base = try std.fs.path.join(allo, &.{ trsh, CF.tras, rel });
 if (tryn == 0) return base;
 if (tryn == 1) return std.mem.concat(allo, u8, &.{ base, stmp });
 return std.fmt.allocPrint(allo, "{s}{s}-{d}", .{ base, stmp, tryn });
 }
-pub fn asideMove(allo: std.mem.Allocator, iozz: std.Io, root: []const u8, rel: []const u8, stmp: []const u8) ![]u8 {
+pub fn asideMove(allo: std.mem.Allocator, iozz: std.Io, root: []const u8, trsh: []const u8, rel: []const u8, stmp: []const u8) ![]u8 {
 const from = try std.fs.path.join(allo, &.{ root, rel });
 var tryn: usize = 0;
 while (tryn < CF.tryz) : (tryn += 1) {
-const dest = try trasName(allo, root, rel, stmp, tryn);
+const dest = try trasName(allo, trsh, rel, stmp, tryn);
 if (std.fs.path.dirname(dest)) |parn| try std.Io.Dir.cwd().createDirPath(iozz, parn);
 std.Io.Dir.cwd().renamePreserve(from, std.Io.Dir.cwd(), dest, iozz) catch |err| switch (err) { error.PathAlreadyExists => continue, else => return err };
 return dest;
 }
 return error.PathAlreadyExists;
 }
-pub fn asideWrit(allo: std.mem.Allocator, iozz: std.Io, root: []const u8, rel: []const u8, data: []const u8, stmp: []const u8) ![]u8 {
+pub fn asideWrit(allo: std.mem.Allocator, iozz: std.Io, trsh: []const u8, rel: []const u8, data: []const u8, stmp: []const u8) ![]u8 {
 var tryn: usize = 0;
 while (tryn < CF.tryz) : (tryn += 1) {
-const dest = try trasName(allo, root, rel, stmp, tryn);
+const dest = try trasName(allo, trsh, rel, stmp, tryn);
 if (std.fs.path.dirname(dest)) |parn| try std.Io.Dir.cwd().createDirPath(iozz, parn);
 std.Io.Dir.cwd().writeFile(iozz, .{ .sub_path = dest, .data = data, .flags = .{ .exclusive = true, .permissions = PERM } }) catch |err| switch (err) { error.PathAlreadyExists => continue, else => return err };
 return dest;

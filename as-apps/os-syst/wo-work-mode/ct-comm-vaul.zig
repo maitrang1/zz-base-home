@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: wo-work-mode secr sync|pull|push|stat: secr <> encr vault
-// Flo: checks > fetch (live) > far = new remote tips or HEAD bundle > scan secr > plan > big rail + delete brake > dry-run stop | merge tips > new bundle (age) > scan > commit > push both, verify heads > far first, then near writes (losers to zz-dele-auto) > base hashes > stamp
+// Flo: checks > fetch (live) > far = new remote tips or HEAD bundle > scan secr > plan > big rail + delete brake > dry-run stop | merge tips > new bundle (age) > scan > commit > push both, verify heads > far first, then near writes (losers to the repo trash <trash>/_secr) > base hashes > stamp
 // I/O: Ctxz + mode + [--bigz] [--only PATT] > facts, exit 0 ok / 1 failed / 3 drift / 4 blocked (sy-sync-rule.txt)
 // ===================================================================
 const std = @import("std");
@@ -45,6 +45,7 @@ for (hold) |item| { if (std.mem.eql(u8, item, path)) return true; }
 return false;
 }
 fn nearApply(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), acts: []const plan.Act, near: *const std.StringHashMap(plan.Item), oldf: *const gitz.Bund, newf: *const gitz.Bund, root: []const u8) !void {
+const trsh = try ctxz.trshRoot();
 const stmp = try disk.stamShort(ctxz.allo, ctxz.nowz());
 var race: std.ArrayList([]const u8) = .empty;
 var save: std.ArrayList([]const u8) = .empty;
@@ -53,16 +54,16 @@ var drop: std.ArrayList([]const u8) = .empty;
 for (acts) |act| {
 if (act.kind == .keep) { try kept.append(ctxz.allo, act.path); continue; }
 if (act.kind == .drop) { try drop.append(ctxz.allo, act.path); continue; }
-if (act.kind == .wonnear or act.kind == .dropwon) { if (act.kind == .dropwon) try drop.append(ctxz.allo, act.path); if (oldf.files.get(act.path)) |lose| { _ = try disk.asideWrit(ctxz.allo, ctxz.iozz, root, act.path, lose.data, stmp); try save.append(ctxz.allo, act.path); } continue; }
+if (act.kind == .wonnear or act.kind == .dropwon) { if (act.kind == .dropwon) try drop.append(ctxz.allo, act.path); if (oldf.files.get(act.path)) |lose| { _ = try disk.asideWrit(ctxz.allo, ctxz.iozz, trsh, act.path, lose.data, stmp); try save.append(ctxz.allo, act.path); } continue; }
 if (!plan.nearWrite(act.kind)) continue;
 if (!(try disk.raceFree(ctxz.allo, ctxz.iozz, root, act.path, near.get(act.path)))) { try race.append(ctxz.allo, act.path); continue; }
-if (act.kind == .wonfar or act.kind == .aside) { _ = try disk.asideMove(ctxz.allo, ctxz.iozz, root, act.path, stmp); try save.append(ctxz.allo, act.path); }
+if (act.kind == .wonfar or act.kind == .aside) { _ = try disk.asideMove(ctxz.allo, ctxz.iozz, root, trsh, act.path, stmp); try save.append(ctxz.allo, act.path); }
 if (act.kind == .aside) continue;
 const entr = newf.files.get(act.path) orelse continue;
 try disk.atomWrit(ctxz.allo, ctxz.iozz, try std.fs.path.join(ctxz.allo, &.{ root, act.path }), entr.data);
 }
 if (drop.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("dele", .okay, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) gone here, dropped from the vault (other devices move their copy aside): {s}", .{ drop.items.len, try joinFew(ctxz, drop.items) })));
-if (save.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("lose", .okay, try std.fmt.allocPrint(ctxz.allo, "{d} loser(s) saved under {s}/zz-dele-auto: {s}", .{ save.items.len, ctxz.conf.secr_home_loca, try joinFew(ctxz, save.items) })));
+if (save.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("lose", .okay, try std.fmt.allocPrint(ctxz.allo, "{d} loser(s) saved under {s}/{s}: {s}", .{ save.items.len, trsh, disk.CF.tras, try joinFew(ctxz, save.items) })));
 if (race.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("race", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) changed during the sync, left alone: {s}", .{ race.items.len, try joinFew(ctxz, race.items) })));
 if (kept.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("tomb", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} moved-away path(s) edited here, kept local and never pushed: {s}", .{ kept.items.len, try joinFew(ctxz, kept.items) })));
 }

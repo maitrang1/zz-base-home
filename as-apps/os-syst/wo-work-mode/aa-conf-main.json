@@ -3,6 +3,8 @@
 "tena_loca_wind": "E:\\.zz-base-part",
 "tena_loca_unix": ".zz-base-part",
 "secr_home_loca": ".zz-base-secr",
+"trsh_loca_wind": "E:\\zz-base-home\\zz-dele-auto",
+"trsh_loca_unix": "zz-base-home/zz-dele-auto",
 "hook_path_main": "ci-flow-sync",
 "zigz_vers_pinz": "0.17.0",
 "wipz_ager_maxz": 1800,
