@@ -36,7 +36,7 @@ It runs until you stop it. To stop it from another window:
 ```
 zl stop
 ```
-The hub chain `data-flow` runs `zalo-mess` every few minutes. Turn it off in the hub to stop it.
+The hub chain `puls-04mi` runs `zalo-mess` every few minutes. Turn it off in the hub to stop it.
 
 ## Pull in old messages
 ```

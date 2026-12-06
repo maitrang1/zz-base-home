@@ -21,7 +21,7 @@ Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing fil
 | stre_minz | Shrink a letter repeated this many times or more to one | 3 | 0 (off), 3-100 |
 | punc_maxz | Most copies of a repeated mark (!!! ???) | 3 | 0 (off), 1-100 |
 | teen_enab | Expand short forms (ko, dc, lh) | true | true, false |
-| teen_skip | Built-in short forms to leave alone | [] | list of words |
+| teen_skip | Built-in short forms to leave alone (case does not matter) | [] | list of words |
 | teen_file | Your own short forms (JSON `{"word": "full form"}`) | "" (none) | file path, `~` ok |
 | teen_rows_maxz | Most rows in your file | 5000 | 1-100000 |
 | spac_enab | Squeeze spaces, trim lines, cap blank lines | true | true, false |
