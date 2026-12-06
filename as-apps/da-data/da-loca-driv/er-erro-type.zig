@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std");
 const CF = .{ .okay = 0, .fail = 1, .usag = 2, .find = 3, .bloc = 4 };
-pub const Erro = error{ BadUsage, BadConfig, NoClient, NoToken, Unauth, Denied, QuotaFull, NotFound, Conflict, Throttle, Server, HttpFail, Timeout, BadReply, TooBig, AuthWait, AuthState, NoSource, Locked, Corrupt, SessGone, BadTable, FileChanged, NoIndex, TooDeep, Fail };
+pub const Erro = error{ BadUsage, BadConfig, NoClient, NoToken, Unauth, Denied, QuotaFull, NotFound, Conflict, Throttle, Server, HttpFail, Timeout, BadReply, TooBig, AuthWait, AuthState, NoSource, Locked, Corrupt, SessGone, BadTable, FileChanged, NoIndex, TooDeep, Inherited, Fail };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig => CF.usag, error.NoSource, error.NoIndex, error.NotFound => CF.find, error.NoClient, error.NoToken, error.Denied, error.QuotaFull, error.AuthWait, error.Locked => CF.bloc, else => CF.fail }; }
 pub fn mesgAny(erro: anyerror) Mesg { return switch (erro) {
@@ -29,6 +29,7 @@ error.Locked => .{ .what = "already running", .whyz = "another live run holds th
 error.Corrupt => .{ .what = "upload check failed", .whyz = "Drive's md5 differs from the local file", .fixz = "run sync again" },
 error.FileChanged => .{ .what = "file changed while sending", .whyz = "it got shorter during the upload", .fixz = "run sync again when the file is quiet" },
 error.TooDeep => .{ .what = "share refused", .whyz = "Google allows 5 folder levels under one shared folder, or the folder holds an item this app did not create", .fixz = "share a folder with fewer levels (shar_root), or share it while it is still shallow" },
+error.Inherited => .{ .what = "grant is inherited", .whyz = "the access comes from a shared parent folder, this folder has no grant of its own", .fixz = "nothing to do, or remove the grant on the parent folder" },
 error.NoIndex => .{ .what = "nothing synced yet", .whyz = "the index file does not exist", .fixz = "run: da-loca-driv sync --live" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check status" } }; }
 // =======================___THIS_IS_THE_END___=======================

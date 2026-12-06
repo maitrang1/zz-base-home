@@ -3,7 +3,7 @@
 "data_loca_wind": "E:\\.zz-base-part\\as-apps\\da-data\\da-loca-driv",
 "data_loca_unix": "~/.zz-base-part/as-apps/da-data/da-loca-driv",
 "srcs_list": [
-{ "namz": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "dirz_wind": "E:\\.zz-base-part\\pn-part-data\\a000\\b000\\c000\\pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze\\APPs-zzOWN.com\\ch-chat\\za-zalo-mess\\ndjs", "dirz_unix": "~/.zz-base-part/pn-part-data/a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "conv_mode": "none", "shar_mode": "mail", "shar_root": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat", "mail_list": ["luuchilinh@gmail.com"], "colz_text": [] }
+{ "namz": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "dirz_wind": "E:\\.zz-base-part\\pn-part-data\\a000\\b000\\c000\\pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze\\APPs-zzOWN.com\\ch-chat\\za-zalo-mess\\ndjs", "dirz_unix": "~/.zz-base-part/pn-part-data/a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "conv_mode": "none", "shar_mode": "mail", "shar_root": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com", "mail_list": ["luuchilinh@gmail.com"], "colz_text": [] }
 ],
 "gdri_clie_idzz": "",
 "gdri_apiz_urlz": "https://www.googleapis.com",

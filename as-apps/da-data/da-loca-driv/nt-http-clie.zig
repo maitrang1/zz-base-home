@@ -2,7 +2,7 @@
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: One HTTP call with a hard deadline, status mapped to typed errors
 // Flo: copy inputs > worker thread runs the call > main waits to the deadline > result or Timeout (worker cleans up alone)
-// I/O: method + url + headers + body (caller) > Resp (code, body, Location and Range headers, all owned by caller); classify maps code to Unauth Denied QuotaFull NotFound Conflict Throttle Server HttpFail
+// I/O: method + url + headers + body (caller) > Resp (code, body, Location and Range headers, all owned by caller); classify maps code to Unauth Denied TooDeep Inherited QuotaFull NotFound Conflict Throttle Server HttpFail
 // ===================================================================
 const std = @import("std"); const http = std.http; const fla2 = std.compress.flate;
 const CF = .{ .redb = 4096, .trnb = 8192, .maxb = 4194304, .poll = 15, .whyb = 240 };
@@ -24,6 +24,6 @@ const out = job.resz; job.release(); if (out) |resp| return resp else |err| retu
 var whyb: [CF.whyb]u8 = undefined; var whyn: usize = 0;
 pub fn whyLast() []const u8 { return whyb[0..whyn]; }
 fn whyKeep(body: []const u8) void { whyn = 0; var gap = true; for (body) |chr| { if (whyn >= whyb.len) break; const spc = chr == ' ' or chr == '\n' or chr == '\r' or chr == '\t'; if (spc and gap) continue; whyb[whyn] = if (spc) ' ' else chr; whyn += 1; gap = spc; } }
-pub fn classify(code: u16, body: []const u8) !void { if (code >= 200 and code < 300) return; whyKeep(body); if (code == 401) return error.Unauth; if (code == 403) { if (std.mem.indexOf(u8, body, "uota") != null or std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Denied; } if (code == 404) return error.NotFound; if (code == 409) { if (std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Conflict; } if (code == 429) return error.Throttle; if (code == 507) return error.QuotaFull; if (code >= 500) return error.Server; return error.HttpFail; }
+pub fn classify(code: u16, body: []const u8) !void { if (code >= 200 and code < 300) return; whyKeep(body); if (code == 401) return error.Unauth; if (code == 403) { if (std.mem.indexOf(u8, body, "appNotAuthorizedToChild") != null) return error.TooDeep; if (std.mem.indexOf(u8, body, "cannotDeletePermission") != null) return error.Inherited; if (std.mem.indexOf(u8, body, "uota") != null or std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Denied; } if (code == 404) return error.NotFound; if (code == 409) { if (std.mem.indexOf(u8, body, "insufficient_space") != null) return error.QuotaFull; return error.Conflict; } if (code == 429) return error.Throttle; if (code == 507) return error.QuotaFull; if (code >= 500) return error.Server; return error.HttpFail; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
