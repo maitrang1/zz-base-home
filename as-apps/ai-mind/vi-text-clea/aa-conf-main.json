@@ -1,0 +1,21 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\ai-mind\\vi-text-clea",
+"data_dirz_unix": "~/.zz-base-part/as-apps/ai-mind/vi-text-clea",
+"utf8_keep": false,
+"mojb_enab": true,
+"char_enab": true,
+"comp_enab": true,
+"tone_styl": "new",
+"stre_minz": 3,
+"punc_maxz": 3,
+"teen_enab": true,
+"teen_skip": [],
+"teen_file": "",
+"teen_rows_maxz": 5000,
+"spac_enab": true,
+"line_keep": 2,
+"text_byte_maxz": 1048576,
+"file_byte_maxz": 268435456,
+"bulk_fiel_srcz": "text",
+"bulk_fiel_dest": "text_clea"
+}

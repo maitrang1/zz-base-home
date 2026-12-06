@@ -11,7 +11,6 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 | part_iden | partner id (the `pa_...` id from `pn-part-dire`); names the partner folder | empty (must be set before any command except `help`) | letters, digits, `_`, `-`, up to 100 |
 | part_fold | the partner shard folder from `pn-part-dire view <email>` (`fold`); sits between `pn-part-data` and the partner id | empty (must be set) | exactly `aNNN/bNNN/cNNN` (3 digits each), never changes for a partner |
 | acct_list | your Zalo accounts, one 4-character alias each (never a phone number) | `["a001"]` | 1 to 16 aliases of 4 lowercase letters or digits, no repeats |
-| ndjs_dirz_path | folder for the message files (empty = `ndjs` in the partner folder) | empty | any path |
 | prof_dirz_path | base folder for the Chrome profiles, one subfolder per account (empty = `prof` in the partner folder; use a short path if Windows paths get too long) | empty | any path |
 | brow_exec_path | Chrome or Edge program (empty = find it) | empty | file path |
 | brow_head_mode | true = no window (headless) | false | true, false |
@@ -28,9 +27,6 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 | fill_page_maxz | messages per chat per backfill run | 200 | 1 to 5000 |
 | name_edit_maxz | name-only updates (a new `edit` line each) per run | 500 | 1 to 5000 |
 | fill_gaps_secs | wait between chats in backfill | [2, 6] | [1 and up, max not below min] |
-| seal_msgs_minz | write a file when a chat has this many new lines | 50 | 1 and up |
-| seal_wait_mins | or when its oldest new line is this old | 30 | 1 and up |
-| seal_file_maxz | most lines in one file | 2000 | seal_msgs_minz to 20000 |
 | fail_strk_maxz | bad rounds in a row before `watch` stops | 3 | 1 to 20 |
 | halt_word_list | words in a popup or page title that stop the run | lock, captcha, logged-in-elsewhere phrases | list of non-empty words |
 | rand_seed_fixd | test only | 0 | must be 0 |
@@ -39,8 +35,8 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 Zalo Web page in the app's own Chrome profile (one profile per account).
 
 ## Output
-Database `data/st-mess-rawz.db`, message files `ndjs/yyyy/mm/yyyymmdd-<acct>-<thread>-<seq8>.ndj` (one JSON message per line: `schv` 2, `acct`, `thre`, `text`, `kind` and `medi` = list of media links `urlz`, `thum`, `name`, `size`, `mime`, `dura`; links only, nothing is downloaded), exit codes 0 ok · 1 failed · 2 usage · 3 finding · 4 blocked.
+Database `data/st-mess-rawz.db` (SQLite, schema version 2). It is the only output: tables `thre` (chats), `mess` (latest version of each message), `medi` (media links `urlz`, `thum`, `name`, `size`, `mime`, `dura`; links only, nothing is downloaded), `vers` (append-only log, one line per new, edited or recalled version; `rowi` only grows, so a reader keeps the last `rowi` it saw) and `metz` (small notes). Every row is keyed by account. Exit codes 0 ok · 1 failed · 2 usage · 3 finding · 4 blocked.
 
 ## Files
 Everything sits in one partner folder: `<data root>/pn-part-data/<part_fold>/<part_iden>/APPs-zzOWN.com/ch-chat/za-zalo-mess/`
-`prof/<acct>/` Chrome profile per account · `data/st-mess-rawz.db` · `data/lock.txt` · `data/stop.flag` · `data/consent.txt` · `ndjs/yyyy/mm/`. Only `ndjs/` is meant for the sync apps. Never share `prof/` or `data/`.
+`prof/<acct>/` Chrome profile per account · `data/st-mess-rawz.db` · `data/lock.txt` · `data/stop.flag` · `data/consent.txt`. Other apps may read the database on the same PC, read-only. Never upload or share `prof/` or `data/`.

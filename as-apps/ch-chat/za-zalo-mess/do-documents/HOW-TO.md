@@ -5,7 +5,7 @@ Short name used here: `zl` = `E:\zz-base-home\as-apps\ch-chat\za-zalo-mess\zig-o
 
 ## Set your partner and accounts
 Open `aa-conf-main.json` and fill `part_iden` (the partner id from `pn-part-dire`) and `part_fold` (the `fold` shown by `pn-part-dire view <email>`). Every command except `help` stops with `partner not set` until both are filled.
-`acct_list` lists your Zalo accounts, one 4-character alias each (default `["a001"]`). With more than one account, add `--acct <alias>` to `login`, `probe`, `shape` and `migr`. `watch`, `backfill` and `seal` go through all accounts in turn (`watch` then needs `--max-checks N`).
+`acct_list` lists your Zalo accounts, one 4-character alias each (default `["a001"]`). With more than one account, add `--acct <alias>` to `login`, `probe`, `shape` and `migr`. `watch` and `backfill` go through all accounts in turn (`watch` then needs `--max-checks N`).
 
 ## Accept the risk
 ```
@@ -36,7 +36,7 @@ It runs until you stop it. To stop it from another window:
 ```
 zl stop
 ```
-The hub chain `data-flow` runs `zalo-mess`, then `loca-driv` (copies the new `ndjs` files to your Drive, read-only share). Turn it off in the hub to stop both.
+The hub chain `data-flow` runs `zalo-mess` every few minutes. Turn it off in the hub to stop it.
 
 ## Pull in old messages
 ```
@@ -44,13 +44,7 @@ zl backfill
 ```
 It reads old messages from Zalo's local data, 20 chats at a time, slowly. Run it again until it reports `0 conv(s)`. Use `--days 30` to take only the last 30 days.
 
-To read the whole history again (fills names and links of messages stored earlier), add `--force`. It reads up to `fill_page_maxz` of the newest messages per chat, so raise that setting (up to 5000) for a big chat. Then run `zl names --live` and `zl seal --force`.
-
-## Write the message files now
-```
-zl seal --force
-```
-Normally `watch` does this for you. The files land in `ndjs/yyyy/mm/` in your partner folder (see CONFIG.md). Each line carries the account and the media links (links only, nothing is downloaded).
+To read the whole history again (fills names and links of messages stored earlier), add `--force`. It reads up to `fill_page_maxz` of the newest messages per chat, so raise that setting (up to 5000) for a big chat. Then run `zl names --live`.
 
 ## See the counts
 ```
@@ -66,7 +60,7 @@ Dry-run: it counts what would move from the old folder (`<data root>\as-apps\ch-
 ```
 zl migr --live --acct a001
 ```
-It copies the old message rows into `data/st-mess-rawz.db`, moves the Chrome profile to `prof/<acct>/` and the old files to `ndjs/yyyy/mm/`. Nothing is deleted: the old `mess.db` stays where it was. Run it only while `watch` is stopped.
+It copies the old message rows into `data/st-mess-rawz.db`, and moves the Chrome profile to `prof/<acct>/`. Old `outb/` and `sent/` files are not touched. Nothing is deleted: the old `mess.db` stays where it was. Run it only while `watch` is stopped.
 
 ## Fill the missing names
 ```

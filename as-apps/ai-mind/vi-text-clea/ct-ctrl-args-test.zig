@@ -1,0 +1,16 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for ct-ctrl-args: every flag, defaults, usage errors
+// Flo: parse argv slices > assert Args or BadUsage
+// I/O: scratch argv only
+// Run: zig build test -Dfile=ct-ctrl-args-test.zig
+// ===================================================================
+const std = @import("std"); const targ = @import("ct-ctrl-args.zig");
+fn parz(aren: *std.heap.ArenaAllocator, argz: []const []const u8) !targ.Args { return targ.argsRead(aren.allocator(), argz); }
+test "command and every value flag" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const args = try parz(&ar, &.{ "bulk", "--in", "a.ndj", "--out", "b.ndj", "--text", "xe ko", "--conf", "c.json", "--live", "--json" }); try std.testing.expectEqualStrings("bulk", args.cmdz); try std.testing.expectEqualStrings("a.ndj", args.inpf.?); try std.testing.expectEqualStrings("b.ndj", args.outf.?); try std.testing.expectEqualStrings("xe ko", args.text.?); try std.testing.expectEqualStrings("c.json", args.conf); try std.testing.expect(args.live and args.json and !args.dryz and !args.helz); }
+test "defaults when nothing is given; an empty --text is kept as given" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const args = try parz(&ar, &.{"stat"}); try std.testing.expect(args.text == null and args.inpf == null and args.outf == null); try std.testing.expect(!args.live and !args.json); const two = try parz(&ar, &.{ "clea", "--text", "" }); try std.testing.expectEqualStrings("", two.text.?); }
+test "help flags and an empty argv" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); try std.testing.expect((try parz(&ar, &.{"--help"})).helz); try std.testing.expect((try parz(&ar, &.{"-h"})).helz); try std.testing.expectEqualStrings("", (try parz(&ar, &.{})).cmdz); }
+test "usage errors: unknown flag, missing value, extra word, dry+live" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); try std.testing.expectError(error.BadUsage, parz(&ar, &.{ "stat", "--bogus" })); try std.testing.expectError(error.BadUsage, parz(&ar, &.{ "clea", "--text" })); try std.testing.expectError(error.BadUsage, parz(&ar, &.{ "clea", "--in" })); try std.testing.expectError(error.BadUsage, parz(&ar, &.{ "bulk", "--out" })); try std.testing.expectError(error.BadUsage, parz(&ar, &.{ "stat", "extra" })); try std.testing.expectError(error.BadUsage, parz(&ar, &.{ "bulk", "--dry-run", "--live" })); try std.testing.expectError(error.BadUsage, parz(&ar, &.{"-x"})); }
+test "a flag value that looks like a flag is taken as the value; a lone dash is the stdin marker" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const args = try parz(&ar, &.{ "clea", "--text", "--live" }); try std.testing.expectEqualStrings("--live", args.text.?); try std.testing.expect(!args.live); const two = try parz(&ar, &.{ "clea", "--in", "-" }); try std.testing.expectEqualStrings("-", two.inpf.?); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

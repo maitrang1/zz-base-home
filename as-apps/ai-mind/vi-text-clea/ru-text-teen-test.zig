@@ -1,0 +1,19 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for teencode expansion: words, case, numbers next to k and tr, guards
+// Flo: text in > expand > compare
+// I/O: none (pure)
+// Run: zig build test -Dfile=ru-text-teen-test.zig
+// ===================================================================
+const std = @import("std"); const teen = @import("ru-text-teen.zig"); const dicz = @import("st-teen-dict.zig"); const utf8 = @import("ec-utf8-code.zig");
+fn runz(aren: std.mem.Allocator, text: []const u8, cnt: *u32) ![]u8 { const dict = try dicz.dictMake(aren, &.{}, null, 100); var bad: u32 = 0; return utf8.encode(aren, try teen.teenFix(aren, try utf8.decode(aren, text, true, &bad), &dict, cnt)); }
+test "common chat words expand" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var cnt: u32 = 0; try std.testing.expectEqualStrings("xe còn không, được với bình thường", try runz(allo, "xe còn ko, đc vs bth", &cnt)); try std.testing.expectEqual(@as(u32, 4), cnt); }
+test "case is copied: Ko > Không, KO > KHÔNG, ko > không" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var cnt: u32 = 0; try std.testing.expectEqualStrings("Không KHÔNG không Được", try runz(allo, "Ko KO ko Đc", &cnt)); }
+test "prices and numbers never change: 350k, 2tr, 1.5k, 350 k, 350 ko" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var cnt: u32 = 0; try std.testing.expectEqualStrings("giá 350k 2tr 1.5k, 350 k nhé", try runz(allo, "giá 350k 2tr 1.5k, 350 k nhé", &cnt)); try std.testing.expectEqual(@as(u32, 0), cnt); }
+test "one-letter words expand outside numbers: k, r, j, z" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var cnt: u32 = 0; try std.testing.expectEqualStrings("không biết, xong rồi, gì vậy", try runz(allo, "k biết, xong r, j z", &cnt)); }
+test "unknown words, parts of words and words with digits stay" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var cnt: u32 = 0; try std.testing.expectEqualStrings("kobe okay koko vs2 xe", try runz(allo, "kobe okay koko vs2 xe", &cnt)); try std.testing.expectEqual(@as(u32, 0), cnt); }
+test "punctuation and line ends around a word are kept; empty text" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var cnt: u32 = 0; try std.testing.expectEqualStrings("(không)\nđược!", try runz(allo, "(ko)\nđc!", &cnt)); try std.testing.expectEqualStrings("", try runz(allo, "", &cnt)); }
+test "a skipped word stays; a user word expands" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); const dict = try dicz.dictMake(allo, &.{"ko"}, "{\"xs\":\"xe số\"}", 100); var cnt: u32 = 0; var bad: u32 = 0; const got = try utf8.encode(allo, try teen.teenFix(allo, try utf8.decode(allo, "ko xs", true, &bad), &dict, &cnt)); try std.testing.expectEqualStrings("ko xe số", got); }
+test "links, emails and domains keep their letters: ko@gmail.com, a/k/b, ko.vn" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var cnt: u32 = 0; try std.testing.expectEqualStrings("ko@gmail.com a/k/b ko.vn không", try runz(allo, "ko@gmail.com a/k/b ko.vn ko", &cnt)); try std.testing.expectEqual(@as(u32, 1), cnt); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

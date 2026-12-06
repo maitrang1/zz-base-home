@@ -5,7 +5,7 @@
 // I/O: init + Args (caller) > Ctx; account names (config alias list); Stor per account
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin"); const targ = @import("ct-ctrl-args.zig"); const cfgz = @import("cf-conf-load.zig"); const dirz = @import("cf-dirs-main.zig"); const logz = @import("lo-logz-line.zig"); const st = @import("st-mess-data.zig");
-const NONE: dirz.Dirs = .{ .root = "", .prof = "", .data = "", .dbzz = "", .ndjs = "", .lock = "", .stop = "", .cons = "" };
+const NONE: dirz.Dirs = .{ .root = "", .prof = "", .data = "", .dbzz = "", .lock = "", .stop = "", .cons = "" };
 pub const Ctx = struct { init: std.process.Init, allo: std.mem.Allocator, args: targ.Args, cfg: cfgz.Conf, dirs: dirz.Dirs, home: []const u8 };
 pub fn say(ctx: Ctx, text: []const u8) void { const line = std.fmt.allocPrint(ctx.allo, "{s}\n", .{text}) catch return; std.Io.File.stdout().writeStreamingAll(ctx.init.io, line) catch {}; }
 fn confPath(ctx: std.process.Init, allo: std.mem.Allocator, args: targ.Args) []const u8 { if (args.conf.len > 0) return args.conf; const dirp = std.process.executableDirPathAlloc(ctx.io, allo) catch return "aa-conf-main.json"; const ups = [_][]const u8{ ".", "..", "../.." }; for (ups) |up| { const pth = std.fs.path.join(allo, &.{ dirp, up, "aa-conf-main.json" }) catch continue; if (std.Io.Dir.cwd().statFile(ctx.io, pth, .{})) |_| return pth else |_| {} } return "aa-conf-main.json"; }

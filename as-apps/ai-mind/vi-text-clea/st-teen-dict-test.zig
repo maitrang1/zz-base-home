@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the teencode list: built-in rows, skip list, user file overrides, bad user files
+// Flo: build dicts > look words up > assert
+// I/O: none (pure)
+// Run: zig build test -Dfile=st-teen-dict-test.zig
+// ===================================================================
+const std = @import("std"); const dicz = @import("st-teen-dict.zig");
+test "built-in rows: every key is lower case, every full form is not empty, no key twice" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var dict = try dicz.dictMake(allo, &.{}, null, 100); try std.testing.expectEqual(dicz.ROWS.len, dict.count()); for (dicz.ROWS) |row| { const low = try dicz.keyOf(allo, row.word); try std.testing.expectEqualStrings(row.word, low); try std.testing.expect(row.full.len > 0); try std.testing.expect(dict.contains(row.word)); } }
+test "guarded rows are the one-letter words only" { for (dicz.ROWS) |row| { const one = (std.unicode.utf8CountCodepoints(row.word) catch 0) == 1; try std.testing.expectEqual(one, row.guard); } }
+test "skip list removes built-in words, also from the user file" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var dict = try dicz.dictMake(allo, &.{ "ko", "xyz" }, "{\"xyz\":\"a\",\"ABC\":\"abc full\"}", 100); try std.testing.expect(!dict.contains("ko")); try std.testing.expect(!dict.contains("xyz")); try std.testing.expectEqualStrings("abc full", dict.get("abc").?.full); }
+test "user file adds and overrides; one-letter user words are guarded; keys are lower-cased" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); var dict = try dicz.dictMake(allo, &.{}, "{\"KO\":\"chẳng\",\"Đỳ\":\"đây\",\"q\":\"quý\"}", 100); try std.testing.expectEqualStrings("chẳng", dict.get("ko").?.full); try std.testing.expectEqualStrings("đây", dict.get("đỳ").?.full); try std.testing.expect(dict.get("q").?.guard); try std.testing.expect(!dict.get("ko").?.guard); }
+test "a bad user file is an error: not an object, not text values, empty value, empty key, too many" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); try std.testing.expectError(error.BadDict, dicz.dictMake(allo, &.{}, "[1]", 10)); try std.testing.expectError(error.BadDict, dicz.dictMake(allo, &.{}, "not json", 10)); try std.testing.expectError(error.BadDict, dicz.dictMake(allo, &.{}, "{\"a\":1}", 10)); try std.testing.expectError(error.BadDict, dicz.dictMake(allo, &.{}, "{\"a\":\"\"}", 10)); try std.testing.expectError(error.BadDict, dicz.dictMake(allo, &.{}, "{\"\":\"x\"}", 10)); try std.testing.expectError(error.BadDict, dicz.dictMake(allo, &.{}, "{\"a\":\"x\",\"b\":\"y\"}", 1)); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

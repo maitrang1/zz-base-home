@@ -1,15 +1,15 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Live capture, backfill and the watch loop
-// Flo: list convs > fetch newest page where count changed > store > seal > jittered wait | backfill pages older local history per conv
+// Flo: list convs > fetch newest page where count changed > store > jittered wait | backfill pages older local history per conv
 // I/O: Sess + Stor + Dirs + Conf (caller) > Check counts, Fill counts, Watch result; reads Zalo's local data only, no clicks
 // ===================================================================
-const std = @import("std"); const sess = @import("ru-sess-main.zig"); const brid = @import("ru-page-brid.zig"); const st = @import("st-mess-data.zig"); const seal = @import("ru-seal-segm.zig"); const lock = @import("ru-lock-main.zig"); const dirz = @import("cf-dirs-main.zig"); const logz = @import("lo-logz-line.zig"); const names = @import("st-mess-name.zig");
+const std = @import("std"); const sess = @import("ru-sess-main.zig"); const brid = @import("ru-page-brid.zig"); const st = @import("st-mess-data.zig"); const lock = @import("ru-lock-main.zig"); const dirz = @import("cf-dirs-main.zig"); const logz = @import("lo-logz-line.zig"); const names = @import("st-mess-name.zig");
 const CF = .{ .secz = 1000, .minz = 60000, .swep = "swep" };
 pub const Check = struct { convs: u32 = 0, fresh: u32 = 0, newm: u32 = 0, edit: u32 = 0 };
 pub const Fill = struct { convs: u32 = 0, newm: u32 = 0, done: u32 = 0 };
 pub const Why = enum { limit, deadline, stopped, failed };
-pub const Watch = struct { checks: u32 = 0, newm: u32 = 0, files: u32 = 0, why: Why = .limit };
+pub const Watch = struct { checks: u32 = 0, newm: u32 = 0, why: Why = .limit };
 pub fn nowMs(iozz: std.Io) i64 { return @intCast(std.Io.Clock.real.now(iozz).toMilliseconds()); }
 pub fn rndRange(iozz: std.Io, lov: u32, hiv: u32) u32 { var byt: [4]u8 = undefined; iozz.random(&byt); const rnd = std.mem.readInt(u32, &byt, .little); return lov + rnd % (hiv - lov + 1); }
 fn keep(sto: *st.Stor, recs: []const brid.Rec, nowz: i64, chk: *Check) !void { try sto.begin(); errdefer sto.rollback(); for (recs) |rec| { switch (try sto.msgAdd(rec, nowz)) { .new => chk.newm += 1, .edit => chk.edit += 1, .same => {} } } try sto.commit(); }
@@ -28,7 +28,7 @@ var aren0 = std.heap.ArenaAllocator.init(ses.gpaz); defer aren0.deinit(); try lo
 while (true) { var aren = std.heap.ArenaAllocator.init(ses.gpaz); defer aren.deinit(); const nowz = nowMs(ses.iozz); lock.touch(ses.iozz, dirs.lock, nowz);
 if (lock.flagOn(aren.allocator(), ses.iozz, dirs.stop)) { res.why = .stopped; return res; } if (dead > 0 and nowz - t0 >= dead) { res.why = .deadline; return res; }
 try ses.ensure(aren.allocator(), 0); const chk = checkOnce(ses, sto, aren.allocator(), nowz) catch |err| blk: { fails += 1; logz.logz("watc", .warn, "check failed", @errorName(err), "retry next round"); if (fails >= ses.cfg.fail_strk_maxz) { res.why = .failed; return err; } break :blk Check{}; };
-if (chk.convs > 0) fails = 0; res.checks += 1; res.newm += chk.newm; const sl = seal.sealAll(ses.gpaz, ses.iozz, sto, ses.cfg, dirs.ndjs, nowz, false) catch |err| blk2: { logz.logz("seal", .warn, "seal failed", @errorName(err), "retry next round"); break :blk2 seal.Seal{}; }; res.files += sl.files;
+if (chk.convs > 0) fails = 0; res.checks += 1; res.newm += chk.newm;
 if (max_checks > 0 and res.checks >= max_checks) { res.why = .limit; return res; } std.Io.sleep(ses.iozz, .fromMilliseconds(@as(i64, rndRange(ses.iozz, ses.cfg.chek_gaps_secs[0], ses.cfg.chek_gaps_secs[1])) * CF.secz), .awake) catch {}; } }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
