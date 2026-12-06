@@ -1,0 +1,23 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for year, gearbox, truck load (tấn) and box volume (khối) readers
+// Flo: folded ad text > miscRun > compare each field and warn bits
+// I/O: none (pure)
+// Run: zig build test -Dfile=ru-extr-misc-test.zig
+// ===================================================================
+const std = @import("std"); const misc = @import("ru-extr-misc.zig"); const nb = @import("ru-extr-numb.zig");
+const eq = std.testing.expectEqual; const eqs = std.testing.expectEqualStrings;
+fn yr(txt: []const u8, year: ?u16, warn: u16) !void { const got = misc.miscRun(txt); try eq(year, got.year); try eq(warn, got.warn); }
+fn gr(txt: []const u8, name: []const u8, warn: u16) !void { const got = misc.miscRun(txt); try eqs(name, got.gear); try eq(warn, got.warn); }
+test "year follows sx, doi or san xuat, glued or spaced, with an optional cuoi, dau or nam" { try yr("toyota veloz sx 2024 1.5 top", 2024, 0); try yr("san xuat 2023 dang ky 2025", 2023, 0); try yr("doi 2020", 2020, 0); try yr("sx2023 sieu luot", 2023, 0); try yr("honda crv sx cuoi 2024 . 1 chu", 2024, 0); try yr("sx nam 2019", 2019, 0); try yr("sx: 2018", 2018, 0); try yr("sx dau 2021", 2021, 0); }
+test "year refuses: out of range, wrong length, no keyword, a word in between" { try yr("sx 1989", null, 0); try yr("sx 2036", null, 0); try yr("sx 20199", null, 0); try yr("sx 201", null, 0); try yr("dang ky 2020", null, 0); try yr("sx mau trang 2020", null, 0); try yr("sx 1990", 1990, 0); try yr("sx 2035", 2035, 0); try yr("sxx 2020 va doix 2019", null, 0); try yr("", null, 0); }
+test "two different years are a clash; the same year twice is fine" { try yr("sx 2019 ... doi 2020", null, nb.warnBit("year_multi")); try yr("sx 2019 ... doi 2019", 2019, 0); }
+test "gear: AT, MT, CVT as words (glued to a digit is fine); so san is MT, so tu dong is AT" { try gr("tucson 2.0 at san xuat", "AT", 0); try gr("mazda cx5 2.5at 2019", "AT", 0); try gr("accent 1.4 mt", "MT", 0); try gr("hop so san", "MT", 0); try gr("hop so tu dong", "AT", 0); try gr("vios e cvt 2021", "CVT", 0); try gr("so tu dong va at", "AT", 0); }
+test "gear: words that only contain at or mt are not gears; two different gears are a clash" { try gr("bat dat mat xe mtx atx", "", 0); try gr("so tu", "", 0); try gr("so", "", 0); try gr("so xe", "", 0); try gr("so tu ", "", 0); try gr("at / mt", "", nb.warnBit("gear_multi")); try gr("hop so san, cvt", "", nb.warnBit("gear_multi")); }
+fn tn(txt: []const u8, ton: ?u64, vol: ?u64, warn: u16) !void { const got = misc.miscRun(txt); try eq(ton, got.ton_kg); try eq(vol, got.vol_l); try eq(warn, got.warn); }
+test "tan: 1,5 tan, 2 tan 5, 10 tan, 2tan, 0,5 tan; khoi: 5 khoi, 3,5 khoi" { try tn("xe tai 1,5 tan", 1500, null, 0); try tn("xe tai 2 tan 5 thung dai", 2500, null, 0); try tn("dau keo 10 tan", 10000, null, 0); try tn("tai 2tan", 2000, null, 0); try tn("tai 0,5 tan", 500, null, 0); try tn("thung 5 khoi", null, 5000, 0); try tn("xe ben 3,5 khoi 2 tan", 2000, 3500, 0); }
+test "tan tail: only one digit that stands alone counts; a decimal never takes a tail" { try tn("2 tan 5", 2500, null, 0); try tn("2 tan 55", 2000, null, 0); try tn("2 tan 5a", 2000, null, 0); try tn("1,5 tan 5", 1500, null, 0); try tn("2 tan", 2000, null, 0); try tn("2 tan 9.", 2900, null, 0); }
+test "tan and khoi: only whole words after a number; a clash or a range error gives no value" { try tn("5 tang va khoi luong", null, null, 0); try tn("khoi", null, null, 0); try tn("tan", null, null, 0); try tn("1 tan ... 2 tan", null, null, nb.warnBit("ton_multi")); try tn("3 khoi / 4 khoi", null, null, nb.warnBit("vol_multi")); try tn("0,05 tan", null, null, nb.warnBit("ton_range")); try tn("500 tan", null, null, nb.warnBit("ton_range")); try tn("200 khoi", null, null, nb.warnBit("vol_range")); try tn("0,05 khoi", null, null, nb.warnBit("vol_range")); try tn("0,1 tan", 100, null, 0); try tn("100 tan", 100000, null, 0); try tn("100 khoi", null, 100000, 0); try tn("101 tan", null, null, nb.warnBit("ton_range")); try tn("101 khoi", null, null, nb.warnBit("vol_range")); }
+test "year, gear and load come out of one message together" { const got = misc.miscRun("xe tai 1,9 tan sx 2022 so san thung 4 khoi"); try eq(@as(?u16, 2022), got.year); try eqs("MT", got.gear); try eq(@as(?u64, 1900), got.ton_kg); try eq(@as(?u64, 4000), got.vol_l); try eq(@as(u16, 0), got.warn); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

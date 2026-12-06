@@ -1,12 +1,12 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Copy new Zalo message lines into our cleaned DB, exactly once, source never touched
-// Flo: open source read-only > schema 2? > fingerprint matches? > read cursor > per batch: select lines after cursor > clean > gate > upsert > cursor + commit
+// Flo: open source read-only > schema 2? > fingerprint matches? > read cursor > per batch: select lines after cursor > clean > gate > upsert (cars: + price, km, year fields) > cursor + commit
 // I/O: za-zalo-mess st-mess-rawz.db (read-only, vers.rowi cursor) > te-text-clea(-cars).db (one transaction per batch); dry-run writes nothing
 // ===================================================================
-const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const clea = @import("st-clea-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const dicz = @import("st-teen-dict.zig"); const pipe = @import("ru-text-pipe.zig"); const gate = @import("ru-sync-gate.zig"); const hash = @import("ru-sync-hash.zig");
+const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const clea = @import("st-clea-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const dicz = @import("st-teen-dict.zig"); const pipe = @import("ru-text-pipe.zig"); const gate = @import("ru-sync-gate.zig"); const hash = @import("ru-sync-hash.zig"); const ex = @import("ru-extr-main.zig");
 const CF = .{ .schv = 2, .sel = "SELECT rowi, acct, thre_iden, mess_iden, vers, from_iden, from_name, time_sent, kind, text FROM vers WHERE rowi > ? ORDER BY rowi LIMIT ?;", .kcur = "rowi", .khsh = "cfgh", .kprf = "prof", .recl = "recl" };
-pub const Repo = struct { prof: []const u8, live: bool, lines: u32 = 0, kept: u32 = 0, recl: u32 = 0, skip_empty: u32 = 0, skip_gate: u32 = 0, skip_big: u32 = 0, changed: u32 = 0, from_rowi: i64 = 0, to_rowi: i64 = 0, out: []const u8 = "" };
+pub const Repo = struct { prof: []const u8, live: bool, lines: u32 = 0, kept: u32 = 0, recl: u32 = 0, skip_empty: u32 = 0, skip_gate: u32 = 0, skip_big: u32 = 0, changed: u32 = 0, ext: u32 = 0, warn: u32 = 0, from_rowi: i64 = 0, to_rowi: i64 = 0, out: []const u8 = "" };
 pub const Args = struct { allo: std.mem.Allocator, iozz: std.Io, srcz: [:0]const u8, outz: [:0]const u8, conf: cfgz.Conf, dict: *const dicz.Dict, cars: bool, live: bool };
 const Ctx = struct { a: Args, sel: *sq.Stmt, out: ?*clea.Out, repo: *Repo, aren: *std.heap.ArenaAllocator, gat: gate.Gate, cursor: i64 };
 fn fileHas(iozz: std.Io, path: []const u8) bool { _ = std.Io.Dir.cwd().statFile(iozz, path, .{}) catch return false; return true; }
@@ -16,7 +16,9 @@ const row0: clea.Row = .{ .acct = sel.colText(1), .thre = sel.colText(2), .mess 
 if (std.mem.eql(u8, row0.vers, CF.recl) or std.mem.eql(u8, row0.kind, CF.recl)) { const hit = if (cx.a.live) try cx.out.?.reclMark(row0) else true; if (hit) repo.recl += 1 else repo.skip_empty += 1; return; }
 if (text.len == 0) { repo.skip_empty += 1; return; } if (text.len > conf.text_byte_maxz) { repo.skip_big += 1; return; } const res = try pipe.cleaRun(allo, conf, cx.a.dict, text); if (res.text.len == 0) { repo.skip_empty += 1; return; }
 if (cx.a.cars and !try gate.pass(cx.gat, allo, row0.thre, res.text)) { const known = if (cx.out) |oo| try oo.has(row0) else false; if (!known) { repo.skip_gate += 1; return; } }
-var row = row0; row.text = res.text; row.chgd = res.changed; if (cx.a.live) try cx.out.?.upsert(row); repo.kept += 1; if (res.changed) repo.changed += 1; }
+var row = row0; row.text = res.text; row.chgd = res.changed; if (cx.a.live) try cx.out.?.upsert(row);
+if (cx.a.cars) { const fld = try ex.extrRun(allo, res.text); if (ex.hasAny(fld)) repo.ext += 1; if (fld.warn != 0) repo.warn += 1; if (cx.a.live) try cx.out.?.extrUp(row, fld); }
+repo.kept += 1; if (res.changed) repo.changed += 1; }
 fn batchDo(cx: *Ctx) !u32 { cx.sel.reset(); try cx.sel.bindInt(1, cx.cursor); try cx.sel.bindInt(2, cx.a.conf.sync_batch); var nrow: u32 = 0; while (try cx.sel.step()) { nrow += 1; try rowDo(cx); } if (nrow > 0 and cx.a.live) { var buf: [24]u8 = undefined; try cx.out.?.metSet(CF.kcur, try std.fmt.bufPrint(&buf, "{d}", .{cx.cursor})); } return nrow; }
 fn maxRowi(src: *sq.Db) !i64 { var stm = try src.prep("SELECT COALESCE(MAX(rowi), 0) FROM vers;"); defer stm.fini(); if (!try stm.step()) return 0; return stm.colInt(0); }
 pub fn syncRun(a: Args) !Repo { var src = sq.Db.openRo(a.srcz) catch return error.NoSource; defer src.close(); const verz = src.verGet() catch return error.SrcSchema; if (verz != CF.schv) return error.SrcSchema;

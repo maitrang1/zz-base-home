@@ -1,0 +1,23 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the price reader: chao (asking) and thu (buy-in), units, slang, clashes, ranges
+// Flo: folded ad text > pricRun > compare VND values and warn bits
+// I/O: none (pure)
+// Run: zig build test -Dfile=ru-extr-pric-test.zig
+// ===================================================================
+const std = @import("std"); const pric = @import("ru-extr-pric.zig"); const nb = @import("ru-extr-numb.zig");
+const eq = std.testing.expectEqual;
+fn chk(txt: []const u8, publ: ?u64, priv: ?u64, warn: u16) !void { const got = pric.pricRun(txt); try eq(publ, got.publ); try eq(priv, got.priv); try eq(warn, got.warn); }
+test "chao is the asking price, thu the buy-in price; bare numbers are millions" { try chk("odo: 5van km chao: 635tr thu: 625tr", 635000000, 625000000, 0); try chk("gia thu 345 chao 360", 360000000, 345000000, 0); try chk("gia chao 815 tr, thu 795", 815000000, 795000000, 0); try chk("thu 635 kb", null, 635000000, 0); try chk("thu 1020 kb", null, 1020000000, 0); }
+test "ty with a tail: 2ty 250tr, 2ty25, 2 ty 5, 2ty 2; a 4-digit tail is not a price" { try chk("gia 2ty 250tr thu linh dong", 2250000000, null, 0); try chk("gia 2ty250tr", 2250000000, null, 0); try chk("chao 2ty25", 2250000000, null, 0); try chk("chao 2 ty 5", 2500000000, null, 0); try chk("chao 2ty 2", 2200000000, null, 0); try chk("chao 2 ty 2018 sx", 2000000000, null, 0); try chk("chao 1,5 ty", 1500000000, null, 0); }
+test "a dot group of 3 before tr is thousands: 1.145tr is 1.145 ty; decimals work: 99,5 tr" { try chk("gia 1.145tr thu linh dong", 1145000000, null, 0); try chk("chao 99,5 tr", 99500000, null, 0); try chk("chao 1.145.000 tr", null, null, nb.warnBit("price_range")); }
+test "slang: cu and chai are millions, toi is a billion, lit is a hundred thousand" { try chk("chao 12 cu", 12000000, null, 0); try chk("chao 300 chai", 300000000, null, 0); try chk("thu 3 toi", null, 3000000000, 0); try chk("chao 3500 lit", 350000000, null, 0); try chk("chao 300 trieu", 300000000, null, 0); }
+test "filler words between the keyword and the number: ban, gia, anh, em (at most two)" { try chk("thu anh em ban 510", null, null, 0); try chk("thu anh em 510 chao 525 tiemc", 525000000, 510000000, 0); try chk("gia chao ban 298 thu 290 yk", 298000000, 290000000, 0); try chk("thu linh dong 2018", null, null, 0); try chk("chao anh em 2 xe dep", null, null, 0); }
+test "gia counts as asking price only when a number follows it; chao wins over gia" { try chk("gia thu 680 qdc", null, 680000000, 0); try chk("ha gia thu 239tr", null, 239000000, 0); try chk("gia 888tr", 888000000, null, 0); try chk("gia 700tr chao 650tr", 650000000, null, 0); try chk("chao 500tr chao 600tr gia 700tr", null, null, nb.warnBit("price_multi")); try chk("gia xe dep", null, null, 0); }
+test "a clash gives no value and a warning; the same value twice is fine" { try chk("chao 500tr ... chao 600tr", null, null, nb.warnBit("price_multi")); try chk("chao 500tr ... chao 500 tr", 500000000, null, 0); try chk("thu 400 ... thu 410", null, null, nb.warnBit("price_multi")); try chk("gia 400tr gia 410tr", null, null, nb.warnBit("price_multi")); }
+test "range: under 5 million or over 100 ty is refused with a warning" { try chk("chao 2 tr", null, null, nb.warnBit("price_range")); try chk("chao 4999999 tr", null, null, nb.warnBit("price_range")); try chk("thu 999999 ty", null, null, nb.warnBit("price_range")); try chk("chao 5 tr", 5000000, null, 0); try chk("chao 100000 tr", 100000000000, null, 0); try chk("chao 100001 tr", null, null, nb.warnBit("price_range")); }
+test "bare numbers: 30..9999 are millions, 5e6 and up are dong, in between or tiny is no price" { try chk("thu 30", null, 30000000, 0); try chk("thu 29", null, null, 0); try chk("thu 9999", null, 9999000000, 0); try chk("thu 10000", null, null, 0); try chk("thu 999999", null, null, 0); try chk("thu 350000000", null, 350000000, 0); try chk("thu 1.000.000", null, null, 0); try chk("thu 5000000", null, 5000000, 0); try chk("thu 12,5", null, null, 0); }
+test "no keyword, no price; unrelated words that start like a unit do not count" { try chk("ban xe 350tr", null, null, 0); try chk("", null, null, 0); try chk("thu 345 trong xe", null, 345000000, 0); try chk("chao", null, null, 0); try chk("thu:", null, null, 0); try chk("chao tr", null, null, 0); }
+test "keywords inside longer words are not keywords: thuong, chaos, giai" { try chk("thuong luong 300tr chaos 400 giai 500", null, null, 0); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
