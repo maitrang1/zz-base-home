@@ -104,9 +104,20 @@ if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit 
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="zalo-mess" call "%CMDS_MISE%" exec -- "%ZLZ%" watch --max-checks 1 & call exit /b %%errorlevel%%
-if "%~1"=="text-clea" call "%CMDS_MISE%" exec -- "%VCZ%" sync --live & call exit /b %%errorlevel%%
-if "%~1"=="text-cars" call "%CMDS_MISE%" exec -- "%VCZ%" sync --cars --live & call exit /b %%errorlevel%%
-if "%~1"=="text-revi" call "%CMDS_MISE%" exec -- "%VCZ%" revi --live & call exit /b %%errorlevel%%
+if "%~1"=="text-cars" (
+rem all three run in order even if one fails; the exit code is the first failure; revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
+setlocal EnableDelayedExpansion
+call "%CMDS_MISE%" exec -- "%VCZ%" sync --live
+set "RC1=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%VCZ%" sync --cars --live
+set "RC2=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%VCZ%" revi --live
+set "RC3=!errorlevel!"
+if "!RC3!"=="2" set "RC3=0"
+if not "!RC1!"=="0" exit /b !RC1!
+if not "!RC2!"=="0" exit /b !RC2!
+exit /b !RC3!
+)
 if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="tick-scan" call "%CMDS_MISE%" exec -- "%SLZ%" scan --live & call exit /b %%errorlevel%%

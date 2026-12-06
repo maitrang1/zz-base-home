@@ -68,7 +68,7 @@ Optional per job:
 | dela | minutes to wait before a boot job, or before a chain's first job | 0 | whole number |
 | catc | if the PC was off when a cron, once or chain job was due, run the missed slots when it is back, up to this many (once and chain: at most 1) | 0 (none) | 0-9 · the old `"catchup":"once"` still loads as `1` |
 | ids | makes the job a chain (type cron, puls, sola or boot, matching its sche): the ids to run in order. An id with no job line runs the auto-run script. A failed step does not stop the chain | — | 1-32 distinct ids |
-| plus | chain only: the wait between jobs, six positions [years, months, days, hours, mins, secs]. A list picks one at random, one letter = default 0 | — | whole numbers, up to 64 per list |
+| plus | chain only: the wait between jobs, up to six positions [years, months, days, hours, mins, secs]. A short list lines up from the right (the last one is secs): ["h","m",[8]] = 8 seconds. A list picks one at random, one letter = default 0 | — | whole numbers, up to 64 per list |
 | cwd | folder to run in | the program folder | a folder path |
 | shell | which shell | auto | see Shells |
 | noLog | no log for this job | false | true · false |

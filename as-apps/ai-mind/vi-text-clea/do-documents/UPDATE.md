@@ -4,7 +4,7 @@
 Added: `revi`, an optional AI audit of the car fields. It asks an AI (Claude Code CLI, then llama.cpp) only about fields the rules left empty, masks phone numbers, and keeps an answer only when our own parser can read the number from the exact words the AI points at. Your rules value is never replaced. Off by default (`revi_enab`); a practice run until `--live`.
 Added: cars database schema 3: table `extr_ai`, answer cache `revi_cach`, view `extr_fin` (rules value first, `src` shows what the AI filled). The first `sync --cars` on 0.4.0 upgrades an older database by itself; it cannot go back to 0.3.0.
 Added: new settings `revi_enab`, `revi_chai_orde`, `revi_clau_exec`, `revi_clau_argz`, `revi_llam_exec`, `revi_llam_argz`, `revi_time_secs`, `revi_batc_rows`, `revi_rows_maxz`, `revi_call_dayz`.
-Added: hub step `text-revi` in its own job `puls-30mi` (30 min), shipped off.
+Added: the hub step `text-cars` now runs `sync`, `sync --cars` and `revi` in that order (the old steps `text-clea`, `text-revi` and job `puls-30mi` are gone).
 Changed: a newer version of a message also drops its old AI row.
 Fixed: in the AI view, a price that starts with 84 ("845.000.000") is no longer hidden as a phone number.
 Known: the year hint is wide (any 4-digit number 1990-2035 triggers a question), so about 4 of 5 messages are asked once; the cache makes the second run free.

@@ -47,7 +47,7 @@ vi-text-clea sync
 Output: `dry-run | all | lines 120 kept 100 recl 2 empty 18 gate 0 big 0 changed 61 | rowi 0 > 120 | out ...\te-text-clea.db`
 - `kept` messages cleaned · `recl` recalls applied · `empty` photos, stickers and texts that are blank after cleaning · `changed` kept messages the cleaning changed.
 3. Write it for real: `vi-text-clea sync --live`. Run it again later: only the new messages are read. Nothing is read twice.
-- Run it by hand, or let the hub do it: the steps `text-clea` and `text-cars` run every 4 minutes in the chain `puls-04mi`, right after `zalo-mess`.
+- Run it by hand, or let the hub do it: the step `text-cars` (sync, then sync --cars, then revi) runs every 4 minutes in the chain `puls-04mi`, right after `zalo-mess`.
 - `sync --cars` does the same into `te-text-clea-cars.db`, but keeps only the car messages: the thread is in `cars_thre` (empty = any thread) AND the text has one of `cars_words` (empty = any text).
 - Change a setting that shapes the text (a step switch, a limit, the tone style, the word list, the car settings) and `sync` stops with exit 4. Move the old `.db` aside by hand, then run `sync --live` again to rebuild. It never deletes or overwrites a database.
 
@@ -80,7 +80,7 @@ Off by default. The rules (`extr`) stay the first word; the AI only tries the fi
 2. Practice run, nothing sent: `vi-text-clea revi` → `dry-run | revi | rows 112 cands 88 …` (`cands` = messages that would be asked).
 3. Small real run: set `revi_rows_maxz` to 20, then `vi-text-clea revi --live` → `live | revi | … fill 20 rej 0 … calls 2 cost 0.0776`. `cost` is the Claude figure for the run; with a subscription plan it is not billed per call.
 4. Read the result: `sqlite3 -readonly <db> "select year, pric_publ, km, src from extr_fin where src != ''"`. `src` says which fields the AI filled. The raw answers are in table `extr_ai` (column `quot` holds the words it pointed at).
-5. Automatic: turn on hub job `puls-30mi` (30 min, step `text-revi`).
+5. Automatic: nothing to turn on. The hub step `text-cars` runs `revi --live` every pulse; it does nothing while `revi_enab` is false.
 - `rej` = an answer our parser did not accept (made-up words, two prices, a field that was not asked). `miss` = the AI skipped a message; it is asked again next run. `fail` = the tool did not work (exit 1): run `claude -p "hi"` by hand to see why. `capped` = the day limit `revi_call_dayz` is reached.
 - The same text is never asked twice (answer cache). A newer version of a message drops its old AI row.
 
