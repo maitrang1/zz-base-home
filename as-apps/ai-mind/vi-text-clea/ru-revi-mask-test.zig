@@ -15,5 +15,6 @@ test "a phone glued to words, many phones, empty and digits only" { try chk("a09
 test "a phone stops where its groups stop; the rest stays" { try chk("0912.345.678.901", "[sdt].901"); try chk("0912 345 678 9", "[sdt]"); try chk("0912 345 678 99", "[sdt] 99"); try chk("0912 345 6789 12", "[sdt] 12"); }
 test "the plus before a phone goes with it; a lone plus stays" { try chk("+0912345678", "[sdt]"); try chk("a + 5", "a + 5"); }
 test "the shortest phone is 9 digits, 8 stays" { try chk("goi 091 234 567 nhe", "goi [sdt] nhe"); try chk("goi 091 234 56 nhe", "goi 091 234 56 nhe"); }
+test "a price that starts with 84 is not a phone; the 84 country code with its own group is" { try chk("chao 845.000.000", "chao 845.000.000"); try chk("gia 840 000 000 d", "gia 840 000 000 d"); try chk("goi 84 912 345 678", "goi [sdt]"); try chk("goi 84.912.345.678 nhe", "goi [sdt] nhe"); try chk("goi 84912345678", "goi [sdt]"); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
