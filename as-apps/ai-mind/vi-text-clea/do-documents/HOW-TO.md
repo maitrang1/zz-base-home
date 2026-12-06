@@ -60,6 +60,20 @@ Output: `freq | cars | messages 842 | unknown abbreviations 3 (vowel-less, 2-6 l
 2. Set `"cars_teen_file": "E:\\data\\cars-words.json"`. Those words work only for the cars database. This changes the setup, so move the old cars database aside first.
 3. A code only one sender uses (like "kb" or "tts" after a price) is not a short form. Put it under that sender: `"cars_priv": {"<sender id>": ["kb", "tts"]}`. It stays in the text as typed and `freq --cars` stops listing it. This setting does not change the stored text, so no rebuild is needed.
 
+## See which words the cars set misses (`freq --gate`)
+```
+vi-text-clea freq --cars --gate
+```
+Output: `freq | gate | messages 15 | words 33 (...)` then one `word count` line each, most used first. Read-only. These are words of car-thread messages that `cars_words` does not hold: add the useful ones to `cars_words`. This changes the setup, so move the old cars database aside first.
+
+## Read the car fields (`extr`)
+`sync --cars` also fills table `extr` of `te-text-clea-cars.db`, one row per message. Check with `sqlite3 -readonly <db> "select * from extr limit 5"`.
+- Price: `Chào` = `pric_publ`, `Thu` = `pric_priv`, in VND. "2tỷ 250tr" = 2.25 billion, "1.145tr" = 1.145 billion, "tỏi" = tỷ, "củ" and "chai" = triệu, "lít" = 100,000.
+- Km: "7v" = 70,000, "7v4" = 74,000, "1,8 vạn km", "60.000 km". Miles stay miles (`km_unit` = `mile`).
+- Year: only after "sx", "đời" or "sản xuất". Gearbox: AT, MT, CVT (also "số sàn", "số tự động"). Trucks: "tấn" as `ton_kg`, "khối" as `vol_l`.
+- A field it cannot read for sure stays empty and `warn` says why (`price_multi` = two different prices, `km_range` = km out of range, and so on). It never guesses.
+- A new rule set changes the setup: an older cars database stops `sync --cars` with exit 4. Move it aside and run `sync --cars --live` again.
+
 ## Choose the tone style
 Put `"tone_styl": "new"` (hòa, khỏe, thủy) or `"old"` (hoà, khoẻ, thuỷ) in `aa-conf-main.json`. `"none"` leaves tone marks where they are.
 

@@ -3,7 +3,7 @@
 ## Program
 - File: `vi-text-clea` (`vi-text-clea.exe` on Windows)
 - Run: `vi-text-clea <command> [flags]` · `vi-text-clea help`
-- Commands: `stat` · `clea` · `chek` · `bulk` · `sync [--cars]` · `freq [--cars]`
+- Commands: `stat` · `clea` · `chek` · `bulk` · `sync [--cars]` · `freq [--cars [--gate]]`
 - Output: text on screen, or one JSON document with `--json`. Exit 0 ok · 1 failed · 2 wrong use (also: `part_iden` / `part_fold` not set for `sync`) · 3 finding (`chek` would change the text, or `bulk` met a line that is not JSON) · 4 blocked (out file exists, another run is active; for `sync`: Zalo store missing, unknown store version, store rebuilt, our database unusable, or a setting changed since the database was built).
 - Built with: Zig 0.17.0 (nothing else).
 
@@ -52,8 +52,8 @@ ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđ
 ## Output
 - `clea`: the cleaned text. `--json`: `text`, `changed`, `steps`.
 - `bulk`: a new file; a count line (`--json`: `lines`, `cleaned`, `unchanged`, `nofield`, `bad`, `blank`, `dry_run`, `out`).
-- `sync`: a count line `dry-run|live | all|cars | lines N kept N recl N empty N gate N big N changed N | rowi A > B | out <db>` (`--json`: `prof`, `live`, `lines`, `kept`, `recl`, `skip_empty`, `skip_gate`, `skip_big`, `changed`, `from_rowi`, `to_rowi`, `out`).
-- `freq`: a header line, then one `abbreviation count` line per short form (`--json`: `rows`, `top`).
+- `sync`: a count line `dry-run|live | all|cars | lines N kept N recl N empty N gate N big N changed N [ext N warn N, cars only] | rowi A > B | out <db>` (`--json`: `prof`, `live`, `lines`, `kept`, `recl`, `skip_empty`, `skip_gate`, `skip_big`, `changed`, `ext`, `warn` (cars only), `from_rowi`, `to_rowi`, `out`).
+- `freq`: a header line, then one `abbreviation count` line per short form (`--json`: `rows`, `top`). `freq --cars --gate`: the same layout, but the words of car-thread messages the cars words miss (3-16 letters, no accents), to tune `cars_words`.
 
 ## Files
 | File | Where | Holds |
@@ -62,5 +62,5 @@ ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđ
 | `run.lock` | data folder | exists only while a live `bulk` runs |
 | `<out>.part` | next to `--out` | the file while it is written; renamed at the end |
 | `te-text-clea.db` | partner folder, `.../ai-mind/vi-text-clea/data/` | cleaned messages (`clea`), our place in the Zalo store and the settings fingerprint (`metz`) |
-| `te-text-clea-cars.db` | same folder | the same, car messages only |
+| `te-text-clea-cars.db` | same folder | the same, car messages only, plus `extr`: one row per car message with the fields found: `pric_publ`, `pric_priv` (VND), `km` + `km_unit` (`km` or `mile`), `year`, `gear` (AT, MT, CVT), `ton_kg`, `vol_l`, `warn` (why a field was left empty: `price_multi`, `price_range`, `km_multi`, `km_range`, `year_multi`, `gear_multi`, `ton_multi`, `ton_range`, `vol_multi`, `vol_range`) |
 | `run.lock` | same folder | exists only while a live `sync` runs |

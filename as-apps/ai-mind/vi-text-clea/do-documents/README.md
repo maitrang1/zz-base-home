@@ -2,7 +2,7 @@
 Clean messy Vietnamese chat text so every other tool reads it right.
 
 ## What it does
-Chat text arrives with broken letters, odd spaces, stretched words ("đẹpppp") and short forms ("ko dc"). vi-text-clea fixes them: it repairs broken encodings, joins split letters, puts tone marks in one style, removes noise and expands short forms. Prices like "350k", links and emails stay as they are. It checks one text, or cleans a whole file of messages into a new file. It can also copy the new messages of the Zalo store (`za-zalo-mess`) into its own database, cleaned, each message once (`sync`), keep a second database with only the car messages (`sync --cars`), and list the short forms your word list does not know yet (`freq`). It never edits your original, never writes the Zalo store and never sends anything.
+Chat text arrives with broken letters, odd spaces, stretched words ("đẹpppp") and short forms ("ko dc"). vi-text-clea fixes them: it repairs broken encodings, joins split letters, puts tone marks in one style, removes noise and expands short forms. Prices like "350k", links and emails stay as they are. It checks one text, or cleans a whole file of messages into a new file. It can also copy the new messages of the Zalo store (`za-zalo-mess`) into its own database, cleaned, each message once (`sync`), keep a second database with only the car messages (`sync --cars`), list the short forms your word list does not know yet (`freq`), and read price, km or miles, year, gearbox, tấn and khối of each car message into a table (`extr`). It never edits your original, never writes the Zalo store and never sends anything.
 
 ## Requirements
 Windows, Linux or macOS, 64-bit. Zig 0.17.0 to build it. No internet needed.
