@@ -30,6 +30,7 @@ zlx="$tmpz/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess"; dax="$tmpz/as
 run zalo-mess; chk "zalo-mess runs zl watch" grep -q -x "mise exec -- $zlx watch --max-checks 1" "$logz"
 vcx="$tmpz/as-apps/ai-mind/vi-text-clea/zig-out/bin/vi-text-clea"; run text-clea; chk "text-clea runs vi sync live" grep -q -x "mise exec -- $vcx sync --live" "$logz"
 run text-cars; chk "text-cars runs vi sync cars live" grep -q -x "mise exec -- $vcx sync --cars --live" "$logz"
+run text-revi; chk "text-revi runs vi revi live" grep -q -x "mise exec -- $vcx revi --live" "$logz"
 run loca-clou; chk "loca-clou runs da sync live" grep -q -x "mise exec -- $dax sync --live" "$logz"
 drx="$tmpz/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv"; run loca-driv; chk "loca-driv runs driv sync live" grep -q -x "mise exec -- $drx sync --live" "$logz"
 slx="$tmpz/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time"; run tick-scan; chk "tick-scan runs sl scan live" grep -q -x "mise exec -- $slx scan --live" "$logz"

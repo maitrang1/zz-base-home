@@ -27,5 +27,15 @@
 "cars_thre": ["g7669833457463093682", "g4056864016990209934", "g3005395660854816631"],
 "cars_words": ["xe", "ô tô", "oto", "odo", "km", "đời", "số sàn", "số tự động", "máy xăng", "máy dầu", "giá", "bán"],
 "cars_teen_file": "E:\\.zz-base-part\\as-apps\\ai-mind\\vi-text-clea\\te-cars-teen.json",
-"cars_priv": {"1531046055582718461": ["kb", "tts", "qdc", "btc", "cbx"]}
+"cars_priv": {"1531046055582718461": ["kb", "tts", "qdc", "btc", "cbx"]},
+"revi_enab": false,
+"revi_chai_orde": ["clau", "llam"],
+"revi_clau_exec": "claude",
+"revi_clau_argz": ["-p", "--output-format", "json", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
+"revi_llam_exec": "llama-cli",
+"revi_llam_argz": ["-p", "{p}", "-n", "1500", "--no-display-prompt"],
+"revi_time_secs": 180,
+"revi_batc_rows": 10,
+"revi_rows_maxz": 50,
+"revi_call_dayz": 48
 }

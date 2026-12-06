@@ -91,6 +91,7 @@ zalo-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
 zalo-mess) exec "$CMDS_MISE" exec -- "$ZLZ" watch --max-checks 1 ;;
 text-clea) exec "$CMDS_MISE" exec -- "$VCZ" sync --live ;;
 text-cars) exec "$CMDS_MISE" exec -- "$VCZ" sync --cars --live ;;
+text-revi) exec "$CMDS_MISE" exec -- "$VCZ" revi --live ;;
 loca-clou) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
 loca-driv) exec "$CMDS_MISE" exec -- "$DRZ" sync --live ;;
 tick-scan) exec "$CMDS_MISE" exec -- "$SLZ" scan --live ;;

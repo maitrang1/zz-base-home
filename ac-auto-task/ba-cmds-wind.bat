@@ -106,6 +106,7 @@ if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call
 if "%~1"=="zalo-mess" call "%CMDS_MISE%" exec -- "%ZLZ%" watch --max-checks 1 & call exit /b %%errorlevel%%
 if "%~1"=="text-clea" call "%CMDS_MISE%" exec -- "%VCZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="text-cars" call "%CMDS_MISE%" exec -- "%VCZ%" sync --cars --live & call exit /b %%errorlevel%%
+if "%~1"=="text-revi" call "%CMDS_MISE%" exec -- "%VCZ%" revi --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="tick-scan" call "%CMDS_MISE%" exec -- "%SLZ%" scan --live & call exit /b %%errorlevel%%
