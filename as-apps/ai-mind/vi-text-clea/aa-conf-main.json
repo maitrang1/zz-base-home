@@ -17,5 +17,14 @@
 "text_byte_maxz": 1048576,
 "file_byte_maxz": 268435456,
 "bulk_fiel_srcz": "text",
-"bulk_fiel_dest": "text_clea"
+"bulk_fiel_dest": "text_clea",
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "",
+"part_fold": "",
+"sync_batch": 500,
+"freq_topz": 100,
+"cars_thre": [],
+"cars_words": ["xe", "ô tô", "oto", "odo", "km", "đời", "số sàn", "số tự động", "máy xăng", "máy dầu", "giá", "bán"],
+"cars_teen_file": ""
 }

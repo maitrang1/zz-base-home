@@ -1,0 +1,17 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the cars gate: words (no case, no accents, whole words), thread list, both together
+// Flo: gateMake > pass on cleaned text and a thread id
+// I/O: none (pure)
+// Run: zig build test -Dfile=ru-sync-gate-test.zig
+// ===================================================================
+const std = @import("std"); const gate = @import("ru-sync-gate.zig");
+fn mk(allo: std.mem.Allocator, thre: []const []const u8, words: []const []const u8) !gate.Gate { return gate.gateMake(allo, thre, words); }
+test "a word hits with any case and with or without accents" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); const gat = try mk(allo, &.{}, &.{ "xe", "đời", "số tự động" }); for ([_][]const u8{ "Bán XE Vios", "xe.", "(xe)", "xe, giá tốt", "doi 2018", "ĐỜI 2018", "so tu dong", "Số Tự Động" }) |item| try std.testing.expect(try gate.pass(gat, allo, "t", item)); }
+test "only whole words count: xem, taxi, xeo, hoxe do not hit xe" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); const gat = try mk(allo, &.{}, &.{"xe"}); for ([_][]const u8{ "xem giúp", "taxi", "xeo xéo", "hoxe", "xe3", "3xe" }) |item| try std.testing.expect(!(try gate.pass(gat, allo, "t", item))); try std.testing.expect(try gate.pass(gat, allo, "t", "xem xe")); }
+test "a second hit later in the text is found after a false start" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); const gat = try mk(allo, &.{}, &.{"km"}); try std.testing.expect(try gate.pass(gat, allo, "t", "kmx 80000 km")); try std.testing.expect(!(try gate.pass(gat, allo, "t", "kmx 80000 mkm"))); }
+test "no words means any text passes; no thread list means any thread passes" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); const gat = try mk(allo, &.{}, &.{}); try std.testing.expect(try gate.pass(gat, allo, "any", "chào cả nhà")); try std.testing.expect(try gate.pass(gat, allo, "any", "")); }
+test "thread list limits the thread, and AND-s with the words" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); const only = try mk(allo, &.{ "g1", "g2" }, &.{}); try std.testing.expect(try gate.pass(only, allo, "g2", "hi")); try std.testing.expect(!(try gate.pass(only, allo, "g3", "hi"))); try std.testing.expect(!(try gate.pass(only, allo, "", "hi"))); const both = try mk(allo, &.{"g1"}, &.{"xe"}); try std.testing.expect(try gate.pass(both, allo, "g1", "bán xe")); try std.testing.expect(!(try gate.pass(both, allo, "g1", "chào"))); try std.testing.expect(!(try gate.pass(both, allo, "g9", "bán xe"))); }
+test "foldText: case, đ, vowel marks gone, other letters kept" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const allo = aren.allocator(); try std.testing.expectEqualStrings("dep quanh 350tr", try gate.foldText(allo, "ĐẸP Quánh 350tr")); try std.testing.expectEqualStrings("uoi", try gate.foldText(allo, "ưới")); try std.testing.expectEqualStrings("", try gate.foldText(allo, "")); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
