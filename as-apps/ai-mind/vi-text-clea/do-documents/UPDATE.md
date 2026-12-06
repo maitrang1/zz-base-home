@@ -1,5 +1,11 @@
 # UPDATE
 
+## 2026-12-08 (0.3.0)
+Added: `sync --cars` now also reads the fields of every car message into a new table `extr` of `te-text-clea-cars.db`: price (`chào` = public, `thu` = private; "2tỷ 250tr", "1.145tr", "tỏi", "củ", "chai", "lít"), km or miles ("7v" = 70,000, "7v4", "vạn km", "Odo 5v miles" stays in miles), year ("sx 2019", "đời"), gearbox (AT, MT, CVT), truck load ("tấn" as kg) and volume ("khối" as litres). A field it cannot read for sure stays empty and the reason goes in `warn`; it never guesses.
+Added: the `sync` count line and JSON carry `ext N warn N` for the cars profile.
+Added: `freq --cars --gate` (read-only) lists the words of car-thread messages that the cars words miss, to tune `cars_words`.
+Changed: the cars database schema is now 2 (a new step `extr`) and the cars fingerprint includes the extractor version. An old cars database stops `sync --cars` with exit 4: move it aside, then run `sync --cars --live` again to rebuild. The `all` database upgrades by itself.
+
 ## 2026-12-07 (0.2.0)
 Added: `sync` copies the new messages of the Zalo store (`st-mess-rawz.db`) into `te-text-clea.db`, cleaned. Each message once; an edit replaces the text; a recall blanks it. A practice run until you add `--live`. The Zalo store is only read, never written.
 Added: `sync --cars` fills `te-text-clea-cars.db` with the car messages only (thread list and words in the settings, `cars_thre`, `cars_words`, optional `cars_teen_file` for car short forms).
