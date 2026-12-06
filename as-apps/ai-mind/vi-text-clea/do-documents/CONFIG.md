@@ -32,7 +32,7 @@ Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing fil
 | bulk_fiel_dest | Field `bulk` writes (must differ from the one it reads) | text_clea | letters, digits, `_` |
 
 ## Short forms built in
-ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđt · đt · lh · stk · mk · ib · inb · bnh · ntn · j · gj · z · r · wa · wá · cx · thik · bik · đg · đag · dag · trc · nhg · nma · ngta · cty · oke · okie · okê. One-letter ones (k j z r) stay when a number is right before them ("350 k").
+ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđt · đt · lh · stk · ib · inb · bnh · ntn · j · gj · z · r · wa · wá · cx · thik · bik · đag · dag · trc · nhg · nma · ngta · cty · oke · okie · okê. One-letter ones (k j z r) stay when a number is right before them ("350 k").
 
 ## Input
 - `clea`, `chek`: one of `--text`, `--in <file>`, `--in -` (stdin). UTF-8 text.

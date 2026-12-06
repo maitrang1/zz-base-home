@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig");
 fn parse(txt: []const u8) !cfgz.Conf { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); return cfgz.confParse(aren.allocator(), txt); }
-test "empty object gives defaults that pass the check" { const cfg = try parse("{}"); try cfgz.confChek(cfg); try std.testing.expectEqualStrings("gdri", cfg.vend_pick_main); try std.testing.expectEqual(@as(u32, 3145728), cfg.segm_maxx_byte); try std.testing.expectEqual(@as(usize, 1), cfg.srcs_list.len); try std.testing.expect(cfg.auth_open_mode); }
+test "empty object gives defaults that pass the check" { const cfg = try parse("{}"); try cfgz.confChek(cfg); try std.testing.expectEqualStrings("gdri", cfg.vend_pick_main); try std.testing.expectEqual(@as(u32, 3145728), cfg.segm_maxx_byte); try std.testing.expectEqual(@as(usize, 0), cfg.srcs_list.len); try std.testing.expect(cfg.auth_open_mode); }
 test "default client ids are empty: the repo never holds an id or a secret" { const cfg: cfgz.Conf = .{}; try std.testing.expectEqualStrings("", cfg.gdri_clie_idzz); try std.testing.expectEqualStrings("", cfg.oned_clie_idzz); try std.testing.expectEqualStrings("", cfg.drop_clie_idzz); }
 test "unknown key is refused" { try std.testing.expectError(error.BadConfig, parse("{\"nope_keyz_here\":1}")); }
 test "missing file means defaults" { var aren = std.heap.ArenaAllocator.init(std.testing.allocator); defer aren.deinit(); const cfg = try cfgz.confLoad(aren.allocator(), std.testing.io, ".zig-cache/no-such-conf.json"); try std.testing.expectEqualStrings("gdri", cfg.vend_pick_main); }

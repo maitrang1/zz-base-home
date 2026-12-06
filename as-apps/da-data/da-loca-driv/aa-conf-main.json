@@ -2,9 +2,7 @@
 "secr_loca_main": "~/.zz-base-secr/as-apps/da-data/da-loca-driv",
 "data_loca_wind": "E:\\.zz-base-part\\as-apps\\da-data\\da-loca-driv",
 "data_loca_unix": "~/.zz-base-part/as-apps/da-data/da-loca-driv",
-"srcs_list": [
-{ "namz": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "dirz_wind": "E:\\.zz-base-part\\pn-part-data\\a000\\b000\\c000\\pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze\\APPs-zzOWN.com\\ch-chat\\za-zalo-mess\\ndjs", "dirz_unix": "~/.zz-base-part/pn-part-data/a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs", "conv_mode": "none", "shar_mode": "priv", "shar_root": "a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com", "mail_list": ["luuchilinh@gmail.com"], "colz_text": [] }
-],
+"srcs_list": [],
 "gdri_clie_idzz": "",
 "gdri_apiz_urlz": "https://www.googleapis.com",
 "shee_apiz_urlz": "https://sheets.googleapis.com",

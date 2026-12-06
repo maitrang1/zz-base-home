@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe stat
 ```
 Output:
 ```
-vi-text-clea 0.1.0 | read-only | mojb true char true comp true | tone new | stre 3 punc 3 | teen true rows 41 | spac true | data E:\.zz-base-part\as-apps\ai-mind\vi-text-clea
+vi-text-clea 0.1.0 | read-only | mojb true char true comp true | tone new | stre 3 punc 3 | teen true rows 39 | spac true | data E:\.zz-base-part\as-apps\ai-mind\vi-text-clea
 ```
 3. Clean a text:
 ```

@@ -4,6 +4,7 @@
 Fixed: the partner now gets one share on the whole `APPs-zzOWN.com` folder, not just `ch-chat`. The refusal was Google's limit of 5 levels of folders under one shared folder, not a hidden item.
 Changed: the app shares a root before it uploads into it, so a new tree is shared while it is shallow and everything added later comes with it. A refused share no longer stops the run: it counts one failure and the files still upload.
 Changed: the shipped config now syncs one partner source: the `za-zalo-mess` `ndjs/` files as plain files (`conv_mode none`, never Sheets) into `pn-part-data/<a000/b000/c000>/<pa_id>/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs/`, shared read-only by email at the `APPs-zzOWN.com` folder. The top Drive folder is `pn-part-data`.
+Changed (later the same day): the shipped config has no source again (`srcs_list` is empty). `za-zalo-mess` no longer writes `ndjs/` files, so its source was removed and its 29 Drive copies were filed away into Drive's `zz-dele-auto`. Sharing was turned off first (`shar_mode` `priv`); Google refused to drop the old grant on `…/APPs-zzOWN.com` (5-level limit), so unshare that folder by hand in Drive if you want it gone.
 Added: when `shar_root` moves, the share left on the old folder is removed after the new one works (kept if the new one fails). `share` without `--live` lists these as `(old root)`.
 Added: when Google refuses a call, the log line now carries the first 240 characters of its reason (it showed only "Denied").
 
