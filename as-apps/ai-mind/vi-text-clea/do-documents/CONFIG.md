@@ -39,6 +39,7 @@ Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing fil
 | cars_thre | `sync --cars`: only these Zalo thread ids (empty = every thread) | [] | up to 200 ids |
 | cars_words | `sync --cars`: keep a message only if it holds one of these words or phrases (empty = no word limit). Case and accents do not matter; only a letter next to a word blocks a hit ("50000km" hits km) | xe, ô tô, oto, odo, km, đời, số sàn, số tự động, máy xăng, máy dầu, giá, bán | up to 200 words, each up to 64 bytes |
 | cars_teen_file | Extra short forms for the cars database only (same JSON as `teen_file`) | "" (none) | file path, `~` ok |
+| cars_priv | `freq --cars` only: private codes of one Zalo sender, `{"<sender id>": ["kb", "tts"]}`. Those codes stay in the text as typed and are not listed as unknown for that sender | {} (none) | up to 200 senders, each up to 200 codes of up to 64 bytes |
 
 ## Short forms built in
 ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđt · đt · lh · stk · ib · inb · bnh · ntn · j · gj · z · r · wa · wá · cx · thik · bik · đag · dag · trc · nhg · nma · ngta · cty · oke · okie · okê. One-letter ones (k j z r) stay when a number is right before them ("350 k").

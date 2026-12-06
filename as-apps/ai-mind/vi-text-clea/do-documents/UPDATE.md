@@ -5,7 +5,7 @@ Added: `sync` copies the new messages of the Zalo store (`st-mess-rawz.db`) into
 Added: `sync --cars` fills `te-text-clea-cars.db` with the car messages only (thread list and words in the settings, `cars_thre`, `cars_words`, optional `cars_teen_file` for car short forms).
 Added: `freq` lists the short forms (2-6 letters, no vowel, like "bstp") that the word list does not know, with counts. Use it to build `cars_teen_file`.
 Added: `stat` shows `sync partner not set` or `sync ready`.
-Added: new settings `data_loca_wind`, `data_loca_unix`, `part_iden`, `part_fold`, `sync_batch`, `freq_topz`, `cars_thre`, `cars_words`, `cars_teen_file`.
+Added: new settings `data_loca_wind`, `data_loca_unix`, `part_iden`, `part_fold`, `sync_batch`, `freq_topz`, `cars_thre`, `cars_words`, `cars_teen_file`, `cars_priv` (private codes of one sender, hidden from `freq --cars`; they never change the stored text).
 Added: a database never mixes two setups. If a step, limit, tone style, word list or car setting changes, `sync` stops with exit 4 until you move the old database aside by hand.
 Added: exit 4 also for: Zalo store missing, unknown store version, store rebuilt (newest line below our place), our database unusable.
 

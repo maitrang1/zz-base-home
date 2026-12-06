@@ -47,7 +47,7 @@ vi-text-clea sync
 Output: `dry-run | all | lines 120 kept 100 recl 2 empty 18 gate 0 big 0 changed 61 | rowi 0 > 120 | out ...\te-text-clea.db`
 - `kept` messages cleaned · `recl` recalls applied · `empty` photos, stickers and texts that are blank after cleaning · `changed` kept messages the cleaning changed.
 3. Write it for real: `vi-text-clea sync --live`. Run it again later: only the new messages are read. Nothing is read twice.
-- Run it by hand, or let the hub job `puls-04cl` do it every 4 minutes (the job is off until you turn it on).
+- Run it by hand, or let the hub do it: the steps `text-clea` and `text-cars` run every 4 minutes in the chain `puls-04mi`, right after `zalo-mess`.
 - `sync --cars` does the same into `te-text-clea-cars.db`, but keeps only the car messages: the thread is in `cars_thre` (empty = any thread) AND the text has one of `cars_words` (empty = any text).
 - Change a setting that shapes the text (a step switch, a limit, the tone style, the word list, the car settings) and `sync` stops with exit 4. Move the old `.db` aside by hand, then run `sync --live` again to rebuild. It never deletes or overwrites a database.
 
@@ -58,6 +58,7 @@ vi-text-clea freq --cars
 Output: `freq | cars | messages 842 | unknown abbreviations 3 (vowel-less, 2-6 letters)` then one `bstp 17` style line per short form, most used first. Read-only.
 1. Put the ones you understand in a JSON file, for example `{"bstp": "bao sang tên phí"}`.
 2. Set `"cars_teen_file": "E:\\data\\cars-words.json"`. Those words work only for the cars database. This changes the setup, so move the old cars database aside first.
+3. A code only one sender uses (like "kb" or "tts" after a price) is not a short form. Put it under that sender: `"cars_priv": {"<sender id>": ["kb", "tts"]}`. It stays in the text as typed and `freq --cars` stops listing it. This setting does not change the stored text, so no rebuild is needed.
 
 ## Choose the tone style
 Put `"tone_styl": "new"` (hòa, khỏe, thủy) or `"old"` (hoà, khoẻ, thuỷ) in `aa-conf-main.json`. `"none"` leaves tone marks where they are.

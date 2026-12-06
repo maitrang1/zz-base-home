@@ -24,7 +24,8 @@
 "part_fold": "a000/b000/c000",
 "sync_batch": 500,
 "freq_topz": 100,
-"cars_thre": [],
+"cars_thre": ["g7669833457463093682", "g4056864016990209934", "g3005395660854816631"],
 "cars_words": ["xe", "ô tô", "oto", "odo", "km", "đời", "số sàn", "số tự động", "máy xăng", "máy dầu", "giá", "bán"],
-"cars_teen_file": ""
+"cars_teen_file": "E:\\.zz-base-part\\as-apps\\ai-mind\\vi-text-clea\\te-cars-teen.json",
+"cars_priv": {"1531046055582718461": ["kb", "tts", "qdc", "btc", "cbx"]}
 }
