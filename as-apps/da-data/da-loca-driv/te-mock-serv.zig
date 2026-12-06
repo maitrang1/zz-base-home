@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Loopback mock of Google token, Drive and Sheets, tests only
-// Flo: listen on a spare port > one request at a time > check bearer > optional 503/429/401/403 injection > answer Drive (files, folders, permissions), uploads (te-mock-upld) and Sheets (te-mock-shee) (tabs, batchUpdate, values) from memory
+// Flo: listen on a spare port > one request at a time > check bearer > optional 503/429/401/403 injection (also: a share refused over deep_max folder levels, a grant delete refused as inherited) > answer Drive (files, folders, permissions), uploads (te-mock-upld) and Sheets (te-mock-shee) (tabs, batchUpdate, values) from memory
 // I/O: HTTP request (test client) > canned JSON; keeps files, sessions, grants, tabs and counters for asserts
 // ===================================================================
 const std = @import("std"); const netz = std.Io.net; const oaut = @import("nt-oaut-pkce.zig"); const msht = @import("te-mock-shee.zig"); const mupl = @import("te-mock-upld.zig");
