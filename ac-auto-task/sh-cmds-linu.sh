@@ -5,7 +5,7 @@
 # I/O: task id (argv 1, from the scheduler) + optional aa-conf-main.env (CMDS_MISE, WO_DEVI_NAME) > command exit code, or stderr + exit 2
 # Run: bash "~/zz-base-home/ac-auto-task/sh-cmds-linu.sh" <task-id>
 # ===================================================================
-dirz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); R=$(cd "$dirz/.." && pwd); WOZ=$R/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode; SCRA=$R/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs; FBZ=$R/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs; ZAZ=$R/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs; ZLZ=$R/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess; DAZ=$R/as-apps/da-data/da-loca-clou/zig-out/bin/da-loca-clou; DRZ=$R/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv; SLZ=$R/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time; SEED=$HOME/.zz-base-part/as-apps/ws-webs/sc-scra/seeds.txt;SSS=$R/as-apps/os-syst/ss-star-shut
+dirz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); R=$(cd "$dirz/.." && pwd); WOZ=$R/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode; SCRA=$R/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs; FBZ=$R/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs; ZAZ=$R/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs; ZLZ=$R/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess; VCZ=$R/as-apps/ai-mind/vi-text-clea/zig-out/bin/vi-text-clea; DAZ=$R/as-apps/da-data/da-loca-clou/zig-out/bin/da-loca-clou; DRZ=$R/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv; SLZ=$R/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time; SEED=$HOME/.zz-base-part/as-apps/ws-webs/sc-scra/seeds.txt;SSS=$R/as-apps/os-syst/ss-star-shut
 GLZ=$R/as-apps/dv-deve/gl-gitl-webs/zig-out/bin/gl-gitl-webs
 GHZ=$R/as-apps/dv-deve/gh-gith-webs/zig-out/bin/gh-gith-webs
 GCZ=$R/as-apps/in-inte/gc-ggcr-webs/zig-out/bin/gc-ggcr-webs
@@ -89,6 +89,8 @@ ad-watc) exec "$CMDS_MISE" exec -- "$ADZ" alive --live ;;
 ad-doct) exec "$CMDS_MISE" exec -- "$ADZ" doctor ;;
 zalo-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
 zalo-mess) exec "$CMDS_MISE" exec -- "$ZLZ" watch --max-checks 1 ;;
+clea-sync) exec "$CMDS_MISE" exec -- "$VCZ" sync --live ;;
+clea-cars) exec "$CMDS_MISE" exec -- "$VCZ" sync --cars --live ;;
 loca-clou) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
 loca-driv) exec "$CMDS_MISE" exec -- "$DRZ" sync --live ;;
 tick-scan) exec "$CMDS_MISE" exec -- "$SLZ" scan --live ;;

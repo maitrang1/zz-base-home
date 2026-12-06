@@ -32,6 +32,7 @@ set "BRZ=%R%\as-apps\in-inte\br-brev-webs\zig-out\bin\br-brev-webs.exe"
 set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
 set "ZAZ=%R%\as-apps\ch-chat\za-zalo-webs\zig-out\bin\za-zalo-webs.exe"
 set "ZLZ=%R%\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe"
+set "VCZ=%R%\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
 set "DRZ=%R%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"
 set "SLZ=%R%\as-apps\ch-chat\sl-tick-time\zig-out\bin\sl-tick-time.exe"
@@ -103,6 +104,8 @@ if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit 
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="zalo-mess" call "%CMDS_MISE%" exec -- "%ZLZ%" watch --max-checks 1 & call exit /b %%errorlevel%%
+if "%~1"=="clea-sync" call "%CMDS_MISE%" exec -- "%VCZ%" sync --live & call exit /b %%errorlevel%%
+if "%~1"=="clea-cars" call "%CMDS_MISE%" exec -- "%VCZ%" sync --cars --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="tick-scan" call "%CMDS_MISE%" exec -- "%SLZ%" scan --live & call exit /b %%errorlevel%%

@@ -3,8 +3,8 @@
 ## Program
 - File: `vi-text-clea` (`vi-text-clea.exe` on Windows)
 - Run: `vi-text-clea <command> [flags]` · `vi-text-clea help`
-- Commands: `stat` · `clea` · `chek` · `bulk`
-- Output: text on screen, or one JSON document with `--json`. Exit 0 ok · 1 failed · 2 wrong use · 3 finding (`chek` would change the text, or `bulk` met a line that is not JSON) · 4 blocked (out file exists, another run is active).
+- Commands: `stat` · `clea` · `chek` · `bulk` · `sync [--cars]` · `freq [--cars]`
+- Output: text on screen, or one JSON document with `--json`. Exit 0 ok · 1 failed · 2 wrong use (also: `part_iden` / `part_fold` not set for `sync`) · 3 finding (`chek` would change the text, or `bulk` met a line that is not JSON) · 4 blocked (out file exists, another run is active; for `sync`: Zalo store missing, unknown store version, store rebuilt, our database unusable, or a setting changed since the database was built).
 - Built with: Zig 0.17.0 (nothing else).
 
 ## Settings
@@ -30,6 +30,15 @@ Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing fil
 | file_byte_maxz | Biggest file for `bulk`, in bytes | 268435456 | 1-1073741824 |
 | bulk_fiel_srcz | Field `bulk` reads | text | letters, digits, `_` |
 | bulk_fiel_dest | Field `bulk` writes (must differ from the one it reads) | text_clea | letters, digits, `_` |
+| data_loca_wind | Data root on Windows (partner folders sit under it) | `E:\.zz-base-part` | any path, `~` ok |
+| data_loca_unix | Data root on Linux and macOS | `~/.zz-base-part` | any path, `~` ok |
+| part_iden | Partner id for `sync` and `freq` (empty = sync off) | "" | letters, digits, `_`, `-`, up to 100 |
+| part_fold | Partner folder code, like `a123/b456/c789` | "" | `aNNN/bNNN/cNNN` |
+| sync_batch | Messages per saved batch in `sync --live` | 500 | 1-100000 |
+| freq_topz | Most short forms `freq` prints | 100 | 1-1000 |
+| cars_thre | `sync --cars`: only these Zalo thread ids (empty = every thread) | [] | up to 200 ids |
+| cars_words | `sync --cars`: keep a message only if it holds one of these words or phrases (empty = no word limit). Case and accents do not matter | xe, ô tô, oto, odo, km, đời, số sàn, số tự động, máy xăng, máy dầu, giá, bán | up to 200 words, each up to 64 bytes |
+| cars_teen_file | Extra short forms for the cars database only (same JSON as `teen_file`) | "" (none) | file path, `~` ok |
 
 ## Short forms built in
 ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđt · đt · lh · stk · ib · inb · bnh · ntn · j · gj · z · r · wa · wá · cx · thik · bik · đag · dag · trc · nhg · nma · ngta · cty · oke · okie · okê. One-letter ones (k j z r) stay when a number is right before them ("350 k").
@@ -37,10 +46,13 @@ ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđ
 ## Input
 - `clea`, `chek`: one of `--text`, `--in <file>`, `--in -` (stdin). UTF-8 text.
 - `bulk`: `--in <file>` with one JSON object per line, `--out <new file>`.
+- `sync`, `freq`: the Zalo store `<data_loca>/pn-part-data/<part_fold>/<part_iden>/APPs-zzOWN.com/ch-chat/za-zalo-mess/data/st-mess-rawz.db` (opened read-only, store version 2, same PC).
 
 ## Output
 - `clea`: the cleaned text. `--json`: `text`, `changed`, `steps`.
 - `bulk`: a new file; a count line (`--json`: `lines`, `cleaned`, `unchanged`, `nofield`, `bad`, `blank`, `dry_run`, `out`).
+- `sync`: a count line `dry-run|live | all|cars | lines N kept N recl N empty N gate N big N changed N | rowi A > B | out <db>` (`--json`: `prof`, `live`, `lines`, `kept`, `recl`, `skip_empty`, `skip_gate`, `skip_big`, `changed`, `from_rowi`, `to_rowi`, `out`).
+- `freq`: a header line, then one `abbreviation count` line per short form (`--json`: `rows`, `top`).
 
 ## Files
 | File | Where | Holds |
@@ -48,3 +60,6 @@ ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđ
 | `aa-conf-main.json` | next to the exe | the settings above |
 | `run.lock` | data folder | exists only while a live `bulk` runs |
 | `<out>.part` | next to `--out` | the file while it is written; renamed at the end |
+| `te-text-clea.db` | partner folder, `.../ai-mind/vi-text-clea/data/` | cleaned messages (`clea`), our place in the Zalo store and the settings fingerprint (`metz`) |
+| `te-text-clea-cars.db` | same folder | the same, car messages only |
+| `run.lock` | same folder | exists only while a live `sync` runs |

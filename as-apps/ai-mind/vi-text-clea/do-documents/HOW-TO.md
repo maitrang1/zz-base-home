@@ -37,6 +37,28 @@ Output: `live | lines 3 cleaned 1 unchanged 1 nofield 1 bad 0 blank 0 | out E:\d
 - `nofield` = lines with no text (a photo, for example). They are copied as they are. `bad` = lines that are not JSON. They are copied too, and the exit code is 3.
 - The out file must not exist. Pick a new name each time.
 
+## Copy the Zalo messages, cleaned (`sync`)
+`sync` reads the Zalo store of `za-zalo-mess` (never writes it) and keeps the cleaned text in its own database. Each message is copied once. A later edit replaces the text, a recall blanks it.
+1. Set your partner in `aa-conf-main.json` (same values as in the `za-zalo-mess` settings): `"part_iden": "..."` and `"part_fold": "a123/b456/c789"`. Check: `vi-text-clea stat` says `sync ready`.
+2. Practice run (nothing is written):
+```
+vi-text-clea sync
+```
+Output: `dry-run | all | lines 120 kept 100 recl 2 empty 18 gate 0 big 0 changed 61 | rowi 0 > 120 | out ...\te-text-clea.db`
+- `kept` messages cleaned · `recl` recalls applied · `empty` photos, stickers and texts that are blank after cleaning · `changed` kept messages the cleaning changed.
+3. Write it for real: `vi-text-clea sync --live`. Run it again later: only the new messages are read. Nothing is read twice.
+- Run it by hand, or let the hub job `puls-04cl` do it every 4 minutes (the job is off until you turn it on).
+- `sync --cars` does the same into `te-text-clea-cars.db`, but keeps only the car messages: the thread is in `cars_thre` (empty = any thread) AND the text has one of `cars_words` (empty = any text).
+- Change a setting that shapes the text (a step switch, a limit, the tone style, the word list, the car settings) and `sync` stops with exit 4. Move the old `.db` aside by hand, then run `sync --live` again to rebuild. It never deletes or overwrites a database.
+
+## Find the short forms your word list lacks (`freq`)
+```
+vi-text-clea freq --cars
+```
+Output: `freq | cars | messages 842 | unknown abbreviations 3 (vowel-less, 2-6 letters)` then one `bstp 17` style line per short form, most used first. Read-only.
+1. Put the ones you understand in a JSON file, for example `{"bstp": "bao sang tên phí"}`.
+2. Set `"cars_teen_file": "E:\\data\\cars-words.json"`. Those words work only for the cars database. This changes the setup, so move the old cars database aside first.
+
 ## Choose the tone style
 Put `"tone_styl": "new"` (hòa, khỏe, thủy) or `"old"` (hoà, khoẻ, thuỷ) in `aa-conf-main.json`. `"none"` leaves tone marks where they are.
 
@@ -64,4 +86,10 @@ Output: `không xe số được rồi`
 | `output file exists - bulk never overwrites a file` | Pass a new `--out` name. |
 | `another run is active - run.lock in the data folder is held by a live process` | Wait for the other run to end. |
 | `bad word list - teen_file is missing, not a JSON object of text to text …` | Fix the file named in `teen_file`. |
+| `partner folder not set` (exit 2) | Copy `part_iden` and `part_fold` from the `za-zalo-mess` settings. |
+| `Zalo store not found` (exit 4) | Run `za-zalo-mess` once on this PC, or check `part_iden`, `part_fold`, `data_loca_*`. |
+| `Zalo store has an unknown schema` (exit 4) | Update `za-zalo-mess` and `vi-text-clea` to matching versions. |
+| `Zalo store was rebuilt` (exit 4) | Move our `.db` aside by hand, then run `sync` again to rebuild it from the first line. |
+| `output DB is not usable` (exit 4) | Move that file aside by hand and run `sync` again. |
+| `settings changed since this DB was built` (exit 4) | Put the old setting back, or move the old `.db` aside and run `sync` again. |
 | `unknown flag` | Check the flag name with `vi-text-clea help`. |

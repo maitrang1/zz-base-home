@@ -2,7 +2,7 @@
 Clean messy Vietnamese chat text so every other tool reads it right.
 
 ## What it does
-Chat text arrives with broken letters, odd spaces, stretched words ("đẹpppp") and short forms ("ko dc"). vi-text-clea fixes them: it repairs broken encodings, joins split letters, puts tone marks in one style, removes noise and expands short forms. Prices like "350k", links and emails stay as they are. It checks one text, or cleans a whole file of messages into a new file. It never edits your original and never sends anything.
+Chat text arrives with broken letters, odd spaces, stretched words ("đẹpppp") and short forms ("ko dc"). vi-text-clea fixes them: it repairs broken encodings, joins split letters, puts tone marks in one style, removes noise and expands short forms. Prices like "350k", links and emails stay as they are. It checks one text, or cleans a whole file of messages into a new file. It can also copy the new messages of the Zalo store (`za-zalo-mess`) into its own database, cleaned, each message once (`sync`), keep a second database with only the car messages (`sync --cars`), and list the short forms your word list does not know yet (`freq`). It never edits your original, never writes the Zalo store and never sends anything.
 
 ## Requirements
 Windows, Linux or macOS, 64-bit. Zig 0.17.0 to build it. No internet needed.
@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe stat
 ```
 Output:
 ```
-vi-text-clea 0.1.0 | read-only | mojb true char true comp true | tone new | stre 3 punc 3 | teen true rows 39 | spac true | data E:\.zz-base-part\as-apps\ai-mind\vi-text-clea
+vi-text-clea 0.2.0 | read-only | mojb true char true comp true | tone new | stre 3 punc 3 | teen true rows 39 | spac true | sync partner not set | data E:\.zz-base-part\as-apps\ai-mind\vi-text-clea
 ```
 3. Clean a text:
 ```
@@ -42,7 +42,9 @@ Output:
 - Same text in, same text out. Cleaning a clean text changes nothing.
 - Prices ("350k", "2tr"), links and emails are never changed.
 - `bulk` writes a new file with a new field. Your file stays as it was, and an existing file is never overwritten.
-- Writes are a practice run until you add `--live`.
+- Writes are a practice run until you add `--live`. `sync` too.
+- `sync` needs your partner id and folder in the settings (`part_iden`, `part_fold`). Until then `stat` says `sync partner not set`.
+- If you change a setting that shapes the cleaned text, `sync` stops (exit 4) instead of mixing two setups in one database.
 - Every step can be switched off in the settings file.
 
 ## Next

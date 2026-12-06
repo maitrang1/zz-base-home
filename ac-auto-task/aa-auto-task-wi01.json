@@ -4,6 +4,8 @@
 
 {"type":"puls","sche":"4m","plus":["y","m","d","h","m",[8]],"id":"puls-04mi","on":true,"tmo":200,"kind":"shell","ids":["zalo-mess"]},
 
+{"type":"puls","sche":"4m","plus":["y","m","d","h","m",[8]],"id":"puls-04cl","on":false,"tmo":200,"kind":"shell","ids":["clea-sync","clea-cars"]},
+
 {"type":"puls","sche":"15m","plus":["y","m","d","h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"kind":"shell","ids":["code-sync","docs-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele"]},
 
 {"type":"cron","sche":"[00..59] [07..11],[13..17] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"twic-aday","on":true,"tmo":3600,"kind":"shell","catc":1,"ids":["cicd-test","cicd-leak","cicd-lock","home-doct"]},
