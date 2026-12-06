@@ -19,7 +19,7 @@ E:\zz-base-home\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe stat
 ```
 Output:
 ```
-vi-text-clea 0.3.0 | read-only | mojb true char true comp true | tone new | stre 3 punc 3 | teen true rows 39 | spac true | sync partner not set | data E:\.zz-base-part\as-apps\ai-mind\vi-text-clea
+vi-text-clea 0.4.0 | read-only | mojb true char true comp true | tone new | stre 3 punc 3 | teen true rows 39 | spac true | sync partner not set | data E:\.zz-base-part\as-apps\ai-mind\vi-text-clea
 ```
 3. Clean a text:
 ```
@@ -46,6 +46,7 @@ Output:
 - `sync` needs your partner id and folder in the settings (`part_iden`, `part_fold`). Until then `stat` says `sync partner not set`.
 - If you change a setting that shapes the cleaned text, `sync` stops (exit 4) instead of mixing two setups in one database.
 - Every step can be switched off in the settings file.
+- `revi` is an optional AI audit of the car fields. It is off by default, asks only where a field is empty, masks phone numbers, and an answer counts only if our own parser can read it from the exact words of the message. Your rules value is never replaced.
 
 ## Next
 [HOW-TO](HOW-TO.md) · [CONFIG](CONFIG.md) · [UPDATE](UPDATE.md)

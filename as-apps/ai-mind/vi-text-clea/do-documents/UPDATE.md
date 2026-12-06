@@ -1,5 +1,12 @@
 # UPDATE
 
+## 2026-12-09 (0.4.0)
+Added: `revi`, an optional AI audit of the car fields. It asks an AI (Claude Code CLI, then llama.cpp) only about fields the rules left empty, masks phone numbers, and keeps an answer only when our own parser can read the number from the exact words the AI points at. Your rules value is never replaced. Off by default (`revi_enab`); a practice run until `--live`.
+Added: cars database schema 3: table `extr_ai`, answer cache `revi_cach`, view `extr_fin` (rules value first, `src` shows what the AI filled). The first `sync --cars` on 0.4.0 upgrades an older database by itself; it cannot go back to 0.3.0.
+Added: new settings `revi_enab`, `revi_chai_orde`, `revi_clau_exec`, `revi_clau_argz`, `revi_llam_exec`, `revi_llam_argz`, `revi_time_secs`, `revi_batc_rows`, `revi_rows_maxz`, `revi_call_dayz`.
+Added: hub step `text-revi` in its own job `puls-30mi` (30 min), shipped off.
+Changed: a newer version of a message also drops its old AI row.
+Known: the year hint is wide (any 4-digit number 1990-2035 triggers a question), so about 4 of 5 messages are asked once; the cache makes the second run free.
 ## 2026-12-08 (0.3.0)
 Added: `sync --cars` now also reads the fields of every car message into a new table `extr` of `te-text-clea-cars.db`: price (`chào` = public, `thu` = private; "2tỷ 250tr", "1.145tr", "tỏi", "củ", "chai", "lít"), km or miles ("7v" = 70,000, "7v4", "vạn km", "Odo 5v miles" stays in miles), year ("sx 2019", "đời"), gearbox (AT, MT, CVT), truck load ("tấn" as kg) and volume ("khối" as litres). A field it cannot read for sure stays empty and the reason goes in `warn`; it never guesses.
 Added: the `sync` count line and JSON carry `ext N warn N` for the cars profile.

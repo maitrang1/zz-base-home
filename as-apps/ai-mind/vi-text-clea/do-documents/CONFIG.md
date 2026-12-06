@@ -39,6 +39,14 @@ Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing fil
 | cars_thre | `sync --cars`: only these Zalo thread ids (empty = every thread) | [] | up to 200 ids |
 | cars_words | `sync --cars`: keep a message only if it holds one of these words or phrases (empty = no word limit). Case and accents do not matter; only a letter next to a word blocks a hit ("50000km" hits km) | xe, ô tô, oto, odo, km, đời, số sàn, số tự động, máy xăng, máy dầu, giá, bán | up to 200 words, each up to 64 bytes |
 | cars_teen_file | Extra short forms for the cars database only (same JSON as `teen_file`) | "" (none) | file path, `~` ok |
+| revi_enab | `revi --live` runs only when `true`. | false | true, false |
+| revi_chai_orde | AI tools in call order; the next one is tried when one fails. `clau` = Claude Code CLI, `llam` = llama.cpp. | ["clau","llam"] | 1-2 of clau, llam |
+| revi_clau_exec · revi_clau_argz | The Claude command and its arguments. The prompt goes in on stdin (no tools, no saved session). | claude · ["-p","--output-format","json","--tools","","--strict-mcp-config","--no-session-persistence"] | up to 64 arguments, each up to 1024 bytes |
+| revi_llam_exec · revi_llam_argz | The llama.cpp command; `{p}` in the arguments is replaced by the prompt. | llama-cli · ["-p","{p}","-n","1500","--no-display-prompt"] | same |
+| revi_time_secs | Seconds one AI call may run | 180 | 5-3600 |
+| revi_batc_rows | Messages per AI call | 10 | 1-50 |
+| revi_rows_maxz | Most messages asked per run | 50 | 1-10000 |
+| revi_call_dayz | Most AI calls per day (the run stops with `capped`) | 48 | 1-10000 |
 | cars_priv | `freq --cars` only: private codes of one Zalo sender, `{"<sender id>": ["kb", "tts"]}`. Those codes stay in the text as typed and are not listed as unknown for that sender | {} (none) | up to 200 senders, each up to 200 codes of up to 64 bytes |
 
 ## Short forms built in
@@ -53,6 +61,7 @@ ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđ
 - `clea`: the cleaned text. `--json`: `text`, `changed`, `steps`.
 - `bulk`: a new file; a count line (`--json`: `lines`, `cleaned`, `unchanged`, `nofield`, `bad`, `blank`, `dry_run`, `out`).
 - `sync`: a count line `dry-run|live | all|cars | lines N kept N recl N empty N gate N big N changed N [ext N warn N, cars only] | rowi A > B | out <db>` (`--json`: `prof`, `live`, `lines`, `kept`, `recl`, `skip_empty`, `skip_gate`, `skip_big`, `changed`, `ext`, `warn` (cars only), `from_rowi`, `to_rowi`, `out`).
+- `revi`: a count line `dry-run|live | revi | rows N cands N cache N sent N fill N rej N miss N fail N calls N[ capped] cost X.XXXX | out <db>` `calls` = AI calls made today (a dry-run shows the day so far). (`--json`: `rows`, `cands`, `cache`, `sent`, `fill`, `rej`, `miss`, `fail`, `calls`, `capped`, `cost_u` (millionths of a USD), `aiv`, `out`). Exit 1 when a call failed, 2 when `revi_enab` is false for `--live`, 4 when the cars database is missing or not schema 3.
 - `freq`: a header line, then one `abbreviation count` line per short form (`--json`: `rows`, `top`). `freq --cars --gate`: the same layout, but the words of car-thread messages the cars words miss (3-16 letters, no accents), to tune `cars_words`.
 
 ## Files
@@ -64,3 +73,5 @@ ko · hok · hem · k · dc · đc · vs · bth · mn · mng · ae · sdt · sđ
 | `te-text-clea.db` | partner folder, `.../ai-mind/vi-text-clea/data/` | cleaned messages (`clea`), our place in the Zalo store and the settings fingerprint (`metz`) |
 | `te-text-clea-cars.db` | same folder | the same, car messages only, plus `extr`: one row per car message with the fields found: `pric_publ`, `pric_priv` (VND), `km` + `km_unit` (`km` or `mile`), `year`, `gear` (AT, MT, CVT), `ton_kg`, `vol_l`, `warn` (why a field was left empty: `price_multi`, `price_range`, `km_multi`, `km_range`, `year_multi`, `gear_multi`, `ton_multi`, `ton_range`, `vol_multi`, `vol_range`) |
 | `run.lock` | same folder | exists only while a live `sync` runs |
+| `revi/run.lock` | data folder next to the databases | exists only while a live `revi` runs |
+Cars database, schema 3, also holds `extr_ai` (what the AI filled), `revi_cach` (answers by text hash) and the view `extr_fin` (rules value first, else the AI value, column `src`).

@@ -74,6 +74,16 @@ Output: `freq | gate | messages 15 | words 33 (...)` then one `word count` line 
 - A field it cannot read for sure stays empty and `warn` says why (`price_multi` = two different prices, `km_range` = km out of range, and so on). It never guesses.
 - A new rule set changes the setup: an older cars database stops `sync --cars` with exit 4. Move it aside and run `sync --cars --live` again.
 
+## Let an AI check the empty car fields (`revi`, optional)
+Off by default. The rules (`extr`) stay the first word; the AI only tries the fields they left empty (often the year) and must point at the exact words in the message. Our parser then reads the number, so the AI never makes one up. Phone numbers are masked before anything is sent; only the cleaned text goes out.
+1. Needs the `claude` command (Claude Code, logged in) or `llama-cli`. Set `revi_enab` to `true` in `aa-conf-main.json`.
+2. Practice run, nothing sent: `vi-text-clea revi` → `dry-run | revi | rows 112 cands 88 …` (`cands` = messages that would be asked).
+3. Small real run: set `revi_rows_maxz` to 20, then `vi-text-clea revi --live` → `live | revi | … fill 20 rej 0 … calls 2 cost 0.0776`. `cost` is the Claude figure for the run; with a subscription plan it is not billed per call.
+4. Read the result: `sqlite3 -readonly <db> "select year, pric_publ, km, src from extr_fin where src != ''"`. `src` says which fields the AI filled. The raw answers are in table `extr_ai` (column `quot` holds the words it pointed at).
+5. Automatic: turn on hub job `puls-30mi` (30 min, step `text-revi`).
+- `rej` = an answer our parser did not accept (made-up words, two prices, a field that was not asked). `miss` = the AI skipped a message; it is asked again next run. `fail` = the tool did not work (exit 1): run `claude -p "hi"` by hand to see why. `capped` = the day limit `revi_call_dayz` is reached.
+- The same text is never asked twice (answer cache). A newer version of a message drops its old AI row.
+
 ## Choose the tone style
 Put `"tone_styl": "new"` (hòa, khỏe, thủy) or `"old"` (hoà, khoẻ, thuỷ) in `aa-conf-main.json`. `"none"` leaves tone marks where they are.
 
@@ -106,5 +116,8 @@ Output: `không xe số được rồi`
 | `Zalo store has an unknown schema` (exit 4) | Update `za-zalo-mess` and `vi-text-clea` to matching versions. |
 | `Zalo store was rebuilt` (exit 4) | Move our `.db` aside by hand, then run `sync` again to rebuild it from the first line. |
 | `output DB is not usable` (exit 4) | Move that file aside by hand and run `sync` again. |
+| `AI review is off` (exit 2) | Set `revi_enab` to `true` in `aa-conf-main.json`, then run `revi --live` again. |
+| `AI call failed` (exit 1) | The AI tool did not answer: run `claude -p "hi"` by hand; check `revi_clau_exec`, `revi_chai_orde`, `revi_time_secs`. Rows stay for the next run. |
+| `output DB is not usable` on `revi` (exit 4) | Run `sync --cars --live` once first: `revi` needs the cars database at schema 3. |
 | `settings changed since this DB was built` (exit 4) | Put the old setting back, or move the old `.db` aside and run `sync` again. |
 | `unknown flag` | Check the flag name with `vi-text-clea help`. |
