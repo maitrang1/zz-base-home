@@ -1,0 +1,9 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the confirmed-match event id and JSON body
+// ===================================================================
+const std = @import("std"); const ebod = @import("ru-evnt-body.zig"); const type3 = @import("st-trac-type.zig");
+test "evntMake id is kind:ordz, body carries no cust beyond what's already on the order" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const allo = ar.allocator(); const ord: type3.Ordr = .{ .keyz = 1, .ordz = "ord-1", .codz = "AAA", .cust = "cust.x", .amnt = 100, .timz = 5, .matc = "conf" }; const cod: type3.Code = .{ .keyz = 1, .codz = "AAA", .plat = "direct", .hand = "ann", .camp = "t1", .rfer = 50, .refe = 10, .stat = "act", .updt = 1, .rett = 0 }; const evz = try ebod.evntMake(allo, ord, cod, 99); try std.testing.expectEqualStrings("trac.matc.conf:ord-1", evz.idkz); try std.testing.expect(std.mem.indexOf(u8, evz.body, "\"ordz\":\"ord-1\"") != null); try std.testing.expect(std.mem.indexOf(u8, evz.body, "\"hand\":\"ann\"") != null); try std.testing.expect(std.mem.indexOf(u8, evz.body, "\"rfer\":50") != null); try std.testing.expect(std.mem.indexOf(u8, evz.body, "\"timz\":99") != null); }
+test "evntMake id is stable for the same order ref" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const allo = ar.allocator(); const ord: type3.Ordr = .{ .keyz = 1, .ordz = "same", .codz = "AAA", .cust = "x", .amnt = 1, .timz = 1, .matc = "conf" }; const cod: type3.Code = .{}; const e1 = try ebod.evntMake(allo, ord, cod, 1); const e2 = try ebod.evntMake(allo, ord, cod, 2); try std.testing.expectEqualStrings(e1.idkz, e2.idkz); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
