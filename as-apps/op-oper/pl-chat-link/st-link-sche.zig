@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: link.db schema, stamp, open file or memory copy
+// Flo: open > refuse foreign stamp > migrate tables (even, ordr, ntfy) > stamp new file
+// I/O: db path + Conf (caller) > open Dbzz (link.db file or :memory:)
+// ===================================================================
+const std = @import("std"); const sqli = @import("st-link-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
+pub const CF = .{ .appd = 0x706c636c, .dire = "link.db" };
+const STEP = [_][:0]const u8{ "CREATE TABLE even(seqz INTEGER PRIMARY KEY AUTOINCREMENT, evid TEXT NOT NULL UNIQUE, kind TEXT NOT NULL CHECK(kind IN ('ask','link','paid','canc','expd')), ordr TEXT NOT NULL, amnt INTEGER NOT NULL DEFAULT 0, urlz TEXT NOT NULL DEFAULT '', code INTEGER NOT NULL DEFAULT 0, timz INTEGER NOT NULL, hash TEXT NOT NULL, stat TEXT NOT NULL, runz TEXT NOT NULL DEFAULT '', cret INTEGER NOT NULL) STRICT; CREATE INDEX even_ordr ON even(ordr, seqz); CREATE TABLE ordr(ordr TEXT PRIMARY KEY, chan TEXT NOT NULL CHECK(chan IN ('msgr','zalo','site')), cidz TEXT NOT NULL, stat TEXT NOT NULL CHECK(stat IN ('want','link','paid','canc','expd','misz')), amnt INTEGER NOT NULL CHECK(amnt > 0), paid INTEGER NOT NULL DEFAULT 0, dscr TEXT NOT NULL DEFAULT '', urlz TEXT NOT NULL DEFAULT '', code INTEGER UNIQUE, expi INTEGER NOT NULL DEFAULT 0, sinz INTEGER NOT NULL, roun INTEGER NOT NULL DEFAULT 1) STRICT; CREATE INDEX ordr_stat ON ordr(stat, sinz); CREATE TABLE ntfy(seqz INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK(kind IN ('want','link','paid','canc','expd','misz')), ordr TEXT NOT NULL, chan TEXT NOT NULL, cidz TEXT NOT NULL, amnt INTEGER NOT NULL, paid INTEGER NOT NULL DEFAULT 0, urlz TEXT NOT NULL DEFAULT '', text TEXT NOT NULL DEFAULT '', timz INTEGER NOT NULL, runz TEXT NOT NULL DEFAULT '') STRICT;" };
+const STMP = std.fmt.comptimePrint("PRAGMA application_id={d};", .{CF.appd});
+pub fn direOpen(allo: std.mem.Allocator, path: [:0]const u8, only: bool, conf: cfgz.Conf) !sqli.Dbzz { var dbzz = try sqli.Dbzz.openMode(path, only, conf.busy_msec, conf.sqli_sync_dire, !std.mem.eql(u8, path, ":memory:")); errdefer dbzz.close(); const have = try dbzz.pragGet("PRAGMA application_id;"); if (have != 0 and have != CF.appd) return error.FileClash; if (only) return dbzz; try dbzz.migr(allo, &STEP); if (have == 0) try dbzz.exec(STMP); return dbzz; }
+pub fn memoOpen(allo: std.mem.Allocator, conf: cfgz.Conf) !sqli.Dbzz { return direOpen(allo, ":memory:", false, conf); }
+pub fn memoCopy(allo: std.mem.Allocator, path: [:0]const u8, conf: cfgz.Conf) !sqli.Dbzz { var srcz = try direOpen(allo, path, true, conf); defer srcz.close(); var memo = try sqli.Dbzz.openMode(":memory:", false, conf.busy_msec, conf.sqli_sync_dire, false); errdefer memo.close(); try srcz.copyInto(&memo); try memo.migr(allo, &STEP); return memo; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

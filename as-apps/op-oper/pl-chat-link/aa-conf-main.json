@@ -1,0 +1,19 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\op-oper\\pl-chat-link",
+"data_dirz_unix": "~/.zz-base-part/as-apps/op-oper/pl-chat-link",
+"busy_msec": 5000,
+"sqli_sync_dire": "FULL",
+"link_host_list": ["pay.payos.vn"],
+"amnt_minz": 1000,
+"amnt_maxz": 500000000,
+"amnt_unit": "đ",
+"desc_byte_maxz": 25,
+"idzz_byte_maxz": 128,
+"text_link_tmpl": "Link thanh toán đơn {order} ({amount}): {url}",
+"text_paid_tmpl": "Đã nhận {amount} cho đơn {order}. Cảm ơn bạn!",
+"text_canc_tmpl": "Link thanh toán đơn {order} đã được hủy.",
+"text_expd_tmpl": "Link thanh toán đơn {order} đã hết hạn. Nhắn shop để nhận link mới.",
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000,
+"outb_rows_maxz": 500
+}

@@ -1,0 +1,8 @@
+.{
+    .name = .trac,
+    .version = "0.1.0",
+    .fingerprint = 0x3a313eeda962c0e1,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}
