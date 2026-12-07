@@ -137,7 +137,7 @@ var outz: std.ArrayList(u8) = .empty;
 var curz: usize = 0;
 try outz.appendSlice(sara, pref);
 for (hits) |hit| {
-const decd = plan.decide(conf, pmask, hit.kind, false, true);
+const decd = plan.decide(conf, pmask, if (hit.kind == .bare) .rela else hit.kind, false, true);
 mask |= decd.mask;
 if (decd.skip) skip = true;
 try outz.appendSlice(sara, tgt[curz..hit.offz]);

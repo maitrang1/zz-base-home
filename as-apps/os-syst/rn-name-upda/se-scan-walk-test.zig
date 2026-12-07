@@ -162,5 +162,46 @@ try std.testing.expect(walk.skipDir(win, "Windows", "C:/Windows", &.{"c:/windows
 try std.testing.expect(!walk.skipDir(nix, "Windows", "C:/Windows", &.{"c:/windows"}));
 try std.testing.expect(walk.skipDir(win, "NODE_MODULES", "C:/a/NODE_MODULES", &.{"node_modules"}));
 }
+fn targName(allo: std.mem.Allocator, old: []const u8, new: []const u8, name: []const []const u8, stem: []const []const u8) !walk.Targ {
+return .{ .osy = NIX, .old = old, .new = new, .olds = &.{}, .news = &.{}, .names = try vari.nameVari(allo, old, new, false), .twin = .{ .name = name, .stem = stem } };
+}
+const NIX: osys.Osys = .{ .wind = false, .caze = false };
+test "judge: no twin = apply (a plain word with no folder before it stays flagged)" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+const targ = try targName(allo, "/r/a/rn-tool", "/r/a/rn-fixz", &.{}, &.{});
+try std.testing.expectEqual(walk.Verd.appl, walk.judge(targ, "/r/z/doc.txt", .name, 0));
+const word = try targName(allo, "/r/a/tool", "/r/a/fixz", &.{}, &.{});
+try std.testing.expectEqual(walk.Verd.comp, walk.judge(word, "/r/z/doc.txt", .name, 0));
+try std.testing.expectEqual(walk.Verd.appl, walk.judge(word, "/r/z/doc.txt", .name, 1));
+}
+test "judge: a twin nearer the file = not ours (drop); old nearer or a tie = flagged; a folder before the name that only old has = apply" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+const targ = try targName(allo, "/r/a/app/rn-tool", "/r/a/app/rn-fixz", &.{"/r/b/skil/rn-tool"}, &.{});
+try std.testing.expectEqual(walk.Verd.comp, walk.judge(targ, "/r/a/app/doc.txt", .name, 0));
+try std.testing.expectEqual(walk.Verd.drop, walk.judge(targ, "/r/b/skil/rn-tool/SKILL.md", .name, 0));
+try std.testing.expectEqual(walk.Verd.comp, walk.judge(targ, "/r/doc.txt", .name, 0));
+try std.testing.expectEqual(walk.Verd.appl, walk.judge(targ, "/r/b/skil/doc.txt", .name, 1));
+}
+test "judge: stem hits look at stem twins only" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+const targ = try targName(allo, "/r/do/qq-work-demo.txt", "/r/do/qq-work-fixz.txt", &.{}, &.{"/r/as/qq-work-demo"});
+try std.testing.expectEqual(walk.Verd.appl, walk.judge(targ, "/r/x.md", .name, 0));
+try std.testing.expectEqual(walk.Verd.comp, walk.judge(targ, "/r/x.md", .stem, 0));
+try std.testing.expectEqual(walk.Verd.drop, walk.judge(targ, "/r/as/x.md", .stem, 0));
+}
+test "distance: folder steps between two dirs; another root is farther than any" {
+try std.testing.expectEqual(@as(usize, 0), walk.distOf(NIX, "/r/a", "/r/a"));
+try std.testing.expectEqual(@as(usize, 1), walk.distOf(NIX, "/r/a/b", "/r/a"));
+try std.testing.expectEqual(@as(usize, 4), walk.distOf(NIX, "/r/a/b", "/r/c/d"));
+try std.testing.expectEqual(@as(usize, 1), walk.distOf(NIX, "/", "/r"));
+const win: osys.Osys = .{ .wind = true, .caze = true };
+try std.testing.expectEqual(@as(usize, 3), walk.distOf(win, "C:/a", "D:/b"));
+}
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

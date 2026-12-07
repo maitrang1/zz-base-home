@@ -126,5 +126,30 @@ const olds = try vari.u16Vari(allo, try vari.absVari(allo, WIN, "E:/p/old"));
 const news = try vari.u16Vari(allo, try vari.absVari(allo, WIN, "E:/p/new"));
 try std.testing.expectEqual(olds.len, news.len);
 }
+test "stem: the name without its last ending; dot files and folders keep the whole name" {
+try std.testing.expectEqualStrings("qq-task-note", vari.stemOf("qq-task-note.txt"));
+try std.testing.expectEqualStrings("a.tar", vari.stemOf("a.tar.gz"));
+try std.testing.expectEqualStrings(".gitignore", vari.stemOf(".gitignore"));
+try std.testing.expectEqualStrings("ac-auto-task", vari.stemOf("ac-auto-task"));
+}
+test "name forms: a file gives name + stem with the old parent folders as tail; a folder or an unchanged stem gives the name only" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+const file = try vari.nameVari(allo, "E:/r/do/qq-task-note.txt", "E:/r/do/qq-task-notx.txt", false);
+try std.testing.expectEqual(@as(usize, 2), file.olds.len);
+try std.testing.expectEqual(file.olds.len, file.news.len);
+try std.testing.expectEqual(vari.Kind.name, file.olds[0].kind);
+try std.testing.expectEqualStrings("qq-task-note.txt", file.olds[0].text);
+try std.testing.expectEqualStrings("qq-task-notx.txt", file.news[0].text);
+try std.testing.expectEqual(vari.Kind.stem, file.olds[1].kind);
+try std.testing.expectEqualStrings("qq-task-note", file.olds[1].text);
+try std.testing.expectEqualStrings("qq-task-notx", file.news[1].text);
+try std.testing.expectEqual(@as(usize, 2), file.olds[0].tail.len);
+try std.testing.expectEqualStrings("r", file.olds[0].tail[0]);
+try std.testing.expectEqualStrings("do", file.olds[0].tail[1]);
+try std.testing.expectEqual(@as(usize, 1), (try vari.nameVari(allo, "E:/r/v1.2", "E:/r/v1.3", true)).olds.len);
+try std.testing.expectEqual(@as(usize, 1), (try vari.nameVari(allo, "/r/a.md", "/r/a.txt", false)).olds.len);
+}
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

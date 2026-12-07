@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Tests scan roots, skip list, forms and pair errors
-// Flo: roots (explicit, volume, all drives) > skips hold the data dir > forms for text and binary > messages
+// Flo: roots (explicit, repo default, --alls volume or all drives) > skips hold the data dir > forms for text and binary > messages
 // I/O: tmp dir > pass or fail
 // Run: zig build test --build-file E:\zz-base-home\as-apps\os-syst\rn-name-upda\build.zig
 // ===================================================================
@@ -36,7 +36,7 @@ const roots = try scan.rootsOf(&ctxz, try std.fmt.allocPrint(allo, "{s}/p/old", 
 try std.testing.expectEqual(@as(usize, 1), roots.len);
 try std.testing.expectEqualStrings(root, roots[0]);
 }
-test "empty roots with all-drives off: only the old path's volume" {
+test "--alls with all-drives off: only the old path's volume" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
@@ -47,13 +47,13 @@ var conf: cfgz.Conf = .{};
 conf.scan_alls_driv = false;
 var aw: std.Io.Writer.Allocating = .init(allo);
 var ctxz = try make.make(allo, &aw.writer, root, conf, false);
-ctxz.conf.scan_root_list = &.{};
+ctxz.ladd.alls = true;
 const old = try std.fmt.allocPrint(allo, "{s}/p/old", .{root});
 const roots = try scan.rootsOf(&ctxz, old);
 try std.testing.expectEqual(@as(usize, 1), roots.len);
 try std.testing.expectEqualStrings(osys.rootOf(old), roots[0]);
 }
-test "empty roots with all-drives on: every fixed drive on Windows, / elsewhere" {
+test "--alls with all-drives on: every fixed drive on Windows, / elsewhere; scan_root_list is ignored" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
@@ -62,7 +62,7 @@ defer tmp.cleanup();
 const root = try fake.rootOf(allo, &tmp);
 var aw: std.Io.Writer.Allocating = .init(allo);
 var ctxz = try make.make(allo, &aw.writer, root, .{}, false);
-ctxz.conf.scan_root_list = &.{};
+ctxz.ladd.alls = true;
 const roots = try scan.rootsOf(&ctxz, try std.fmt.allocPrint(allo, "{s}/p/old", .{root}));
 if (osys.host.wind) {
 const drvs = try osys.drivesFixed(allo);
@@ -72,6 +72,26 @@ for (drvs, roots) |left, righ| try std.testing.expectEqualStrings(left, righ);
 try std.testing.expectEqual(@as(usize, 1), roots.len);
 try std.testing.expectEqualStrings("/", roots[0]);
 }
+}
+test "no --alls and no scan_root_list: the repo root only (repo_loca_*), and no registry or crontab" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const root = try fake.rootOf(allo, &tmp);
+var aw: std.Io.Writer.Allocating = .init(allo);
+var ctxz = try make.make(allo, &aw.writer, root, .{}, false);
+try std.testing.expect(scan.locaOn(&ctxz));
+ctxz.conf.scan_root_list = &.{};
+ctxz.conf.repo_loca_wind = try std.fmt.allocPrint(allo, "{s}/repo", .{root});
+ctxz.conf.repo_loca_unix = ctxz.conf.repo_loca_wind;
+const roots = try scan.rootsOf(&ctxz, try std.fmt.allocPrint(allo, "{s}/repo/old", .{root}));
+try std.testing.expectEqual(@as(usize, 1), roots.len);
+try std.testing.expectEqualStrings(ctxz.conf.repo_loca_wind, roots[0]);
+try std.testing.expect(!scan.locaOn(&ctxz));
+ctxz.ladd.alls = true;
+try std.testing.expect(scan.locaOn(&ctxz));
 }
 test "the skip list holds the config list plus the data dir" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);

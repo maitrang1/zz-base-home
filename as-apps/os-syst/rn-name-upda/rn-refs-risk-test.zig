@@ -204,5 +204,21 @@ try std.testing.expect(std.mem.indexOf(u8, scn.lrefs[0].newv, "p") != null and s
 try std.testing.expect(std.mem.indexOf(u8, scn.lrefs[0].newv, "old") == null);
 try std.testing.expect(!scn.lrefs[0].skip);
 }
+test "a relative symlink to a sibling (target = the bare name) is an exact path: it is retargeted, not flagged" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const root = try fake.rootOf(allo, &tmp);
+try fake.putz(&tmp, "p/old/x.txt", "x");
+tmp.dir.symLink(std.testing.io, "old", "p/ln", .{ .is_directory = true }) catch return error.SkipZigTest;
+var aw: std.Io.Writer.Allocating = .init(allo);
+const ctxz = try make.make(allo, &aw.writer, root, .{}, false);
+const scn = try scan.collect(&ctxz, try std.fmt.allocPrint(allo, "{s}/p/old", .{root}), try std.fmt.allocPrint(allo, "{s}/p/new", .{root}));
+try std.testing.expectEqual(@as(usize, 1), scn.lrefs.len);
+try std.testing.expectEqualStrings("new", scn.lrefs[0].newv);
+try std.testing.expect(!scn.lrefs[0].skip);
+}
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

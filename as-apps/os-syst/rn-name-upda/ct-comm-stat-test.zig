@@ -26,6 +26,28 @@ const outz = aw.written();
 try std.testing.expect(std.mem.startsWith(u8, outz, "rn-name-upda 0.1.0 · "));
 for (names) |name| try std.testing.expect(std.mem.indexOf(u8, outz, name) != null);
 }
+test "scope line: own roots, the repo by default, the whole machine with --alls" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const root = try fake.rootOf(allo, &tmp);
+var aw: std.Io.Writer.Allocating = .init(allo);
+var ctxz = try make.make(allo, &aw.writer, root, .{}, false);
+_ = try stat.comm(&ctxz, &.{});
+try std.testing.expect(std.mem.indexOf(u8, aw.written(), "\nscope scan_root_list\n") != null);
+aw.clearRetainingCapacity();
+ctxz.conf.scan_root_list = &.{};
+ctxz.conf.repo_loca_wind = try std.fmt.allocPrint(allo, "{s}/repo", .{root});
+ctxz.conf.repo_loca_unix = ctxz.conf.repo_loca_wind;
+_ = try stat.comm(&ctxz, &.{});
+try std.testing.expect(std.mem.indexOf(u8, aw.written(), try std.fmt.allocPrint(allo, "\nscope repo {s}/repo\n", .{root})) != null);
+aw.clearRetainingCapacity();
+ctxz.ladd.alls = true;
+_ = try stat.comm(&ctxz, &.{});
+try std.testing.expect(std.mem.indexOf(u8, aw.written(), "\nscope whole machine (--alls)\n") != null);
+}
 test "a key set to false drops out of the list" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();

@@ -4,7 +4,7 @@ Rename a file or folder, and fix every place that points to it.
 
 ## What it does
 
-You give `rn` the old name and the new name. It finds the places that mention the old path: notes, scripts, config files, shortcuts, links, the Windows registry, your crontab. It changes them to the new path and renames the item. If anything goes wrong, it puts everything back. You can also undo a finished run.
+You give `rn` the old name and the new name. It finds the places that mention it: full paths, parts of paths like `docs/old.txt`, and the name on its own, in notes, code, comments, scripts, config files, shortcuts and links. By default it searches the repo; add `--alls` to search the whole machine, plus the Windows registry or your crontab. It changes them to the new path and renames the item. If anything goes wrong, it puts everything back. You can also undo a finished run.
 
 Nothing is deleted. Before it touches a file, it saves a copy.
 
@@ -58,7 +58,7 @@ undone 20261123-140621 · restored 5 · already ok 0
 - `runz` without `--live` only previews. Add `--live` to change things.
 - Some places are risky, so `rn` lists them and leaves them alone: other users' files, system folders, program folders, cloud-synced folders, git folders, signed or lock files, and binary files. You can allow each one in the settings.
 - The new name must sit in the same folder as the old one. Moving to another folder is not built yet.
-- A short word like `old` on its own is never changed. Only full paths are.
+- A name on its own is changed only when it can mean nothing else. If another file has the same name, or it is a plain word like `old` with no folder before it, `rn` lists it as `comp` and leaves it alone.
 
 ## Next
 

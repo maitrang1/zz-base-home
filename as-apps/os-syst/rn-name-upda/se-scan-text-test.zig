@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Tests for finding path refs inside one text
-// Flo: each form found > boundaries > overlaps > lines > case rules > bad shape
+// Flo: each form found > boundaries > overlaps > lines > case rules > bad shape > bare name, stem, tail, already-new
 // I/O: none > pass or fail
 // Run: zig build test --build-file E:\zz-base-home\as-apps\os-syst\rn-name-upda\build.zig
 // ===================================================================
@@ -162,6 +162,51 @@ const olds = try vari.u16Vari(allo, try vari.absVari(allo, NIX, "/a/old"));
 const news = try vari.u16Vari(allo, try vari.absVari(allo, NIX, "/a/new"));
 const hits = try stex.scanText(allo, NIX, "/\x00a\x00/\x00o\x00l\x00d\x002\x00", olds, news);
 try std.testing.expectEqual(@as(usize, 0), hits.len);
+}
+fn scanName(arna: std.mem.Allocator, osy: osys.Osys, text: []const u8, old: []const u8, new: []const u8) ![]stex.Hit {
+const pair = try vari.nameVari(arna, old, new, false);
+return stex.scanText(arna, osy, text, pair.olds, pair.news);
+}
+test "bare name: whole token anywhere, partial paths count the old parent folders, other paths and longer names are not hits" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const text = "qq-demo-tool: x\nsee qq-apps/qq-syst/qq-demo-tool/CLAUDE.md\nfoo/qq-demo-tool\nqq-demo-tool-test.zig qq-demo-tool.exe zqq-demo-tool\n";
+const hits = try scanName(arna.allocator(), NIX, text, "/r/qq-apps/qq-syst/qq-demo-tool", "/r/qq-apps/qq-syst/qq-demo-fixz");
+try std.testing.expectEqual(@as(usize, 2), hits.len);
+try std.testing.expectEqual(@as(u32, 1), hits[0].line);
+try std.testing.expectEqual(@as(u8, 0), hits[0].deep);
+try std.testing.expectEqual(vari.Kind.name, hits[0].kind);
+try std.testing.expectEqual(@as(u32, 2), hits[1].line);
+try std.testing.expectEqual(@as(u8, 2), hits[1].deep);
+try std.testing.expectEqualStrings("qq-demo-fixz", hits[1].newz);
+}
+test "stem: found without its ending, never with another ending; the full name wins over the stem" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const hits = try scanName(arna.allocator(), NIX, "qq-task-note | qq-task-note.txt | qq-task-note.md | qq-task-note.\n", "/r/do/qq-task-note.txt", "/r/do/qq-task-notx.txt");
+try std.testing.expectEqual(@as(usize, 3), hits.len);
+try std.testing.expectEqual(vari.Kind.stem, hits[0].kind);
+try std.testing.expectEqual(vari.Kind.name, hits[1].kind);
+try std.testing.expectEqual(@as(usize, 16), hits[1].lenz);
+try std.testing.expectEqual(vari.Kind.stem, hits[2].kind);
+}
+test "text already in the new form is not a hit (case-only rename)" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const hits = try scanName(arna.allocator(), WIN, "foo and Foo", "C:/r/Foo", "C:/r/foo");
+try std.testing.expectEqual(@as(usize, 1), hits.len);
+try std.testing.expectEqual(@as(usize, 8), hits[0].offz);
+}
+test "a bare name and a same-dir relative bare at one spot: the name kind wins" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+const rela = try vari.relaVari(allo, NIX, "/r", "/r/old");
+const relb = try vari.relaVari(allo, NIX, "/r", "/r/new");
+const name = try vari.nameVari(allo, "/r/old", "/r/new", true);
+const hits = try stex.scanText(allo, NIX, "the old one", try std.mem.concat(allo, vari.Vari, &.{ rela, name.olds }), try std.mem.concat(allo, vari.Vari, &.{ relb, name.news }));
+try std.testing.expectEqual(@as(usize, 1), hits.len);
+try std.testing.expectEqual(vari.Kind.name, hits[0].kind);
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

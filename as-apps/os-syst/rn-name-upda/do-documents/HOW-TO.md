@@ -11,7 +11,7 @@ E:\zz-base-home\as-apps\os-syst\rn-name-upda\zig-out\bin\rn-name-upda.exe plan R
 ```
 
 2. Read the second line. `apply 6` means 6 places will change. `skip 3` means 3 places are listed but left alone.
-3. Each line after that is one place: `do` (will change) or `skip` (left alone), its kind, the file and line.
+3. Each line after that is one place: `do` (will change) or `skip` (left alone), its class, the file and line, and the kind of mention: `fwds` `nati` `dbls` `urlz` (full path), `rela` (relative path), `name` (the name, maybe after some of its folders), `stem` (a file name without its ending), `bare` (a name that is not clear).
 
 The exit code is 0 when nothing is skipped and 3 when something is skipped.
 
@@ -75,11 +75,22 @@ E:\zz-base-home\as-apps\os-syst\rn-name-upda\zig-out\bin\rn-name-upda.exe stat
 
 ```
 rn-name-upda 0.1.0 · windows · data R:/tena/as-apps/os-syst/rn-name-upda
+scope repo E:/zz-base-home
 skip on: bina arch sign_hash othe_user syst_owne runn_proc sync_remo pack_mana comp_part urls_exte gitz_hist
 last run 20261123-140621: done
 ```
 
 If the last line says `open run`, a run was cut short. Run `rn-name-upda undo <id> --live --force` to put things back.
+
+## Search the whole machine
+
+By default `rn` searches only the repo (`repo_loca_wind` / `repo_loca_unix`). Add `--alls` to search every fixed drive (`/` on Linux and macOS), plus the Windows registry or your crontab:
+
+```
+E:\zz-base-home\as-apps\os-syst\rn-name-upda\zig-out\bin\rn-name-upda.exe --alls plan R:\work\old-app R:\work\new-app
+```
+
+`stat` shows which scope is on.
 
 ## Use a different settings file
 

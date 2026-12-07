@@ -25,7 +25,7 @@ const body = try std.json.Stringify.valueAlloc(ctxz.allo, Outz{ .vers = CF.vers,
 try ctxz.outw.print("{s}\n", .{body});
 return .okay;
 }
-try ctxz.outw.print("rn-name-upda {s} · {s} · data {s}\nskip on:", .{ CF.vers, osnm, data });
+try ctxz.outw.print("rn-name-upda {s} · {s} · data {s}\nscope {s}\nskip on:", .{ CF.vers, osnm, data, scop });
 inline for (@typeInfo(Skip).@"struct".field_names) |name| { if (@field(skip, name)) try ctxz.outw.print(" {s}", .{name}); }
 try ctxz.outw.print("\n", .{});
 const last = (try stor.idLast(ctxz)) orelse return .okay;

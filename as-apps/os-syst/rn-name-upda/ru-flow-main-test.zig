@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Tests the whole flow: happy run, rollback, flagged refs
-// Flo: run on a fake machine > check files, names, journal > inject a fault at each step > tree must be byte-identical
+// Flo: run on a fake machine > check files, names, journal > inject a fault at each step > tree must be byte-identical > bare names, stems, twins
 // I/O: tmp dir > pass or fail
 // Run: zig build test --build-file E:\zz-base-home\as-apps\os-syst\rn-name-upda\build.zig
 // ===================================================================
@@ -181,6 +181,55 @@ try std.testing.expect(rsl.left >= 1);
 try std.testing.expectEqual(@as(usize, 4), rsl.patched + rsl.left);
 try std.testing.expect(fake.hasz(&tmp, "p/new/x.txt"));
 try std.testing.expectEqual(jour.State.done, try stateOf(allo, &ctxz, rsl.id));
+}
+test "file rename: bare names, partial paths and the stem are patched everywhere; other paths and longer names stay; undo is byte-identical" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const root = try fake.rootOf(allo, &tmp);
+const rels = [_][]const u8{ "p/docs/qq-task-note.txt", "p/README.md", "p/zz/code.zig" };
+try fake.putz(&tmp, rels[0], "self\n");
+try fake.putz(&tmp, rels[1], "read docs/qq-task-note.txt, qq-task-note.txt and qq-task-note; not qq-task-note-test.txt or other/qq-task-note.txt\n");
+try fake.putz(&tmp, rels[2], "// see qq-task-note (stem) and qq-task-note.md\n");
+const before = try fake.dumpz(allo, &tmp, &rels);
+var aw: std.Io.Writer.Allocating = .init(allo);
+const ctxz = try make.make(allo, &aw.writer, root, .{}, false);
+const old = try std.fmt.allocPrint(allo, "{s}/p/docs/qq-task-note.txt", .{root});
+const rsl = try flow.runFlow(&ctxz, old, try std.fmt.allocPrint(allo, "{s}/p/docs/qq-task-notx.txt", .{root}), .{});
+try std.testing.expectEqual(exit.Code.okay, rsl.code);
+try std.testing.expectEqual(@as(usize, 4), rsl.patched);
+try std.testing.expectEqual(@as(usize, 2), rsl.files);
+try std.testing.expectEqual(@as(usize, 0), rsl.left);
+try std.testing.expectEqualStrings("read docs/qq-task-notx.txt, qq-task-notx.txt and qq-task-notx; not qq-task-note-test.txt or other/qq-task-note.txt\n", try fake.readz(allo, &tmp, "p/README.md"));
+try std.testing.expectEqualStrings("// see qq-task-notx (stem) and qq-task-note.md\n", try fake.readz(allo, &tmp, "p/zz/code.zig"));
+try std.testing.expect(fake.hasz(&tmp, "p/docs/qq-task-notx.txt"));
+const ur = try undo.undoRun(&ctxz, rsl.id, .{ .live = true });
+try std.testing.expectEqual(exit.Code.okay, ur.code);
+try std.testing.expectEqualSlices(u8, before, try fake.dumpz(allo, &tmp, &rels));
+}
+test "same-name twins: the twin's own mentions stay untouched, unclear ones are flagged, a path only old has is patched" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const root = try fake.rootOf(allo, &tmp);
+try fake.putz(&tmp, "p/a/qq-rule.txt", "rule a\n");
+try fake.putz(&tmp, "p/b/qq-rule.txt", "rule b\n");
+try fake.putz(&tmp, "p/a/CL.md", "read qq-rule.txt\n");
+try fake.putz(&tmp, "p/b/CL.md", "read qq-rule.txt\n");
+try fake.putz(&tmp, "p/x.md", "see a/qq-rule.txt and b/qq-rule.txt\n");
+var aw: std.Io.Writer.Allocating = .init(allo);
+const ctxz = try make.make(allo, &aw.writer, root, .{}, false);
+const rsl = try flow.runFlow(&ctxz, try std.fmt.allocPrint(allo, "{s}/p/a/qq-rule.txt", .{root}), try std.fmt.allocPrint(allo, "{s}/p/a/qq-ruls.txt", .{root}), .{});
+try std.testing.expectEqual(exit.Code.find, rsl.code);
+try std.testing.expectEqual(@as(usize, 1), rsl.patched);
+try std.testing.expectEqual(@as(usize, 1), rsl.flagd);
+try std.testing.expectEqualStrings("see a/qq-ruls.txt and b/qq-rule.txt\n", try fake.readz(allo, &tmp, "p/x.md"));
+try std.testing.expectEqualStrings("read qq-rule.txt\n", try fake.readz(allo, &tmp, "p/a/CL.md"));
+try std.testing.expectEqualStrings("read qq-rule.txt\n", try fake.readz(allo, &tmp, "p/b/CL.md"));
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

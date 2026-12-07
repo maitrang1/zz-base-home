@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Tests for the whole-path boundary rules
-// Flo: byte before > byte after > combined match check
+// Flo: byte before > byte after > combined match check > bare-name parent tail
 // I/O: none > pass or fail
 // Run: zig build test --build-file E:\zz-base-home\as-apps\os-syst\rn-name-upda\build.zig
 // ===================================================================
@@ -77,6 +77,41 @@ try std.testing.expect(boun.okMatc(.u16l, pat ++ "\x00\x30", 0, pat.len));
 try std.testing.expect(boun.okMatc(.u16l, pat ++ ".\x00 \x00", 0, pat.len));
 try std.testing.expect(!boun.okMatc(.u16l, pat ++ ".\x00t\x00", 0, pat.len));
 try std.testing.expect(boun.okMatc(.u16l, pat ++ "/\x00b\x00", 0, pat.len));
+}
+const osys = @import("ut-osys-adap.zig");
+const NIX: osys.Osys = .{ .wind = false, .caze = false };
+const WIN: osys.Osys = .{ .wind = true, .caze = true };
+const TAIL = [_][]const u8{ "zz", "qq-apps", "qq-syst" };
+fn deep(osy: osys.Osys, text: []const u8, name: []const u8, tail: []const []const u8) ?u8 { return boun.tailDeep(osy, text, std.mem.lastIndexOf(u8, text, name).?, tail); }
+test "tail: a bare name has depth 0; each old parent folder written before it adds one" {
+try std.testing.expectEqual(@as(?u8, 0), deep(NIX, "see qq-demo-tool here", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 1), deep(NIX, "(qq-syst/qq-demo-tool)", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 2), deep(NIX, "qq-apps/qq-syst/qq-demo-tool/CLAUDE.md", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 3), deep(WIN, "x zz\\\\qq-apps\\\\qq-syst\\\\qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 3), deep(NIX, "~/zz/qq-apps/qq-syst/qq-demo-tool", "qq-demo-tool", &TAIL));
+}
+test "tail: another parent folder means another path (null); ., .., ~, $VAR, %VAR%, <x> and drives stop the walk" {
+try std.testing.expectEqual(@as(?u8, null), deep(NIX, "foo/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, null), deep(NIX, "xqq-syst/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, null), deep(NIX, "https://github.com/u/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, null), deep(NIX, "zz-dele-auto/qq-apps/qq-syst/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 0), deep(NIX, "../qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 1), deep(NIX, "./qq-syst/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 0), deep(NIX, "$HOME/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 0), deep(WIN, "%USERPROFILE%\\qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 0), deep(NIX, "<app>/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, 0), deep(WIN, "E:/qq-demo-tool", "qq-demo-tool", &TAIL));
+}
+test "tail: folders with spaces match whole, and case follows the OS" {
+try std.testing.expectEqual(@as(?u8, 3), deep(WIN, "C:/Users/Dell 7750/x/old", "old", &.{ "Users", "Dell 7750", "x" }));
+try std.testing.expectEqual(@as(?u8, 1), deep(WIN, "QQ-SYST/qq-demo-tool", "qq-demo-tool", &TAIL));
+try std.testing.expectEqual(@as(?u8, null), deep(NIX, "QQ-SYST/qq-demo-tool", "qq-demo-tool", &TAIL));
+}
+test "before: a bare name may follow a separator but never a name char or a dot" {
+try std.testing.expect(boun.okBefore(.name, "a/old", 2));
+try std.testing.expect(boun.okBefore(.stem, "a\\old", 2));
+try std.testing.expect(!boun.okBefore(.name, "x-old", 2));
+try std.testing.expect(!boun.okBefore(.name, ".old", 1));
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
