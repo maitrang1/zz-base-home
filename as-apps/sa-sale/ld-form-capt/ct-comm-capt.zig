@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: capt and load commands: record lead events, dry-run first
-// Flo: build or read lines > check all > dry: memory copy > live: lock + one transaction > print result
+// Des: capt, load, forg: record lead events or erase one person
+// Flo: build or read lines > check all > dry: memory copy > live: lock + one transaction > print result; forg: drop lead + blank its events the same way
 // I/O: Ctxz (flags or JSONL file) > stdout line or JSON; exit 0 ok, 3 refused or split
 // ===================================================================
 const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const capt = @import("ru-lead-capt.zig"); const vali = @import("ru-lead-vali.zig"); const lock = @import("ru-lock-main.zig"); const sche = @import("st-lead-sche.zig");
@@ -16,5 +16,7 @@ const mode = if (std.mem.eql(u8, resu.stat, "repeat")) "repeat" else if (args.li
 try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "{s} | {s} | tag {s} | lead {s} | evid {s} | {s}", .{ resu.stat, norm.src, norm.tag, leid, norm.evid, mode }))); return findCode(resu.stat); }
 pub fn runzLoad(ctx2: *ctx3.Ctxz) !u8 { const path = try ctx3.reqz(ctx2.args.file, "--file"); const byte = std.Io.Dir.cwd().readFileAlloc(ctx2.iozz, path, ctx2.allo, .limited(capt.fileMaxz())) catch return error.BadFile; const lines = try capt.fileRead(ctx2.allo, ctx2.conf, byte, ctx3.wallMill(ctx2)); const sumz = try runLive(ctx2, lines);
 const outp: Load = .{ .file = path, .lines = lines.len, .new = sumz.newz, .touch = sumz.touc, .split = sumz.splt, .refused = sumz.refu, .repeat = sumz.repe, .mode = if (ctx2.args.live) "recorded" else "dry-run" }; try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "load | {s} | lines {d} | new {d} | touch {d} | split {d} | refused {d} | repeat {d} | {s}", .{ outp.file, outp.lines, outp.new, outp.touch, outp.split, outp.refused, outp.repeat, outp.mode }))); return if (sumz.splt + sumz.refu > 0) 3 else 0; }
+pub fn runzForg(ctx2: *ctx3.Ctxz) !u8 { const leid = try ctx3.reqz(ctx2.args.leid, "--lead"); if (!ctx3.dbHave(ctx2)) return error.NotFound; const nowz = ctx3.wallMill(ctx2); var lead: @import("st-lead-rows.zig").Lead = undefined; if (!ctx2.args.live) { var dbzz = try ctx3.dbOpen(ctx2, .dry); defer dbzz.close(); lead = try capt.forgLead(ctx2.allo, &dbzz, leid, ctx2.runz, nowz); } else { var lokz = try lock.take(ctx2.allo, ctx2.iozz, ctx2.dirz); defer lokz.release(); var dbzz = try ctx3.dbOpen(ctx2, .live); defer dbzz.close(); try dbzz.begi(); errdefer dbzz.roll(); lead = try capt.forgLead(ctx2.allo, &dbzz, leid, ctx2.runz, nowz); try dbzz.comm(); }
+const Forg = struct { lead: []const u8, touches: i64, mode: []const u8 }; const outp: Forg = .{ .lead = lead.leid, .touches = lead.touc, .mode = if (ctx2.args.live) "forgotten" else "dry-run" }; try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "forg | lead {s} | events blanked {d} | {s}", .{ lead.leid, lead.touc, outp.mode }))); return 0; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

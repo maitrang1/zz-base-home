@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Lead rows: one per person, found by phone or email
-// Flo: find by id, phone or email > insert new > save merged row > list newest first > count
+// Flo: find by id, phone or email > insert new > save merged row > drop on forget > list newest first > count
 // I/O: Dbzz + Lead rows (caller) > rows, counts (lead.db table lead)
 // ===================================================================
 const std = @import("std"); const sqli = @import("st-lead-sqli.zig");
@@ -17,6 +17,7 @@ fn bindAll(stmt: *sqli.Stmt, lead: Lead) !void { try stmt.bindText(1, lead.leid)
 pub fn save(dbzz: *sqli.Dbzz, lead: Lead) !void { var stmt = try dbzz.prep("INSERT INTO lead(leid,phon,mail,name,cidz,firs_srcz,firs_tagz,firs_timz,last_srcz,last_tagz,last_timz,touc,purp,word,cons_timz) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15) ON CONFLICT(leid) DO UPDATE SET phon=excluded.phon,mail=excluded.mail,name=excluded.name,cidz=excluded.cidz,last_srcz=excluded.last_srcz,last_tagz=excluded.last_tagz,last_timz=excluded.last_timz,touc=excluded.touc,purp=excluded.purp,word=excluded.word,cons_timz=excluded.cons_timz;"); defer stmt.fini(); try bindAll(&stmt, lead); _ = try stmt.step(); }
 pub fn listLast(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, srcz: []const u8, tagz: []const u8, limz: i64) ![]Lead { var stmt = try dbzz.prep(SELC ++ "WHERE (?1='' OR firs_srcz=?1 OR last_srcz=?1) AND (?2='' OR firs_tagz=?2 OR last_tagz=?2) ORDER BY last_timz DESC,leid LIMIT ?3;"); defer stmt.fini(); try stmt.bindText(1, srcz); try stmt.bindText(2, tagz); try stmt.bindIntz(3, limz); var outp: std.ArrayList(Lead) = .empty; while (try stmt.step()) try outp.append(allo, try rowzRead(allo, &stmt)); return outp.items; }
 pub fn listMail(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, limz: i64) ![]Lead { var stmt = try dbzz.prep(SELC ++ "WHERE mail IS NOT NULL ORDER BY firs_timz,leid LIMIT ?1;"); defer stmt.fini(); try stmt.bindIntz(1, limz); var outp: std.ArrayList(Lead) = .empty; while (try stmt.step()) try outp.append(allo, try rowzRead(allo, &stmt)); return outp.items; }
+pub fn drop(dbzz: *sqli.Dbzz, leid: []const u8) !void { var stmt = try dbzz.prep("DELETE FROM lead WHERE leid=?1;"); defer stmt.fini(); try stmt.bindText(1, leid); _ = try stmt.step(); if (dbzz.cha2() == 0) return error.NotFound; }
 pub fn countLead(dbzz: *sqli.Dbzz) !i64 { return dbzz.pragGet("SELECT count(*) FROM lead;"); }
 pub fn countNoml(dbzz: *sqli.Dbzz) !i64 { return dbzz.pragGet("SELECT count(*) FROM lead WHERE mail IS NULL;"); }
 // =======================___THIS_IS_THE_END___=======================
