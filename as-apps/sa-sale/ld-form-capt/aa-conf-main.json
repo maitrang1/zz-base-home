@@ -1,0 +1,16 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\sa-sale\\ld-form-capt",
+"data_dirz_unix": "~/.zz-base-part/as-apps/sa-sale/ld-form-capt",
+"busy_msec": 5000,
+"sqli_sync_dire": "FULL",
+"phon_ctry_code": "84",
+"purp_list": ["mark", "care", "news"],
+"name_byte_maxz": 120,
+"word_byte_maxz": 500,
+"tagz_byte_maxz": 80,
+"idzz_byte_maxz": 128,
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000,
+"outb_rows_maxz": 500,
+"expo_rows_maxz": 100000
+}

@@ -1,0 +1,20 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: capt and load commands: record lead events, dry-run first
+// Flo: build or read lines > check all > dry: memory copy > live: lock + one transaction > print result
+// I/O: Ctxz (flags or JSONL file) > stdout line or JSON; exit 0 ok, 3 refused or split
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const capt = @import("ru-lead-capt.zig"); const vali = @import("ru-lead-vali.zig"); const lock = @import("ru-lock-main.zig"); const sche = @import("st-lead-sche.zig");
+const Capt = struct { evid: []const u8, src: []const u8, tag: []const u8, stat: []const u8, lead: []const u8, phon_have: bool, mail_have: bool, cons: bool, at_ms: i64, mode: []const u8 };
+const Load = struct { file: []const u8, lines: usize, new: usize, touch: usize, split: usize, refused: usize, repeat: usize, mode: []const u8 };
+fn runLive(ctx2: *ctx3.Ctxz, lines: []const vali.Line) !capt.Sumz { const cret = ctx3.wallMill(ctx2); if (!ctx2.args.live) { var dbzz = try ctx3.dbOpen(ctx2, .dry); defer dbzz.close(); return capt.applyAll(ctx2.allo, &dbzz, lines, ctx2.runz, cret); }
+if (!ctx3.dbHave(ctx2)) { var peek = try sche.memoOpen(ctx2.allo, ctx2.conf); defer peek.close(); _ = try capt.applyAll(ctx2.allo, &peek, lines, ctx2.runz, cret); }
+var lokz = try lock.take(ctx2.allo, ctx2.iozz, ctx2.dirz); defer lokz.release(); var dbzz = try ctx3.dbOpen(ctx2, .live); defer dbzz.close(); try dbzz.begi(); errdefer dbzz.roll(); const sumz = try capt.applyAll(ctx2.allo, &dbzz, lines, ctx2.runz, cret); try dbzz.comm(); return sumz; }
+fn findCode(stat: []const u8) u8 { return if (std.mem.eql(u8, stat, "refu") or std.mem.eql(u8, stat, "split")) 3 else 0; }
+pub fn runzCapt(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const atzz = try ctx3.nowzMill(ctx2); const line: vali.Line = .{ .evid = try ctx3.reqz(args.evid, "--evid"), .src = try ctx3.reqz(args.srcz, "--src"), .tag = try ctx3.reqz(args.tagz, "--tag"), .name = args.name orelse "", .phon = args.phon orelse "", .mail = args.mail orelse "", .cid = args.cidz orelse "", .purp = args.purp orelse "", .word = args.word orelse "", .at = atzz }; const norm = try vali.lineNorm(ctx2.allo, ctx2.conf, line, ctx3.wallMill(ctx2)); const sumz = try runLive(ctx2, &.{norm}); const resu = sumz.resu[0];
+const mode = if (std.mem.eql(u8, resu.stat, "repeat")) "repeat" else if (args.live) "recorded" else "dry-run"; const outp: Capt = .{ .evid = norm.evid, .src = norm.src, .tag = norm.tag, .stat = resu.stat, .lead = resu.leid, .phon_have = norm.phon.len > 0, .mail_have = norm.mail.len > 0, .cons = vali.consHave(norm), .at_ms = norm.at, .mode = mode }; const leid = if (resu.leid.len > 0) resu.leid else "-";
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "{s} | {s} | tag {s} | lead {s} | evid {s} | {s}", .{ resu.stat, norm.src, norm.tag, leid, norm.evid, mode }))); return findCode(resu.stat); }
+pub fn runzLoad(ctx2: *ctx3.Ctxz) !u8 { const path = try ctx3.reqz(ctx2.args.file, "--file"); const byte = std.Io.Dir.cwd().readFileAlloc(ctx2.iozz, path, ctx2.allo, .limited(capt.fileMaxz())) catch return error.BadFile; const lines = try capt.fileRead(ctx2.allo, ctx2.conf, byte, ctx3.wallMill(ctx2)); const sumz = try runLive(ctx2, lines);
+const outp: Load = .{ .file = path, .lines = lines.len, .new = sumz.newz, .touch = sumz.touc, .split = sumz.splt, .refused = sumz.refu, .repeat = sumz.repe, .mode = if (ctx2.args.live) "recorded" else "dry-run" }; try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "load | {s} | lines {d} | new {d} | touch {d} | split {d} | refused {d} | repeat {d} | {s}", .{ outp.file, outp.lines, outp.new, outp.touch, outp.split, outp.refused, outp.repeat, outp.mode }))); return if (sumz.splt + sumz.refu > 0) 3 else 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

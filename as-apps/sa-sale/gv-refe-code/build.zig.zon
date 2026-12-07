@@ -1,0 +1,8 @@
+.{
+    .name = .refe,
+    .version = "0.1.0",
+    .fingerprint = 0xa011e7367c0112a6,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

@@ -1,0 +1,8 @@
+.{
+    .name = .ldfc,
+    .version = "0.1.0",
+    .fingerprint = 0xf8760898e5fa9951,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}
