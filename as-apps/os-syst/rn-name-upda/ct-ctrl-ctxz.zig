@@ -32,8 +32,14 @@ const raww = if (self.osy.wind) self.conf.tena_loca_wind else self.conf.tena_loc
 if (osys.isAbso(self.osy, raww)) return osys.normPath(self.allo, self.osy, raww);
 return osys.normPath(self.allo, self.osy, try std.fmt.allocPrint(self.allo, "{s}/{s}", .{ self.home, raww }));
 }
+pub fn repoRoot(self: *const Ctxz) ![]u8 {
+const raww = if (self.osy.wind) self.conf.repo_loca_wind else self.conf.repo_loca_unix;
+if (osys.isAbso(self.osy, raww)) return osys.normPath(self.allo, self.osy, raww);
+return osys.normPath(self.allo, self.osy, try std.fmt.allocPrint(self.allo, "{s}/{s}", .{ self.home, raww }));
+}
 pub fn dirzData(self: *const Ctxz) ![]u8 { return std.fmt.allocPrint(self.allo, "{s}/{s}", .{ try self.tenaRoot(), self.conf.apps_data_loca }); }
 pub fn exists(self: *const Ctxz, norm: []const u8) bool { return if (std.Io.Dir.cwd().statFile(self.iozz, osys.natiForm(self.allo, self.osy, norm) catch return false, .{})) |_| true else |_| false; }
+pub fn isDir(self: *const Ctxz, norm: []const u8) bool { return if (std.Io.Dir.cwd().statFile(self.iozz, osys.natiForm(self.allo, self.osy, norm) catch return false, .{})) |stz| stz.kind == .directory else |_| false; }
 pub fn nati(self: *const Ctxz, norm: []const u8) ![]u8 { return osys.natiForm(self.allo, self.osy, norm); }
 };
 pub fn realNow(iozz: std.Io) i64 { return std.Io.Clock.real.now(iozz).toSeconds(); }

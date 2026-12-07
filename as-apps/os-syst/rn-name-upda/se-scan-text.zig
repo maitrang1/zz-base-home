@@ -1,16 +1,20 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Find every old-path reference inside one text
-// Flo: search each old form > keep whole-path matches > drop overlaps (longest wins) > number lines
-// I/O: text + old forms + new forms (same order) > sorted Hit list
+// Flo: search each old form > keep whole-path matches (skip text already new; a bare name needs the old parent folders before it) > drop overlaps (longest wins) > number lines
+// I/O: text + old forms + new forms (same order) > sorted Hit list (deep = folders matched before a bare name)
 // ===================================================================
 const std = @import("std");
 const osys = @import("ut-osys-adap.zig");
 const vari = @import("ut-path-vari.zig");
 const boun = @import("ut-path-boun.zig");
-pub const Hit = struct { offz: usize, lenz: usize, kind: vari.Kind, line: u32, newz: []const u8 };
+pub const Hit = struct { offz: usize, lenz: usize, kind: vari.Kind, line: u32, newz: []const u8, deep: u8 = 0 };
 pub const Erro = error{ShapeMismatch};
-fn lessHit(_: void, left: Hit, righ: Hit) bool { return if (left.offz != righ.offz) left.offz < righ.offz else left.lenz > righ.lenz; }
+fn lessHit(_: void, left: Hit, righ: Hit) bool {
+if (left.offz != righ.offz) return left.offz < righ.offz;
+if (left.lenz != righ.lenz) return left.lenz > righ.lenz;
+return left.kind != .bare and righ.kind == .bare;
+}
 pub fn scanText(allo: std.mem.Allocator, osy: osys.Osys, text: []const u8, olds: []const vari.Vari, news: []const vari.Vari) ![]Hit {
 if (olds.len != news.len) return Erro.ShapeMismatch;
 var cand: std.ArrayList(Hit) = .empty;
@@ -21,7 +25,10 @@ var from: usize = 0;
 while (osys.findz(osy, text, oldv.text, from)) |offz| {
 from = offz + 1;
 if (!boun.okMatc(oldv.kind, text, offz, oldv.text.len)) continue;
-try cand.append(allo, .{ .offz = offz, .lenz = oldv.text.len, .kind = oldv.kind, .line = 0, .newz = newv.text });
+if (std.mem.eql(u8, text[offz .. offz + oldv.text.len], newv.text)) continue;
+var deep: u8 = 0;
+if (oldv.kind == .name or oldv.kind == .stem) deep = boun.tailDeep(osy, text, offz, oldv.tail) orelse continue;
+try cand.append(allo, .{ .offz = offz, .lenz = oldv.text.len, .kind = oldv.kind, .line = 0, .newz = newv.text, .deep = deep });
 }
 }
 std.mem.sort(Hit, cand.items, {}, lessHit);

@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Patch refs inside one file (text, UTF-16, binary) safely
-// Flo: read > load as text or binary > re-scan now > snapshot + journal first > write in place > read back and compare hash
+// Flo: read > load as text or binary > re-scan now (bare names judged by the scan's twins) > snapshot + journal first > write in place > read back and compare hash
 // I/O: file path + Targ + run paths > file rewritten, snapshot + journal line; count of refs patched
 // ===================================================================
 const std = @import("std");
@@ -44,14 +44,16 @@ const maxz = ctxz.conf.scan_maxz * CF.mbyt;
 const raww = std.Io.Dir.cwd().readFileAlloc(ctxz.iozz, nat, sara, .limited(maxz)) catch return Erro.Blocked;
 const load = try ldz.loadz(sara, raww);
 const binz = load.enc == .binz;
-const pair = try walk.variDir(sara, targ, osys.dirOf(path));
+const pair = try walk.textPair(sara, targ, try walk.variDir(sara, targ, osys.dirOf(path)));
 const pmask = risk.pathMask(ctxz.osy, ctxz.conf, targ.home, path);
 const hits = try stex.scanText(sara, ctxz.osy, load.text, if (binz) targ.bolds else pair.olds, if (binz) targ.bnews else pair.news);
 var outz: std.ArrayList(u8) = .empty;
 var curz: usize = 0;
 var cntz: usize = 0;
 for (hits) |hit| {
-if (plan.decide(ctxz.conf, pmask, hit.kind, binz, hit.newz.len == hit.lenz).skip) continue;
+var kind = hit.kind;
+if (kind == .name or kind == .stem) switch (walk.judge(targ, path, kind, hit.deep)) { .drop => continue, .comp => kind = .bare, .appl => {} };
+if (plan.decide(ctxz.conf, pmask, kind, binz, hit.newz.len == hit.lenz).skip) continue;
 try outz.appendSlice(sara, load.text[curz..hit.offz]);
 try outz.appendSlice(sara, hit.newz);
 curz = hit.offz + hit.lenz;

@@ -16,7 +16,7 @@ const plan = @import("ct-comm-plan.zig");
 const stat = @import("ct-comm-stat.zig");
 const runz = @import("ct-comm-runz.zig");
 const undo = @import("ct-comm-undo.zig");
-const CF = .{ .bufz = 8192, .usag = "usage: rn-name-upda [--conf FILE] [--json] [--live [--force]] plan OLD NEW | runz OLD NEW | undo ID|last | stat\n" };
+const CF = .{ .bufz = 8192, .usag = "usage: rn-name-upda [--conf FILE] [--json] [--alls] [--live [--force]] plan OLD NEW | runz OLD NEW | undo ID|last | stat\n" };
 fn dispatch(ctxz: *const cx.Ctxz, rest: []const []const u8) !exit.Code {
 if (rest.len == 0) return exit.Erro.Usag;
 const comm = rest[0];

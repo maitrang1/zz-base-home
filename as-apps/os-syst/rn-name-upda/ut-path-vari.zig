@@ -1,13 +1,13 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Build every text form a path can take
-// Flo: normalized abs path > url, double-slash, native, forward forms > or relative forms from a file dir
-// I/O: normalized path (+ file dir) > list of Vari {kind, text}; same shape for old and new
+// Flo: normalized abs path > url, double-slash, native, forward forms > or relative forms from a file dir > or the bare name and stem
+// I/O: normalized path (+ file dir) > list of Vari {kind, text, tail}; same shape for old and new
 // ===================================================================
 const std = @import("std");
 const osys = @import("ut-osys-adap.zig");
-pub const Kind = enum { nati, fwds, dbls, urlz, rela, bare, u16l };
-pub const Vari = struct { kind: Kind, text: []const u8 };
+pub const Kind = enum { nati, fwds, dbls, urlz, rela, bare, u16l, name, stem };
+pub const Vari = struct { kind: Kind, text: []const u8, tail: []const []const u8 = &.{} };
 fn sepSwap(allo: std.mem.Allocator, text: []const u8, with: []const u8) ![]u8 {
 var outz: std.ArrayList(u8) = .empty;
 errdefer outz.deinit(allo);
@@ -38,7 +38,7 @@ try list.append(allo, .{ .kind = .nati, .text = try sepSwap(allo, norm, "\\") })
 try list.append(allo, .{ .kind = .fwds, .text = try allo.dupe(u8, norm) });
 return list.toOwnedSlice(allo);
 }
-fn comps(allo: std.mem.Allocator, norm: []const u8) ![][]const u8 {
+pub fn comps(allo: std.mem.Allocator, norm: []const u8) ![][]const u8 {
 var list: std.ArrayList([]const u8) = .empty;
 errdefer list.deinit(allo);
 var iter = std.mem.splitScalar(u8, norm[osys.rootOf(norm).len..], '/');
@@ -74,6 +74,27 @@ try list.append(allo, .{ .kind = .rela, .text = try allo.dupe(u8, fwdz) });
 if (osy.wind) try list.append(allo, .{ .kind = .rela, .text = try sepSwap(allo, fwdz, "\\") });
 }
 return list.toOwnedSlice(allo);
+}
+pub fn stemOf(name: []const u8) []const u8 {
+const dotz = std.mem.lastIndexOfScalar(u8, name, '.') orelse return name;
+return if (dotz == 0) name else name[0..dotz];
+}
+pub const Pair = struct { olds: []const Vari, news: []const Vari };
+pub fn nameVari(allo: std.mem.Allocator, old: []const u8, new: []const u8, dirz: bool) !Pair {
+const tail = try comps(allo, osys.dirOf(old));
+const bold = osys.baseOf(old);
+const bnew = osys.baseOf(new);
+var olds: std.ArrayList(Vari) = .empty;
+var news: std.ArrayList(Vari) = .empty;
+try olds.append(allo, .{ .kind = .name, .text = bold, .tail = tail });
+try news.append(allo, .{ .kind = .name, .text = bnew });
+const sold = stemOf(bold);
+const snew = stemOf(bnew);
+if (!dirz and sold.len < bold.len and !std.mem.eql(u8, sold, snew)) {
+try olds.append(allo, .{ .kind = .stem, .text = sold, .tail = tail });
+try news.append(allo, .{ .kind = .stem, .text = snew });
+}
+return .{ .olds = try olds.toOwnedSlice(allo), .news = try news.toOwnedSlice(allo) };
 }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

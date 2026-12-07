@@ -7,11 +7,11 @@
 const cfgz = @import("cf-conf-load.zig");
 const vari = @import("ut-path-vari.zig");
 pub const Clas = enum(u4) { safe, comp, enco, bina, arch, sign, othe, syst, runn, sync, pack, urls, gitz };
-pub const Item = struct { path: []const u8, line: u32, offz: usize, lenz: usize, kind: vari.Kind, clas: Clas, mask: u16 = 0, skip: bool, newz: []const u8 };
+pub const Item = struct { path: []const u8, line: u32, offz: usize, lenz: usize, kind: vari.Kind, clas: Clas, mask: u16 = 0, skip: bool, newz: []const u8, deep: u8 = 0 };
 pub const Summ = struct { appl: usize = 0, skip: usize = 0, comp: usize = 0, enco: usize = 0, risk: usize = 0 };
 pub const Decd = struct { clas: Clas, mask: u16, skip: bool };
 pub fn bitOf(clas: Clas) u16 { return @as(u16, 1) << @intFromEnum(clas); }
-pub fn clasOf(kind: vari.Kind) Clas { return switch (kind) { .nati, .fwds, .rela => .safe, .dbls, .urlz => .enco, .bare => .comp, .u16l => .bina }; }
+pub fn clasOf(kind: vari.Kind) Clas { return switch (kind) { .nati, .fwds, .rela, .name, .stem => .safe, .dbls, .urlz => .enco, .bare => .comp, .u16l => .bina }; }
 pub fn skipOf(conf: cfgz.Conf, clas: Clas) bool {
 return switch (clas) {
 .safe => false,
