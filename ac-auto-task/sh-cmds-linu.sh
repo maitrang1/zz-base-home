@@ -89,6 +89,7 @@ ad-watc) exec "$CMDS_MISE" exec -- "$ADZ" alive --live ;;
 ad-doct) exec "$CMDS_MISE" exec -- "$ADZ" doctor ;;
 zalo-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
 zalo-mess) exec "$CMDS_MISE" exec -- "$ZLZ" watch --max-checks 1 ;;
+zalo-keep) "$CMDS_MISE" exec -- "$ZLZ" watch; rc=$?; [ "$rc" != 0 ] && sleep "${ZALO_KEEP_WAIT:-900}"; exit $rc ;;
 text-cars) "$CMDS_MISE" exec -- "$VCZ" sync --live; rc1=$?; "$CMDS_MISE" exec -- "$VCZ" sync --cars --live; rc2=$?; "$CMDS_MISE" exec -- "$VCZ" revi --live; rc3=$?; [ "$rc3" = 2 ] && rc3=0; exit $(( rc1 != 0 ? rc1 : rc2 != 0 ? rc2 : rc3 )) ;;
 loca-clou) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
 loca-driv) exec "$CMDS_MISE" exec -- "$DRZ" sync --live ;;

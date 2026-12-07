@@ -32,11 +32,28 @@ When signed in you want `bridge ok`. It prints counts only, never message text.
 ```
 zl watch
 ```
-It runs until you stop it. To stop it from another window:
+It keeps one Chrome open and checks every 3 to 5 minutes. After 12 hours it ends on its own. To stop it from another window:
 ```
 zl stop
 ```
-The hub chain `puls-04mi` runs `zalo-mess` every few minutes. Turn it off in the hub to stop it.
+Today the hub chain `puls-04mi` runs `zalo-mess` every 4 minutes (a new Chrome each time). Turn it off in the hub to stop it.
+
+## Keep one Chrome open all day (the hub does it)
+The hub job `zalo-keep` runs `zl watch` and starts it again when it ends. Chrome opens once, off to the side, and stays. Do these in order, one at a time:
+1. Build the new program (if it says access denied, a check is running: wait a minute and run it again):
+```
+cd /d E:\zz-base-home\as-apps\ch-chat\za-zalo-mess && mise exec -- zig build
+```
+2. Check the message count, and note the `lines` number:
+```
+zl status --json
+```
+3. Optional, hide the window: in `aa-conf-main.json` set `"brow_wind_left": -32000`. `login`, `probe`, `shape` and `backfill` still show the window.
+4. In `E:\zz-base-home\ac-auto-task\aa-auto-task-wi01.json`, in one save: remove `"zalo-mess",` from the `puls-04mi` list, and set `"on":true` on the `zalo-keep` line. Never leave both on.
+5. After an hour run `zl status --json` again: `lines` must go up, and Zalo must still be signed in.
+To go back, undo step 4. The old way may answer "already running" for up to 16 minutes, then works.
+Before a rebuild, a `login` or a `backfill`, set `zalo-keep` to `"on":false` first (and wait a minute), because it holds the program and the lock. `zl stop` does not stop it: the hub starts it again.
+While it runs, do not sign in to Zalo Web or Zalo PC with the same account: Zalo allows one web session, so you would sign the reader out.
 
 ## Pull in old messages
 ```
@@ -86,6 +103,6 @@ Prints the kinds of messages in your chats and the key names of photo, video and
 | login needed | run `zl login` and scan the QR |
 | halted | open Zalo yourself, clear the lock or captcha, run again |
 | data layer not found | Zalo changed its page. Run `zl probe` and send the missing names to the maintainer |
-| already running | another `watch` is running. Wait, or run `zl stop` |
+| already running | another `watch` is running. Wait, or run `zl stop` (with `zalo-keep` on, pause it in the hub instead). After a hard stop it clears itself within 16 minutes |
 | browser start timeout | close Chrome windows that use the reader profile, then run again |
 | bad config | fix the key named in the message, or remove `aa-conf-main.json` for defaults |

@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-07
+Added: a way to keep one Chrome open all day instead of opening a new one every 4 minutes: the hub job `zalo-keep` (off until you switch, see HOW-TO "Keep one Chrome open all day"). It waits 15 minutes after a failed end, so a halted or signed-out page is not reopened every minute.
+Changed: `watch` now checks every 3 to 5 minutes (was 20 to 60 seconds) and ends after 12 hours (was never), so the hub starts a fresh Chrome twice a day. The chain step `watch --max-checks 1` is not affected.
+Changed: `brow_wind_left` may go down to -32000. With a value below -100 `watch` parks the window off-screen; `login`, `probe`, `shape` and `backfill` always show it.
+Changed: Chrome now starts with three flags that stop it from slowing down a hidden or off-screen page.
+
 ## 2026-12-02
 Added: first version. `setup`, `login`, `probe`, `watch`, `backfill`, `seal`, `status`, `stop`. Reads your Zalo Web messages from the page's local data without clicking, stores them locally and writes sealed outbox files.
 

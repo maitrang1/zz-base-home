@@ -4,6 +4,8 @@
 
 {"type":"puls","sche":"4m","plus":["h","m",[8]],"id":"puls-04mi","on":true,"tmo":200,"ids":["zalo-mess","text-cars"]},
 
+{"type":"loop","id":"zalo-keep","on":false,"_cmt":"one standing za-zalo-mess watch, one Chrome all day (replaces step zalo-mess in puls-04mi). Switch over in ONE edit: remove zalo-mess from puls-04mi ids AND set this on:true. Never both (lock). Steps: za-zalo-mess HOW-TO, section Keep one Chrome open all day"},
+
 {"type":"puls","sche":"15m","plus":["h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"ids":["code-sync","docs-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele"]},
 
 {"type":"cron","sche":"[00..59] [07..11],[13..17] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"twic-aday","on":true,"tmo":3600,"catc":1,"ids":["cicd-test","cicd-leak","cicd-lock","home-doct"]},

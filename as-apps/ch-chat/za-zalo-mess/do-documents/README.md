@@ -3,7 +3,7 @@
 Keeps a private copy of your own Zalo messages on your PC. It reads what Zalo Web already holds in your browser, so it never opens a chat, sends a message or marks anything as seen.
 
 ## What it does
-It opens its own Chrome window, you scan the Zalo QR once, and from then on it checks your chats every 20 to 60 seconds. New messages, edits and recalls go into a local database (`data/st-mess-rawz.db`). Photo, video and file messages keep their media links (links only, nothing is downloaded). Several Zalo accounts work side by side, each with its own Chrome profile. Everything sits in one folder per partner. Other apps on the same PC read the database, read-only.
+It opens its own Chrome window, you scan the Zalo QR once, and from then on it checks your chats every 3 to 5 minutes. It can keep that one Chrome open all day, off to the side, and start a fresh one every 12 hours. New messages, edits and recalls go into a local database (`data/st-mess-rawz.db`). Photo, video and file messages keep their media links (links only, nothing is downloaded). Several Zalo accounts work side by side, each with its own Chrome profile. Everything sits in one folder per partner. Other apps on the same PC read the database, read-only.
 
 ## Requirements
 - Windows or Linux with Chrome or Edge

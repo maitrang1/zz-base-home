@@ -13,15 +13,15 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 | acct_list | your Zalo accounts, one 4-character alias each (never a phone number) | `["a001"]` | 1 to 16 aliases of 4 lowercase letters or digits, no repeats |
 | prof_dirz_path | base folder for the Chrome profiles, one subfolder per account (empty = `prof` in the partner folder; use a short path if Windows paths get too long) | empty | any path |
 | brow_exec_path | Chrome or Edge program (empty = find it) | empty | file path |
-| brow_head_mode | true = no window (headless) | false | true, false |
+| brow_head_mode | true = no window (headless). Not advised on a real account: a headless Chrome says `HeadlessChrome` in its user agent. Park the window with `brow_wind_left` instead | false | true, false |
 | brow_wind_widt / brow_wind_high | window size, both or neither | 400 / 800 | 0 to 10000 |
 | brow_wind_scal | page zoom, 0 = off | 0.8 | 0.25 to 4 |
-| brow_wind_left | window left edge | -7 | -100 to 10000 |
+| brow_wind_left | window left edge. `watch` with a value below -100 parks the window off-screen (use -32000); `login`, `probe`, `shape` and `backfill` then still show it at -7 | -7 | -32000 to 10000 |
 | brow_time_secs | wait for Chrome and the page | 60 | 1 and up |
 | zalo_page_urlz | page to open | `https://chat.zalo.me/` | https, or http://127.0.0.1 for tests |
 | logi_wait_secs | how long `login` waits for the QR scan | 300 | 1 and up |
-| chek_gaps_secs | wait between checks, random in this range | [20, 60] | [5 and up, max not below min] |
-| chek_deadl_mins | `watch` ends after this many minutes, 0 = never | 0 | 0 and up |
+| chek_gaps_secs | wait between checks, random in this range (also sets when a left-over lock counts as stale: 3 times the max + 60 s) | [180, 300] | [5 and up, max not below min] |
+| chek_deadl_mins | `watch` ends after this many minutes, 0 = never; the hub starts a fresh Chrome after it | 720 | 0 and up |
 | msgs_page_maxz | messages read per page | 60 | 1 to 500 |
 | fill_conv_maxz | chats handled per first sync or backfill run | 20 | 1 and up |
 | fill_page_maxz | messages per chat per backfill run | 200 | 1 to 5000 |

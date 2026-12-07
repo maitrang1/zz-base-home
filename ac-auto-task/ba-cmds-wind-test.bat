@@ -37,6 +37,23 @@ call :runapp face-watc "%FBX%" "alive --acct all"
 call :runapp zalo-watc "%ZAX%" "alive --acct all"
 set "ZLX=%T%\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe" & set "DAX=%T%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
 call :runapp zalo-mess "%ZLX%" "watch --max-checks 1"
+call :runapp zalo-keep "%ZLX%" "watch"
+rem zalo-keep: a clean end returns at once; a failed end keeps its exit code and waits first (ZALO_KEEP_WAIT, seconds)
+set "ZALO_KEEP_WAIT=2" & set "FAKE_RC=4"
+set "S0=%TIME:~6,2%"
+call "%DISP%" zalo-keep
+set "RCK=%errorlevel%" & set "S1=%TIME:~6,2%"
+set /a DTK=(1%S1% - 1%S0% + 60) %% 60
+if "%RCK%"=="4" (echo PASS  zalo-keep keeps the exit code of a failed watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep keeps the exit code of a failed watch& set /a FAILZ+=1)
+if %DTK% GEQ 1 (echo PASS  zalo-keep waits after a failed watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep waits after a failed watch& set /a FAILZ+=1)
+set "FAKE_RC=0"
+set "S0=%TIME:~6,2%"
+call "%DISP%" zalo-keep
+set "RCK=%errorlevel%" & set "S1=%TIME:~6,2%"
+set /a DTK=(1%S1% - 1%S0% + 60) %% 60
+if "%RCK%"=="0" (echo PASS  zalo-keep returns 0 after a clean watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep returns 0 after a clean watch& set /a FAILZ+=1)
+if %DTK% LEQ 1 (echo PASS  zalo-keep does not wait after a clean watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep does not wait after a clean watch& set /a FAILZ+=1)
+set "ZALO_KEEP_WAIT="
 set "VCX=%T%\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe"
 call :runapp text-cars "%VCX%" "sync --live"
 call :runapp text-cars "%VCX%" "sync --cars --live"

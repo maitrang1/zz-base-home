@@ -104,6 +104,17 @@ if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit 
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="zalo-mess" call "%CMDS_MISE%" exec -- "%ZLZ%" watch --max-checks 1 & call exit /b %%errorlevel%%
+if "%~1"=="zalo-keep" (
+rem one standing watch (hub loop job, replaces the zalo-mess chain step: never run both); any failed end waits 15 min first so a halted or logged-out page is not reopened every minute; ZALO_KEEP_WAIT = wait seconds (tests)
+setlocal EnableDelayedExpansion
+call "%CMDS_MISE%" exec -- "%ZLZ%" watch
+set "RC=!errorlevel!"
+set "KW=900"
+if defined ZALO_KEEP_WAIT set "KW=!ZALO_KEEP_WAIT!"
+set /a KP=KW+1
+if not "!RC!"=="0" ping -n !KP! 127.0.0.1 >nul
+exit /b !RC!
+)
 if "%~1"=="text-cars" (
 rem all three run in order even if one fails; the exit code is the first failure; revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
 setlocal EnableDelayedExpansion
