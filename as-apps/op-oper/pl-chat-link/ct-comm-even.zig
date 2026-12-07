@@ -1,0 +1,19 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: even, load: record pay-link events (ask, link, paid, canc, expd)
+// Flo: build or read lines > check all > dry: memory copy > live: lock + one transaction > print new order state and chat text
+// I/O: Ctxz (flags or JSONL file) > stdout line or JSON; exit 0 ok, 3 paid amount differs
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const load = @import("ru-link-load.zig"); const vali = @import("ru-link-vali.zig"); const lock = @import("ru-lock-main.zig"); const sche = @import("st-link-sche.zig");
+const Even = struct { evid: []const u8, kind: []const u8, ord: []const u8, stat: []const u8, text: []const u8, at_ms: i64, mode: []const u8 };
+const Load = struct { file: []const u8, lines: usize, done: usize, mismatch: usize, repeat: usize, mode: []const u8 };
+fn runLive(ctx2: *ctx3.Ctxz, lines: []const vali.Line) !load.Sumz { const cret = ctx3.wallMill(ctx2); if (!ctx2.args.live) { var dbzz = try ctx3.dbOpen(ctx2, .dry); defer dbzz.close(); return load.applyAll(ctx2.allo, ctx2.conf, &dbzz, lines, ctx2.runz, cret); }
+if (!ctx3.dbHave(ctx2)) { var peek = try sche.memoOpen(ctx2.allo, ctx2.conf); defer peek.close(); _ = try load.applyAll(ctx2.allo, ctx2.conf, &peek, lines, ctx2.runz, cret); }
+var lokz = try lock.take(ctx2.allo, ctx2.iozz, ctx2.dirz); defer lokz.release(); var dbzz = try ctx3.dbOpen(ctx2, .live); defer dbzz.close(); try dbzz.begi(); errdefer dbzz.roll(); const sumz = try load.applyAll(ctx2.allo, ctx2.conf, &dbzz, lines, ctx2.runz, cret); try dbzz.comm(); return sumz; }
+pub fn runzEven(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const line: vali.Line = .{ .evid = try ctx3.reqz(args.evid, "--evid"), .kind = try ctx3.reqz(args.kind, "--kind"), .ord = args.ordr orelse "", .chan = args.chan orelse "", .cid = args.cidz orelse "", .amnt = args.amnt orelse 0, .desc = args.desc orelse "", .url = args.urlz orelse "", .code = args.code orelse 0, .expi = args.expi orelse 0, .at = try ctx3.nowzMill(ctx2) }; try vali.lineChek(ctx2.conf, line, ctx3.wallMill(ctx2)); const sumz = try runLive(ctx2, &.{line}); const resu = sumz.resu[0];
+const mode = if (std.mem.eql(u8, resu.stat, "repeat")) "repeat" else if (args.live) "recorded" else "dry-run"; const outp: Even = .{ .evid = line.evid, .kind = line.kind, .ord = resu.ordr, .stat = resu.stat, .text = resu.text, .at_ms = line.at, .mode = mode };
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "{s} | order {s} | now {s} | evid {s} | {s}{s}{s}", .{ line.kind, resu.ordr, resu.stat, line.evid, mode, if (resu.text.len > 0) " | text: " else "", resu.text }))); return if (std.mem.eql(u8, resu.stat, "misz")) 3 else 0; }
+pub fn runzLoad(ctx2: *ctx3.Ctxz) !u8 { const path = try ctx3.reqz(ctx2.args.file, "--file"); const byte = std.Io.Dir.cwd().readFileAlloc(ctx2.iozz, path, ctx2.allo, .limited(load.fileMaxz())) catch return error.BadFile; const lines = try load.fileRead(ctx2.allo, ctx2.conf, byte, ctx3.wallMill(ctx2)); const sumz = try runLive(ctx2, lines);
+const outp: Load = .{ .file = path, .lines = lines.len, .done = sumz.done, .mismatch = sumz.misz, .repeat = sumz.repe, .mode = if (ctx2.args.live) "recorded" else "dry-run" }; try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outp, try std.fmt.allocPrint(ctx2.allo, "load | {s} | lines {d} | done {d} | mismatch {d} | repeat {d} | {s}", .{ outp.file, outp.lines, outp.done, outp.mismatch, outp.repeat, outp.mode }))); return if (sumz.misz > 0) 3 else 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

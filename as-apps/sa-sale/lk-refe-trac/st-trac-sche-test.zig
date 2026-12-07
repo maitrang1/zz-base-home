@@ -1,0 +1,10 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for schema open, migration and the application id guard
+// ===================================================================
+const std = @import("std"); const sche = @import("st-trac-sche.zig"); const cfgz = @import("cf-conf-load.zig");
+test "memoOpen creates tables, stamps application id" { var dbzz = try sche.memoOpen(std.testing.allocator, .{}); defer dbzz.close(); try std.testing.expectEqual(@as(i64, sche.CF.appd), try dbzz.pragGet("PRAGMA application_id;")); _ = try dbzz.pragGet("SELECT COUNT(*) FROM code;"); _ = try dbzz.pragGet("SELECT COUNT(*) FROM ordr;"); _ = try dbzz.pragGet("SELECT COUNT(*) FROM seen;"); _ = try dbzz.pragGet("SELECT COUNT(*) FROM inbf;"); _ = try dbzz.pragGet("SELECT COUNT(*) FROM evnt;"); }
+test "tracOpen on file rejects wrong application id" { var tmpz = std.testing.tmpDir(.{}); defer tmpz.cleanup(); var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const allo = ar.allocator(); const dirz = try std.fmt.allocPrint(allo, ".zig-cache/tmp/{s}", .{tmpz.sub_path}); const path = try std.fmt.allocPrintSentinel(allo, "{s}/x.db", .{dirz}, 0); { var dbzz = try @import("st-trac-sqli.zig").Dbzz.open(path, false, 5000, "FULL"); defer dbzz.close(); try dbzz.exec("PRAGMA application_id=1;"); } try std.testing.expectError(error.FileClash, sche.tracOpen(allo, path, false, .{})); }
+test "code unique index: one codz only" { var dbzz = try sche.memoOpen(std.testing.allocator, .{}); defer dbzz.close(); try dbzz.exec("INSERT INTO code(codz,plat,hand,camp,rfer,refe,stat,updt,rett) VALUES('AAA','direct','ann','t1',0,0,'act',1,0);"); try std.testing.expectError(error.SqliExec, dbzz.exec("INSERT INTO code(codz,plat,hand,camp,rfer,refe,stat,updt,rett) VALUES('AAA','direct','bob','t1',0,0,'act',1,0);")); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

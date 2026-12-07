@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: inbx command: read gv-refe-code's outbox files into the code mirror
+// Flo: sources = the given file or folder, else inbx_dirz_* from config (~ expanded) > lock (live) > open db > apply each event once > print counts
+// I/O: Ctxz (caller) > summary on stdout; exit 0, 3 when some lines were refused, 1 when a given path is missing
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const cfgz = @import("cf-conf-load.zig"); const pexp = @import("ut-path-expa.zig"); const batc = @import("ru-inbx-batc.zig"); const erro = @import("er-erro-type.zig"); const logz = @import("lo-logz-line.zig");
+pub fn runzInbx(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const allo = ctx2.allo; const sizz = args.batc orelse ctx2.conf.impo_batc_rows; if (sizz == 0 or sizz > 100000) return erro.usag("--batch must be 1 to 100000:", "check the value"); var srcs: std.ArrayList([]const u8) = .empty;
+if (args.sele.len > 0) { _ = std.Io.Dir.cwd().statFile(ctx2.iozz, args.sele, .{}) catch { logz.logz("inbx", .erro, "path not found", args.sele, "pass gv-refe-code's outbox folder or one .ndj file"); return error.NotFound; }; try srcs.append(allo, args.sele); } else { for (cfgz.inbxDirz(ctx2.conf)) |item| try srcs.append(allo, pexp.pathExpa(allo, ctx2.home, item) catch return error.BadConfig); if (srcs.items.len == 0) return erro.usag("inbx needs", "a folder or file, or inbx_dirz_* in the config"); }
+var lckz = try ctx3.lockTake(ctx2); defer if (lckz) |*lk| lk.release(); var dbzz = try ctx3.dbOpen(ctx2, if (args.live) .live else .dry); defer dbzz.close(); const pram: batc.Pram = .{ .gpaz = ctx2.init.gpa, .iozz = ctx2.iozz, .conf = ctx2.conf, .dirz = ctx2.dirz, .batc = sizz, .live = args.live, .nowz = ctx3.nowzMill(ctx2) }; const outc = try batc.inbxRun(pram, &dbzz, allo, srcs.items);
+var plan: std.ArrayList(u8) = .empty; try plan.appendSlice(allo, try std.fmt.allocPrint(allo, "inbx | files {d} (already read {d}, missing {d}) | lines {d} | applied {d} same {d} skipped {d} | bad {d} | {s}", .{ outc.files, outc.files_skipped, outc.missing.len, outc.rows, outc.applied, outc.same, outc.skipped, outc.bad, ctx3.modeWord(ctx2) })); for (outc.missing) |item| try plan.appendSlice(allo, try std.fmt.allocPrint(allo, "\nmissing (not run yet?): {s}", .{item}));
+for (outc.sample) |item| { try plan.append(allo, '\n'); try plan.appendSlice(allo, item); } if (outc.errors_file.len > 0) try plan.appendSlice(allo, try std.fmt.allocPrint(allo, "\nall errors: {s}", .{outc.errors_file})); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outc, plan.items)); return if (outc.bad > 0) 3 else 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

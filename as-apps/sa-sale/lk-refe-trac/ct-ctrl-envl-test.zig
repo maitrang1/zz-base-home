@@ -1,0 +1,12 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the one-JSON-document envelope
+// ===================================================================
+const std = @import("std"); const envl = @import("ct-ctrl-envl.zig");
+test "okayDoc wraps an object body, adds head keys" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const allo = ar.allocator(); const docz = try envl.okayDoc(allo, "stat", 0, "{\"codes\":1}", null); const valu = try std.json.parseFromSliceLeaky(std.json.Value, allo, docz, .{}); try std.testing.expect(valu.object.get("ok").?.bool); try std.testing.expectEqualStrings("stat", valu.object.get("cmd").?.string); try std.testing.expectEqual(@as(i64, 1), valu.object.get("codes").?.integer); }
+test "okayDoc wraps plain lines" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const allo = ar.allocator(); const docz = try envl.okayDoc(allo, "list", 0, "line one\nline two", null); const valu = try std.json.parseFromSliceLeaky(std.json.Value, allo, docz, .{}); try std.testing.expectEqual(@as(usize, 2), valu.object.get("lines").?.array.items.len); }
+test "okayDoc adds dry_run when given" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const allo = ar.allocator(); const docz = try envl.okayDoc(allo, "trak", 0, "{}", true); const valu = try std.json.parseFromSliceLeaky(std.json.Value, allo, docz, .{}); try std.testing.expect(valu.object.get("dry_run").?.bool); }
+test "failDoc carries snake-case code and msg" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const allo = ar.allocator(); const docz = try envl.failDoc(allo, "trak", 2, "BadUsage", "bad usage - x; fix: y", false); const valu = try std.json.parseFromSliceLeaky(std.json.Value, allo, docz, .{}); try std.testing.expectEqualStrings("bad_usage", valu.object.get("code").?.string); try std.testing.expect(!valu.object.get("ok").?.bool); }
+test "snakName converts PascalCase" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const out = try envl.snakName(ar.allocator(), "FileClash"); try std.testing.expectEqualStrings("file_clash", out); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

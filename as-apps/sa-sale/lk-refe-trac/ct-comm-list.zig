@@ -1,0 +1,20 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: list and view commands: orders with their match status, one order with full detail
+// Flo: open read-only > filters > page or one order > print lines or JSON
+// I/O: Ctxz (caller) > text or JSON on stdout, exit 0
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const erro = @import("er-erro-type.zig"); const osto = @import("st-trac-ordr.zig"); const csto = @import("st-trac-code.zig"); const vali = @import("ru-trac-vali.zig");
+const Lrow = struct { id: i64, ordz: []const u8, codz: []const u8, cust: []const u8, amnt: i64, matc: []const u8, timz: i64 };
+const Lout = struct { matc: []const u8, count: usize, rows: []const Lrow };
+const Vout = struct { id: i64, ordz: []const u8, codz: []const u8, cust: []const u8, amnt: i64, matc: []const u8, timz: i64, code_plat: []const u8, code_hand: []const u8, code_camp: []const u8, code_rfer: i64, code_refe: i64, code_stat: []const u8 };
+fn matcCano(text: []const u8) ![]const u8 { if (text.len == 0) return ""; for ([_][]const u8{ "pend", "conf", "unkn", "retd" }) |item| if (std.mem.eql(u8, item, text)) return item; return error.BadMatc; }
+fn lrowOf(ord: osto.Ordr) Lrow { return .{ .id = ord.keyz, .ordz = ord.ordz, .codz = ord.codz, .cust = ord.cust, .amnt = ord.amnt, .matc = ord.matc, .timz = ord.timz }; }
+pub fn runzList(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const allo = ctx2.allo; const matc = try matcCano(args.matc); const codz = if (args.codz.len > 0) try vali.codzCano(allo, args.codz) else ""; const lim = args.limz orelse ctx2.conf.list_rows_dflt; if (lim == 0 or lim > ctx2.conf.list_rows_maxz) return erro.usag("--limit must be 1 to list_rows_maxz:", "check the value"); var dbzz = try ctx3.readOpen(ctx2); defer dbzz.close();
+const found = try osto.page(&dbzz, allo, matc, codz, lim, args.skip); var rows: std.ArrayList(Lrow) = .empty; var plai: std.ArrayList(u8) = .empty; try plai.appendSlice(allo, try std.fmt.allocPrint(allo, "list | matc {s} | rows {d}", .{ if (matc.len == 0) "any" else matc, found.len })); for (found) |ord| { const row = lrowOf(ord); try rows.append(allo, row); try plai.appendSlice(allo, try std.fmt.allocPrint(allo, "\n#{d} | {s} | {s} | {s} | amnt {d} | {s}", .{ row.id, row.ordz, row.codz, row.cust, row.amnt, row.matc })); }
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, Lout{ .matc = matc, .count = rows.items.len, .rows = rows.items }, plai.items)); return 0; }
+pub fn runzView(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const allo = ctx2.allo; if (args.sele.len == 0) return erro.usag("view needs", "an order ref or an id"); var dbzz = try ctx3.readOpen(ctx2); defer dbzz.close(); const trim = std.mem.trim(u8, args.sele, " \t"); var digi = trim.len <= 18; for (trim) |chrz| { if (!std.ascii.isDigit(chrz)) digi = false; } const ord = (if (digi) try osto.getKeyz(&dbzz, allo, try std.fmt.parseInt(i64, trim, 10)) else try osto.getOrdz(&dbzz, allo, trim)) orelse return error.NotFound;
+const cod = try csto.getCodz(&dbzz, allo, ord.codz); const outc: Vout = .{ .id = ord.keyz, .ordz = ord.ordz, .codz = ord.codz, .cust = ord.cust, .amnt = ord.amnt, .matc = ord.matc, .timz = ord.timz, .code_plat = if (cod) |cc| cc.plat else "", .code_hand = if (cod) |cc| cc.hand else "", .code_camp = if (cod) |cc| cc.camp else "", .code_rfer = if (cod) |cc| cc.rfer else 0, .code_refe = if (cod) |cc| cc.refe else 0, .code_stat = if (cod) |cc| cc.stat else "" };
+const plai = try std.fmt.allocPrint(allo, "#{d} | {s} | code {s} | cust {s} | amnt {d} | {s}\ncode: {s}:{s} {s} | rfer {d} refe {d} | {s}", .{ outc.id, outc.ordz, outc.codz, outc.cust, outc.amnt, outc.matc, outc.code_plat, outc.code_hand, outc.code_camp, outc.code_rfer, outc.code_refe, outc.code_stat }); try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, outc, plai)); return 0; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
