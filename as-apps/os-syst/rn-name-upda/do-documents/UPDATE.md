@@ -1,5 +1,21 @@
 # What changed
 
+## 2026-12-07
+
+Added
+- `rn` now also finds a name on its own (`ta-task-writ.txt`), part of a path (`do-docs-deve/ta-task-writ.txt`), and a file name without its ending (`ta-task-writ`), in notes, code and comments. Before, only full paths were found.
+- `--alls` searches the whole machine, plus the Windows registry or your crontab.
+- `stat` shows the scope.
+
+Changed
+- By default `rn` searches only the repo (`repo_loca_wind` / `repo_loca_unix`). Before, an empty `scan_root_list` meant the whole machine.
+- `zig-out` and `00_modules` folders are skipped.
+- A name that is not clear (another file has the same name, or a plain word with no folder before it) is listed as `comp` and left alone.
+
+Fixed
+- A link that points to a sibling by its bare name (`latest` pointing to `old`) now follows the rename. Before, it was listed and left broken.
+- Renaming only the case of a name on Windows no longer counts text that already has the new case as left over.
+
 ## 2026-11-23
 
 Added

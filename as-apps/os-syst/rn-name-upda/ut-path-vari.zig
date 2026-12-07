@@ -38,7 +38,7 @@ try list.append(allo, .{ .kind = .nati, .text = try sepSwap(allo, norm, "\\") })
 try list.append(allo, .{ .kind = .fwds, .text = try allo.dupe(u8, norm) });
 return list.toOwnedSlice(allo);
 }
-pub fn comps(allo: std.mem.Allocator, norm: []const u8) ![][]const u8 {
+fn comps(allo: std.mem.Allocator, norm: []const u8) ![][]const u8 {
 var list: std.ArrayList([]const u8) = .empty;
 errdefer list.deinit(allo);
 var iter = std.mem.splitScalar(u8, norm[osys.rootOf(norm).len..], '/');
