@@ -1,0 +1,22 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\mk-mark\\ug-cust-coll",
+"data_dirz_unix": "~/.zz-base-part/as-apps/mk-mark/ug-cust-coll",
+"busy_msec": 5000,
+"sqli_sync_mode": "FULL",
+"impo_batc_rows": 1000,
+"impo_rows_maxz": 2000000,
+"impo_errs_maxz": 10000,
+"impo_file_maxz": 536870912,
+"text_byte_maxz": 4096,
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000,
+"chan_list": ["zalo", "mess", "tkvn", "fbmp", "mail", "site"],
+"cont_maxz": 40,
+"camp_maxz": 32,
+"path_maxz": 512,
+"size_maxz": 10737418240,
+"expr_days_maxz": 3650,
+"scop_list": ["web", "ads", "social", "store"],
+"outb_dirz": "outbox",
+"outb_evnt_maxz": 1000
+}
