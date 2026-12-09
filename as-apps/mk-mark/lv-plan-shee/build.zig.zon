@@ -1,0 +1,8 @@
+.{
+    .name = .plan,
+    .version = "0.1.0",
+    .fingerprint = 0xdd5a5b7db3cce452,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}
