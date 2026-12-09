@@ -1,7 +1,7 @@
 .{
     .name = .prod,
     .version = "0.1.0",
-    .fingerprint = 0xa011e7367c0112a6,
+    .fingerprint = 0xb5b411978dc595ec,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},
     .paths = .{""},

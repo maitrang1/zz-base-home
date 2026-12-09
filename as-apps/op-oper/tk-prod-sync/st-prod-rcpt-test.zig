@@ -1,0 +1,13 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for st-prod-rcpt: add, read, totals, count
+// Flo: in-memory db > rows
+// I/O: in-memory db (tests) > pass or fail
+// Run: zig build test -Dfile=st-prod-rcpt-test.zig
+// ===================================================================
+const std = @import("std"); const fixt = @import("te-prod-fixt.zig"); const isto = @import("st-prod-item.zig"); const rsto = @import("st-prod-rcpt.zig");
+const allo = std.testing.allocator;
+test "add and read back; the same product, kind and ref twice is refused" { var dbzz = try fixt.memo(allo); defer dbzz.close(); var ar = std.heap.ArenaAllocator.init(allo); defer ar.deinit(); const aa = ar.allocator(); const keyz = try isto.insert(&dbzz, aa, .{ .skuz = "a1", .shop = "tkvn", .titl = "t", .pric = 1, .stoc = 1 }, fixt.BASE); try rsto.add(&dbzz, .{ .item = keyz, .refz = "r1", .kind = "okay", .vers = 1, .remo = "7001", .timz = fixt.BASE }); const got = (try rsto.getRefz(&dbzz, aa, keyz, "okay", "r1")).?; try std.testing.expectEqual(@as(i64, 1), got.vers); try std.testing.expectEqualStrings("7001", got.remo); try std.testing.expect((try rsto.getRefz(&dbzz, aa, keyz, "fail", "r1")) == null); try std.testing.expectError(error.SqliStep, rsto.add(&dbzz, .{ .item = keyz, .refz = "r1", .kind = "okay", .vers = 2, .timz = fixt.BASE })); }
+test "totals count okay and fail per product; countAll counts every row" { var dbzz = try fixt.memo(allo); defer dbzz.close(); var ar = std.heap.ArenaAllocator.init(allo); defer ar.deinit(); const aa = ar.allocator(); const k1 = try isto.insert(&dbzz, aa, .{ .skuz = "a1", .shop = "tkvn", .titl = "t", .pric = 1, .stoc = 1 }, fixt.BASE); const k2 = try isto.insert(&dbzz, aa, .{ .skuz = "a2", .shop = "tkvn", .titl = "t", .pric = 1, .stoc = 1 }, fixt.BASE); try rsto.add(&dbzz, .{ .item = k1, .refz = "r1", .kind = "okay", .vers = 1, .timz = 1 }); try rsto.add(&dbzz, .{ .item = k1, .refz = "r2", .kind = "okay", .vers = 1, .timz = 1 }); try rsto.add(&dbzz, .{ .item = k1, .refz = "r3", .kind = "fail", .vers = 1, .timz = 1 }); try rsto.add(&dbzz, .{ .item = k2, .refz = "r1", .kind = "fail", .vers = 1, .timz = 1 }); const tot = try rsto.totals(&dbzz, k1); try std.testing.expectEqual(@as(i64, 2), tot.okay); try std.testing.expectEqual(@as(i64, 1), tot.fail); try std.testing.expectEqual(@as(i64, 4), try rsto.countAll(&dbzz)); const non = try rsto.totals(&dbzz, 99); try std.testing.expectEqual(@as(i64, 0), non.okay + non.fail); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,0 +1,23 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Product table: insert, read, fill, hide, mark synced, page, counts
+// Flo: one SQL per function; the caller owns the transaction
+// I/O: Dbzz + Item (caller) > rows copied into the caller allocator
+// ===================================================================
+const std = @import("std"); const sqli = @import("st-prod-sqli.zig"); const type3 = @import("st-prod-type.zig");
+pub const Item = type3.Item;
+pub const Cnts = struct { live: i64 = 0, hide: i64 = 0, pend: i64 = 0 };
+const SEL = "SELECT keyz,skuz,shop,titl,pric,stoc,note,stat,vers,sync,cret,updt FROM item ";
+fn txtz(stmt: *sqli.Stmt, allo: std.mem.Allocator, indx: c_int) ![]const u8 { return allo.dupe(u8, stmt.colzText(indx)); }
+fn rowRead(stmt: *sqli.Stmt, allo: std.mem.Allocator) !Item { return .{ .keyz = stmt.colzIntz(0), .skuz = try txtz(stmt, allo, 1), .shop = try txtz(stmt, allo, 2), .titl = try txtz(stmt, allo, 3), .pric = stmt.colzIntz(4), .stoc = stmt.colzIntz(5), .note = try txtz(stmt, allo, 6), .stat = try txtz(stmt, allo, 7), .vers = stmt.colzIntz(8), .sync = stmt.colzIntz(9), .cret = stmt.colzIntz(10), .updt = stmt.colzIntz(11) }; }
+pub fn getKeyz(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, keyz: i64) !?Item { var stmt = try dbzz.prep(SEL ++ "WHERE keyz=?1;"); defer stmt.fini(); try stmt.bindIntz(1, keyz); if (!try stmt.step()) return null; return try rowRead(&stmt, allo); }
+pub fn getSkuz(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, skuz: []const u8) !?Item { var stmt = try dbzz.prep(SEL ++ "WHERE skuz=?1;"); defer stmt.fini(); try stmt.bindText(1, skuz); if (!try stmt.step()) return null; return try rowRead(&stmt, allo); }
+pub fn insert(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, itm: Item, nowz: i64) !i64 { var stmt = try dbzz.prep("INSERT INTO item(skuz,shop,titl,pric,stoc,note,stat,vers,sync,cret,updt) VALUES(?1,?2,?3,?4,?5,?6,?7,1,0,?8,?8);"); defer stmt.fini(); try stmt.bindText(1, itm.skuz); try stmt.bindText(2, itm.shop); try stmt.bindText(3, itm.titl); try stmt.bindIntz(4, itm.pric); try stmt.bindIntz(5, itm.stoc); try stmt.bindText(6, itm.note); try stmt.bindText(7, itm.stat); try stmt.bindIntz(8, nowz); _ = try stmt.step(); return (try getSkuz(dbzz, allo, itm.skuz)).?.keyz; }
+pub fn setFill(dbzz: *sqli.Dbzz, keyz: i64, itm: Item, nowz: i64) !void { var stmt = try dbzz.prep("UPDATE item SET titl=?2,pric=?3,stoc=?4,note=?5,stat=?6,vers=vers+1,updt=?7 WHERE keyz=?1;"); defer stmt.fini(); try stmt.bindIntz(1, keyz); try stmt.bindText(2, itm.titl); try stmt.bindIntz(3, itm.pric); try stmt.bindIntz(4, itm.stoc); try stmt.bindText(5, itm.note); try stmt.bindText(6, itm.stat); try stmt.bindIntz(7, nowz); _ = try stmt.step(); }
+pub fn setHide(dbzz: *sqli.Dbzz, keyz: i64, nowz: i64) !void { var stmt = try dbzz.prep("UPDATE item SET stat='hide',vers=vers+1,updt=?2 WHERE keyz=?1 AND stat='live';"); defer stmt.fini(); try stmt.bindIntz(1, keyz); try stmt.bindIntz(2, nowz); _ = try stmt.step(); }
+pub fn setSync(dbzz: *sqli.Dbzz, keyz: i64, vers: i64) !void { var stmt = try dbzz.prep("UPDATE item SET sync=?2 WHERE keyz=?1 AND sync<?2;"); defer stmt.fini(); try stmt.bindIntz(1, keyz); try stmt.bindIntz(2, vers); _ = try stmt.step(); }
+pub fn page(dbzz: *sqli.Dbzz, allo: std.mem.Allocator, stat: []const u8, shop: []const u8, skuz: []const u8, lim: u32, skip: u32) ![]Item { var stmt = try dbzz.prep(SEL ++ "WHERE (?1='' OR (?1='pend' AND sync<vers) OR (?1<>'pend' AND stat=?1)) AND (?2='' OR shop=?2) AND (?3='' OR skuz=?3) ORDER BY updt DESC, keyz DESC LIMIT ?4 OFFSET ?5;"); defer stmt.fini(); try stmt.bindText(1, stat); try stmt.bindText(2, shop); try stmt.bindText(3, skuz); try stmt.bindIntz(4, lim); try stmt.bindIntz(5, skip); var outp: std.ArrayList(Item) = .empty; while (try stmt.step()) try outp.append(allo, try rowRead(&stmt, allo)); return outp.items; }
+pub fn counts(dbzz: *sqli.Dbzz) !Cnts { var stmt = try dbzz.prep("SELECT stat,COUNT(*) FROM item GROUP BY stat;"); defer stmt.fini(); var outp: Cnts = .{}; while (try stmt.step()) { const word = stmt.colzText(0); const numb = stmt.colzIntz(1); if (std.mem.eql(u8, word, "live")) outp.live = numb else if (std.mem.eql(u8, word, "hide")) outp.hide = numb; } outp.pend = try dbzz.pragGet("SELECT COUNT(*) FROM item WHERE sync<vers;"); return outp; }
+pub fn countAll(dbzz: *sqli.Dbzz) !i64 { return dbzz.pragGet("SELECT COUNT(*) FROM item;"); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
