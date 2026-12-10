@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-10 (config)
+1. A Yaris Cross is named "Yaris Cross" and shows as an SUV (with a new spec sheet in pt-prod-temp).
+
 ## 2026-12-10 (0.9.0)
 1. Captions now carry the seller's own sales pitch, with private parts removed.
 2. Our market price (`pric_mark`) is private.

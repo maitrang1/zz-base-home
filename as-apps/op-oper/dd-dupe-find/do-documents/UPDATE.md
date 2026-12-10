@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-10 (config)
+- Fixed: "Yaris Cross" is its own model, not a Yaris with the version "Cross" (setting only).
+
 ## 2026-12-10 (0.4.0)
 - Fixed: a Pajero Sport is no longer filed as a Pajero (setting only).
 - Fixed: a car the ad only compares with ("rẻ hơn cả VF3") is passed over when the ad names another car.
