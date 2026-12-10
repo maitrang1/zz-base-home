@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Rule copy: one product's facts > slot values (shown names, price in words, odo, gear, code, contact, sheet slots) > title (parts) and caption (ru-copy-capt) per channel template; an electric car uses titl_elec and capt_elec; caps in characters
-// Flo: Fact + niche > slotVals > fill each template line > cut at the channel cap (UTF-8 safe) > Draft; hashOf = the input fingerprint (facts + templates + words)
+// Flo: Fact + niche > slotVals > fill each template line > cut at the channel cap (UTF-8 safe) > Draft (fingerprint: ru-copy-draf)
 // I/O: Fact + Nich + Chan (caller) > Draft text (arena owned); pure, no disk, no clock
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const ttlz = @import("ru-copy-titl.zig");
@@ -39,5 +39,7 @@ pub fn fillTitl(allo: std.mem.Allocator, tmpl: []const u8, vals: Vals) ![]const 
 pub fn cpLen(text: []const u8) usize { var cntz: usize = 0; for (text) |byte| { if (byte & 0xC0 != 0x80) cntz += 1; } return cntz; }
 // first maxz characters, never splits a UTF-8 letter
 pub fn cpCut(text: []const u8, maxz: usize) []const u8 { var cntz: usize = 0; for (text, 0..) |byte, indx| { if (byte & 0xC0 != 0x80) { if (cntz == maxz) return std.mem.trimEnd(u8, text[0..indx], " \n"); cntz += 1; } } return text; }
+// a caption over the cap loses words before its last paragraph (price, contact, code), never that paragraph
+pub fn capKeep(allo: std.mem.Allocator, text: []const u8, maxz: usize) ![]const u8 { if (cpLen(text) <= maxz) return text; const at = std.mem.lastIndexOf(u8, text, "\n\n") orelse return cpCut(text, maxz); const tail = text[at..]; if (cpLen(tail) >= maxz) return cpCut(text, maxz); const head = cpCut(text[0..at], maxz - cpLen(tail)); const word = std.mem.lastIndexOfScalar(u8, head, ' ') orelse head.len; return std.mem.concat(allo, u8, &.{ std.mem.trimEnd(u8, head[0..word], " ,\n"), tail }); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

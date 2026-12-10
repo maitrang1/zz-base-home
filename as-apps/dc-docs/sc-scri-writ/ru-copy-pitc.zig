@@ -5,9 +5,9 @@
 // I/O: post text + pitc_drop + xtra_list + slot values (caller) > slot pitc (arena owned); fails closed: no pitc_drop list = no pitch; pure, no disk, no clock
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const capt = @import("ru-copy-capt.zig");
-// stop adding clauses past this size; a clause needs this many words; a "no" list tail is this short
 // our slots that carry no label of their own: a repeat of the pitch may leave them
 const BARE = [_][]const u8{ "owne", "hist", "pain", "regi", "tyre", "plac", "engz", "tryz", "newz", "zinx", "safe", "good", "spar", "inew", "warr", "insu", "chrg", "vatz", "serv", "regy" };
+// stop adding clauses past this size; a clause needs this many words; a "no" list tail is this short
 const CF = .{ .maxz = 900, .wrdz = 2, .tail = 3, .symb = 0x2000 };
 // bare headings of a seller's list
 const HEAD = [_][]const u8{ "trang bị", "ngoại thất", "nội thất", "option", "full option", "xe trang bị", "xe đã đã trang bị", "xe đã trang bị", "trang bị rất nhiều đồ", "nội thất dược trang bị", "nội thất được trang bị", "các hạng mục cam kết", "keo chỉ", "sản xuất", "lăn bánh", "cực thấp" };
