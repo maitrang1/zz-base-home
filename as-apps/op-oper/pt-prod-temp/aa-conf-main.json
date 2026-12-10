@@ -4,7 +4,7 @@
 "part_list": [{"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze", "part_fold": "a000/b000/c000"}],
 "spec_call": {"enab": true, "chai_orde": ["clau"], "clau_exec": "claude", "clau_argz": ["-p", "--output-format", "json", "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch", "--strict-mcp-config", "--no-session-persistence"], "llam_exec": "", "llam_argz": [], "time_secs": 300, "call_dayz": 80, "call_runz": 2, "try_maxz": 3},
 "nich_list": {"cars": {
-"spec_fild": ["trim_name", "orig_type", "body_type", "seat_coun", "fuel_type", "batt_kwhz", "engn_size", "gear_type", "driv_type", "truc_body", "truc_axle", "truc_payl", "truc_gros", "truc_boxz"],
+"spec_fild": ["trim_name", "orig_type", "body_type", "seat_coun", "fuel_type", "batt_kwhz", "engn_size", "gear_type", "driv_type", "truc_body", "truc_axle", "truc_payl", "truc_gros", "truc_boxz", "same_list"],
 "bran_alia": [["mercedesbenz", "mercedes"]],
 "modl_alia": [["everet", "everest"], ["terytorry", "territory"], ["crvg", "crv"], ["crvl", "crv"], ["custin", "custo"], ["santanfe", "santafe"], ["carivanl", "carnival"], ["cross", "corollacross"], ["land", "landcruiser"]],
 "tmpl_list": [
@@ -27,6 +27,7 @@
 {"name": "bran_name", "grup": "vers", "kind": "text", "lenz": 20, "from": ["text"], "publ": true, "desc": "brand (Toyota, Kia...)", "oldk": "BRAND"},
 {"name": "modl_name", "grup": "vers", "kind": "text", "lenz": 24, "from": ["text"], "publ": true, "desc": "model (Camry, Seltos...)", "oldk": "MODEL"},
 {"name": "trim_name", "grup": "vers", "kind": "text", "lenz": 24, "from": ["text"], "publ": true, "desc": "version/trim (2.5Q, Luxury...)", "oldk": "TRIM"},
+{"name": "same_list", "grup": "vers", "kind": "text", "lenz": 80, "from": ["text"], "publ": true, "desc": "fields that are the same on every version of this model year (gear_type fuel_type engn_size); checked by hand on base sheets only"},
 {"name": "year_modl", "grup": "vers", "kind": "intz", "minz": 1950, "maxz": 2100, "from": ["text", "pape"], "publ": true, "desc": "model year", "oldk": "YEAR"},
 {"name": "newz_used", "grup": "vers", "kind": "enum", "allo": ["new", "used"], "oldv": ["New", "Used"], "from": ["text"], "publ": true, "desc": "new or used", "oldk": "NEW_USED"},
 {"name": "orig_type", "grup": "vers", "kind": "enum", "allo": ["impo", "dome"], "oldv": ["Imported", "Domestic"], "from": ["shee"], "publ": true, "desc": "imported or built in Vietnam", "oldk": "ORIGIN"},
