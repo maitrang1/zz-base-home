@@ -9,8 +9,12 @@ const CF = .{ .mill = 1_000_000, .milk = 1000, .mile = 1609, .enmn = 6, .enmx = 
 // the seller's battery words
 const BUYZ = [_][]const u8{ "mua pin", "mua đứt pin" };
 const RENT = [_][]const u8{ "thuê pin", "pin thuê", "thue pin" };
+// the seller's unit is miles
+pub fn isMile(unit: []const u8) bool { return std.ascii.eqlIgnoreCase(unit, "mile") or std.ascii.eqlIgnoreCase(unit, "miles") or std.ascii.eqlIgnoreCase(unit, "mi"); }
+// the odometer in km, whatever unit the seller used
+pub fn kmOf(kmzz: i64, unit: []const u8) i64 { return if (isMile(unit)) @divFloor(kmzz * CF.mile + 500, CF.milk) else kmzz; }
 // odo in vạn (10.000 km) rounded UP to one decimal: 40.000 km > 4.0, 31.250 km > 3.2; no km (0 or less = unknown in pm) = "" and the odo part of the title is dropped; miles are turned into km first
-pub fn vanzText(allo: std.mem.Allocator, kmzz: i64, unit: []const u8) ![]const u8 { if (kmzz <= 0) return ""; var kmzs = kmzz; if (std.ascii.eqlIgnoreCase(unit, "mile") or std.ascii.eqlIgnoreCase(unit, "miles") or std.ascii.eqlIgnoreCase(unit, "mi")) kmzs = @divFloor(kmzs * CF.mile + 500, CF.milk); const tenz = @divFloor(kmzs + CF.milk - 1, CF.milk); return std.fmt.allocPrint(allo, "{d}.{d}", .{ @divFloor(tenz, 10), @mod(tenz, 10) }); }
+pub fn vanzText(allo: std.mem.Allocator, kmzz: i64, unit: []const u8) ![]const u8 { if (kmzz <= 0) return ""; const kmzs = kmOf(kmzz, unit); const tenz = @divFloor(kmzs + CF.milk - 1, CF.milk); return std.fmt.allocPrint(allo, "{d}.{d}", .{ @divFloor(tenz, 10), @mod(tenz, 10) }); }
 // asking price rounded UP to a whole triệu: 799triệu; 1 tỷ or more = tỷ with 3 decimals: 3.799tỷ, 1.000tỷ; no price = titl_none
 pub fn pricTitl(allo: std.mem.Allocator, nich: cfgz.Nich, pric: i64) ![]const u8 { if (pric <= 0) return nich.titl_none; const mill = @divFloor(pric + CF.mill - 1, CF.mill); if (mill < CF.milk) return std.fmt.allocPrint(allo, "{d}{s}", .{ mill, nich.word_mill }); return std.fmt.allocPrint(allo, "{d}.{d:0>3}{s}", .{ @divFloor(mill, CF.milk), @as(u64, @intCast(@mod(mill, CF.milk))), nich.word_bill }); }
 fn tenOf(raw: []const u8, divz: bool) ?i64 { const trim = std.mem.trim(u8, raw, " "); const valu = std.fmt.parseFloat(f64, trim) catch return null; if (!std.math.isFinite(valu) or valu <= 0) return null; const real = if (divz and valu >= CF.cc) valu / 1000.0 else valu; return @intFromFloat(@round(real * 10.0)); }

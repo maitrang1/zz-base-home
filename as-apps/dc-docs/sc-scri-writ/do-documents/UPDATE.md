@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-10 (0.4.2)
+1. A car whose seller counts miles now shows km in the caption, matching the title.
+2. A Pajero Sport is named Pajero Sport.
+
 ## 2026-12-10 (0.4.1)
 1. An electric car whose seller writes "thuê pin" now shows a rented battery, not a bought one.
 
