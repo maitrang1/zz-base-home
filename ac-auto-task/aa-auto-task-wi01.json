@@ -2,7 +2,7 @@
 
 {"type":"puls","sche":"99h","id":"chai-draf","on":false,"ids":["scra-raws","scra-cars","scra-cont","scra-sync","skil-copy","face-watc","zalo-watc","loca-clou"]},
 
-{"type":"puls","sche":"4m","plus":["h","m",[8]],"id":"puls-04mi","on":true,"tmo":3600,"ids":["zalo-mess","text-cars","bund-cars","spec-cars","prod-cars","scri-cars","queu-cars","post-cars","rank-cars","seoz-cars","conv-cars","heal-boar","aler-dedu","chat-dige","cust-view","data-back","reti-poli","repo-week"]},
+{"type":"puls","sche":"4m","plus":["h","m",[2]],"id":"puls-04mi","on":true,"tmo":3600,"ids":["zalo-mess","text-cars","bund-cars","spec-cars","prod-cars","scri-cars","queu-cars","post-cars","rank-cars","seoz-cars","conv-cars","heal-boar","aler-dedu","chat-dige","cust-view","data-back","reti-poli","repo-week"]},
 
 {"type":"puls","sche":"15m","plus":["h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"ids":["code-sync","docs-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele"]},
 

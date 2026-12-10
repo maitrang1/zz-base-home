@@ -37,8 +37,8 @@ Turn it on first: `quot_call.enab` = true in `aa-conf-main.json` (see CONFIG.md)
 ```
 E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe quot --nich cars
 ```
-2. Real run: add `--live` (and `--max 2` to try a few). The hub already runs it after `impo`, a few products per run, each product once a day.
-3. `show <code>` prints the newest checks: market price, range, listings seen, your asking price and the gap in percent, sources. A `low` answer is saved but never becomes the market price.
+2. Real run: add `--live` (and `--max 2` to try a few). The hub already runs it after `impo`, a few products per run, each product once a day. Exit 1 = the AI tool did not answer (paused 1 hour).
+3. `show <code>` prints the newest checks: market price, range, listings seen, your asking price and the gap in percent, sources. A `low` answer is saved but never becomes the market price. A price more than 40% off your asking price, from pages that never name the model, is dropped.
 
 ## Set a product's status
 1. Practice run:

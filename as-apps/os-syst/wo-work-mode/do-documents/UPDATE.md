@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 Fixed: a `sync` or `docs sync` stopped by the many-files-gone brake, or by too many files to commit, now fails (exit 1) instead of "blocked" (exit 4). The hub reads exit 4 inside a chain as "skipped", so it showed green while nothing was committed for days.
+Fixed: `sync` with thousands of changed files no longer fails with `NameTooLong` on Windows.
 
 ## 2026-12-05
 Changed: the secrets vault no longer makes a `zz-dele-auto/` inside the secret folder. Losers and moved-away copies go to the one trash of the repo, `zz-dele-auto/_secr/` (keys `trsh_loca_wind`, `trsh_loca_unix`). Files already in the old folder stay there; move them by hand.

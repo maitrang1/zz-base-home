@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-10 (0.4.0)
+- Fixed: a car the ad only compares with ("rẻ hơn cả VF3") is passed over when the ad names another car.
+- Fixed: "Corolla Cross" with no brand word, and the Fadil, are found.
+- Added: setting `comp_list`; `modl_list` takes two-word names.
+
 ## 2026-12-10 (0.3.0)
 - Fixed: "Corolla Cross" and "Land Cruiser" are no longer cut to "Corolla" and "Land"; trims glued to the model (CRVL, CRVG) and common seller typos give the right model.
 - Added: setting `modl_alia`.

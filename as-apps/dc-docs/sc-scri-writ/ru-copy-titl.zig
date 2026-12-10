@@ -5,7 +5,10 @@
 // I/O: plain text or numbers + Nich (caller) > text (arena owned); pure, no disk, no clock
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig");
-const CF = .{ .mill = 1_000_000, .milk = 1000, .mile = 1609, .enmn = 6, .enmx = 80, .btmn = 100, .btmx = 2999, .stmn = 2, .stmx = 60, .cc = 100.0 };
+const CF = .{ .mill = 1_000_000, .milk = 1000, .mile = 1609, .enmn = 6, .enmx = 80, .btmn = 100, .btmx = 2999, .stmn = 2, .stmx = 60, .cc = 100.0, .nope = [_][]const u8{ "không", "ko", "k", "khong" } };
+// the seller's battery words
+const BUYZ = [_][]const u8{ "mua pin", "mua đứt pin" };
+const RENT = [_][]const u8{ "thuê pin", "pin thuê", "thue pin" };
 // odo in vạn (10.000 km) rounded UP to one decimal: 40.000 km > 4.0, 31.250 km > 3.2; no km (0 or less = unknown in pm) = "" and the odo part of the title is dropped; miles are turned into km first
 pub fn vanzText(allo: std.mem.Allocator, kmzz: i64, unit: []const u8) ![]const u8 { if (kmzz <= 0) return ""; var kmzs = kmzz; if (std.ascii.eqlIgnoreCase(unit, "mile") or std.ascii.eqlIgnoreCase(unit, "miles") or std.ascii.eqlIgnoreCase(unit, "mi")) kmzs = @divFloor(kmzs * CF.mile + 500, CF.milk); const tenz = @divFloor(kmzs + CF.milk - 1, CF.milk); return std.fmt.allocPrint(allo, "{d}.{d}", .{ @divFloor(tenz, 10), @mod(tenz, 10) }); }
 // asking price rounded UP to a whole triệu: 799triệu; 1 tỷ or more = tỷ with 3 decimals: 3.799tỷ, 1.000tỷ; no price = titl_none
@@ -20,6 +23,14 @@ pub fn battText(allo: std.mem.Allocator, raw: []const u8) ![]const u8 { const te
 pub fn seatText(allo: std.mem.Allocator, raw: []const u8) ![]const u8 { const cnt = std.fmt.parseInt(i64, std.mem.trim(u8, raw, " "), 10) catch return ""; if (cnt < CF.stmn or cnt > CF.stmx) return ""; return std.fmt.allocPrint(allo, "{d}", .{cnt}); }
 // battery owner from the spec sheet (leased > rent); anything else, even unknown = own
 pub fn pinoText(raw: []const u8) []const u8 { return if (std.ascii.eqlIgnoreCase(raw, "leased") or std.ascii.eqlIgnoreCase(raw, "rent")) "rent" else "own"; }
+// ASCII lower case plus the capital Vietnamese letters of the battery words
+fn pinLow(allo: std.mem.Allocator, text: []const u8) ![]const u8 { const outp = try std.ascii.allocLowerString(allo, text); for ([_][2][]const u8{ .{ "Ê", "ê" }, .{ "Đ", "đ" }, .{ "Ứ", "ứ" } }) |one| { _ = std.mem.replace(u8, outp, one[0], one[1], outp); } return outp; }
+// "không thuê pin", "ko phải thuê pin": the word before the battery words turns them down
+fn denied(before: []const u8) bool { var iter = std.mem.splitBackwardsAny(u8, before, " \t\r\n,.;:+()/-"); while (iter.next()) |word| { if (word.len == 0 or std.mem.eql(u8, word, "phải")) continue; for (CF.nope) |one| { if (std.mem.eql(u8, word, one)) return true; } return false; } return false; }
+// one of these words is said somewhere without being turned down
+fn said(low: []const u8, words: []const []const u8) bool { for (words) |one| { var pos: usize = 0; while (std.mem.indexOfPos(u8, low, pos, one)) |at| : (pos = at + one.len) { if (!denied(low[0..at])) return true; } } return false; }
+// the seller's own words about this car beat the sheet (one per model): bought = own, else rented = rent, else the sheet
+pub fn pinoOf(allo: std.mem.Allocator, owne: []const u8, text: []const u8) ![]const u8 { const low = try pinLow(allo, text); if (said(low, &BUYZ)) return "own"; if (said(low, &RENT)) return "rent"; return pinoText(owne); }
 // the niche word for a spec code (lowercase key in gear_mapz or fuel_mapz), or "" = dropped
 pub fn mapWord(allo: std.mem.Allocator, mapz: cfgz.Name, raw: []const u8) ![]const u8 { if (raw.len == 0) return ""; return mapz.map.get(try std.ascii.allocLowerString(allo, std.mem.trim(u8, raw, " "))) orelse ""; }
 fn isGear(word: []const u8) bool { for ([_][]const u8{ "mt", "at", "cvt", "dct", "amt" }) |one| { if (std.ascii.eqlIgnoreCase(word, one)) return true; } return false; }

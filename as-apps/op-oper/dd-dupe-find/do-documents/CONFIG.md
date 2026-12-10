@@ -39,7 +39,8 @@ Inside `nich_list.<id>`. An unknown key stops the app (exit 2).
 | name | does | default | allowed |
 |---|---|---|---|
 | bran_list | brands, `name|alias|alias` (first = the name kept); where two entries match, the longest wins | `[]` | up to 500 |
-| modl_list | `[word, brand, model]`: a listing with no brand word that has `word` (like `vf7`, `wigo`) gets that brand and model; words of two different cars give none | `[]` | up to 500 |
+| modl_list | `[word or words, brand, model]`: a listing with no brand word that has them (like `vf7`, `wigo`, `corolla cross`) gets that brand and model; two different cars give none | `[]` | up to 500 |
+| comp_list | phrases that mark the next car as only compared with (`hon ca`, `re hon`); written folded (no accents); such a car is passed over only when the ad names another one | `[]` | up to 500 |
 | modl_alia | `[brand, words as typed, model]`: the model written after that brand becomes `model` (two-word names `corolla cross`, glued trims `crvl`, seller typos `everet`); the longest match wins | `[]` | up to 500 |
 | pric_fild | pb fields read for the price, first found wins | `["pric_publ"]` | 0-8 names |
 | year_fild | pb field for the year | `year` | a name |

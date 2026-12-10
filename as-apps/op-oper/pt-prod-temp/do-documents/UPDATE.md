@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-10 (0.5.0)
+- Fixed: a sheet that holds only a trim name is refused (`spec load`) or counted as a failed try (`spec find`), so the car is asked again.
+
 ## 2026-12-10 (0.4.0)
 - Fixed: an AI tool that gives no answer no longer uses up a car's tries. The run stops and `spec find` exits 1, so the hub shows it.
 - Fixed: `spec sync` hides a product link whose group now means another car (nothing is deleted). The line shows `links ... gone N`.

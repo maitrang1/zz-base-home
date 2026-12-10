@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-10 (0.4.1)
+1. An electric car whose seller writes "thuê pin" now shows a rented battery, not a bought one.
+
 ## 2026-12-10 (0.4.0)
 1. Price, trim and engine now come from pm-prod-mast 0.4.0 (needs its database upgraded first).
 2. A "base" spec sheet no longer puts "Base", an engine, a drive, a gear or a fuel in titles and captions; only what the post proves is written.

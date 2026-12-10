@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-10 (0.4.1)
+- Fixed: a market price far from your asking price, from pages that do not name the model, is no longer used.
+- Added: the market price search uses the trim and engine when known.
+- Changed: `quot --live` exits 1 when the AI tool does not answer or is paused, so the health board shows it.
+
 ## 2026-12-10 (0.4.0)
 - Added: a public price per product (`pric_publ`): the post's public price, else the seller's price x `priv_pcnt` (102%) rounded up to 1,000,000; 0 = none.
 - Added: trim and engine read from the post text (`trim`, `engn`); empty when the post does not prove them. Trim names come from `trim_list`.

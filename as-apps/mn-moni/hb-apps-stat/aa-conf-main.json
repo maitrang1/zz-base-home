@@ -32,6 +32,17 @@
 "spec-cars": {"stal_mins": 60},
 "prod-cars": {"stal_mins": 60},
 "scri-cars": {"stal_mins": 60},
-"queu-cars": {"stal_mins": 60}
+"queu-cars": {"stal_mins": 60},
+"post-cars": {"stal_mins": 60},
+"rank-cars": {"stal_mins": 60},
+"seoz-cars": {"stal_mins": 60},
+"conv-cars": {"stal_mins": 60},
+"heal-boar": {"stal_mins": 60},
+"aler-dedu": {"stal_mins": 60},
+"chat-dige": {"stal_mins": 60},
+"cust-view": {"stal_mins": 60},
+"data-back": {"stal_mins": 60},
+"reti-poli": {"stal_mins": 60},
+"repo-week": {"stal_mins": 60}
 }
 }
