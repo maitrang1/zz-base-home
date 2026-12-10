@@ -1,6 +1,6 @@
 .{
     .name = .scsc,
-    .version = "0.9.0",
+    .version = "0.9.1",
     .fingerprint = 0xc2f6bfc071e9230c,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},

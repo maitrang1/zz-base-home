@@ -1,6 +1,9 @@
 # UPDATE
 
 ## 2026-12-10 (config)
+- Fixed: "Innova Cross" is its own model, not an Innova with the version "Cross" (setting only).
+
+## 2026-12-10 (config)
 - Fixed: "Yaris Cross" is its own model, not a Yaris with the version "Cross" (setting only).
 
 ## 2026-12-10 (0.4.0)

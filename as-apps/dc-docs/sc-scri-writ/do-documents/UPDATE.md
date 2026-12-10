@@ -1,5 +1,11 @@
 # UPDATE
 
+## 2026-12-10 (0.9.1)
+1. The pitch no longer repeats what the caption already says.
+
+## 2026-12-10 (config)
+1. An Innova Cross is named "Innova Cross" and shows as imported (new spec sheets in pt-prod-temp).
+
 ## 2026-12-10 (config)
 1. A Yaris Cross is named "Yaris Cross" and shows as an SUV (with a new spec sheet in pt-prod-temp).
 

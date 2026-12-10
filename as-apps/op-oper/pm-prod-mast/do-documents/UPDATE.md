@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-10 (config)
+- Innova Cross versions HEV, V and G are recognized (setting only).
+
 ## 2026-12-10 (0.4.1)
 - Fixed: a market price far from your asking price, from pages that do not name the model, is no longer used.
 - Added: the market price search uses the trim and engine when known.
