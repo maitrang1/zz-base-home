@@ -1,0 +1,12 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for ru-ugcc-line.zig
+// Flo: required and optional columns per file kind
+// I/O: none
+// Run: zig build test -Dfile=ru-ugcc-line-test.zig
+// ===================================================================
+const std = @import("std"); const cl = @import("ru-ugcc-line.zig");
+test "ask file: cont, chan, kind and camp are required; note is optional" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const aa = ar.allocator(); try std.testing.expectError(error.BadFile, cl.AL.csvHead(aa, "cont,chan,kind")); try std.testing.expectError(error.BadFile, cl.AL.csvHead(aa, "cont,chan,kind,camp,bogus")); const hed = try cl.AL.csvHead(aa, "camp,kind,chan,cont,note"); const row = try cl.AL.csvRow(aa, "tet,photo,zalo,pn:1,hello", hed); try std.testing.expectEqualStrings("pn:1", row.cont); try std.testing.expectEqualStrings("zalo", row.chan); try std.testing.expectEqualStrings("photo", row.kind); try std.testing.expectEqualStrings("tet", row.camp); try std.testing.expectEqualStrings("hello", row.note); const jrow = try cl.AL.jsonRow(aa, "{\"cont\":\"a\",\"chan\":\"zalo\",\"kind\":\"text\",\"camp\":\"c\"}"); try std.testing.expectEqualStrings("", jrow.note); }
+test "consent, asset and receipt files: required columns, optional tails" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const aa = ar.allocator(); try std.testing.expectError(error.BadFile, cl.CL.csvHead(aa, "rcod,scop")); const ch = try cl.CL.csvHead(aa, "rcod,scop,proof,expr"); const cr = try cl.CL.csvRow(aa, "ug1,web,cn:1,2030-01-01", ch); try std.testing.expectEqualStrings("cn:1", cr.proof); try std.testing.expectEqualStrings("2030-01-01", cr.expr); try std.testing.expectError(error.BadFile, cl.VL.csvHead(aa, "rcod,path")); const vh = try cl.VL.csvHead(aa, "rcod,path,hash,size"); const vr = try cl.VL.csvRow(aa, "ug1,a.jpg,ab,12", vh); try std.testing.expectEqualStrings("12", vr.size); try std.testing.expectError(error.BadFile, cl.RL.csvHead(aa, "rcod,phas,kind")); const rh = try cl.RL.csvHead(aa, "rcod,phas,kind,refz,remo,time"); const rr = try cl.RL.csvRow(aa, "ug1,send,okay,c1,9001,2026-12-03", rh); try std.testing.expectEqualStrings("send", rr.phas); try std.testing.expectEqualStrings("9001", rr.remo); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Database schema and migration for plan.db: sesss, receipts, events
+// Flo: open db > check the application id (not ours = FileClash) > migrate to the newest step > stamp the id
+// I/O: path + read-only flag + Conf (caller) > open Dbzz
+// ===================================================================
+const std = @import("std"); const sqli = @import("st-plan-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
+pub const CF = .{ .appd = 0x6c767073, .dbfn = "plan.db" };
+const STEP = [_][:0]const u8{ "CREATE TABLE sess(keyz INTEGER PRIMARY KEY, scod TEXT NOT NULL UNIQUE, host TEXT NOT NULL, chan TEXT NOT NULL, titl TEXT NOT NULL, star INTEGER NOT NULL, endz INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '', stat TEXT NOT NULL CHECK(stat IN ('plan','live','done','miss','canc')), strt INTEGER NOT NULL DEFAULT 0, stpd INTEGER NOT NULL DEFAULT 0, cret INTEGER NOT NULL, updt INTEGER NOT NULL, UNIQUE(host, chan, star), CHECK(endz > star)) STRICT; CREATE INDEX sess_stat ON sess(stat, star); CREATE INDEX sess_host ON sess(host, stat); CREATE TABLE pin(sess INTEGER NOT NULL REFERENCES sess(keyz), ordz INTEGER NOT NULL CHECK(ordz >= 1), skuz TEXT NOT NULL, offs INTEGER NOT NULL CHECK(offs >= 0), scrp TEXT NOT NULL DEFAULT '', PRIMARY KEY(sess, ordz)) STRICT; CREATE TABLE rcpt(seqz INTEGER PRIMARY KEY AUTOINCREMENT, sess INTEGER NOT NULL REFERENCES sess(keyz), refz TEXT NOT NULL, phas TEXT NOT NULL CHECK(phas IN ('start','stop')), kind TEXT NOT NULL CHECK(kind IN ('okay','fail')), remo TEXT NOT NULL DEFAULT '', timz INTEGER NOT NULL, UNIQUE(sess, phas, kind, refz)) STRICT; CREATE INDEX rcpt_sess ON rcpt(sess, phas, kind); CREATE TABLE evnt(seqz INTEGER PRIMARY KEY AUTOINCREMENT, idkz TEXT NOT NULL UNIQUE, kind TEXT NOT NULL, body TEXT NOT NULL, timz INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0) STRICT; CREATE INDEX evnt_sent ON evnt(sent, seqz);" };
+fn idzzOkay(dbzz: *sqli.Dbzz) !i64 { const have = try dbzz.pragGet("PRAGMA application_id;"); if (have != 0 and have != CF.appd) return error.FileClash; return have; }
+pub fn planOpen(allo: std.mem.Allocator, path: [:0]const u8, only: bool, conf: cfgz.Conf) !sqli.Dbzz { var dbzz = try sqli.Dbzz.open(path, only, conf.busy_msec, conf.sqli_sync_mode); errdefer dbzz.close(); const have = try idzzOkay(&dbzz); if (only) return dbzz; try dbzz.migr(allo, &STEP); if (have == 0) try dbzz.exec(std.fmt.comptimePrint("PRAGMA application_id={d};", .{CF.appd})); return dbzz; }
+pub fn memoOpen(allo: std.mem.Allocator, conf: cfgz.Conf) !sqli.Dbzz { return planOpen(allo, ":memory:", false, conf); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
