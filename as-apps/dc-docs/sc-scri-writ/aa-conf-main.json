@@ -13,7 +13,7 @@
 "titl_none": "Liên_hệ",
 "trim_none": "Base",
 "gear_mapz": {"auto": "AT", "manu": "MT", "cvt": "CVT", "dct": "DCT", "amt": "AMT"},
-"fuel_mapz": {"gaso": "xăng", "dies": "dầu", "hybr": "hybrid"},
+"fuel_mapz": {"gaso": "xăng", "dies": "dầu", "hybr": "hybrid", "plug": "hybrid"},
 "gear_capz": {"auto": "tự động AT", "manu": "sàn MT", "cvt": "tự động vô cấp CVT", "dct": "ly hợp kép DCT", "amt": "tự động AMT"},
 "body_capz": {"suv": "SUV", "sedan": "sedan", "mpv": "MPV", "pickup": "bán tải", "hatch": "hatchback", "wagon": "wagon", "coupe": "coupe", "conv": "mui trần"},
 "orig_capz": {"impo": "nhập khẩu", "dome": "lắp ráp trong nước"},

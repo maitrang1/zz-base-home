@@ -1,5 +1,11 @@
 # UPDATE
 
+## 2026-12-10 (0.5.0)
+1. A "base" spec sheet now keeps the engine, gearbox or fuel that its `same_list` says is the same on every version of that model year.
+2. The seller's own fuel words ("máy dầu", "bản xăng", "diesel", "hybrid") beat the sheet.
+3. A plug-in hybrid shows "hybrid".
+4. Many titles change once, so qp-post-queu queues them again at the back.
+
 ## 2026-12-10 (0.4.2)
 1. A car whose seller counts miles now shows km in the caption, matching the title.
 2. A Pajero Sport is named Pajero Sport.

@@ -33,7 +33,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | titl_none | `Liên_hệ` | the same for titles (no space, so it stays one word) |
 | trim_none | `Base` | the title word when a real sheet's trim cannot be written (Vietnamese, or only gear and engine words) |
 | gear_mapz | empty | sheet gear code → title abbreviation, e.g. `"auto": "AT"` (keys lowercase; a code not listed = no gear in the title) |
-| fuel_mapz | empty | sheet fuel code → title word, e.g. `"gaso": "xăng"` (a code not listed, e.g. `elec`, = no fuel word) |
+| fuel_mapz | empty | sheet fuel code → title word, e.g. `"gaso": "xăng"` (a code not listed, e.g. `elec`, = no fuel word; `plug` is listed as `hybrid`) |
 | gear_capz | empty | sheet gear code → caption words, e.g. `"auto": "tự động AT"`, `"cvt": "tự động vô cấp CVT"` (keys lowercase; a code not listed = the clause is dropped) |
 | body_capz / orig_capz | empty | sheet body (`suv`, `mpv` ...) and origin (`impo`, `dome`) code → caption words |
 | driv_capz | empty | sheet drive code (`fwd` `rwd` `awd` `4wd`) → caption words, e.g. `"4wd": "2 cầu (4WD)"` |

@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-10 (0.6.0)
+- Added: field `same_list` on `base` sheets: which of `fuel_type`, `gear_type`, `engn_size` are the same on every version of that model year. Set by `spec load` only; the AI step never fills it.
+- Changed: the car template has 59 fields. Run `tmpl --nich cars --live` once.
+
 ## 2026-12-10 (0.5.0)
 - Fixed: a sheet that holds only a trim name is refused (`spec load`) or counted as a failed try (`spec find`), so the car is asked again.
 

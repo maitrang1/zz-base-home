@@ -2,7 +2,7 @@
 One shared library per niche: the product template, the public data of each old product, and one spec sheet per car variant.
 
 ## What it does
-The template lists every field a product can have: 58 for cars, like `bran_name`, `gear_type` and `pric_publ`. For each field it records the kind, the allowed values, who may fill it, and whether it is public. It lives in the settings file and is saved in the niche database with a version number, so nobody needs to guess what a field means. The cars database also holds 431 old cars, copied once on 2026-12-08 (public fields only).
+The template lists every field a product can have: 59 for cars, like `bran_name`, `gear_type` and `pric_publ`. For each field it records the kind, the allowed values, who may fill it, and whether it is public. It lives in the settings file and is saved in the niche database with a version number, so nobody needs to guess what a field means. The cars database also holds 431 old cars, copied once on 2026-12-08 (public fields only).
 
 It also keeps one spec sheet per variant (brand + model + trim + year): body, seats, fuel, gearbox, engine and so on, each with its web source. `spec sync` links every product group found by dd-dupe-find to a sheet, so pm-prod-mast can read the specs. A variant with no sheet goes on a miss list. The optional AI step (off by default) searches the web for missing sheets and keeps only answers that pass a strict check. The market price (`pric_mark`) is never set here.
 
