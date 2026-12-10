@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-10 (0.11.0)
+1. Captions now read as three paragraphs: the car, its extras, then the price line. A blank line parts them.
+2. Changed captions queue again at the back.
+
 ## 2026-12-10 (config)
 1. The pitch no longer shows the "gà lên chuồng" hook.
 
