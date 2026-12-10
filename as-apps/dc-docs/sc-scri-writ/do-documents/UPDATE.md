@@ -1,5 +1,11 @@
 # UPDATE
 
+## 2026-12-10 (0.8.0)
+1. Two-tone cars show both colours ("vàng nóc trắng", "nội thất đen đỏ").
+2. Captions now carry every car fact we found in the posts: equipment, first registration year, how much paint is original, upkeep, loan terms.
+3. A seller who words something in a new way is missed until the phrase is added to `xtra_list`.
+4. Changed captions queue again at the back.
+
 ## 2026-12-10 (config)
 1. The price label in captions is now `Sale:` (was `Price:`). Unsent posts queue again.
 
