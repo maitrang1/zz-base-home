@@ -1,5 +1,11 @@
 # UPDATE
 
+## 2026-12-10 (0.9.0)
+1. Captions now carry the seller's own sales pitch, with private parts removed.
+2. Our market price (`pric_mark`) is private.
+3. Read the pitch before you approve a post: a person's name or an oddly written address could slip through.
+4. Changed captions queue again at the back.
+
 ## 2026-12-10 (0.8.0)
 1. Two-tone cars show both colours ("vàng nóc trắng", "nội thất đen đỏ").
 2. Captions now carry every car fact we found in the posts: equipment, first registration year, how much paint is original, upkeep, loan terms.
