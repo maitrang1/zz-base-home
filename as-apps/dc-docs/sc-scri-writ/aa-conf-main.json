@@ -6,11 +6,11 @@
 "nich_list": {"cars": {
 "stat_list": ["draf", "redy"],
 "chan_list": {
-"shor": {"titl": "{bran} {modl} {trim} {year} {gear} {fuel} {engn}L {seat}chỗ odo{vanz}v {pric}", "titl_elec": "{bran} {modl} {trim} {year} {pino}_{batt}kWh {seat}chỗ odo{vanz}v {pric}", "capt": "{bran} {modl}, bản {trim}, đời {year}, dòng {body}, {orig}. Hộp số {gear}, máy {fuel}, dung tích {engn}L, dẫn động {driv}, {seat} chỗ ngồi. Đã chạy {kmzz}.\nGiá: {pric}. Mã: {code}. {cont}", "capt_elec": "{bran} {modl}, bản {trim}, đời {year}, dòng {body}, {orig}. Động cơ điện, {pinv}, dung lượng pin {batt} kWh, dẫn động {driv}, {seat} chỗ ngồi. Đã chạy {kmzz}.\nGiá: {pric}. Mã: {code}. {cont}", "titl_maxz": 100, "capt_maxz": 1500, "scri_maxz": 0}
+"shor": {"titl": "{bran} {modl} {trim} {year} {gear} {fuel} {engn}L {seat}Chỗ Odo{vanz}V {pric}", "titl_elec": "{bran} {modl} {trim} {year} {pino}_{batt}kWh {seat}Chỗ Odo{vanz}V {pric}", "capt": "{bran} {modl}, bản {trim}, đời {year}, dòng {body}, {orig}. Hộp số {gear}, máy {fuel}, dung tích {engn}L, dẫn động {driv}, {seat} chỗ ngồi. Đã chạy {kmzz}.\nGiá: {pric}. Mã: {code}. {cont}", "capt_elec": "{bran} {modl}, bản {trim}, đời {year}, dòng {body}, {orig}. Động cơ điện, {pinv}, dung lượng pin {batt} kWh, dẫn động {driv}, {seat} chỗ ngồi. Đã chạy {kmzz}.\nGiá: {pric}. Mã: {code}. {cont}", "titl_maxz": 100, "capt_maxz": 1500, "scri_maxz": 0}
 },
 "name_map": {"bmw": "BMW", "mercedes": "Mercedes-Benz", "vinfast": "VinFast", "430i": "430i", "crvl": "CR-V L", "cx5": "CX-5", "cx8": "CX-8", "santafe": "Santa Fe", "pajerosport": "Pajero Sport", "corollacross": "Corolla Cross", "landcruiser": "Land Cruiser", "landcruiserprado": "Land Cruiser Prado", "grandi10": "Grand i10", "xl7": "XL7", "vfe34": "VFe34","glc300": "GLC 300", "xforce": "Xforce", "everet": "Everest", "terytorry": "Territory", "santanfe": "Santa Fe", "carivanl": "Carnival", "crvg": "CR-V G", "crv": "CR-V", "xv": "XV", "s90l": "S90 L", "at": "Số tự động", "mt": "Số sàn", "cvt": "Số tự động vô cấp"},
 "cont_line": "Gọi/Zalo: 0834_017_147",
-"titl_none": "Liên_hệ",
+"titl_none": "Liên_Hệ",
 "trim_none": "Base",
 "gear_mapz": {"auto": "AT", "manu": "MT", "cvt": "CVT", "dct": "DCT", "amt": "AMT"},
 "fuel_mapz": {"gaso": "xăng", "dies": "dầu", "hybr": "hybrid", "plug": "hybrid"},

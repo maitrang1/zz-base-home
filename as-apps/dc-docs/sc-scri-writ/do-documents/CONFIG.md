@@ -30,7 +30,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | name_map | empty | lowercase word → shown text (brand, model), e.g. `"cx5": "CX-5"`, `"vfe34": "VFe34"` (letters + digits not listed = upper case: `vf8` = `VF8`) |
 | cont_line | empty | the shop's contact line, slot `{cont}` |
 | pric_none | `Liên hệ` | shown in captions and scripts when there is no asking price |
-| titl_none | `Liên_hệ` | the same for titles (no space, so it stays one word) |
+| titl_none | `Liên_Hệ` | the same for titles (no space, so it stays one word) |
 | trim_none | `Base` | the title word when a real sheet's trim cannot be written (Vietnamese, or only gear and engine words) |
 | gear_mapz | empty | sheet gear code → title abbreviation, e.g. `"auto": "AT"` (keys lowercase; a code not listed = no gear in the title) |
 | fuel_mapz | empty | sheet fuel code → title word, e.g. `"gaso": "xăng"` (a code not listed, e.g. `elec`, = no fuel word; `plug` is listed as `hybrid`) |
@@ -45,8 +45,8 @@ Channel `chan_list.<id>` (4 lowercase letters). One channel now: `shor` = every 
 - Caption engine: a sentence ends at `. `, a clause at `, `. A clause with an empty slot is dropped; a sentence with no clause left is dropped; a line with no sentence left is dropped. Clauses join with `, ` and a sentence that ended with a dot gets it back; the last piece (`{cont}`) has no dot. The first letter of a sentence is capitalized only when it starts with template text (never a code). A sentence that contains the title is cut. Slot values are put in after the split, so a value with a comma never splits.
 - Caption words: `{gear}` = `gear_capz` (the sheet; with no sheet the seller's AT MT CVT DCT AMT), `{pric}` = `799 triệu`, `{kmzz}` = `39.000 km` (dropped with no km), `{driv}` = `driv_capz` or `driv_4wdz`, `{pinv}` = `pino_capz` (`rent` only when the sheet says `leased`, else `own`: never dropped), `{body}` `body_capz`, `{orig}` `orig_capz`. `{trim}` `{engn}` `{seat}` `{batt}` follow the title rules.
 - Removing a channel from `chan_list` (e.g. the old `long`) marks its current rows `drop` on the next run (rows and history kept, event `copy_drop`).
-- Title: a part between spaces with an empty slot is dropped (`{engn}L`, `{seat}chỗ`, `odo{vanz}v`, `{pino}_{batt}kWh` each go whole). `titl_elec` = the title of an electric car (the sheet's fuel is `elec`); empty = `titl`.
-- In a title `{gear}` = the sheet's abbreviation (`gear_mapz`), `{pric}` = `799triệu` or `3.799tỷ` (unit glued) and `{vanz}` = odo in 10.000 km (`3.9`); captions keep the long words.
+- Title: a part between spaces with an empty slot is dropped (`{engn}L`, `{seat}Chỗ`, `Odo{vanz}V`, `{pino}_{batt}kWh` each go whole). `titl_elec` = the title of an electric car (the sheet's fuel is `elec`); empty = `titl`.
+- In a title `{gear}` = the sheet's abbreviation (`gear_mapz`), `{pric}` = `799Triệu` or `3.799Tỷ` (unit glued; the title writes its fuel, version, own/rent and price words in Title Case, and a Vietnamese version name as `trim_none`) and `{vanz}` = odo in 10.000 km (`3.9`); captions keep the long words.
 - Title slot rules: `{trim}` the product's own trim, else a non-"base" sheet's, else dropped · `{engn}` `#.#` litres (cc is converted), 0.6-8.0 · `{seat}` 2-60 · `{batt}` kWh `#.#`, 10.0-299.9 · `{pino}` `rent` (sheet `leased`) or `own`, unknown = `own` · `{vanz}` km ÷ 10.000 rounded up to `#.#`, no km = the odo part is dropped · `{pric}` rounded up to a whole triệu, 1 tỷ or more = `#.###tỷ`, no price = `titl_none`. `{trim} {pino} {pric}` are never dropped; `{gear} {fuel} {engn} {seat} {batt} {vanz}` drop when there is nothing valid. `{trim}` is cleaned: a Vietnamese (non-ASCII) trim = `trim_none`; gear words, engine sizes and the model words are cut out.
 
 ## Files

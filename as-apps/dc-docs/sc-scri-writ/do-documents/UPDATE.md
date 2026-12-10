@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-10 (0.5.1)
+1. Titles are in Title Case: `7Chỗ Odo4.0V 959Triệu`, `Xăng`, `Dầu`, `Own`, `Rent`.
+2. A Vietnamese version name ("Tiêu chuẩn") shows as `Base` in titles.
+3. Captions do not change. Every title changes once, so unsent posts queue again at the back.
+
 ## 2026-12-10 (0.5.0)
 1. A "base" spec sheet now keeps the engine, gearbox or fuel that its `same_list` says is the same on every version of that model year.
 2. The seller's own fuel words ("máy dầu", "bản xăng", "diesel", "hybrid") beat the sheet.
