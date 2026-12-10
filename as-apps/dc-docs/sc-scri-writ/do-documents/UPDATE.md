@@ -1,5 +1,14 @@
 # UPDATE
 
+## 2026-12-10 (config)
+1. The last line now reads `Sale: … - Zalo … - Code: ….`
+2. Changed captions queue again at the back.
+
+## 2026-12-10 (0.10.0)
+1. The seller's words are kept as written. A repeat is now removed from our own words instead.
+2. Config: `pitc_trim` is replaced by `pitc_dupl`.
+3. Changed captions queue again at the back.
+
 ## 2026-12-10 (0.9.1)
 1. The pitch no longer repeats what the caption already says.
 
