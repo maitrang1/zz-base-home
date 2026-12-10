@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-10 (0.1.0, field refresh)
+- Fixed: when the text app reads old messages again, finished bundles now take the new price, distance or year. Photos and captions stay as they are.
+
 ## 2026-12-09 (0.1.0, late photos)
 - Fixed: photos that reach the store hours after their caption (sent just before it) now join that car's bundle, with the warning `late`, instead of making a separate caption-less bundle and leaving the car without photos. Nothing else of the bundle changes. Photos newer than the car's last bundle, and follow-up texts, are not affected. No database move is needed. Bundles already split wrongly stay as they are until the database is rebuilt.
 

@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-10 (0.5.7)
+Fixed: when the reading rules improve, saved messages are now read again once, so an old post can get its price, distance or year.
+
 ## 2026-12-10 (0.5.6)
 Added: the year is now read from the title line ("Toyota Camry 2.0Q 2021") when there is no "sx" or "đời" year. Dates, ranges, prices, distances, registration and warranty years are skipped; two different years leave it empty.
 Added: "odo 10v", "chạy 5v" and "đi 5,6 vkm" are read as distances.
