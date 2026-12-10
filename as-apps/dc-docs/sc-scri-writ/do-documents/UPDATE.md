@@ -1,5 +1,14 @@
 # UPDATE
 
+## 2026-12-10 (0.6.0)
+1. Captions gain one line with what the seller wrote: colour, one owner, private registration, plate region, service history, original paint and engine, tyres, interior colour, features, test allowed. Nothing said = no line.
+2. New setting `info_priv`: private data that never appears in a title or caption.
+3. Check the original-engine and test claims: they are the seller's words, posted under your name.
+4. Changed captions queue again at the back.
+
+## 2026-12-10 (config)
+1. The caption contact line is now "Zalo: 0834_017_147" (no "Gọi/").
+
 ## 2026-12-10 (0.5.1)
 1. Titles are in Title Case: `7Chỗ Odo4.0V 959Triệu`, `Xăng`, `Dầu`, `Own`, `Rent`.
 2. A Vietnamese version name ("Tiêu chuẩn") shows as `Base` in titles.
