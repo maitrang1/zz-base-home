@@ -1,6 +1,9 @@
 # UPDATE
 
 ## 2026-12-10 (config)
+1. The pitch no longer shows the "gà lên chuồng" hook.
+
+## 2026-12-10 (config)
 1. The last line now reads `Sale: … - Zalo … - Code: ….`
 2. Changed captions queue again at the back.
 
