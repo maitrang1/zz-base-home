@@ -1,5 +1,15 @@
 # UPDATE
 
+## 2026-12-10 (config)
+1. The price label in captions is now `Sale:` (was `Price:`). Unsent posts queue again.
+
+## 2026-12-10 (0.7.0)
+1. Captions are two paragraphs: the facts, then `Price: … Code: … contact`.
+2. Prices of 1 tỷ or more show as `1.082 tỷ`.
+3. Exterior and interior colour sit side by side; pairs like "trắng nâu" or "đen/nâu" are now read.
+4. More facts from the seller's post, including services (trả góp, sang tên, warranty) and the viewing city. Check you can deliver those services: the post is under your name.
+5. Every caption changes once and queues again at the back.
+
 ## 2026-12-10 (0.6.0)
 1. Captions gain one line with what the seller wrote: colour, one owner, private registration, plate region, service history, original paint and engine, tyres, interior colour, features, test allowed. Nothing said = no line.
 2. New setting `info_priv`: private data that never appears in a title or caption.

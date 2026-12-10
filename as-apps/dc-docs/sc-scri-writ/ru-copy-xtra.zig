@@ -1,12 +1,12 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Extra caption facts from the seller's post (colour, one owner, service history, paint, options...): only the fixed words of xtra_list, only when the post says a trigger phrase and does not turn it down
-// Flo: post text in lower case > each xtra_list row [slot, shown, trigger...] > a trigger at a word edge, not denied > one shown word per slot (two different = none; opts and engz keep all)
+// Flo: post text in lower case > each xtra_list row [slot, shown, trigger...] > a trigger at a word edge, not denied > one shown word per slot (two different = none; opts, engz, safe and serv keep all)
 // I/O: post text + xtra_list (caller) > slot values (arena owned); pure, no disk, no clock
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const capt = @import("ru-copy-capt.zig");
 // slots that keep every said word; every other slot holds one
-const MANY = [_][]const u8{ "opts", "engz" };
+const MANY = [_][]const u8{ "opts", "engz", "safe", "serv" };
 // filler words between a "no" and the claim, then the "no" words themselves
 const SKIP = [_][]const u8{ "phải", "có", "bị", "hề" };
 const NOPE = [_][]const u8{ "không", "ko", "k", "khong", "chưa", "chua", "chẳng", "gần" };
