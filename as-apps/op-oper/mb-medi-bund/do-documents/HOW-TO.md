@@ -1,0 +1,91 @@
+# How to use mb-medi-bund
+Every command runs `E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe`. Add `--json` to any command for one JSON document. A niche is a 4-letter id from `nich_list` in the settings, like `cars`.
+
+## Check the settings
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe stat --nich cars
+```
+Before the first real `link` it ends with `cars: not built (run link)`. After it, the line shows bundles, listings, media items by status, files and the database file.
+
+## List the media of every bundle
+1. Practice run first (writes nothing):
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe link --nich cars
+```
+2. Real run:
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe link --nich cars --live
+```
+No internet is used. The line counts bundles (`noca` = no caption, `repost-borrow` = reposts that show their first post's media), media members, `recl` recalled ones (never copied), `no-link` members Zalo has no link for, and media rows `new`, `upd` (link changed), `off` (no longer in a bundle). Run it as often as you like: a run with nothing new changes nothing.
+
+## Download the files
+1. Practice run (shows what it would take, downloads nothing):
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe copy --nich cars
+```
+2. Real run, a few files first:
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe copy --nich cars --live --max 3
+```
+Output (example):
+```
+live | cars | picked 3 (run cap 60, day 0/1500) | fetched 3 done 3 reused 0 fail 0 gone 0 left 2010 | 812345 bytes
+```
+Zalo photos arrive as JPEG XL (`.jxl`), the only format Zalo keeps. They open in Safari, macOS, iOS and Chrome, but most sites refuse them as uploads; a JPEG copy is made later, by the app that exports or uploads. Newest media go first. `reused` = same link already saved, no download. `left` = still waiting. Files land in `data\cars\<2 letters>\<sha256>.<ext>` beside the database. A run ends early at the run cap, the day cap or 10 minutes, and says `cap time` or `cap dayz`; the next run goes on from there.
+
+## Clear old files
+Files downloaded more than 24 hours ago (`dele_aged_hour`) move to the trash folder `E:\zz-base-home\zz-dele-auto`, keeping their path. The trash cleaner deletes them later; this app never deletes anything.
+1. Practice run (moves nothing):
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe dele --nich cars
+```
+2. Real run:
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe dele --nich cars --live
+```
+Output (example):
+```
+live | cars | older than 24h: files 63 | moved 63 (name taken 0) already gone 0 | rows 63 | 7712345 bytes | trash E:\zz-base-home\zz-dele-auto\pn-part-data\...\mb-medi-bund\data
+```
+`name taken` = a file with that name was already in the trash: both are kept, the new one gets a `_yyMMdd_HHmmss` suffix. `already gone` = the file was not on disk any more; its rows are marked anyway. The hub runs this every 4 minutes after `copy`.
+A moved file is never downloaded again by itself. To get moved files back (while their links still work):
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe copy --nich cars --live --moved
+```
+
+## Check that nothing is missing
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe chek --nich cars
+```
+Output:
+```
+chek | cars | built | pb bund 143 members 2013 | noca 4 repost-borrow 6 | new 2013 done 0 fail 0 gone 0 recl 0 off 0 | files 0 bytes 0 | missing 0
+```
+If `missing` is above 0, it exits 3 and lists up to 20: `bund` (bundle not linked yet), `miss` (media not linked yet), `nolk` (Zalo has no link), `file` (copied file not on disk), `size` (file size changed). The first two go away with `link --live`.
+
+## See one bundle
+Copy a bundle id from pb-prod-bund (or `--json` output), then:
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe show 00e6dd8fcaa77c05 --nich cars
+```
+The first line: id, status, listing or not, group, seller, media count, copied count, and the first post when it is a repost. Then one line per media item: message id#index, kind (`phot`, `vide`, `file`, `othr`), status (`new`, `done`, `fail`, `gone`, or `moved` once `dele` moved its file), and the file or the link.
+
+## Links stop working
+1. Run `stat --nich cars`. Many `gone` or `fail` rows, or `copy` stopping with exit 4, means Zalo refuses the links.
+2. Open one link from `show` in a browser. If it opens there but not here, Zalo wants a login: tell the developer, links may need browser cookies.
+3. If links expired with age, nothing brings them back: new posts are still saved, newest first.
+4. After a fix, retry dead links once: `copy --nich cars --live --gone`.
+
+## Errors
+| message | fix |
+|---|---|
+| bad usage | run `mb-medi-bund help` |
+| niche not in the config | add the niche to `nich_list`, or fix the id |
+| partner folder not set | copy `part_iden` and `part_fold` from the pb-prod-bund settings |
+| pb-prod-bund DB not found | run `pb-prod-bund bund --nich cars --live` first |
+| pb-prod-bund DB has an unknown shape | update both apps |
+| Zalo store not found / unknown schema | run za-zalo-mess on this PC; update both apps |
+| output DB is not usable | right after an update: run `link --nich cars --live` once to upgrade it; otherwise move that file aside by hand and run `link` again |
+| another run of this command is active | wait for it to end |
+| bundle not found | copy the id from pb-prod-bund |
+| copy stopped by the server | wait a few hours; see "Links stop working" |

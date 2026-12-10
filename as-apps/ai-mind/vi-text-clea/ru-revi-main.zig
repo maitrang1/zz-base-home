@@ -5,7 +5,7 @@
 // I/O: our cars DB (Out) + Conf + AskFn (caller) > Rep counts; writes extr_ai and revi_cach only; never extr, never clea; the AI answer is only a pointer, our parsers make the numbers
 // ===================================================================
 const std = @import("std"); const clea = @import("st-clea-sqli.zig"); const rv = @import("st-revi-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const ck = @import("ru-revi-chek.zig"); const cd = @import("ru-revi-cand.zig"); const mk = @import("ru-revi-mask.zig"); const pr = @import("ru-revi-prom.zig"); const cl = @import("ru-revi-call.zig"); const logz = @import("lo-logz-line.zig");
-pub const AIV: u32 = 1;
+pub const AIV: u32 = 2;
 const CF = .{ .big = 3000, .kday = "revi_day", .kcal = "revi_call", .dayms = 86400000, .nfld = 7 };
 pub const Rep = struct { live: bool, rows: u32 = 0, cands: u32 = 0, cache: u32 = 0, sent: u32 = 0, fill: u32 = 0, rej: u32 = 0, miss: u32 = 0, fail: u32 = 0, calls: u32 = 0, capped: bool = false, cost_u: u64 = 0, aiv: []const u8 = "", out: []const u8 = "" };
 pub const Args = struct { allo: std.mem.Allocator, iozz: std.Io, out: *clea.Out, outz: []const u8, conf: cfgz.Conf, live: bool, now_ms: i64, cwd: []const u8, ask: cl.AskFn };
@@ -37,7 +37,7 @@ try a.out.begin(); var okay = false; defer if (!okay) a.out.rollback(); try rv.c
 while (true) { var idxs: std.ArrayList(usize) = .empty; for (list.items, 0..) |cnd, idx| { if (cnd.done or idxs.items.len >= a.conf.revi_batc_rows) continue; var dup = false; for (idxs.items) |prev| { if (std.mem.eql(u8, list.items[prev].hkey, cnd.hkey)) dup = true; } if (!dup) try idxs.append(ka, idx); } if (idxs.items.len == 0) break;
 if (calls >= a.conf.revi_call_dayz) { rep.capped = true; break; } var prow: std.ArrayList(pr.PRow) = .empty; for (idxs.items, 0..) |li, k| try prow.append(ka, .{ .id = @intCast(k + 1), .text = list.items[li].masked, .want = list.items[li].want });
 calls += 1; rep.calls = @intCast(calls); const ans = a.ask(ka, a.iozz, a.conf, a.cwd, try pr.promBuild(ka, prow.items)) catch |err3| { logz.logz("revi", .warn, "AI call failed", @errorName(err3), "check revi_* in aa-conf-main.json; rows stay for the next run"); rep.fail += 1; break; }; rep.cost_u += ans.cost_u;
-const parsed = pr.promParse(ka, ans.text) catch { logz.logz("revi", .warn, "AI answer is not the expected JSON", ans.tool, "rows stay for the next run"); rep.fail += 1; break; }; rep.sent += @intCast(idxs.items.len);
+const parsed = pr.promParse(ka, ans.text) catch { const head = std.fmt.allocPrint(ka, "{s}: {s}", .{ ans.tool, ans.text[0..@min(ans.text.len, 200)] }) catch ans.tool; logz.logz("revi", .warn, "AI answer is not the expected JSON", head, "rows stay for the next run"); rep.fail += 1; break; }; rep.sent += @intCast(idxs.items.len);
 try a.out.begin(); okay = false; for (idxs.items, 0..) |li, k| { const id: u32 = @intCast(k + 1); var found: ?pr.RowPicks = null; for (parsed.rows) |rp| { if (rp.id == id) { found = rp; break; } } const rp = found orelse { rep.miss += 1; markSame(list.items, list.items[li].hkey); continue; }; const base = list.items[li].hkey;
 try rv.cachPut(a.out, base, aiv, try pr.picksText(ka, rp.picks)); try writeRow(a, aiv, &scr, &rep, &list.items[li], rp.picks); for (list.items) |*oth| { if (oth.done or !std.mem.eql(u8, oth.hkey, base)) continue; try writeRow(a, aiv, &scr, &rep, oth, rp.picks); rep.cache += 1; } }
 try metPut(a, ka, CF.kday, today); try metPut(a, ka, CF.kcal, calls); try a.out.commit(); okay = true; }

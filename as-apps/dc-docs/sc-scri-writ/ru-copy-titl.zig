@@ -1,0 +1,32 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Title slot values: odo in 10.000 km (vanz), price in triệu or tỷ with the unit glued, engine litres, seats, battery kWh, battery owner (rent|own), gear and fuel words from the niche maps
+// Flo: raw spec text or number > checked range > short text, or "" (the title part is dropped); vanz, pino, trim and the price never come out empty
+// I/O: plain text or numbers + Nich (caller) > text (arena owned); pure, no disk, no clock
+// ===================================================================
+const std = @import("std"); const cfgz = @import("cf-conf-load.zig");
+const CF = .{ .mill = 1_000_000, .milk = 1000, .mile = 1609, .enmn = 6, .enmx = 80, .btmn = 100, .btmx = 2999, .stmn = 2, .stmx = 60, .cc = 100.0 };
+// odo in vạn (10.000 km) rounded UP to one decimal: 40.000 km > 4.0, 31.250 km > 3.2; no km (0 or less = unknown in pm) = "" and the odo part of the title is dropped; miles are turned into km first
+pub fn vanzText(allo: std.mem.Allocator, kmzz: i64, unit: []const u8) ![]const u8 { if (kmzz <= 0) return ""; var kmzs = kmzz; if (std.ascii.eqlIgnoreCase(unit, "mile") or std.ascii.eqlIgnoreCase(unit, "miles") or std.ascii.eqlIgnoreCase(unit, "mi")) kmzs = @divFloor(kmzs * CF.mile + 500, CF.milk); const tenz = @divFloor(kmzs + CF.milk - 1, CF.milk); return std.fmt.allocPrint(allo, "{d}.{d}", .{ @divFloor(tenz, 10), @mod(tenz, 10) }); }
+// asking price rounded UP to a whole triệu: 799triệu; 1 tỷ or more = tỷ with 3 decimals: 3.799tỷ, 1.000tỷ; no price = titl_none
+pub fn pricTitl(allo: std.mem.Allocator, nich: cfgz.Nich, pric: i64) ![]const u8 { if (pric <= 0) return nich.titl_none; const mill = @divFloor(pric + CF.mill - 1, CF.mill); if (mill < CF.milk) return std.fmt.allocPrint(allo, "{d}{s}", .{ mill, nich.word_mill }); return std.fmt.allocPrint(allo, "{d}.{d:0>3}{s}", .{ @divFloor(mill, CF.milk), @as(u64, @intCast(@mod(mill, CF.milk))), nich.word_bill }); }
+fn tenOf(raw: []const u8, divz: bool) ?i64 { const trim = std.mem.trim(u8, raw, " "); const valu = std.fmt.parseFloat(f64, trim) catch return null; if (!std.math.isFinite(valu) or valu <= 0) return null; const real = if (divz and valu >= CF.cc) valu / 1000.0 else valu; return @intFromFloat(@round(real * 10.0)); }
+fn tenText(allo: std.mem.Allocator, tenz: i64) ![]const u8 { return std.fmt.allocPrint(allo, "{d}.{d}", .{ @divFloor(tenz, 10), @mod(tenz, 10) }); }
+// 1998 (cc) or 2.0 (litres) > 2.0; outside 0.6-8.0 = ""
+pub fn engnText(allo: std.mem.Allocator, raw: []const u8) ![]const u8 { const tenz = tenOf(raw, true) orelse return ""; if (tenz < CF.enmn or tenz > CF.enmx) return ""; return tenText(allo, tenz); }
+// 87.7 > 87.7; 18.64 > 18.6; outside 10.0-299.9 = ""
+pub fn battText(allo: std.mem.Allocator, raw: []const u8) ![]const u8 { const tenz = tenOf(raw, false) orelse return ""; if (tenz < CF.btmn or tenz > CF.btmx) return ""; return tenText(allo, tenz); }
+// whole seats 2-60 or ""
+pub fn seatText(allo: std.mem.Allocator, raw: []const u8) ![]const u8 { const cnt = std.fmt.parseInt(i64, std.mem.trim(u8, raw, " "), 10) catch return ""; if (cnt < CF.stmn or cnt > CF.stmx) return ""; return std.fmt.allocPrint(allo, "{d}", .{cnt}); }
+// battery owner from the spec sheet (leased > rent); anything else, even unknown = own
+pub fn pinoText(raw: []const u8) []const u8 { return if (std.ascii.eqlIgnoreCase(raw, "leased") or std.ascii.eqlIgnoreCase(raw, "rent")) "rent" else "own"; }
+// the niche word for a spec code (lowercase key in gear_mapz or fuel_mapz), or "" = dropped
+pub fn mapWord(allo: std.mem.Allocator, mapz: cfgz.Name, raw: []const u8) ![]const u8 { if (raw.len == 0) return ""; return mapz.map.get(try std.ascii.allocLowerString(allo, std.mem.trim(u8, raw, " "))) orelse ""; }
+fn isGear(word: []const u8) bool { for ([_][]const u8{ "mt", "at", "cvt", "dct", "amt" }) |one| { if (std.ascii.eqlIgnoreCase(word, one)) return true; } return false; }
+// an engine size word: 2.0, 1.5L, 2.4l (digits and one dot, optional L)
+fn isEngn(word: []const u8) bool { var body = word; if (body.len > 1 and (body[body.len - 1] == 'L' or body[body.len - 1] == 'l')) body = body[0 .. body.len - 1]; if (body.len == 0 or !std.ascii.isDigit(body[0])) return false; var dots: usize = 0; for (body) |chr| { if (chr == '.') dots += 1 else if (!std.ascii.isDigit(chr)) return false; } return dots <= 1; }
+fn inModl(modl: []const u8, word: []const u8) bool { var iter = std.mem.tokenizeScalar(u8, modl, ' '); while (iter.next()) |one| { if (std.ascii.eqlIgnoreCase(one, word)) return true; } return false; }
+// the sheet's trim cleaned for a title: any non-ASCII letter (a Vietnamese word such as "Tiêu chuẩn") = trim_none; gear words, engine sizes and words of the shown model are cut out (the title has them elsewhere); nothing left = trim_none
+pub fn trimText(allo: std.mem.Allocator, nich: cfgz.Nich, raw: []const u8, modl: []const u8) ![]const u8 { const trim = std.mem.trim(u8, raw, " "); for (trim) |chr| { if (chr >= 0x80) return nich.trim_none; } var outp: std.ArrayList(u8) = .empty; var iter = std.mem.tokenizeScalar(u8, trim, ' '); while (iter.next()) |word| { if (isGear(word) or isEngn(word) or inModl(modl, word)) continue; if (outp.items.len > 0) try outp.append(allo, ' '); try outp.appendSlice(allo, word); } if (outp.items.len == 0 or std.ascii.eqlIgnoreCase(outp.items, nich.trim_none)) return nich.trim_none; return outp.items; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -7,8 +7,8 @@
 # ===================================================================
 $ErrorActionPreference='Stop'
 $real=if($env:SKIL_REAL){ $env:SKIL_REAL }else{ Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent }
-$CF=@{inst=Join-Path $PSScriptRoot 'ps-bins-inst.ps1';exeA="$real\as-apps\os-syst\id-edit-iden\zig-out\dist\windows-x86_64\id-edit-iden.exe";exeB="$real\as-apps\os-syst\rn-name-upda\zig-out\dist\windows-x86_64\rn-name-upda.exe"}
-if(-not ((Test-Path $CF.exeA) -and (Test-Path $CF.exeB))){ 'skip: build id-edit-iden and rn-name-upda dist first'; exit 0 }
+$CF=@{inst=Join-Path $PSScriptRoot 'ps-bins-inst.ps1';exeA="$real\as-apps\os-syst\id-edit-iden\zig-out\dist\windows-x86_64\id-edit-iden.exe";exeB="$real\as-apps\os-syst\rr-name-upda\zig-out\dist\windows-x86_64\rr-name-upda.exe"}
+if(-not ((Test-Path $CF.exeA) -and (Test-Path $CF.exeB))){ 'skip: build id-edit-iden and rr-name-upda dist first'; exit 0 }
 $root=Join-Path ([IO.Path]::GetTempPath()) ("sk-test-"+[guid]::NewGuid().ToString('N').Substring(0,8))
 $repo="$root\repo"; $srcz="$repo\as-apps\ai-mind\sk-skil-tool"; $dist="$repo\as-apps\xx\fb-app\zig-out\dist\testdist"; $binz="$root\bin"; $link="$root\link"; $stat="$root\stat"; $fail=0
 New-Item -ItemType Directory -Force -Path "$srcz\face-book","$srcz\auto-task",$dist,$link | Out-Null

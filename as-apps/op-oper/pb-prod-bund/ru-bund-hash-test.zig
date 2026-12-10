@@ -1,0 +1,13 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for ids and the settings fingerprint: stable, part-safe, sensitive to every split setting
+// Flo: same parts twice > same id; moved boundary > other id; each setting changed > other fingerprint
+// I/O: parts / Conf > pass or fail
+// Run: zig build test -Dfile=ru-bund-hash-test.zig
+// ===================================================================
+const std = @import("std"); const hs = @import("ru-bund-hash.zig"); const cfgz = @import("cf-conf-load.zig");
+test "ids: same parts = same id, 16 hex chars; a moved part boundary changes it" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const aa = ar.allocator(); const one = try hs.idOf(aa, &.{ "a001", "g1", "m1" }); try std.testing.expectEqual(@as(usize, 16), one.len); try std.testing.expectEqualStrings(one, try hs.idOf(aa, &.{ "a001", "g1", "m1" })); try std.testing.expect(!std.mem.eql(u8, one, try hs.idOf(aa, &.{ "a001g", "1", "m1" }))); }
+test "golden id: the formula never changes (live DBs keep their ids)" { var ar = std.heap.ArenaAllocator.init(std.testing.allocator); defer ar.deinit(); const got = try hs.idOf(ar.allocator(), &.{ "a001", "g1", "m1" }); var hshz = std.hash.Wyhash.init(0); hshz.update("a001"); hshz.update(&.{0}); hshz.update("g1"); hshz.update(&.{0}); hshz.update("m1"); hshz.update(&.{0}); var buf: [16]u8 = undefined; try std.testing.expectEqualStrings(hs.hexOf(&buf, hshz.final()), got); }
+test "fingerprint changes with each split setting and the sold words" { const base: cfgz.Conf = .{}; const nich: cfgz.Nich = .{ .sold_word = &.{"đã bán"} }; const h0 = hs.cfgHash(base, nich); try std.testing.expectEqual(h0, hs.cfgHash(base, nich)); var cnf = base; cnf.link_gap_secs = 241; try std.testing.expect(hs.cfgHash(cnf, nich) != h0); cnf = base; cnf.burs_gap_secs = 61; try std.testing.expect(hs.cfgHash(cnf, nich) != h0); cnf = base; cnf.bund_grac_secs = 301; try std.testing.expect(hs.cfgHash(cnf, nich) != h0); cnf = base; cnf.habi_minz = 4; try std.testing.expect(hs.cfgHash(cnf, nich) != h0); cnf = base; cnf.habi_pcnt = 81; try std.testing.expect(hs.cfgHash(cnf, nich) != h0); cnf = base; cnf.repo_days_maxz = 8; try std.testing.expect(hs.cfgHash(cnf, nich) != h0); try std.testing.expect(hs.cfgHash(base, .{ .sold_word = &.{"đã chốt"} }) != h0); try std.testing.expect(hs.cfgHash(base, .{}) != h0); cnf = base; cnf.part_iden = "other"; try std.testing.expectEqual(h0, hs.cfgHash(cnf, nich)); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

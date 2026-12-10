@@ -1,0 +1,8 @@
+.{
+    .name = .pbpb,
+    .version = "0.1.0",
+    .fingerprint = 0x8dab194c2d22c83d,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

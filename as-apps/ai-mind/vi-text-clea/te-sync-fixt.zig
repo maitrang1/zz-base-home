@@ -1,11 +1,13 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test helper: build a fake za-zalo-mess store (schema 2) and append message lines to it
+// Des: Test helper: build a fake za-zalo-mess store (schema 2), append message lines to it, make a niche pick (no default niche)
 // Flo: rawzMake (file + schema + user_version 2) > lineAdd (vers line + latest row in mess)
 // I/O: scratch path (test) > SQLite file with the same tables the reader contract names
 // Run: used by ru-sync-main-test.zig, ru-sync-freq-test.zig, te-exez-sync-test.zig
 // ===================================================================
-const std = @import("std"); const sq = @import("st-stor-sqli.zig");
+const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const nk = @import("ru-nich-kind.zig");
+pub const CARW = [_][]const u8{ "xe", "ô tô", "oto", "odo", "km", "đời", "số sàn", "số tự động", "máy xăng", "máy dầu", "giá", "bán" };
+pub fn pick(idz: []const u8, thre: []const []const u8, word: []const []const u8) nk.Pick { return .{ .idz = idz, .cfg = .{ .thre = thre, .word = word }, .kind = nk.kindOf(idz) }; }
 const SCH = "CREATE TABLE thre(acct TEXT NOT NULL, iden TEXT NOT NULL, name TEXT NOT NULL, grpz INTEGER NOT NULL, numm INTEGER NOT NULL, tsms INTEGER NOT NULL, PRIMARY KEY(acct, iden)) WITHOUT ROWID; CREATE TABLE mess(acct TEXT NOT NULL, thre_iden TEXT NOT NULL, mess_iden TEXT NOT NULL, from_iden TEXT NOT NULL, from_name TEXT NOT NULL, time_sent INTEGER NOT NULL, time_capt INTEGER NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL, quot TEXT NOT NULL, vers TEXT NOT NULL, PRIMARY KEY(acct, thre_iden, mess_iden)) WITHOUT ROWID; CREATE TABLE medi(acct TEXT NOT NULL, thre_iden TEXT NOT NULL, mess_iden TEXT NOT NULL, seqn INTEGER NOT NULL, urlz TEXT NOT NULL, thum TEXT NOT NULL, name TEXT NOT NULL, size INTEGER NOT NULL, mime TEXT NOT NULL, dura INTEGER NOT NULL, PRIMARY KEY(acct, thre_iden, mess_iden, seqn)) WITHOUT ROWID; CREATE TABLE vers(rowi INTEGER PRIMARY KEY AUTOINCREMENT, acct TEXT NOT NULL, thre_iden TEXT NOT NULL, mess_iden TEXT NOT NULL, vers TEXT NOT NULL, from_iden TEXT NOT NULL, from_name TEXT NOT NULL, time_sent INTEGER NOT NULL, kind TEXT NOT NULL, text TEXT NOT NULL, quot TEXT NOT NULL, time_capt INTEGER NOT NULL); CREATE TABLE metz(acct TEXT NOT NULL, keyz TEXT NOT NULL, valu TEXT NOT NULL, PRIMARY KEY(acct, keyz)) WITHOUT ROWID; PRAGMA user_version=2;";
 pub fn rawzMake(path: [:0]const u8) !sq.Db { var dbzz = try sq.Db.open(path); errdefer dbzz.close(); try dbzz.exec(SCH); return dbzz; }
 pub const Line = struct { thre: []const u8, mess: []const u8, vers: []const u8 = "add", kind: []const u8 = "text", text: []const u8 = "", ts: i64 = 1000, from: []const u8 = "u1" };

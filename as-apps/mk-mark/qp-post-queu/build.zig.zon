@@ -1,0 +1,8 @@
+.{
+    .name = .qpqp,
+    .version = "0.1.0",
+    .fingerprint = 0xc017493e98167eb0,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

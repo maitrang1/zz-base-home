@@ -15,10 +15,10 @@ Nothing is deleted. A replaced zip moves to a `zz-dele-auto` folder.
 - No other tools. It writes the zip itself.
 
 ## Quick start
-1. Pick the folder you want to share. Example: `~/zz-base-home/as-apps/ws-webs/aa-zown-dcom/funcs`.
+1. Pick the folder you want to share. Example: `~/zz-base-home/as-apps/ws-webs/zz-zown-dcom/funcs`.
 2. Check what would be copied. Nothing is written yet:
 ```
-~/zz-base-home/as-apps/dv-deve/zi-zipp-shar/zig-out/bin/zi-zipp-shar stag ~/zz-base-home/as-apps/ws-webs/aa-zown-dcom/funcs
+~/zz-base-home/as-apps/dv-deve/zi-zipp-shar/zig-out/bin/zi-zipp-shar stag ~/zz-base-home/as-apps/ws-webs/zz-zown-dcom/funcs
 ```
 3. Add `--live` to copy it. Fix any `FIND` line in the copy, then run `pack ... --live` and `list`. Steps are in HOW-TO.
 

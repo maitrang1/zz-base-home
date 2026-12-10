@@ -170,7 +170,7 @@ const env = try envMake(allo, &tmp);
 var mck: mock.Mock = undefined;
 var buff: std.Io.Writer.Allocating = .init(allo);
 const opt: Opt = .{ .stat = "D  old/one.txt\x00D  old/two.txt\x00D  old/six.txt\x00", .trac = "x\x00y\x00z\x00w\x00" };
-try std.testing.expectEqual(exit.Code.bloc, try run(allo, env, opt, .{}, true, env.mtim + 1000, &buff, &mck));
+try std.testing.expectEqual(exit.Code.fail, try run(allo, env, opt, .{}, true, env.mtim + 1000, &buff, &mck)); // fail, not bloc: the hub reads exit 4 in a chain as "skipped" = green
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "3 tracked file(s) gone of 4") != null);
 try std.testing.expect(!hasCall(&mck, "git rm") and !hasCall(&mck, "commit") and !hasCall(&mck, "git push"));
 mck = .{ .rule = try rules(allo, env.home, opt) };
@@ -194,6 +194,28 @@ var buff: std.Io.Writer.Allocating = .init(allo);
 try std.testing.expectEqual(exit.Code.okay, try run(allo, env, .{ .lead = "0\n" }, .{}, true, env.mtim + 10, &buff, &mck));
 try std.testing.expect(!hasCall(&mck, "git add") and !hasCall(&mck, "commit") and !hasCall(&mck, "git push"));
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "2 held") != null);
+}
+test "a path list too long for one command line goes to git through a file, never argv" {
+var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
+defer arna.deinit();
+const allo = arna.allocator();
+var tmp = std.testing.tmpDir(.{});
+defer tmp.cleanup();
+const env = try envMake(allo, &tmp);
+var stat: std.ArrayList(u8) = .empty;
+for (0..400) |num| try stat.appendSlice(allo, try std.fmt.allocPrint(allo, " D old/a-long-folder-name/file-number-{d}.zig\x00", .{num}));
+var mck: mock.Mock = undefined;
+var buff: std.Io.Writer.Allocating = .init(allo);
+mck = .{ .rule = try rules(allo, env.home, .{ .stat = stat.items }) };
+fakeNow = env.mtim + 1000;
+var many: cfgz.Conf = .{};
+many.sync_file_cntz = 8000;
+var ctxz = make.make(allo, &buff.writer, &mck, many, env.home, true, false);
+ctxz.nowf = fakeNowFn;
+try std.testing.expectEqual(exit.Code.okay, try sync.comm(&ctxz, &.{"--bigz"}));
+try std.testing.expect(hasCall(&mck, "git rm --cached --ignore-unmatch -q --pathspec-from-file=") and !hasCall(&mck, "file-number-7.zig"));
+const list = try std.Io.Dir.cwd().readFileAlloc(std.testing.io, try std.fs.path.join(allo, &.{ env.home, ".git", "wo-path-list" }), allo, .limited(1 << 20));
+try std.testing.expect(std.mem.endsWith(u8, list, "file-number-399.zig") and std.mem.count(u8, list, "\x00") == 399);
 }
 test "deny-list keeps a path out" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
@@ -224,7 +246,7 @@ try std.testing.expectEqual(exit.Code.drif, try run(allo, env, .{}, big, true, e
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "over 1 bytes kept out, never published: b/two.txt") != null and hasCall(&mck, "git add -A -f -- a/one.txt") and !hasCall(&mck, "b/two.txt"));
 var many: cfgz.Conf = .{};
 many.sync_file_cntz = 1;
-try std.testing.expectEqual(exit.Code.bloc, try run(allo, env, .{}, many, true, env.mtim + 1000, &buff, &mck));
+try std.testing.expectEqual(exit.Code.fail, try run(allo, env, .{}, many, true, env.mtim + 1000, &buff, &mck));
 try std.testing.expect(!hasCall(&mck, "git add"));
 }
 test "a hook that rejects the commit fails the run and resets the index" {

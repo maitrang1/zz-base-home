@@ -33,9 +33,27 @@ set "ADZ=%R%\as-apps\dv-deve\ad-azur-webs\zig-out\bin\ad-azur-webs.exe"
 set "ZAZ=%R%\as-apps\ch-chat\za-zalo-webs\zig-out\bin\za-zalo-webs.exe"
 set "ZLZ=%R%\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe"
 set "VCZ=%R%\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe"
+set "PBZ=%R%\as-apps\op-oper\pb-prod-bund\zig-out\bin\pb-prod-bund.exe"
+set "MBZ=%R%\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe"
+set "DDZ=%R%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
+set "PTZ=%R%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
+set "PMZ=%R%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
+set "SCZ=%R%\as-apps\dc-docs\sc-scri-writ\zig-out\bin\sc-scri-writ.exe"
+set "QPZ=%R%\as-apps\mk-mark\qp-post-queu\zig-out\bin\qp-post-queu.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
 set "DRZ=%R%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"
 set "SLZ=%R%\as-apps\ch-chat\sl-tick-time\zig-out\bin\sl-tick-time.exe"
+set "HBZ=%R%\as-apps\mn-moni\hb-apps-stat\zig-out\bin\hb-apps-stat.exe"
+set "AXZ=%R%\as-apps\mn-moni\ax-aler-dedu\zig-out\bin\ax-aler-dedu.exe"
+set "GPZ=%R%\as-apps\ch-chat\gp-chat-dige\zig-out\bin\gp-chat-dige.exe"
+set "CMZ=%R%\as-apps\sa-sale\cm-cust-view\zig-out\bin\cm-cust-view.exe"
+set "SQZ=%R%\as-apps\da-data\db-data-back\zig-out\bin\db-data-back.exe"
+set "RVZ=%R%\as-apps\da-data\rv-reti-poli\zig-out\bin\rv-reti-poli.exe"
+set "WRZ=%R%\as-apps\mn-moni\wr-repo-week\zig-out\bin\wr-repo-week.exe"
+set "PPZ=%R%\as-apps\mk-mark\pp-post-send\zig-out\bin\pp-post-send.exe"
+set "RFZ=%R%\as-apps\mk-mark\rf-prom-rank\zig-out\bin\rf-prom-rank.exe"
+set "YTZ=%R%\as-apps\mk-mark\yt-vide-seoz\zig-out\bin\yt-vide-seoz.exe"
+set "PXZ=%R%\as-apps\de-desi\px-imag-batc\zig-out\bin\px-imag-batc.exe"
 set "SEED=%R%\..\.zz-base-part\as-apps\ws-webs\sc-scra\seeds.txt"
 rem no labels in this file: an LF-only copy makes cmd lose them (garbled lines, "unknown task id")
 if exist "%~dp0aa-conf-main.env" for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%~dp0aa-conf-main.env") do (
@@ -104,34 +122,81 @@ if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit 
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
 if "%~1"=="zalo-mess" call "%CMDS_MISE%" exec -- "%ZLZ%" watch --max-checks 1 & call exit /b %%errorlevel%%
-if "%~1"=="zalo-keep" (
-rem one standing watch (hub loop job, replaces the zalo-mess chain step: never run both); any failed end waits 15 min first so a halted or logged-out page is not reopened every minute; ZALO_KEEP_WAIT = wait seconds (tests)
-setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%ZLZ%" watch
-set "RC=!errorlevel!"
-set "KW=900"
-if defined ZALO_KEEP_WAIT set "KW=!ZALO_KEEP_WAIT!"
-set /a KP=KW+1
-if not "!RC!"=="0" ping -n !KP! 127.0.0.1 >nul
-exit /b !RC!
-)
 if "%~1"=="text-cars" (
-rem all three run in order even if one fails; the exit code is the first failure; revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
+rem both run in order even if one fails; the exit code is the first failure; revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
 setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%VCZ%" sync --live
+call "%CMDS_MISE%" exec -- "%VCZ%" sync --nich cars --live
 set "RC1=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%VCZ%" sync --cars --live
+call "%CMDS_MISE%" exec -- "%VCZ%" revi --nich cars --live
 set "RC2=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%VCZ%" revi --live
+if "!RC2!"=="2" set "RC2=0"
+if not "!RC1!"=="0" exit /b !RC1!
+exit /b !RC2!
+)
+if "%~1"=="bund-chek" call "%CMDS_MISE%" exec -- "%PBZ%" chek --nich cars & call exit /b %%errorlevel%%
+if "%~1"=="bund-cars" (
+rem all six run in order even if one fails; the exit code is the first failure: pb bund, then mb link = DB only, then mb copy = downloads, then mb dele = old files to the trash, then dd hash = photo dHashes, then dd find = duplicate groups + pric_lowe
+setlocal EnableDelayedExpansion
+call "%CMDS_MISE%" exec -- "%PBZ%" bund --nich cars --live
+set "RC1=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%MBZ%" link --nich cars --live
+set "RC2=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --live
 set "RC3=!errorlevel!"
-if "!RC3!"=="2" set "RC3=0"
+call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --live
+set "RC4=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%DDZ%" hash --nich cars --live
+set "RC5=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%DDZ%" find --nich cars --live
+set "RC6=!errorlevel!"
+if not "!RC1!"=="0" exit /b !RC1!
+if not "!RC2!"=="0" exit /b !RC2!
+if not "!RC3!"=="0" exit /b !RC3!
+if not "!RC4!"=="0" exit /b !RC4!
+if not "!RC5!"=="0" exit /b !RC5!
+exit /b !RC6!
+)
+if "%~1"=="spec-cars" (
+rem all three run in order even if one fails; the exit code is the first failure: pt spec sync = link dd groups to spec sheets, then pt spec find = AI for misses (exit 4 = AI off, not a failure), then pt spec sync again = link the new sheets
+setlocal EnableDelayedExpansion
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --live
+set "RC1=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%PTZ%" spec find --nich cars --live
+set "RC2=!errorlevel!"
+if "!RC2!"=="4" set "RC2=0"
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --live
+set "RC3=!errorlevel!"
 if not "!RC1!"=="0" exit /b !RC1!
 if not "!RC2!"=="0" exit /b !RC2!
 exit /b !RC3!
 )
+if "%~1"=="prod-cars" (
+rem both run in order even if one fails; the exit code is the first failure: pm impo = products, then pm quot = AI market price (exit 4 = AI off, not a failure)
+setlocal EnableDelayedExpansion
+call "%CMDS_MISE%" exec -- "%PMZ%" impo --nich cars --live
+set "RC1=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --live
+set "RC2=!errorlevel!"
+if "!RC2!"=="4" set "RC2=0"
+if not "!RC1!"=="0" exit /b !RC1!
+exit /b !RC2!
+)
+if "%~1"=="scri-cars" call "%CMDS_MISE%" exec -- "%SCZ%" draf --nich cars --live & call exit /b %%errorlevel%%
+if "%~1"=="queu-cars" call "%CMDS_MISE%" exec -- "%QPZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="tick-scan" call "%CMDS_MISE%" exec -- "%SLZ%" scan --live & call exit /b %%errorlevel%%
+if "%~1"=="heal-boar" call "%CMDS_MISE%" exec -- "%HBZ%" runz --live & call exit /b %%errorlevel%%
+if "%~1"=="aler-dedu" call "%CMDS_MISE%" exec -- "%AXZ%" runz --live & call exit /b %%errorlevel%%
+if "%~1"=="chat-dige" call "%CMDS_MISE%" exec -- "%GPZ%" dige --live & call exit /b %%errorlevel%%
+if "%~1"=="cust-view" call "%CMDS_MISE%" exec -- "%CMZ%" bild --live & call exit /b %%errorlevel%%
+if "%~1"=="data-back" call "%CMDS_MISE%" exec -- "%SQZ%" runz --live & call exit /b %%errorlevel%%
+if "%~1"=="reti-poli" call "%CMDS_MISE%" exec -- "%RVZ%" runz --live & call exit /b %%errorlevel%%
+if "%~1"=="repo-week" call "%CMDS_MISE%" exec -- "%WRZ%" make --live & call exit /b %%errorlevel%%
+if "%~1"=="post-cars" call "%CMDS_MISE%" exec -- "%PPZ%" runz --nich cars & call exit /b %%errorlevel%%
+if "%~1"=="rank-cars" call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --live & call exit /b %%errorlevel%%
+if "%~1"=="seoz-cars" call "%CMDS_MISE%" exec -- "%YTZ%" runz --nich cars --live & call exit /b %%errorlevel%%
+if "%~1"=="conv-cars" call "%CMDS_MISE%" exec -- "%PXZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
 if "%~1"=="skil-copy" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
 if "%~1"=="zalo-scra" (

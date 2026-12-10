@@ -1,0 +1,19 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\mk-mark\\rs-kocz-trac",
+"data_dirz_unix": "~/.zz-base-part/as-apps/mk-mark/rs-kocz-trac",
+"busy_msec": 5000,
+"sqli_sync_mode": "FULL",
+"impo_batc_rows": 1000,
+"impo_rows_maxz": 2000000,
+"impo_errs_maxz": 10000,
+"impo_file_maxz": 536870912,
+"text_byte_maxz": 4096,
+"list_rows_dflt": 50,
+"list_rows_maxz": 1000,
+"plat_list": ["tiktok", "facebook", "instagram", "youtube", "xiaohongshu"],
+"cost_maxz": 1000000000000,
+"cntz_maxz": 10000000000,
+"camp_rows_view": 31,
+"outb_dirz": "outbox",
+"outb_evnt_maxz": 1000
+}

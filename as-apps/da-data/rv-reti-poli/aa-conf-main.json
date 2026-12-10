@@ -1,0 +1,14 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\da-data\\rv-reti-poli",
+"data_dirz_unix": "~/.zz-base-part/as-apps/da-data/rv-reti-poli",
+"tena_root_wind": "E:\\.zz-base-part",
+"tena_root_unix": "~/.zz-base-part",
+"trsh_dirz_wind": "E:\\zz-base-home\\zz-dele-auto",
+"trsh_dirz_unix": "~/zz-base-home/zz-dele-auto",
+"utcz_mins": 420,
+"list_maxz": 100,
+"rule_list": {
+"hub-logs": {"fold": "ac-auto-task/task-log", "patt": "*.log", "days": 14},
+"px-jpgs": {"fold": "pn-part-data/a000/b000/c000/pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze/APPs-zzOWN.com/de-desi/px-imag-batc/data/cars/fbmp", "patt": "*.jpg", "days": 7}
+}
+}

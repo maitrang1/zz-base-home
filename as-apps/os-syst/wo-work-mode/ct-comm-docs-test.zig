@@ -341,7 +341,7 @@ var buff: std.Io.Writer.Allocating = .init(allo);
 var cfgv: cfgz.Conf = .{};
 cfgv.docs_remo_list = &.{"origin"};
 const ctxz = make.make(allo, &buff.writer, &mck, cfgv, home, true, false);
-try std.testing.expectEqual(exit.Code.bloc, try docs.comm(&ctxz, &.{"sync"}));
+try std.testing.expectEqual(exit.Code.fail, try docs.comm(&ctxz, &.{"sync"}));
 try std.testing.expect(hasCall(&mck, "git reset -q") and !hasCall(&mck, "commit") and !hasCall(&mck, "git push"));
 try std.testing.expect(std.mem.indexOf(u8, buff.written(), "2 tracked file(s) gone of 3") != null);
 var mck2: mock.Mock = .{ .rule = &rules };

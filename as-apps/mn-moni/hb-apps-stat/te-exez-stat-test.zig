@@ -1,0 +1,24 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Real-exe tests: the built hb-apps-stat on a scratch conf (one app whose exe does not exist, two jobs with scratch logs): exit codes 0/2/4, JSON docs, dry-run writes nothing, live writes, list, show, lock released
+// Flo: fixture + conf file > run zig-out/bin/hb-apps-stat with args > assert exit code, stdout, files
+// I/O: scratch folder only; never the real hub logs or apps
+// Run: zig build test -Dfile=te-exez-stat-test.zig
+// ===================================================================
+const std = @import("std"); const builtin = @import("builtin"); const fx = @import("te-stat-fixt.zig");
+const tt = std.testing; const eq = tt.expectEqual;
+const Resu = struct { code: u8, outp: []const u8 };
+fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, text, part) != null; }
+fn fileHas(path: []const u8) bool { _ = std.Io.Dir.cwd().statFile(tt.io, path, .{}) catch return false; return true; }
+fn confPath(f: *fx.Fx) ![]const u8 { return std.fmt.allocPrint(f.ar.allocator(), "{s}/c.json", .{f.root}); }
+fn confPut(f: *fx.Fx) !void { const aa = f.ar.allocator(); const qt = struct { fn q(allo: std.mem.Allocator, text: []const u8) ![]const u8 { return std.json.Stringify.valueAlloc(allo, text, .{}); } }; const data = try qt.q(aa, f.dirz.data); const repo = try qt.q(aa, f.conf.repo_wind); const logz = try qt.q(aa, f.dirz.logz); const text = try std.fmt.allocPrint(aa, "{{\"data_dirz_wind\":{s},\"data_dirz_unix\":{s},\"repo_wind\":{s},\"repo_unix\":{s},\"hub_logz_wind\":{s},\"hub_logz_unix\":{s},\"utcz_mins\":0,\"tool_secs\":5,\"appz_list\":{{\"none-appz\":{{\"path\":\"as-apps/xx-test/none-appz\"}}}},\"jobz_list\":{{\"okay\":{{\"stal_mins\":100000}},\"fail\":{{\"stal_mins\":100000}}}}}}", .{ data, data, repo, repo, logz, logz }); try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = try confPath(f), .data = text }); }
+fn exec(f: *fx.Fx, args: []const []const u8) !Resu { const aa = f.ar.allocator(); const cwdz = try std.process.currentPathAlloc(tt.io, aa); var argv: std.ArrayList([]const u8) = .empty; try argv.append(aa, try std.fs.path.join(aa, &.{ cwdz, "zig-out", "bin", if (builtin.os.tag == .windows) "hb-apps-stat.exe" else "hb-apps-stat" })); try argv.appendSlice(aa, args); try argv.append(aa, "--conf"); try argv.append(aa, try confPath(f)); const res = try std.process.run(aa, tt.io, .{ .argv = argv.items }); return .{ .code = switch (res.term) { .exited => |cc| cc, else => 255 }, .outp = res.stdout }; }
+fn json(f: *fx.Fx, text: []const u8) !std.json.Value { return std.json.parseFromSliceLeaky(std.json.Value, f.ar.allocator(), std.mem.trim(u8, text, " \r\n"), .{}); }
+test "usage 2; help 0; stat; dry-run writes nothing; live board with reds, list, show; lock gone; foreign DB = 4" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try confPut(&f); const nowr: i64 = @intCast(std.Io.Clock.real.now(tt.io).toMilliseconds()); try f.logPut("okay", nowr, 0); try f.logPut("fail", nowr, 2);
+try eq(@as(u8, 2), (try exec(&f, &.{})).code); try eq(@as(u8, 0), (try exec(&f, &.{"help"})).code); for ([_][]const []const u8{ &.{ "list", "--live" }, &.{ "stat", "--max", "3" }, &.{"show"}, &.{"zzzz"}, &.{ "show", "okay" } }) |argv| try eq(@as(u8, 2), (try exec(&f, argv)).code);
+const stat = try exec(&f, &.{"stat"}); try eq(@as(u8, 0), stat.code); try tt.expect(has(stat.outp, "board not built")); const dry = try exec(&f, &.{ "runz", "--json" }); try eq(@as(u8, 0), dry.code); const dj = try json(&f, dry.outp); try tt.expect(dj.object.get("dry_run").?.bool); try eq(@as(i64, 2), dj.object.get("redz").?.integer); try tt.expect(!fileHas(f.dirz.outz));
+const live = try exec(&f, &.{ "runz", "--live" }); try eq(@as(u8, 0), live.code); try tt.expect(has(live.outp, "ok 1 red 2")); try tt.expect(has(live.outp, "RED app none-appz | did not run")); try tt.expect(has(live.outp, "RED job fail | last run exit 2")); try tt.expect(fileHas(f.dirz.outz)); try tt.expect(!fileHas(try std.fs.path.join(f.ar.allocator(), &.{ f.dirz.data, "run-stat.lock" })));
+const list = try exec(&f, &.{ "list", "--stat", "redz" }); try tt.expect(has(list.outp, "2 rows")); const show = try exec(&f, &.{ "show", "fail" }); try eq(@as(u8, 0), show.code); try tt.expect(has(show.outp, "== job fail RED")); try eq(@as(u8, 2), (try exec(&f, &.{ "show", "zzzz" })).code);
+{ var db = try @import("st-stor-sqli.zig").Db.open(f.dirz.outz); defer db.close(); try db.exec("UPDATE metz SET valu='other' WHERE keyz='prof';"); } const foreign = try exec(&f, &.{ "runz", "--live", "--json" }); try eq(@as(u8, 4), foreign.code); try tt.expectEqualStrings("out_schema", (try json(&f, foreign.outp)).object.get("code").?.string); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

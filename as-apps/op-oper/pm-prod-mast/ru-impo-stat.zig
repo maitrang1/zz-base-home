@@ -1,0 +1,23 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: impo run state shared by its steps: all products and sightings in memory with indexes, the run's counters, join resolution, new product codes
+// Flo: load from our DB > steps change rows in memory and write through Out > Repo counts what changed
+// I/O: Out (caller) > State; pure helpers on it
+// ===================================================================
+const std = @import("std"); const ob = @import("st-prod-sqli.zig"); const id = @import("id-prod-keyz.zig");
+const CF = .{ .hops = 64, .tryz = 100 };
+pub const Repo = struct { nich: []const u8, live: bool, list: u32 = 0, clus: u32 = 0, noca: u32 = 0, prod: u32 = 0, prod_new: u32 = 0, sigh_new: u32 = 0, sigh_upd: u32 = 0, mrgd: u32 = 0, pric: u32 = 0, publ_pric: u32 = 0, upda: u32 = 0, sold: u32 = 0, band: u32 = 0, typo: u32 = 0, medi_copy: u32 = 0, medi_have: u32 = 0, medi_miss: u32 = 0, medi_bad: u32 = 0, byte: i64 = 0, evnt: u32 = 0, spec: u32 = 0, fall: u32 = 0, mark: u32 = 0, spec_skip: bool = false, out: []const u8 = "" };
+pub const State = struct { allo: std.mem.Allocator, iozz: std.Io, out: *ob.Out, nich: []const u8, nowz: i64, prods: std.ArrayList(ob.Prod) = .empty, pidx: std.StringHashMapUnmanaged(usize) = .empty, sighs: std.ArrayList(ob.Sigh) = .empty, sidx: std.StringHashMapUnmanaged(usize) = .empty, news: std.StringHashMapUnmanaged(void) = .empty, sold: std.StringHashMapUnmanaged(void) = .empty, publ: std.StringHashMapUnmanaged(void) = .empty, repo: *Repo,
+pub fn load(self: *State) !void { for (try self.out.prodAll(self.allo)) |one| { try self.pidx.put(self.allo, one.priv, self.prods.items.len); try self.publ.put(self.allo, one.publ, {}); try self.prods.append(self.allo, one); } for (try self.out.sighAll(self.allo)) |one| { try self.sidx.put(self.allo, one.iden, self.sighs.items.len); try self.sighs.append(self.allo, one); } }
+// the live product a code leads to: follow into_priv through joins
+pub fn resolve(self: *const State, priv: []const u8) ?usize { var at = self.pidx.get(priv) orelse return null; var hops: u32 = 0; while (std.mem.eql(u8, self.prods.items[at].stat, "mrgd") and hops < CF.hops) : (hops += 1) { at = self.pidx.get(self.prods.items[at].into) orelse return null; } return at; }
+pub fn evnt(self: *State, kind: []const u8, at: usize, valu: []const u8) !void { const one = self.prods.items[at]; try self.out.evntAdd(kind, one.priv, one.publ, valu, self.nowz); self.repo.evnt += 1; }
+pub fn stat(self: *State, at: usize, toto: []const u8, whyz: []const u8) !void { const one = &self.prods.items[at]; try self.out.statAdd(one.priv, one.stat, toto, whyz, self.nowz); one.stat = toto; one.tsta = self.nowz; }
+// a new product: fresh private code, a public code no product has, status draf
+pub fn make(self: *State, frst: i64) !usize { const priv = try self.allo.dupe(u8, &id.privMake(self.iozz)); var tryz: u32 = 0; const publ = while (tryz < CF.tryz) : (tryz += 1) { const code = try self.allo.dupe(u8, &id.publMake(self.iozz, self.nich)); if (self.publ.contains(code) or try self.out.publHas(code)) continue; break code; } else return error.PublFull;
+const row: ob.Prod = .{ .priv = priv, .publ = publ, .stat = "draf", .frst = frst, .last = frst, .tsta = self.nowz, .made = self.nowz, .updt = self.nowz }; try self.out.prodIns(row); try self.out.statAdd(priv, "", "draf", "new", self.nowz); const at = self.prods.items.len; try self.prods.append(self.allo, row); try self.pidx.put(self.allo, priv, at); try self.publ.put(self.allo, publ, {}); try self.news.put(self.allo, priv, {}); self.repo.prod_new += 1; return at; }
+// a join: the loser points to the keeper; its posts, prices and photos move (DB and memory)
+pub fn join(self: *State, keep: usize, lose: usize) !void { const kpri = self.prods.items[keep].priv; const lpri = self.prods.items[lose].priv; try self.out.moveAll(lpri, kpri); for (self.sighs.items) |*one| { if (std.mem.eql(u8, one.priv, lpri)) one.priv = kpri; } for (self.prods.items) |*one| { if (std.mem.eql(u8, one.into, lpri)) one.into = kpri; }
+const kept = &self.prods.items[keep]; kept.frst = @min(kept.frst, self.prods.items[lose].frst); if (self.sold.contains(lpri)) try self.sold.put(self.allo, kpri, {}); try self.stat(lose, "mrgd", kept.publ); self.prods.items[lose].into = kpri; self.prods.items[lose].updt = self.nowz; try self.out.prodUpd(self.prods.items[lose]); try self.evnt("mrgd", lose, kept.publ); self.repo.mrgd += 1; } };
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,0 +1,15 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\da-data\\db-data-back",
+"data_dirz_unix": "~/.zz-base-part/as-apps/da-data/db-data-back",
+"tena_root_wind": "E:\\.zz-base-part",
+"tena_root_unix": "~/.zz-base-part",
+"back_dirz_wind": "E:\\.zz-base-part\\as-apps\\da-data\\db-data-back\\back",
+"back_dirz_unix": "~/.zz-base-part/as-apps/da-data/db-data-back/back",
+"trsh_dirz_wind": "E:\\zz-base-home\\zz-dele-auto",
+"trsh_dirz_unix": "~/zz-base-home/zz-dele-auto",
+"keep_sets": 7,
+"skip_list": ["prof", "bkup", ".git", ".zig-cache", "zig-cache", "zig-out", "zz-dele-auto", "node_modules"],
+"size_maxz_mb": 4096,
+"utcz_mins": 420,
+"list_maxz": 100
+}

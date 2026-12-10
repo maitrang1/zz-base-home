@@ -20,8 +20,8 @@ Flags: `--slug <post>` · `--lang <code>` · `--limit <n>` · `--skip-have` · `
 |---|---|---|---|
 | data_dirz_wind | data folder on Windows | `E:\.zz-base-part\as-apps\ai-mind\tr-tran-blog` | any path |
 | data_dirz_unix | data folder on Linux and macOS | `~/.zz-base-part/as-apps/ai-mind/tr-tran-blog` | any path, `~` allowed |
-| site_dirz_wind | site folder on Windows | `E:\zz-base-home\as-apps\ws-webs\aa-zown-dcom` | any path |
-| site_dirz_unix | site folder on Linux and macOS | `~/zz-base-home/as-apps/ws-webs/aa-zown-dcom` | any path |
+| site_dirz_wind | site folder on Windows | `E:\zz-base-home\as-apps\ws-webs\zz-zown-dcom` | any path |
+| site_dirz_unix | site folder on Linux and macOS | `~/zz-base-home/as-apps/ws-webs/zz-zown-dcom` | any path |
 | serv_urlz | the translate server | `http://127.0.0.1:8000` | `http://127.0.0.1:<port>` or `http://localhost:<port>`, no trailing `/` |
 | reqs_tmom | wait for one reply, ms | 180000 | 1000 to 1800000 |
 | reqs_trys | tries per piece | 3 | 1 to 10 |

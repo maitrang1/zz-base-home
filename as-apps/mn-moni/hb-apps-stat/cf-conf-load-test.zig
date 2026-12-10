@@ -1,0 +1,16 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the settings: defaults, a full file, unknown keys at every level, bad names, paths, args, ranges; the shipped aa-conf-main.json loads; exe paths per OS
+// Flo: confPars cases > Conf or BadConfig
+// I/O: aa-conf-main.json (read-only)
+// Run: zig build test -Dfile=cf-conf-load-test.zig
+// ===================================================================
+const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const tt = std.testing;
+test "defaults, a full file, the shipped file" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const dflt = try cfgz.confPars(aa, "{}"); try tt.expectEqual(@as(i32, 420), dflt.utcz_mins); try tt.expectEqual(@as(usize, 0), dflt.appz_list.map.count());
+const full = try cfgz.confPars(aa, "{\"utcz_mins\":0,\"appz_list\":{\"pm-prod-mast\":{\"path\":\"as-apps/op-oper/pm-prod-mast\",\"argz\":[\"stat\",\"--nich\",\"cars\",\"--json\"]},\"lw-clai-chec\":{\"path\":\"as-apps/se-secu/lw-clai-chec\"}},\"jobz_list\":{\"puls-04mi\":{\"stal_mins\":45},\"scri-cars\":{}}}"); try tt.expectEqual(@as(usize, 4), full.appz_list.map.get("pm-prod-mast").?.argz.len); try tt.expectEqualStrings("--json", full.appz_list.map.get("lw-clai-chec").?.argz[1]); try tt.expectEqual(@as(u32, 60), full.jobz_list.map.get("scri-cars").?.stal_mins);
+const byte = try std.Io.Dir.cwd().readFileAlloc(tt.io, "aa-conf-main.json", aa, .limited(65536)); const ship = try cfgz.confPars(aa, byte); try tt.expect(ship.appz_list.map.count() > 0); try tt.expect(ship.jobz_list.map.count() > 0); }
+test "bad files are refused" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); for ([_][]const u8{ "{\"zzzz\":1}", "{\"appz_list\":{\"a\":{\"path\":\"x\",\"zzzz\":1}}}", "{\"jobz_list\":{\"a\":{\"zzzz\":1}}}", "{\"appz_list\":{\"Bad\":{\"path\":\"x\"}}}", "{\"appz_list\":{\"a\":{\"path\":\"\"}}}", "{\"appz_list\":{\"a\":{\"path\":\"../x\"}}}", "{\"appz_list\":{\"a\":{\"path\":\"C:/x\"}}}", "{\"appz_list\":{\"a\":{\"path\":\"/x\"}}}", "{\"appz_list\":{\"a\":{\"path\":\"x\",\"argz\":[]}}}", "{\"appz_list\":{\"a\":{\"path\":\"x\",\"argz\":[\"runz\",\"--live\"]}}}",
+"{\"jobz_list\":{\"a b\":{}}}", "{\"jobz_list\":{\"a\":{\"stal_mins\":0}}}", "{\"utcz_mins\":900}", "{\"tool_secs\":1}", "{\"list_maxz\":0}", "{\"repo_wind\":\"\"}", "{\"utcz_mins\":\"x\"}", "[1]" }) |bad| try tt.expectError(error.BadConfig, cfgz.confPars(aa, bad)); }
+test "exe path per OS" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const wind = try dirs.exeOf(aa, "R", "as-apps/op-oper/pm-prod-mast", true); try tt.expect(std.mem.endsWith(u8, wind, "pm-prod-mast.exe")); try tt.expect(std.mem.indexOf(u8, wind, "zig-out") != null); const unix = try dirs.exeOf(aa, "R", "as-apps/op-oper/pm-prod-mast", false); try tt.expect(std.mem.endsWith(u8, unix, "pm-prod-mast")); try tt.expect(cfgz.nameOk("puls-04mi")); try tt.expect(!cfgz.nameOk("Puls")); try tt.expect(!cfgz.nameOk("")); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

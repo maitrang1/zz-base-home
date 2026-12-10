@@ -1,0 +1,42 @@
+# UPDATE
+
+## 2026-12-10 (0.4.0)
+- Added: a public price per product (`pric_publ`): the post's public price, else the seller's price x `priv_pcnt` (102%) rounded up to 1,000,000; 0 = none.
+- Added: trim and engine read from the post text (`trim`, `engn`); empty when the post does not prove them. Trim names come from `trim_list`.
+- Changed: a proven trim links the matching spec sheet instead of the "base" one.
+- Changed: the database gets the new columns on the first real run (`--live`). Needs sc-scri-writ 0.4.0 and pp-post-send 0.2.0 to be read.
+
+## 2026-12-10 (0.3.4)
+- Fixed: a dropped post no longer overrides a live one (model, price, spec sheet).
+- Changed: a new model year also drops the old market price and asks again.
+
+## 2026-12-10 (0.3.3)
+- Fixed: when a product's brand or model changes, its old market price is dropped and asked again first.
+
+## 2026-12-10 (0.3.2)
+- Fixed: no more blank products from posts pb-prod-bund has dropped.
+- Changed: an AI answer that found no listings is saved as `low`, not `fail`.
+- Changed: if the AI tool gives no answer, the ask does not use the daily cap; asking pauses for 1 hour.
+- Changed (our settings): a good price is asked again after 7 days, a weak or failed one after 3 days.
+
+## 2026-12-10 (0.3.1)
+- Fixed: a product no longer keeps a spec sheet link that pt-prod-temp has hidden (its group changed to another car). Needs pt-prod-temp 0.4.0; until its database is upgraded, the links you have are kept.
+
+## 2026-12-09 (0.3.0)
+- Added: `quot` asks the AI (Claude Code CLI with web search) for each product's current market price. Every answer is kept in a new history table (`hist_note`: price, range, listings seen, sources, your asking price, km, year, band median, cost). Off until `quot_call.enab`; capped by `call_dayz` and `call_runz`; each product once a day (`hour_chek`).
+- Added: `show` prints the newest checks with the gap between your asking price and the market price.
+- Changed: the market price is no longer the median of your own products. `impo` never touches it. The setting `mark_minz` is gone (remove it from `aa-conf-main.json`: an unknown key stops the app).
+- Changed: the database gets the `hist_note` table on the first real run (`--live`).
+
+## 2026-12-08 (0.2.0)
+- Added: each product links to its spec sheet in pt-prod-temp (or the nearest trim's sheet). `show` prints the sheet and its values; `stat` counts linked products; `chek` flags a link to a sheet pt-prod-temp no longer has.
+- Added: market price per product = the middle price of the same brand + model + year, once 5 products have a price (setting `mark_minz`).
+- Changed: no pt-prod-temp yet, or an older one, is fine: the run goes on and keeps the links it has.
+- Changed: the database gets 4 new columns on the first real run (`--live`); a practice run on an older database asks for that first.
+
+## 2026-12-08 (0.1.0)
+- Added: `impo` turns each dd-dupe-find group into one lifelong product with a private and a public code, adds every post, keeps price history, the newest text and fields, a typical price per brand + model + year with a typo flag, and marks sold from dd-dupe-find's sold lines. Practice run unless `--live`.
+- Added: up to 12 photos per product copied from mb-medi-bund (or its trash), checked by sha256.
+- Added: two products found to be the same car join into the older one; both codes keep working.
+- Added: `mark` sets a product's status by hand; `list`, `show` and `stat` read; `chek` recounts and lists any gap (exit 3).
+- Added: the `evnt` table, one row per change, for other apps to read.

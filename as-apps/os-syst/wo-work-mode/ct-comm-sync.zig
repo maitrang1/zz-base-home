@@ -10,7 +10,7 @@ const fcts = @import("ob-fact-rept.zig");
 const exit = @import("ct-exit-code.zig");
 const merg = @import("ct-comm-merg.zig");
 const runm = @import("ru-cmdz-runn.zig");
-const CF = .{ .head = "auto", .dirz = 3, .undo = "refs/wo-sync/pre-", .busy = [_][]const u8{ "MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD", "index.lock" } };
+const CF = .{ .head = "auto", .argz = 8000, .list = "wo-path-list", .dirz = 3, .undo = "refs/wo-sync/pre-", .busy = [_][]const u8{ "MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD", "index.lock" } };
 const Mrg = enum { done, held, fail };
 pub fn entrParse(allo: std.mem.Allocator, text: []const u8) ![]const []const u8 {
 var out: std.ArrayList([]const u8) = .empty;
@@ -37,6 +37,15 @@ var out: std.ArrayList([]const u8) = .empty;
 try out.appendSlice(allo, head);
 try out.appendSlice(allo, tail);
 return out.items;
+}
+// head -- paths · too long for one command line (Windows 32767) > the paths go NUL-joined into a file in .git, read by git itself
+fn pathArgs(ctxz: *const cx.Ctxz, gitd: []const u8, head: []const []const u8, paths: []const []const u8) ![]const []const u8 {
+var size: usize = 0;
+for (paths) |path| size += path.len + 3;
+if (size <= CF.argz) return cat(ctxz.allo, try cat(ctxz.allo, head, &.{"--"}), paths);
+const file = try std.fs.path.join(ctxz.allo, &.{ gitd, CF.list });
+try std.Io.Dir.cwd().writeFile(ctxz.iozz, .{ .sub_path = file, .data = try std.mem.join(ctxz.allo, "\x00", paths) });
+return cat(ctxz.allo, head, &.{ try std.fmt.allocPrint(ctxz.allo, "--pathspec-from-file={s}", .{file}), "--pathspec-file-nul" });
 }
 fn denied(list: []const []const u8, path: []const u8) bool {
 for (list) |pref| { if (std.mem.startsWith(u8, path, pref)) return true; }
@@ -146,7 +155,7 @@ edit = @max(edit, info.mtime.toSeconds());
 try picks.append(ctxz.allo, path);
 }
 if (bigs.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("bigf", .drif, try std.fmt.allocPrint(ctxz.allo, "{d} file(s) over {d} bytes kept out, never published: {s}", .{ bigs.items.len, conf.sync_file_maxz, cx.clip(try std.mem.join(ctxz.allo, ", ", bigs.items)) })));
-if (picks.items.len > conf.sync_file_cntz) { try facts.append(ctxz.allo, cx.mkfa("many", .bloc, try std.fmt.allocPrint(ctxz.allo, "{d} files to commit, limit {d}: commit by hand", .{ picks.items.len, conf.sync_file_cntz }))); return ctxz.emit(facts.items); }
+if (picks.items.len > conf.sync_file_cntz) { try facts.append(ctxz.allo, cx.mkfa("many", .fail,try std.fmt.allocPrint(ctxz.allo, "{d} files to commit, limit {d}: commit by hand", .{ picks.items.len, conf.sync_file_cntz }))); return ctxz.emit(facts.items); }
 if (try merg.deleBrake(ctxz, &facts, &.{}, gone.items.len, bigz)) return ctxz.emit(facts.items);
 const note =try std.fmt.allocPrint(ctxz.allo, "{d} to commit, {d} held (edited in the last {d}s), {d} kept out", .{ picks.items.len, held, conf.sync_quie_secz, rest.items.len - held });
 if (!ctxz.ladd.live) { try facts.append(ctxz.allo, cx.mkfa("sync", .okay, try std.fmt.allocPrint(ctxz.allo, "dry-run: {s}", .{note}))); return ctxz.emit(facts.items); }
@@ -159,12 +168,12 @@ var isgone = false;
 for (gone.items) |old| { if (std.mem.eql(u8, old, item)) isgone = true; }
 if (!isgone) try live.append(ctxz.allo, item);
 }
-if (live.items.len > 0 and !try okay(ctxz, &facts, "add", try cat(ctxz.allo, &.{ "git", "add", "-A", "-f", "--" }, live.items))) return ctxz.emit(facts.items);
-if (gone.items.len > 0 and !try okay(ctxz, &facts, "drop", try cat(ctxz.allo, &.{ "git", "rm", "--cached", "--ignore-unmatch", "-q", "--" }, gone.items))) return ctxz.emit(facts.items);
+if (live.items.len > 0 and !try okay(ctxz, &facts, "add", try pathArgs(ctxz, gitd, &.{ "git", "add", "-A", "-f" }, live.items))) return ctxz.emit(facts.items);
+if (gone.items.len > 0 and !try okay(ctxz, &facts, "drop", try pathArgs(ctxz, gitd, &.{ "git", "rm", "--cached", "--ignore-unmatch", "-q" }, gone.items))) return ctxz.emit(facts.items);
 const when = if (edit > 0 and edit <= ctxz.nowz() + merg.CF.futz) edit else ctxz.nowz();
 const envc = try ctxz.allo.alloc(runm.Envp, 1);
 envc[0] = .{ "GIT_AUTHOR_DATE", try std.fmt.allocPrint(ctxz.allo, "{d} +0000", .{when}) };
-if ((try ctxz.step(&facts, "comm", try cat(ctxz.allo, &.{ "git", "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg, "--" }, picks.items), envc)) == null) { _ = try ctxz.tool(try cat(ctxz.allo, &.{ "git", "reset", "-q", "--" }, picks.items), &.{}); return ctxz.emit(facts.items); }
+if ((try ctxz.step(&facts, "comm", try pathArgs(ctxz, gitd, &.{ "git", "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg }, picks.items), envc)) == null) { _ = try ctxz.tool(try pathArgs(ctxz, gitd, &.{ "git", "reset", "-q" }, picks.items), &.{}); return ctxz.emit(facts.items); }
 }
 var refs: std.ArrayList([]const u8) = .empty;
 for (conf.sync_remo_list) |remo| try refs.append(ctxz.allo, try std.fmt.allocPrint(ctxz.allo, "{s}/{s}", .{ remo, conf.sync_bran_main }));

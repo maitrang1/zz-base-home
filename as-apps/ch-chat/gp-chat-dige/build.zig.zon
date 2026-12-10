@@ -1,0 +1,8 @@
+.{
+    .name = .gpgp,
+    .version = "0.1.0",
+    .fingerprint = 0xa9fdf4aae8bddcb5,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

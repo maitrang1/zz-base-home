@@ -80,7 +80,7 @@ if (dels == 0 or bigz) return false;
 const outp = (try ctxz.tool(&.{ "git", "ls-files", "-z" }, envp)) orelse return false;
 const totl = (try splitNul(ctxz.allo, outp.outz)).len;
 if (dels <= ctxz.conf.sync_dele_file and dels * 100 <= ctxz.conf.sync_dele_pcnt * totl) return false;
-try facts.append(ctxz.allo, cx.mkfa("brak", .bloc, try std.fmt.allocPrint(ctxz.allo, "{d} tracked file(s) gone of {d}, over {d} files or {d}%: nothing committed, review, then rerun with --bigz", .{ dels, totl, ctxz.conf.sync_dele_file, ctxz.conf.sync_dele_pcnt })));
+try facts.append(ctxz.allo, cx.mkfa("brak", .fail,try std.fmt.allocPrint(ctxz.allo, "{d} tracked file(s) gone of {d}, over {d} files or {d}%: nothing committed, review, then rerun with --bigz", .{ dels, totl, ctxz.conf.sync_dele_file, ctxz.conf.sync_dele_pcnt })));
 return true;
 }
 pub fn mergeFix(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), envp: []const runm.Envp, gitd: []const u8, top: []const u8, refm: []const u8, tag: []const u8, stav: fcts.Stat) !bool {

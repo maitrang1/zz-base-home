@@ -1,0 +1,16 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Pure image math: fit the longest side (never upscale) and box-filter downscale of 8-bit RGB
+// Flo: fit > target size | resize > per target row: weighted source rows, each row resampled across once > one RGB buffer
+// I/O: RGB bytes (caller) > RGB bytes (allocator owned); no disk, no C
+// ===================================================================
+const std = @import("std");
+pub const Size = struct { wide: u32, high: u32 };
+pub fn fit(wide: u32, high: u32, side: u32) Size { const lng = @max(wide, high); if (lng <= side or wide == 0 or high == 0) return .{ .wide = wide, .high = high }; const scal = @as(f64, @floatFromInt(side)) / @as(f64, @floatFromInt(lng)); const ww: u32 = @max(1, @as(u32, @intFromFloat(@round(@as(f64, @floatFromInt(wide)) * scal)))); const hh: u32 = @max(1, @as(u32, @intFromFloat(@round(@as(f64, @floatFromInt(high)) * scal)))); return .{ .wide = @min(ww, side), .high = @min(hh, side) }; }
+fn rowAcross(srcz: []const u8, swid: usize, sy: usize, dwid: usize, outp: []f32) void { const base = sy * swid * 3; const step = @as(f64, @floatFromInt(swid)) / @as(f64, @floatFromInt(dwid)); for (0..dwid) |dx| { const lo = @as(f64, @floatFromInt(dx)) * step; const hi = lo + step; var sx: usize = @intFromFloat(@floor(lo)); var acc = [3]f64{ 0, 0, 0 }; while (@as(f64, @floatFromInt(sx)) < hi and sx < swid) : (sx += 1) { const wl = @max(lo, @as(f64, @floatFromInt(sx))); const wh = @min(hi, @as(f64, @floatFromInt(sx + 1))); const wgt = wh - wl; if (wgt <= 0) continue; const at = base + sx * 3; acc[0] += wgt * @as(f64, @floatFromInt(srcz[at])); acc[1] += wgt * @as(f64, @floatFromInt(srcz[at + 1])); acc[2] += wgt * @as(f64, @floatFromInt(srcz[at + 2])); } for (0..3) |cc| outp[dx * 3 + cc] = @floatCast(acc[cc] / step); } }
+pub fn resize(allo: std.mem.Allocator, srcz: []const u8, swid: u32, shig: u32, dwid: u32, dhig: u32) ![]u8 { if (swid == 0 or shig == 0 or dwid == 0 or dhig == 0 or srcz.len != @as(usize, swid) * shig * 3) return error.BadSize; const outp = try allo.alloc(u8, @as(usize, dwid) * dhig * 3); errdefer allo.free(outp); if (swid == dwid and shig == dhig) { @memcpy(outp, srcz); return outp; }
+const rowz = try allo.alloc(f32, @as(usize, dwid) * 3); defer allo.free(rowz); const accz = try allo.alloc(f32, @as(usize, dwid) * 3); defer allo.free(accz); const stey = @as(f64, @floatFromInt(shig)) / @as(f64, @floatFromInt(dhig));
+for (0..dhig) |dy| { const lo = @as(f64, @floatFromInt(dy)) * stey; const hi = lo + stey; @memset(accz, 0); var sy: usize = @intFromFloat(@floor(lo)); while (@as(f64, @floatFromInt(sy)) < hi and sy < shig) : (sy += 1) { const wl = @max(lo, @as(f64, @floatFromInt(sy))); const wh = @min(hi, @as(f64, @floatFromInt(sy + 1))); const wgt: f32 = @floatCast(wh - wl); if (wgt <= 0) continue; rowAcross(srcz, swid, sy, dwid, rowz); for (accz, rowz) |*aa, rr| aa.* += rr * wgt; }
+const inv: f32 = @floatCast(1.0 / stey); const at = dy * @as(usize, dwid) * 3; for (accz, 0..) |vv, ix| outp[at + ix] = @intFromFloat(@min(255.0, @max(0.0, @round(vv * inv)))); } return outp; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

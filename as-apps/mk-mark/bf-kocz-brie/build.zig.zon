@@ -1,0 +1,8 @@
+.{
+    .name = .brie,
+    .version = "0.1.0",
+    .fingerprint = 0x6ef9199373939a4e,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Pick DB schema, one STEP per version (append only, never edit a step)
+// Flo: STEP[i] runs once when user_version = i
+// I/O: SQL text > st-stor-sqli migr
+// ===================================================================
+// pick = one row per product ever picked (once per item): local day + slot hour, score + reason; runz = one row per live run; view pick_fina = the Shorts makers' inbox, newest first
+pub const STEP = [_][:0]const u8{
+\\CREATE TABLE pick(prod_priv TEXT NOT NULL PRIMARY KEY, prod_publ TEXT NOT NULL, name TEXT NOT NULL, dayz TEXT NOT NULL, slot INTEGER NOT NULL, scor INTEGER NOT NULL, whyz TEXT NOT NULL, time_made INTEGER NOT NULL) WITHOUT ROWID; CREATE INDEX pick_dayz ON pick(dayz, slot);
+\\CREATE TABLE runz(rowi INTEGER PRIMARY KEY AUTOINCREMENT, time_made INTEGER NOT NULL, live INTEGER NOT NULL, cand INTEGER NOT NULL, pick INTEGER NOT NULL);
+\\CREATE TABLE metz(keyz TEXT NOT NULL PRIMARY KEY, valu TEXT NOT NULL) WITHOUT ROWID;
+\\CREATE VIEW pick_fina AS SELECT prod_priv, prod_publ, name, dayz, slot, scor, whyz, time_made FROM pick ORDER BY dayz DESC, slot DESC, scor DESC;
+};
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

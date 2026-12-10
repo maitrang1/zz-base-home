@@ -1,0 +1,11 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze",
+"part_fold": "a000/b000/c000",
+"nich_list": ["cars"],
+"pres_list": ["fbmp:2048:88"],
+"run_maxz": 60,
+"utcz_mins": 420,
+"list_maxz": 50
+}

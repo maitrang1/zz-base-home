@@ -1,0 +1,15 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze",
+"part_fold": "a000/b000/c000",
+"utcz_mins": 420,
+"tool_wind": {"lwcc": "E:\\zz-base-home\\as-apps\\se-secu\\lw-clai-chec\\zig-out\\bin\\lw-clai-chec.exe", "labe": "E:\\zz-base-home\\as-apps\\se-secu\\ai-labe-stam\\zig-out\\bin\\ai-labe-stam.exe", "apqg": "E:\\zz-base-home\\as-apps\\se-secu\\ap-queu-gate\\zig-out\\bin\\ap-queu-gate.exe"},
+"tool_unix": {"lwcc": "lw-clai-chec", "labe": "ai-labe-stam", "apqg": "ap-queu-gate"},
+"tool_secs": 60,
+"askd_maxz": 10,
+"nich_list": {"cars": {"chan_list": {
+"shor": {"labl_chan": "facebook", "labl_kind": "post", "ap_kind": "publish", "day_maxz": 6, "hour_from": 8, "hour_toto": 21, "gap_mins": 60}
+}}},
+"list_maxz": 50
+}

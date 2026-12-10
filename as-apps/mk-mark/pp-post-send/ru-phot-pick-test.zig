@@ -1,0 +1,20 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for the photo pick: magic bytes (JPEG, PNG, JPEG XL code stream + box), first JPEG/PNG wins whatever the name, counts of JPEG XL and missing files
+// Flo: bytes > kindOf; scratch files > pickOne, pickWith
+// I/O: scratch folder under .zig-cache/tmp only
+// Run: zig build test -Dfile=ru-phot-pick-test.zig
+// ===================================================================
+const std = @import("std"); const ph = @import("ru-phot-pick.zig");
+const tt = std.testing; const eq = tt.expectEqual;
+test "kindOf: magic bytes, short or unknown = othr" { try eq(ph.Kind.jpeg, ph.kindOf("\xFF\xD8\xFF\xE1xx")); try eq(ph.Kind.png, ph.kindOf("\x89PNG\r\n\x1a\nxxxx")); try eq(ph.Kind.jxl, ph.kindOf("\xFF\x0A")); try eq(ph.Kind.jxl, ph.kindOf("\x00\x00\x00\x0cJXL \x0d\x0a\x87\x0a")); try eq(ph.Kind.othr, ph.kindOf("GIF89a")); try eq(ph.Kind.othr, ph.kindOf("\xFF")); try eq(ph.Kind.othr, ph.kindOf("")); }
+test "pickOne: skips JPEG XL and missing, first real JPEG wins even named .jxl" { var tmp = tt.tmpDir(.{}); defer tmp.cleanup(); var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const root = try std.Io.Dir.cwd().realPathFileAlloc(tt.io, try std.fmt.allocPrint(aa, ".zig-cache/tmp/{s}", .{tmp.sub_path}), aa);
+try tmp.dir.createDirPath(tt.io, "c/01"); try tmp.dir.writeFile(tt.io, .{ .sub_path = "c/01/a.jxl", .data = "\xFF\x0Ax" }); try tmp.dir.writeFile(tt.io, .{ .sub_path = "c/01/b.jxl", .data = "\xFF\xD8\xFFx" }); try tmp.dir.writeFile(tt.io, .{ .sub_path = "c/01/c.png", .data = "\x89PNG\r\n\x1a\nx" });
+const one = try ph.pickOne(aa, tt.io, root, &.{ "c/01/a.jxl", "c/01/gone.jpg", "c/01/b.jxl", "c/01/c.png" }); try tt.expect(std.mem.endsWith(u8, one.path, "b.jxl")); try eq(@as(usize, 1), one.jxlz); try eq(@as(usize, 1), one.gone); try eq(@as(usize, 4), one.seen);
+const two = try ph.pickOne(aa, tt.io, root, &.{ "c/01/a.jxl", "c/01/gone.jpg" }); try tt.expectEqualStrings("", two.path); try eq(@as(usize, 1), two.jxlz); const none = try ph.pickOne(aa, tt.io, root, &.{}); try eq(@as(usize, 0), none.seen); }
+test "pickWith: a JPEG XL photo with a converted JPEG (px-imag-batc tree) counts as that JPEG; without one it is still JPEG XL only" { var tmp = tt.tmpDir(.{}); defer tmp.cleanup(); var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const root = try std.Io.Dir.cwd().realPathFileAlloc(tt.io, try std.fmt.allocPrint(aa, ".zig-cache/tmp/{s}", .{tmp.sub_path}), aa);
+try tmp.dir.createDirPath(tt.io, "m/cars/ab"); try tmp.dir.createDirPath(tt.io, "px/fbmp/ab"); try tmp.dir.createDirPath(tt.io, "px/zalo/ab"); try tmp.dir.writeFile(tt.io, .{ .sub_path = "m/cars/ab/abc1.jxl", .data = "\xFF\x0Ax" }); try tmp.dir.writeFile(tt.io, .{ .sub_path = "m/cars/ab/abc2.jxl", .data = "\xFF\x0Ax" }); try tmp.dir.writeFile(tt.io, .{ .sub_path = "px/fbmp/ab/abc2.jpg", .data = "\xFF\xD8\xFFx" }); try tmp.dir.writeFile(tt.io, .{ .sub_path = "px/zalo/ab/abc1.jpg", .data = "\xFF\xD8\xFFx" });
+const mroot = try std.fs.path.join(aa, &.{ root, "m" }); const conv = try std.fs.path.join(aa, &.{ root, "px" }); const files = [_][]const u8{ "cars/ab/abc1.jxl", "cars/ab/abc2.jxl" };
+const one = try ph.pickWith(aa, tt.io, mroot, &files, conv, "fbmp"); try tt.expect(std.mem.endsWith(u8, one.path, "abc2.jpg")); try eq(@as(usize, 1), one.jxlz); try eq(@as(usize, 2), one.seen); const two = try ph.pickWith(aa, tt.io, mroot, files[0..1], conv, "fbmp"); try tt.expectEqualStrings("", two.path); try eq(@as(usize, 1), two.jxlz); const off = try ph.pickWith(aa, tt.io, mroot, files[1..], "", "fbmp"); try tt.expectEqualStrings("", off.path); try eq(@as(usize, 1), off.jxlz); const wrong = try ph.pickWith(aa, tt.io, mroot, files[1..], conv, "zalo"); try tt.expectEqualStrings("", wrong.path); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

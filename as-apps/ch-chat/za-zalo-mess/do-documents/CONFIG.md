@@ -21,13 +21,22 @@ File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe)
 | zalo_page_urlz | page to open | `https://chat.zalo.me/` | https, or http://127.0.0.1 for tests |
 | logi_wait_secs | how long `login` waits for the QR scan | 300 | 1 and up |
 | chek_gaps_secs | wait between checks, random in this range (also sets when a left-over lock counts as stale: 3 times the max + 60 s) | [180, 300] | [5 and up, max not below min] |
-| chek_deadl_mins | `watch` ends after this many minutes, 0 = never; the hub starts a fresh Chrome after it | 720 | 0 and up |
+| chek_dead_mins | `watch` ends after this many minutes, 0 = never; the hub starts a fresh Chrome after it | 720 | 0 and up |
 | msgs_page_maxz | messages read per page | 60 | 1 to 500 |
 | fill_conv_maxz | chats handled per first sync or backfill run | 20 | 1 and up |
 | fill_page_maxz | messages per chat per backfill run | 200 | 1 to 5000 |
 | name_edit_maxz | name-only updates (a new `edit` line each) per run | 500 | 1 to 5000 |
 | fill_gaps_secs | wait between chats in backfill | [2, 6] | [1 and up, max not below min] |
 | fail_strk_maxz | bad rounds in a row before `watch` stops | 3 | 1 to 20 |
+| rere_hour | every check also re-reads the newest page of each conversation with a stored message from the last N hours, even when its count did not change (0 = off; local reads only, no click) | 0 | 0 to 168 |
+| late_hour | after a pause (the last good check is older than 15 minutes) a changed conversation is read back this many hours before its newest stored message, to catch late messages with an old time; in normal running it is read back only to that message (0 = no extra hours; local reads only, no click) | 24 | 0 to 168 |
+| catch_hold_mins | after a pause of more than 15 minutes (PC off) every chat is re-read back to the last good check minus `late_hour`, for this many minutes, because Zalo fills in late (0 = that one round only) | 180 | 0 to 1440 |
+| sync_calm_secs | before the first read, wait until the chat counts have not changed for this long (0 = no wait) | 15 | 0 to 60 |
+| sync_max_secs | longest such wait in normal running | 45 | 0 to 600 |
+| sync_long_secs | longest such wait while catching up | 120 | 0 to 600 |
+| news_quiet_hour | `status` answers `ok: false` when no new message came for this many daytime hours (0 = off) | 6 | 0 to 720 |
+| news_day_hour | the daytime hours, local time, `[from, to]` | [8, 22] | 0 to 24, from below to |
+| utc_plus_hour | your time zone, hours ahead of UTC (Vietnam = 7) | 7 | -12 to 14 |
 | halt_word_list | words in a popup or page title that stop the run | lock, captcha, logged-in-elsewhere phrases | list of non-empty words |
 | rand_seed_fixd | test only | 0 | must be 0 |
 

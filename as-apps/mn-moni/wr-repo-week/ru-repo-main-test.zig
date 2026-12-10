@@ -1,0 +1,18 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for one weekly report on fake sources: the last full week by default, counts inside the week only, the queue now, fb accounts (with and without tables, folder with no DB skipped), dry-run saves nothing, live versions, a given week, sources missing, shapes unknown
+// Flo: fixture > seed > make (dry, live) > body text, numbers, report DB rows
+// I/O: scratch folder only
+// Run: zig build test -Dfile=ru-repo-main-test.zig
+// ===================================================================
+const std = @import("std"); const fx = @import("te-repo-fixt.zig"); const sq = @import("st-stor-sqli.zig"); const wk = @import("ru-week-calc.zig"); const tt = std.testing; const eq = tt.expectEqual;
+fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, text, part) != null; }
+test "dry-run: last full week, counts inside it only, queue now, fb accounts; nothing saved" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try f.qpSeed(); try f.fbSeed(); const r = try f.make(false, null); try tt.expectEqualStrings("2026-W49", r.numz.week); try tt.expectEqualStrings("2026-11-30", r.numz.from); try tt.expectEqualStrings("2026-12-06", r.numz.toto); try eq(@as(i64, -1), r.vers);
+try tt.expect(has(r.body, "week 2026-W49 | 2026-11-30 to 2026-12-06 | partner pa_test01")); try tt.expect(has(r.body, "\nqp cars fbmp | week: new 2, slot 1 | now: slot 2")); try tt.expect(has(r.body, "\nqp cars zlgr | week: sent 1 | now: sent 1")); try tt.expect(has(r.body, "\nfb bare | listed 0, sold 0, live now 0 | actions: none | no ledger table")); try tt.expect(has(r.body, "\nfb main | listed 2, sold 1, live now 2 | actions: post 2, reply 1")); try tt.expect(!has(r.body, "fb empty")); try tt.expect(!f.has(f.dirz.outz)); }
+test "live saves version 1; the same text again is not saved; another week gets its own version" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try f.qpSeed(); try f.fbSeed(); try eq(@as(i64, 1), (try f.make(true, null)).vers); try eq(@as(i64, 0), (try f.make(true, null)).vers); try eq(@as(i64, 1), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM repo;"));
+const w48 = try f.make(true, wk.weekPars("2026-W48", 0).?); try eq(@as(i64, 1), w48.vers); try tt.expect(has(w48.body, "\nqp cars fbmp | week: new 1 | now: slot 2")); try eq(@as(i64, 2), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM repo_fina;")); }
+test "no sources = notes, not errors; a bad qp shape = QpSchema; a foreign report DB = OutSchema" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); const r = try f.make(false, null); try tt.expect(has(r.body, "\nqp cars | no queue DB yet")); try tt.expect(has(r.body, "\nfb | no accounts"));
+{ try std.Io.Dir.cwd().createDirPath(tt.io, std.fs.path.dirname(f.dirz.qpzz[0].path).?); var db = try sq.Db.open(f.dirz.qpzz[0].path); defer db.close(); try db.exec("CREATE TABLE item(x TEXT);"); } try tt.expectError(error.QpSchema, f.make(false, null)); var g: fx.Fx = undefined; try g.init(); defer g.deinit(); try g.qpSeed();
+try std.Io.Dir.cwd().createDirPath(tt.io, g.dirz.data); { var db = try sq.Db.open(g.dirz.outz); defer db.close(); try db.exec("CREATE TABLE metz(keyz TEXT NOT NULL PRIMARY KEY, valu TEXT NOT NULL) WITHOUT ROWID; INSERT INTO metz VALUES('prof','other-app');"); } try tt.expectError(error.OutSchema, g.make(true, null)); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

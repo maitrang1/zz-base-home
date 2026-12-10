@@ -1,5 +1,8 @@
 # What changed
 
+## 2026-12-10
+Fixed: a `sync` or `docs sync` stopped by the many-files-gone brake, or by too many files to commit, now fails (exit 1) instead of "blocked" (exit 4). The hub reads exit 4 inside a chain as "skipped", so it showed green while nothing was committed for days.
+
 ## 2026-12-05
 Changed: the secrets vault no longer makes a `zz-dele-auto/` inside the secret folder. Losers and moved-away copies go to the one trash of the repo, `zz-dele-auto/_secr/` (keys `trsh_loca_wind`, `trsh_loca_unix`). Files already in the old folder stay there; move them by hand.
 Changed: one version of every file, everywhere. A file you delete or rename on one device is now deleted or renamed on your other devices too, in the vault (`secr sync`), the docs (`docs sync`) and the code (`sync`). Before, the vault brought a renamed file back under its old name. If another device edited the file meanwhile, the delete wins and that edit is saved in `zz-dele-auto/`. Nothing is ever really deleted: every removed copy goes to `zz-dele-auto/` (or stays in git history).

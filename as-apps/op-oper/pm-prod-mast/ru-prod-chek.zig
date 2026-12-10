@@ -1,0 +1,28 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: chek: read-only full recount: every dd listing (in a group with a captioned pb post) has a sighting, every sighting a live product, every live product a sighting and a status history, joins point to a live product, codes are valid, photo files exist, each sheet link points to a live pt-prod-temp sheet (pt missing = not checked)
+// Flo: dd + pb + pt rows (read-only) + our DB (read-only) > one finding per gap (kind + id) > counts; up to 20 listed
+// I/O: Args (caller) > Chek; never writes
+// ===================================================================
+const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const sr = @import("st-srcz-read.zig"); const id = @import("id-prod-keyz.zig"); const mk = @import("ru-mark-main.zig");
+const CF = .{ .list = 20 };
+pub const Args = struct { allo: std.mem.Allocator, iozz: std.Io, dirs: dirs.Dirs, conf: cfgz.Conf, nich: []const u8 };
+pub const Find = struct { kind: []const u8, iden: []const u8 };
+pub const Chek = struct { nich: []const u8, built: bool = false, list: u32 = 0, prod: u32 = 0, sigh: u32 = 0, medi: u32 = 0, spec: u32 = 0, spec_read: bool = false, miss: u32 = 0, find: []const Find = &.{} };
+fn fileHas(iozz: std.Io, path: []const u8) bool { _ = std.Io.Dir.cwd().statFile(iozz, path, .{}) catch return false; return true; }
+const Ctx = struct { allo: std.mem.Allocator, chk: *Chek, list: *std.ArrayList(Find) };
+fn add(c: Ctx, kind: []const u8, iden: []const u8) !void { c.chk.miss += 1; if (c.list.items.len < CF.list) try c.list.append(c.allo, .{ .kind = kind, .iden = try c.allo.dupe(u8, iden) }); }
+fn rows(allo: std.mem.Allocator, db: *sq.Db, sqlz: [:0]const u8) ![]const [2][]const u8 { var stm = try db.prep(sqlz); defer stm.fini(); var outp: std.ArrayList([2][]const u8) = .empty; while (try stm.step()) try outp.append(allo, .{ try allo.dupe(u8, stm.colText(0)), try allo.dupe(u8, stm.colText(1)) }); return outp.items; }
+pub fn chekRun(a: Args) !Chek { _ = try cfgz.nichFind(a.conf, a.nich); const aa = a.allo; var chk: Chek = .{ .nich = a.nich }; var list: std.ArrayList(Find) = .empty; const c: Ctx = .{ .allo = aa, .chk = &chk, .list = &list };
+var dupz = try sr.dupeOpen(aa, a.iozz, a.dirs.dupz, a.nich); const clus = blk: { defer dupz.close(); break :blk try sr.clusList(aa, &dupz); }; var bunz = try sr.bundOpen(aa, a.iozz, a.dirs.bunz, a.nich); const bund = blk: { defer bunz.close(); break :blk try sr.bundList(aa, &bunz); }; chk.list = @intCast(clus.len);
+var capt: std.StringHashMapUnmanaged(void) = .empty; for (bund) |one| { if (!std.mem.eql(u8, one.stat, "noca")) try capt.put(aa, one.iden, {}); } var real: std.StringHashMapUnmanaged(void) = .empty; for (clus) |one| { if (capt.contains(one.iden)) try real.put(aa, one.clus, {}); }
+chk.built = fileHas(a.iozz, a.dirs.outz); if (!chk.built) { for (clus) |one| { if (real.contains(one.clus)) try add(c, "miss", one.iden); } chk.find = list.items; return chk; } var db = try sq.Db.openRo(a.dirs.outz); defer db.close();
+const prod = try rows(aa, &db, "SELECT prod_priv, prod_publ || '|' || stat || '|' || into_priv || '|' || (SELECT COUNT(*) FROM sigh s WHERE s.prod_priv = p.prod_priv) || '|' || (SELECT COUNT(*) FROM stat t WHERE t.prod_priv = p.prod_priv) FROM prod p ORDER BY time_frst, prod_priv;"); var stat: std.StringHashMapUnmanaged([]const u8) = .empty; for (prod) |one| { var part = std.mem.splitScalar(u8, one[1], '|'); _ = part.next(); try stat.put(aa, one[0], part.next().?); } chk.prod = @intCast(prod.len);
+for (prod) |one| { var part = std.mem.splitScalar(u8, one[1], '|'); const publ = part.next().?; const sttz = part.next().?; const into = part.next().?; const sigz = part.next().?; const hist = part.next().?; if (!id.privOkay(one[0])) try add(c, "priv", one[0]); if (!id.publOkay(publ) or !std.mem.startsWith(u8, publ, a.nich)) try add(c, "publ", one[0]); if (std.mem.eql(u8, hist, "0")) try add(c, "hist", one[0]);
+if (std.mem.eql(u8, sttz, "mrgd")) { const tost = stat.get(into) orelse ""; if (tost.len == 0 or std.mem.eql(u8, tost, "mrgd")) try add(c, "into", one[0]); } else { if (!mk.statOk(sttz)) try add(c, "stat", one[0]); if (std.mem.eql(u8, sigz, "0")) try add(c, "empt", one[0]); } }
+const sigh = try rows(aa, &db, "SELECT bund_iden, prod_priv FROM sigh;"); chk.sigh = @intCast(sigh.len); var have: std.StringHashMapUnmanaged(void) = .empty; for (sigh) |one| { try have.put(aa, one[0], {}); const sttz = stat.get(one[1]) orelse ""; if (sttz.len == 0) try add(c, "orph", one[0]) else if (std.mem.eql(u8, sttz, "mrgd")) try add(c, "mrgd", one[0]); }
+for (clus) |one| { if (real.contains(one.clus) and !have.contains(one.iden)) try add(c, "miss", one.iden); }
+const medi = try rows(aa, &db, "SELECT prod_priv, file FROM medi;"); chk.medi = @intCast(medi.len); for (medi) |one| { const copy = try aa.dupe(u8, one[1]); std.mem.replaceScalar(u8, copy, '/', std.fs.path.sep); if (!fileHas(a.iozz, try std.fs.path.join(aa, &.{ a.dirs.data, copy }))) try add(c, "file", one[1]); }
+var ptdb = sr.specOpen(aa, a.iozz, a.dirs.spcz, a.nich); chk.spec_read = ptdb != null; if (ptdb) |*pdb| { defer pdb.close(); const live = try sr.specLive(aa, pdb); const link = try rows(aa, &db, "SELECT prod_priv, spec_iden FROM prod WHERE spec_iden<>'' AND stat<>'mrgd';"); chk.spec = @intCast(link.len); for (link) |one| { if (!live.contains(one[1])) try add(c, "spec", one[0]); } } chk.find = list.items; return chk; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

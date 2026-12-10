@@ -12,14 +12,14 @@ var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 const allo = arna.allocator();
 const binz = [_]u8{ 0, 1, 2, 255, 13, 10 };
-const pack = try tarz.pack(allo, &.{ .{ .path = "a.env", .mtim = 1_700_000_123, .data = "TOKEN=x\n" }, .{ .path = "as-apps/ws-webs/aa-zown-dcom/config.secrets.json", .mtim = 5, .data = "" }, .{ .path = "oci/key.pem", .mtim = 0, .data = &binz } });
+const pack = try tarz.pack(allo, &.{ .{ .path = "a.env", .mtim = 1_700_000_123, .data = "TOKEN=x\n" }, .{ .path = "as-apps/ws-webs/zz-zown-dcom/config.secrets.json", .mtim = 5, .data = "" }, .{ .path = "oci/key.pem", .mtim = 0, .data = &binz } });
 try std.testing.expectEqual(@as(usize, 0), pack.len % 512);
 const back = try tarz.unpack(allo, pack);
 try std.testing.expectEqual(@as(usize, 3), back.len);
 try std.testing.expectEqualStrings("a.env", back[0].path);
 try std.testing.expectEqual(@as(i64, 1_700_000_123), back[0].mtim);
 try std.testing.expectEqualStrings("TOKEN=x\n", back[0].data);
-try std.testing.expectEqualStrings("as-apps/ws-webs/aa-zown-dcom/config.secrets.json", back[1].path);
+try std.testing.expectEqualStrings("as-apps/ws-webs/zz-zown-dcom/config.secrets.json", back[1].path);
 try std.testing.expectEqual(@as(usize, 0), back[1].data.len);
 try std.testing.expectEqualSlices(u8, &binz, back[2].data);
 }

@@ -1,0 +1,15 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for settings and paths: defaults, the shipped file, bad values, path shape, NoPart; and command-line parsing
+// Flo: JSON text > confPars > values or BadConfig; Conf > dirsOf; argv > argsRead
+// I/O: aa-conf-main.json beside the tests (read) only
+// Run: zig build test -Dfile=cf-conf-load-test.zig
+// ===================================================================
+const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const targ = @import("ct-ctrl-args.zig"); const tt = std.testing; const eq = tt.expectEqual; const es = tt.expectEqualStrings;
+test "defaults and the shipped file" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const dflt = try cfgz.confPars(aa, "{}"); try tt.expect(!cfgz.partReady(dflt)); try eq(@as(u32, 50), dflt.list_maxz); const file = try cfgz.confLoad(aa, tt.io, "aa-conf-main.json"); try tt.expect(cfgz.partReady(file)); try tt.expect(std.mem.endsWith(u8, file.dire_dbzz_wind, "pn-part-dire\\data.db")); }
+test "bad configs" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); for ([_][]const u8{ "{\"zzz\":1}", "not json", "{\"list_maxz\":0}", "{\"utcz_mins\":900}", "{\"dire_dbzz_wind\":\"\"}", "{\"part_iden\":\"pa x\"}", "{\"part_fold\":\"a000/b000\"}" }) |text| try tt.expectError(error.BadConfig, cfgz.confPars(aa, text)); }
+test "dirsOf: NoPart until set; za store and our DB in the partner tree; directory path expands" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); try tt.expectError(error.NoPart, dirs.dirsOf(aa, .{}, false, "/h")); const dd = try dirs.dirsOf(aa, .{ .part_iden = "pa_x", .part_fold = "a001/b002/c003" }, false, "/h"); const sepz = std.fs.path.sep_str; const base = "/h" ++ sepz ++ ".zz-base-part" ++ sepz ++ "pn-part-data" ++ sepz ++ "a001" ++ sepz ++ "b002" ++ sepz ++ "c003" ++ sepz ++ "pa_x" ++ sepz ++ "APPs-zzOWN.com" ++ sepz;
+try es(base ++ "ch-chat" ++ sepz ++ "za-zalo-mess" ++ sepz ++ "data" ++ sepz ++ "st-mess-rawz.db", dd.mess); try es(base ++ "sa-sale" ++ sepz ++ "cm-cust-view" ++ sepz ++ "data" ++ sepz ++ "cm-cust-view.db", dd.outz); try es("/h" ++ sepz ++ ".zz-base-part/as-apps/da-data/pn-part-dire/data.db", dd.dire); }
+test "argsRead: good and bad" { const one = try targ.argsRead(&.{ "list", "--kind", "both", "--max", "5", "--json" }); try es("both", one.kind); try eq(@as(?u32, 5), one.maxz); try es("pa_x-1", (try targ.argsRead(&.{ "show", "pa_x-1" })).iden); for ([_][]const []const u8{ &.{ "list", "--kind" }, &.{ "list", "--kind", "all" }, &.{ "list", "--max", "0" }, &.{ "show", "a/b" }, &.{ "show", "a", "b" }, &.{ "bild", "--dry-run", "--live" }, &.{ "bild", "--zz" } }) |argv| try tt.expectError(error.BadUsage, targ.argsRead(argv)); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

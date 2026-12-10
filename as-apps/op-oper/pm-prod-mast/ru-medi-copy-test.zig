@@ -1,0 +1,21 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests for ru-medi-copy: copy + sha256 check, trash mirror, have, miss, wrong bytes, size cap, unsafe names, odd extension, dry-run
+// Flo: scratch mb folder + trash + ours > copyOne > Outc + files
+// I/O: scratch folder under .zig-cache/tmp only
+// Run: zig build test -Dfile=ru-medi-copy-test.zig
+// ===================================================================
+const std = @import("std"); const mc = @import("ru-medi-copy.zig"); const tt = std.testing;
+const Fx = struct { ar: std.heap.ArenaAllocator, tmpz: std.testing.TmpDir, ctx: mc.Ctx,
+fn init(self: *Fx) !void { self.tmpz = std.testing.tmpDir(.{}); self.ar = std.heap.ArenaAllocator.init(tt.allocator); const aa = self.ar.allocator(); const root = try std.fmt.allocPrint(aa, ".zig-cache/tmp/{s}", .{self.tmpz.sub_path}); self.ctx = .{ .allo = aa, .iozz = tt.io, .mbdr = try std.fmt.allocPrint(aa, "{s}/mb", .{root}), .mbtr = try std.fmt.allocPrint(aa, "{s}/tr", .{root}), .data = try std.fmt.allocPrint(aa, "{s}/data", .{root}), .nich = "cars", .maxb = 64, .live = true }; }
+fn deinit(self: *Fx) void { self.tmpz.cleanup(); self.ar.deinit(); }
+fn put(self: *Fx, base: []const u8, rela: []const u8, byte: []const u8) !void { const path = try std.fs.path.join(self.ar.allocator(), &.{ base, rela }); try std.Io.Dir.cwd().createDirPath(tt.io, std.fs.path.dirname(path).?); try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = path, .data = byte }); }
+fn has(self: *Fx, rela: []const u8) bool { const path = std.fs.path.join(self.ar.allocator(), &.{ self.ctx.data, rela }) catch return false; _ = std.Io.Dir.cwd().statFile(tt.io, path, .{}) catch return false; return true; } };
+fn hexOf(byte: []const u8) [64]u8 { var sumz: [32]u8 = undefined; std.crypto.hash.sha2.Sha256.hash(byte, &sumz, .{}); return std.fmt.bytesToHex(sumz, .lower); }
+test "copied from mb's folder, named by sha256, then have; the trash mirror when mb moved it; dry-run copies nothing" { var f: Fx = undefined; try f.init(); defer f.deinit(); const h1 = hexOf("one"); try f.put(f.ctx.mbdr, "cars/x/1.jxl", "one"); const out = try mc.copyOne(f.ctx, "cars/x/1.jxl", &h1); try tt.expectEqual(mc.Kind.copied, out.kind); try tt.expectEqual(@as(i64, 3), out.byte); try tt.expectEqualStrings(try std.fmt.allocPrint(f.ar.allocator(), "cars/{s}/{s}.jxl", .{ h1[0..2], &h1 }), out.file); try tt.expect(f.has(out.file)); try tt.expectEqual(mc.Kind.have, (try mc.copyOne(f.ctx, "cars/x/1.jxl", &h1)).kind);
+const h2 = hexOf("two"); try f.put(f.ctx.mbtr, "cars/y/2.png", "two"); var dry = f.ctx; dry.live = false; const dout = try mc.copyOne(dry, "cars/y/2.png", &h2); try tt.expectEqual(mc.Kind.copied, dout.kind); try tt.expect(!f.has(dout.file)); const tout = try mc.copyOne(f.ctx, "cars/y/2.png", &h2); try tt.expectEqual(mc.Kind.copied, tout.kind); try tt.expect(std.mem.endsWith(u8, tout.file, ".png")); try tt.expect(f.has(tout.file)); }
+test "miss when gone; bad when the bytes do not match, too big, or the name is unsafe; odd extension = bin" { var f: Fx = undefined; try f.init(); defer f.deinit(); const h1 = hexOf("one"); try tt.expectEqual(mc.Kind.miss, (try mc.copyOne(f.ctx, "cars/x/1.jxl", &h1)).kind); try f.put(f.ctx.mbdr, "cars/x/1.jxl", "not-one"); const wron = try mc.copyOne(f.ctx, "cars/x/1.jxl", &h1); try tt.expectEqual(mc.Kind.bad, wron.kind); try tt.expectEqualStrings("hash", wron.whyz);
+const big: [65]u8 = @splat('z'); const hb = hexOf(&big); try f.put(f.ctx.mbdr, "cars/x/big.jxl", &big); try tt.expectEqualStrings("size", (try mc.copyOne(f.ctx, "cars/x/big.jxl", &hb)).whyz); for ([_][]const u8{ "../x.jxl", "cars/../../x.jxl", "/abs.jxl", "c:/x.jxl", "cars\\x.jxl", "cars//x.jxl", "" }) |one| try tt.expectEqual(mc.Kind.bad, (try mc.copyOne(f.ctx, one, &h1)).kind); try tt.expectEqual(mc.Kind.bad, (try mc.copyOne(f.ctx, "cars/x/1.jxl", "ABC")).kind);
+const h3 = hexOf("odd"); try f.put(f.ctx.mbdr, "cars/x/3.we-ird", "odd"); try tt.expect(std.mem.endsWith(u8, (try mc.copyOne(f.ctx, "cars/x/3.we-ird", &h3)).file, ".bin")); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

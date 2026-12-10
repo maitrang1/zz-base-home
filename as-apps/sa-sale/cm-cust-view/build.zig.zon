@@ -1,0 +1,8 @@
+.{
+    .name = .cmcm,
+    .version = "0.1.0",
+    .fingerprint = 0x350bfa03af761fd4,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

@@ -1,0 +1,25 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Real-exe tests: the built gp-chat-dige on a scratch conf (fake za store, AI off): exit codes 0/2/4, JSON docs, dry-run writes nothing, live writes, list, show, lock released, partner unset = 2, store missing = 4
+// Flo: fixture + conf file > run zig-out/bin/gp-chat-dige with args > assert exit code, stdout, files
+// I/O: scratch folder only; never the real store
+// Run: zig build test -Dfile=te-exez-dige-test.zig
+// ===================================================================
+const std = @import("std"); const builtin = @import("builtin"); const fx = @import("te-dige-fixt.zig");
+const tt = std.testing; const eq = tt.expectEqual;
+const Resu = struct { code: u8, outp: []const u8 };
+fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, text, part) != null; }
+fn fileHas(path: []const u8) bool { _ = std.Io.Dir.cwd().statFile(tt.io, path, .{}) catch return false; return true; }
+fn confPath(f: *fx.Fx) ![]const u8 { return std.fmt.allocPrint(f.ar.allocator(), "{s}/c.json", .{f.root}); }
+fn confPut(f: *fx.Fx, part: []const u8) !void { const aa = f.ar.allocator(); const data = try std.json.Stringify.valueAlloc(aa, f.data, .{}); const text = try std.fmt.allocPrint(aa, "{{\"data_loca_wind\":{s},\"data_loca_unix\":{s},\"part_iden\":\"{s}\",\"part_fold\":\"{s}\",\"utcz_mins\":420}}", .{ data, data, part, if (part.len > 0) fx.FOLD else "" }); try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = try confPath(f), .data = text }); }
+fn exec(f: *fx.Fx, args: []const []const u8) !Resu { const aa = f.ar.allocator(); const cwdz = try std.process.currentPathAlloc(tt.io, aa); var argv: std.ArrayList([]const u8) = .empty; try argv.append(aa, try std.fs.path.join(aa, &.{ cwdz, "zig-out", "bin", if (builtin.os.tag == .windows) "gp-chat-dige.exe" else "gp-chat-dige" })); try argv.appendSlice(aa, args); try argv.append(aa, "--conf"); try argv.append(aa, try confPath(f)); const res = try std.process.run(aa, tt.io, .{ .argv = argv.items }); return .{ .code = switch (res.term) { .exited => |cc| cc, else => 255 }, .outp = res.stdout }; }
+fn json(f: *fx.Fx, text: []const u8) !std.json.Value { return std.json.parseFromSliceLeaky(std.json.Value, f.ar.allocator(), std.mem.trim(u8, text, " \r\n"), .{}); }
+test "usage 2; help 0; store missing 4; stat; dry-run writes nothing; live; list; show; lock gone" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try confPut(&f, fx.PART);
+try eq(@as(u8, 2), (try exec(&f, &.{})).code); try eq(@as(u8, 0), (try exec(&f, &.{"help"})).code); for ([_][]const []const u8{ &.{ "list", "--live" }, &.{ "stat", "--max", "3" }, &.{"show"}, &.{"zzzz"}, &.{ "show", "2026-02-30" }, &.{ "list", "--day", fx.DAY }, &.{ "dige", "--day", "x" } }) |argv| try eq(@as(u8, 2), (try exec(&f, argv)).code);
+const miss = try exec(&f, &.{ "dige", "--day", fx.DAY, "--json" }); try eq(@as(u8, 4), miss.code); try tt.expectEqualStrings("no_mess", (try json(&f, miss.outp)).object.get("code").?.string); try f.storePut(2);
+const stat = try exec(&f, &.{"stat"}); try eq(@as(u8, 0), stat.code); try tt.expect(has(stat.outp, "za store found")); try tt.expect(has(stat.outp, "no digest yet")); const dry = try exec(&f, &.{ "dige", "--day", fx.DAY, "--json" }); try eq(@as(u8, 0), dry.code); const dj = try json(&f, dry.outp); try tt.expect(dj.object.get("dry_run").?.bool); try eq(@as(i64, 2), dj.object.get("chat").?.integer); try tt.expect(!fileHas(f.dirz.outz));
+const live = try exec(&f, &.{ "dige", "--day", fx.DAY, "--live" }); try eq(@as(u8, 0), live.code); try tt.expect(has(live.outp, "live | day 2026-12-08 | chats 2, busy 1")); try tt.expect(has(live.outp, "BUSY  Group One | 26 msgs: text 6, photo 20")); try tt.expect(has(live.outp, "ask: Xe này giá bao nhiêu? ###")); try tt.expect(!has(live.outp, "0912")); try tt.expect(fileHas(f.dirz.outz)); try tt.expect(!fileHas(try std.fs.path.join(f.ar.allocator(), &.{ f.dirz.data, "run-dige.lock" })));
+const list = try exec(&f, &.{ "list", "--max", "1" }); try eq(@as(u8, 0), list.code); try tt.expect(has(list.outp, "1 rows")); try tt.expect(has(list.outp, "2026-12-08 BUSY  Group One")); const show = try exec(&f, &.{ "show", fx.DAY, "--json" }); try eq(@as(u8, 0), show.code); try eq(@as(usize, 2), (try json(&f, show.outp)).object.get("rows").?.array.items.len); try eq(@as(u8, 2), (try exec(&f, &.{ "show", "2026-12-07" })).code); try tt.expect(has((try exec(&f, &.{"stat"})).outp, "digests: 1 days, 2 chats (1 busy)")); }
+test "partner not set = 2 (no_part)" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try confPut(&f, ""); const resu = try exec(&f, &.{ "stat", "--json" }); try eq(@as(u8, 2), resu.code); try tt.expectEqualStrings("no_part", (try json(&f, resu.outp)).object.get("code").?.string); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

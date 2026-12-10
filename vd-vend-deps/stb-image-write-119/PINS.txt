@@ -1,0 +1,1 @@
+stb_image_write v1.19 (public domain), single header, from github.com/nothings/stb (master, 2026-12-09).

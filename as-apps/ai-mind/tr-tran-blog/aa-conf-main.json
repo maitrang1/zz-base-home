@@ -1,8 +1,8 @@
 {
 "data_dirz_wind": "E:\\.zz-base-part\\as-apps\\ai-mind\\tr-tran-blog",
 "data_dirz_unix": "~/.zz-base-part/as-apps/ai-mind/tr-tran-blog",
-"site_dirz_wind": "E:\\zz-base-home\\as-apps\\ws-webs\\aa-zown-dcom",
-"site_dirz_unix": "~/zz-base-home/as-apps/ws-webs/aa-zown-dcom",
+"site_dirz_wind": "E:\\zz-base-home\\as-apps\\ws-webs\\zz-zown-dcom",
+"site_dirz_unix": "~/zz-base-home/as-apps/ws-webs/zz-zown-dcom",
 "serv_urlz": "http://127.0.0.1:8000",
 "reqs_tmom": 180000,
 "reqs_trys": 3,

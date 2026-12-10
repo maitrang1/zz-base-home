@@ -1,0 +1,30 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze",
+"part_fold": "a000/b000/c000",
+"nich_list": {"cars": {
+"stat_list": ["draf", "redy"],
+"chan_list": {
+"shor": {"titl": "{bran} {modl} {trim} {year} {gear} {fuel} {engn}L {seat}chỗ odo{vanz}v {pric}", "titl_elec": "{bran} {modl} {trim} {year} {pino}_{batt}kWh {seat}chỗ odo{vanz}v {pric}", "capt": "{bran} {modl}, bản {trim}, đời {year}, dòng {body}, {orig}. Hộp số {gear}, máy {fuel}, dung tích {engn}L, dẫn động {driv}, {seat} chỗ ngồi. Đã chạy {kmzz}.\nGiá: {pric}. Mã: {code}. {cont}", "capt_elec": "{bran} {modl}, bản {trim}, đời {year}, dòng {body}, {orig}. Động cơ điện, {pinv}, dung lượng pin {batt} kWh, dẫn động {driv}, {seat} chỗ ngồi. Đã chạy {kmzz}.\nGiá: {pric}. Mã: {code}. {cont}", "titl_maxz": 100, "capt_maxz": 1500, "scri_maxz": 0}
+},
+"name_map": {"bmw": "BMW", "mercedes": "Mercedes-Benz", "vinfast": "VinFast", "430i": "430i", "crvl": "CR-V L", "cx5": "CX-5", "cx8": "CX-8", "santafe": "Santa Fe", "corollacross": "Corolla Cross", "landcruiser": "Land Cruiser", "landcruiserprado": "Land Cruiser Prado", "grandi10": "Grand i10", "xl7": "XL7", "vfe34": "VFe34","glc300": "GLC 300", "xforce": "Xforce", "everet": "Everest", "terytorry": "Territory", "santanfe": "Santa Fe", "carivanl": "Carnival", "crvg": "CR-V G", "crv": "CR-V", "xv": "XV", "s90l": "S90 L", "at": "Số tự động", "mt": "Số sàn", "cvt": "Số tự động vô cấp"},
+"cont_line": "Gọi/Zalo: 0834_017_147",
+"titl_none": "Liên_hệ",
+"trim_none": "Base",
+"gear_mapz": {"auto": "AT", "manu": "MT", "cvt": "CVT", "dct": "DCT", "amt": "AMT"},
+"fuel_mapz": {"gaso": "xăng", "dies": "dầu", "hybr": "hybrid"},
+"gear_capz": {"auto": "tự động AT", "manu": "sàn MT", "cvt": "tự động vô cấp CVT", "dct": "ly hợp kép DCT", "amt": "tự động AMT"},
+"body_capz": {"suv": "SUV", "sedan": "sedan", "mpv": "MPV", "pickup": "bán tải", "hatch": "hatchback", "wagon": "wagon", "coupe": "coupe", "conv": "mui trần"},
+"orig_capz": {"impo": "nhập khẩu", "dome": "lắp ráp trong nước"},
+"driv_capz": {"fwd": "cầu trước (FWD)", "rwd": "cầu sau (RWD)", "awd": "2 cầu, toàn thời gian (AWD)", "4wd": "2 cầu (4WD)"},
+"driv_4wdz": {"toyota|landcruiser": "2 cầu, toàn thời gian (4WD)", "toyota|landcruiserprado": "2 cầu, toàn thời gian (4WD)", "lexus|lx570": "2 cầu, toàn thời gian (4WD)", "lexus|gx460": "2 cầu, toàn thời gian (4WD)", "mercedes|g63": "2 cầu, toàn thời gian (4WD)", "landrover|rangerover": "2 cầu, toàn thời gian (4WD)", "toyota|fortuner": "2 cầu, có gài cầu (4WD)", "nissan|navara": "2 cầu, có gài cầu (4WD)"},
+"pino_capz": {"rent": "thuê pin", "own": "mua pin"},
+"pric_none": "Liên hệ",
+"word_bill": "tỷ",
+"word_mill": "triệu"
+}},
+"copy_call": {"enab": false, "chai_orde": ["clau"], "clau_exec": "claude", "clau_argz": ["-p", "--output-format", "json", "--tools", "", "--strict-mcp-config", "--no-session-persistence"], "llam_exec": "", "llam_argz": [], "time_secs": 180, "call_dayz": 20, "call_runz": 2, "try_maxz": 3},
+"draf_maxz": 500,
+"list_maxz": 50
+}

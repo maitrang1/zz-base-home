@@ -1,0 +1,26 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Settings: check profiles (text or JSON: keys, types, lengths, line count, banned phrases), the junk phrases every answer is checked for, input size cap
+// Flo: aa-conf-main.json (missing = defaults) > parse (unknown keys refused) > range checks
+// I/O: JSON file > Conf; BadConfig with a log line
+// ===================================================================
+const std = @import("std"); const logz = @import("lo-logz-line.zig");
+const CF = .{ .maxz = 262144, .namemax = 40 };
+// type: text (a string; minz/maxz = characters) | list (an array of non-empty strings; minz/maxz = items, item_maxz = characters per item)
+pub const Keyz = struct { name: []const u8, type: []const u8 = "text", need: bool = true, minz: u32 = 1, maxz: u32 = 1000, item_maxz: u32 = 200 };
+// kind: text | json; minz/maxz = characters of the whole answer; line_maxz 0 = any; fenc_okay = one ``` fence around JSON is taken off
+pub const Prof = struct { name: []const u8, kind: []const u8 = "text", keys: []const Keyz = &.{}, minz: u32 = 1, maxz: u32 = 4000, line_maxz: u32 = 0, fenc_okay: bool = true, bann_list: []const []const u8 = &.{} };
+pub const PROF = [_]Prof{ .{ .name = "copy-json", .kind = "json", .maxz = 6000, .keys = &.{ .{ .name = "titl", .maxz = 100 }, .{ .name = "capt", .maxz = 2000 }, .{ .name = "scri", .need = false, .minz = 0, .maxz = 3000 } } }, .{ .name = "seoz-json", .kind = "json", .maxz = 8000, .keys = &.{ .{ .name = "titl", .maxz = 100 }, .{ .name = "desc", .maxz = 5000 }, .{ .name = "tags", .type = "list", .maxz = 30, .item_maxz = 100 }, .{ .name = "chap", .type = "list", .need = false, .minz = 0, .maxz = 20, .item_maxz = 100 } } }, .{ .name = "text-line", .maxz = 200, .line_maxz = 1 } };
+pub const JUNK = [_][]const u8{ "as an ai", "as a language model", "i'm sorry", "i am sorry", "i cannot", "i can't help", "là một mô hình ngôn ngữ", "tôi là một trí tuệ nhân tạo", "xin lỗi, tôi không thể", "lorem ipsum", "{{", "}}", "[todo]", "todo:", "<placeholder>", "[insert" };
+pub const Conf = struct { prof_list: []const Prof = &PROF, junk_list: []const []const u8 = &JUNK, text_maxz_kb: u32 = 256 };
+pub fn confLoad(allo: std.mem.Allocator, iozz: std.Io, path: []const u8) !Conf { const byte = std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(CF.maxz)) catch |err3| { if (err3 == error.FileNotFound) return .{}; return err3; }; return confPars(allo, byte); }
+fn bad(what: []const u8, keyz: []const u8) error{BadConfig} { logz.logz("conf", .erro, what, keyz, "fix aa-conf-main.json (see CONFIG.md)"); return error.BadConfig; }
+pub fn confPars(allo: std.mem.Allocator, byte: []const u8) !Conf { const conf = std.json.parseFromSliceLeaky(Conf, allo, byte, .{ .ignore_unknown_fields = false, .allocate = .alloc_always }) catch return bad("config is not valid JSON, has an unknown key or a wrong value type", "aa-conf-main.json"); try confChek(conf); return conf; }
+fn eq(one: []const u8, two: []const u8) bool { return std.mem.eql(u8, one, two); }
+fn nameOk(text: []const u8) bool { if (text.len == 0 or text.len > CF.namemax) return false; for (text) |chr| { if (!std.ascii.isLower(chr) and !std.ascii.isDigit(chr) and chr != '-' and chr != '_') return false; } return true; }
+fn profChek(one: Prof) !void { if (!nameOk(one.name)) return bad("profile name: lowercase letters, digits, - and _, up to 40", one.name); if (!eq(one.kind, "text") and !eq(one.kind, "json")) return bad("kind is text or json", one.name); if (one.maxz < 1 or one.minz > one.maxz) return bad("minz <= maxz, maxz >= 1", one.name); if (eq(one.kind, "json") and one.keys.len == 0) return bad("a json profile needs keys", one.name); if (eq(one.kind, "text") and one.keys.len > 0) return bad("keys only work with kind json", one.name); for (one.bann_list) |bb| { if (bb.len == 0) return bad("bann_list has an empty phrase", one.name); }
+for (one.keys, 0..) |kk, ix| { if (!nameOk(kk.name)) return bad("key name: lowercase letters, digits, - and _", one.name); if (!eq(kk.type, "text") and !eq(kk.type, "list")) return bad("key type is text or list", kk.name); if (kk.minz > kk.maxz or kk.maxz < 1 or kk.item_maxz < 1) return bad("key minz <= maxz, maxz >= 1", kk.name); for (one.keys[0..ix]) |prev| { if (eq(prev.name, kk.name)) return bad("a key is named twice", kk.name); } } }
+pub fn confChek(conf: Conf) !void { if (conf.prof_list.len == 0 or conf.prof_list.len > 100) return bad("prof_list: 1-100 profiles", "prof_list"); for (conf.prof_list, 0..) |one, ix| { try profChek(one); for (conf.prof_list[0..ix]) |prev| { if (eq(prev.name, one.name)) return bad("a profile is named twice", one.name); } } for (conf.junk_list) |jj| { if (jj.len == 0) return bad("junk_list has an empty phrase", "junk_list"); } if (conf.text_maxz_kb < 1 or conf.text_maxz_kb > 10240) return bad("text_maxz_kb 1-10240", "text_maxz_kb"); }
+pub fn profOf(conf: Conf, name: []const u8) ?Prof { for (conf.prof_list) |one| { if (eq(one.name, name)) return one; } return null; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

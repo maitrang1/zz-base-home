@@ -1,0 +1,30 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Settings: our data folder, the data root the rules work in, the one trash folder, local time, and the retention rules (empty by default = nothing moves)
+// Flo: aa-conf-main.json (missing = defaults) > unknown-key check (top, every rule) > parse > range and path checks
+// I/O: JSON file > Conf; BadConfig with a log line
+// ===================================================================
+const std = @import("std"); const logz = @import("lo-logz-line.zig");
+const CF = .{ .maxz = 65536, .rulemax = 100, .pathmax = 300, .namemax = 40, .pattmax = 100 };
+// one rule: files under <tena root>/<fold> whose name fits patt (one '*' at most) and are older than days move to the trash; recu = also sub-folders; maxz = cap per run
+pub const Rule = struct { fold: []const u8 = "", patt: []const u8 = "*", days: u32 = 0, recu: bool = true, maxz: u32 = 500 };
+pub const Rulz = std.json.ArrayHashMap(Rule);
+pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-part\\as-apps\\da-data\\rv-reti-poli", data_dirz_unix: []const u8 = "~/.zz-base-part/as-apps/da-data/rv-reti-poli", tena_root_wind: []const u8 = "E:\\.zz-base-part", tena_root_unix: []const u8 = "~/.zz-base-part", trsh_dirz_wind: []const u8 = "E:\\zz-base-home\\zz-dele-auto", trsh_dirz_unix: []const u8 = "~/zz-base-home/zz-dele-auto", utcz_mins: i32 = 420, list_maxz: u32 = 100, rule_list: Rulz = .{} };
+pub fn confLoad(allo: std.mem.Allocator, iozz: std.Io, path: []const u8) !Conf { const byte = std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(CF.maxz)) catch |err3| { if (err3 == error.FileNotFound) return .{}; return err3; }; return confPars(allo, byte); }
+fn bad(what: []const u8, keyz: []const u8) error{BadConfig} { logz.logz("conf", .erro, what, keyz, "fix aa-conf-main.json (see CONFIG.md)"); return error.BadConfig; }
+fn keyzOdd(comptime T: type, objz: std.json.ObjectMap) ?[]const u8 { var iter = objz.iterator(); while (iter.next()) |item| { var known = false; inline for (@typeInfo(T).@"struct".field_names) |fnam| { if (std.mem.eql(u8, fnam, item.key_ptr.*)) known = true; } if (!known) return item.key_ptr.*; } return null; }
+// json.ArrayHashMap does not refuse unknown keys inside a rule, so both levels are checked here
+fn keyzUnknown(allo: std.mem.Allocator, byte: []const u8) ?[]const u8 { const valu = std.json.parseFromSliceLeaky(std.json.Value, allo, byte, .{}) catch return null; if (valu != .object) return null; if (keyzOdd(Conf, valu.object)) |keyz| return keyz; const list = valu.object.get("rule_list") orelse return null; if (list != .object) return null; var iter = list.object.iterator(); while (iter.next()) |item| { if (item.value_ptr.* == .object) { if (keyzOdd(Rule, item.value_ptr.object)) |odd| return odd; } } return null; }
+pub fn confPars(allo: std.mem.Allocator, byte: []const u8) !Conf { if (keyzUnknown(allo, byte)) |keyz| return bad("unknown config key", keyz); const conf = std.json.parseFromSliceLeaky(Conf, allo, byte, .{ .ignore_unknown_fields = false, .allocate = .alloc_always }) catch return bad("config is not valid JSON or has a wrong value type", "aa-conf-main.json"); try confChek(conf); return conf; }
+fn rngz(valu: u32, lowz: u32, higz: u32) bool { return valu >= lowz and valu <= higz; }
+// rule name: lowercase letters, digits and '-', 1-40 characters
+pub fn nameOk(text: []const u8) bool { if (text.len == 0 or text.len > CF.namemax) return false; for (text) |chr| { if (!std.ascii.isLower(chr) and !std.ascii.isDigit(chr) and chr != '-') return false; } return true; }
+// a folder under the data root: relative, '/' between parts, no '..', no '.git' or 'zz-dele-auto' part
+pub fn foldOk(text: []const u8) bool { if (text.len == 0 or text.len > CF.pathmax or text[0] == '/' or std.mem.indexOfAny(u8, text, ":\\") != null) return false; var part = std.mem.splitScalar(u8, text, '/'); while (part.next()) |one| { if (one.len == 0 or std.mem.eql(u8, one, ".") or std.mem.eql(u8, one, "..") or std.mem.eql(u8, one, ".git") or std.mem.eql(u8, one, "zz-dele-auto")) return false; } return true; }
+pub fn pattOk(text: []const u8) bool { if (text.len == 0 or text.len > CF.pattmax or std.mem.indexOfAny(u8, text, "/\\:") != null) return false; return std.mem.count(u8, text, "*") <= 1; }
+fn ruleOne(name: []const u8, rule: Rule) !void { if (!nameOk(name)) return bad("rule name: lowercase letters, digits and '-', up to 40", name); if (!foldOk(rule.fold)) return bad("fold: a folder under the data root ('/' between parts, no '..', '.git' or 'zz-dele-auto'), up to 300", name); if (!pattOk(rule.patt)) return bad("patt: a file name with at most one '*', no '/', up to 100", name); if (!rngz(rule.days, 1, 36_500) or !rngz(rule.maxz, 1, 100_000)) return bad("days 1-36500 (must be set), maxz 1-100000", name); }
+pub fn confChek(conf: Conf) !void { for ([_][]const u8{ conf.data_dirz_wind, conf.data_dirz_unix, conf.tena_root_wind, conf.tena_root_unix, conf.trsh_dirz_wind, conf.trsh_dirz_unix }) |one| { if (one.len == 0 or one.len > CF.pathmax) return bad("folders must be set, up to 300 characters", "data_dirz_* / tena_root_* / trsh_dirz_*"); } for ([_][]const u8{ conf.trsh_dirz_wind, conf.trsh_dirz_unix }) |one| { if (!std.mem.eql(u8, std.fs.path.basename(one), "zz-dele-auto")) return bad("trsh_dirz_* must be the repo's one zz-dele-auto folder", "trsh_dirz_*"); }
+if (conf.utcz_mins < -720 or conf.utcz_mins > 840) return bad("utcz_mins must be -720 to 840 (minutes from UTC)", "utcz_mins"); if (!rngz(conf.list_maxz, 1, 1000)) return bad("list_maxz 1-1000", "list_maxz"); if (conf.rule_list.map.count() > CF.rulemax) return bad("at most 100 rules", "rule_list"); var iter = conf.rule_list.map.iterator(); while (iter.next()) |item| try ruleOne(item.key_ptr.*, item.value_ptr.*); }
+pub fn pick(windows: bool, wind: []const u8, unix: []const u8) []const u8 { return if (windows) wind else unix; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,0 +1,34 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: One chat's day digest, rule only (no AI): counts by kind, senders, top senders, busiest hour, top words, question lines; phone-like numbers masked
+// Flo: messages > kind counts + sender map + hour buckets > text: mask numbers > fold case (ASCII + Vietnamese) > words (stop list, no digits) > '?' lines (clip, dedupe, cap)
+// I/O: []Mess + Opts > Dige (arena owned); pure, no I/O
+// ===================================================================
+const std = @import("std"); const mr = @import("st-mess-read.zig"); const dayz = @import("ru-dige-days.zig");
+const CF = .{ .topz = 3, .clip = 160, .mask = "###", .digz = 7, .wmin = 2 };
+pub const Name = struct { name: []const u8, cnt: u32 };
+pub const Dige = struct { msgz: u32 = 0, text: u32 = 0, phot: u32 = 0, othr: u32 = 0, from: u32 = 0, topf: []const Name = &.{}, hour: u8 = 0, hcnt: u32 = 0, word: []const Name = &.{}, ques: []const []const u8 = &.{} };
+pub const Opts = struct { utcz: i32 = 420, word_maxz: u32 = 10, ques_maxz: u32 = 5, stop: []const []const u8 = &.{} };
+fn isSep(chr: u8) bool { return chr == ' ' or chr == '.' or chr == '-'; }
+// runs of 7+ digits (single space, dot or dash allowed between them) become ###
+pub fn maskNums(allo: std.mem.Allocator, text: []const u8) ![]const u8 { var outp: std.ArrayList(u8) = .empty; var ix: usize = 0; while (ix < text.len) { if (!std.ascii.isDigit(text[ix])) { try outp.append(allo, text[ix]); ix += 1; continue; } var jx = ix; var digs: usize = 0; var last = ix; while (jx < text.len) { if (std.ascii.isDigit(text[jx])) { digs += 1; jx += 1; last = jx; continue; } if (isSep(text[jx]) and jx + 1 < text.len and std.ascii.isDigit(text[jx + 1])) { jx += 1; continue; } break; } if (digs >= CF.digz) try outp.appendSlice(allo, CF.mask) else try outp.appendSlice(allo, text[ix..last]); ix = last; } return outp.items; }
+// lower case in place: ASCII, Latin-1 (À-Þ), Đ Ă Ĩ Ũ Ơ Ư, and the Vietnamese block U+1EA0-1EF9 (upper = even code point)
+pub fn foldCase(text: []u8) void { var ix: usize = 0; while (ix < text.len) { const b0 = text[ix]; if (b0 < 0x80) { text[ix] = std.ascii.toLower(b0); ix += 1; continue; } if (ix + 1 < text.len and b0 >= 0xC0 and b0 < 0xE0) { const b1 = text[ix + 1]; if (b0 == 0xC3 and b1 >= 0x80 and b1 <= 0x9E and b1 != 0x97) text[ix + 1] = b1 + 0x20 else if ((b0 == 0xC4 and (b1 == 0x90 or b1 == 0x82 or b1 == 0xA8)) or (b0 == 0xC5 and b1 == 0xA8) or (b0 == 0xC6 and b1 == 0xA0)) text[ix + 1] = b1 + 1 else if (b0 == 0xC6 and b1 == 0xAF) text[ix + 1] = 0xB0; ix += 2; continue; }
+if (ix + 2 < text.len and b0 == 0xE1 and (text[ix + 1] == 0xBA or text[ix + 1] == 0xBB)) { const b2 = text[ix + 2]; const code = (@as(u21, text[ix + 1] & 0x3F) << 6) | (b2 & 0x3F); const full = 0x1000 | code; if (full >= 0x1EA0 and full <= 0x1EF9 and full % 2 == 0) text[ix + 2] = b2 + 1; ix += 3; continue; } ix += std.unicode.utf8ByteSequenceLength(b0) catch 1; } }
+fn wordChar(chr: u8) bool { return chr >= 0x80 or std.ascii.isAlphanumeric(chr); }
+fn inStop(word: []const u8, stop: []const []const u8) bool { for (stop) |one| { if (std.mem.eql(u8, one, word)) return true; } return false; }
+fn wordOk(word: []const u8, stop: []const []const u8) bool { if (word.len < CF.wmin) return false; var letr = false; for (word) |chr| { if (std.ascii.isDigit(chr)) return false; if (std.ascii.isAlphabetic(chr)) letr = true; } return letr and !inStop(word, stop); }
+// cut at <= maxz bytes on a UTF-8 boundary
+pub fn clip(text: []const u8, maxz: usize) []const u8 { if (text.len <= maxz) return text; var end = maxz; while (end > 0 and (text[end] & 0xC0) == 0x80) end -= 1; return text[0..end]; }
+fn hasLetter(text: []const u8) bool { for (text) |chr| { if (std.ascii.isAlphabetic(chr)) return true; } return false; }
+fn byCnt(_: void, one: Name, two: Name) bool { if (one.cnt != two.cnt) return one.cnt > two.cnt; return std.mem.lessThan(u8, one.name, two.name); }
+fn topOf(allo: std.mem.Allocator, map: *std.StringArrayHashMapUnmanaged(u32), maxz: usize) ![]const Name { var list: std.ArrayList(Name) = .empty; var iter = map.iterator(); while (iter.next()) |ent| try list.append(allo, .{ .name = ent.key_ptr.*, .cnt = ent.value_ptr.* }); std.mem.sort(Name, list.items, {}, byCnt); return list.items[0..@min(maxz, list.items.len)]; }
+fn bump(allo: std.mem.Allocator, map: *std.StringArrayHashMapUnmanaged(u32), key: []const u8) !void { const got = try map.getOrPut(allo, key); if (!got.found_existing) got.value_ptr.* = 0; got.value_ptr.* += 1; }
+pub fn digeMake(allo: std.mem.Allocator, mess: []const mr.Mess, opts: Opts) !Dige { var outp: Dige = .{}; var cntz: std.StringArrayHashMapUnmanaged(u32) = .empty; var namz: std.StringArrayHashMapUnmanaged([]const u8) = .empty; var word: std.StringArrayHashMapUnmanaged(u32) = .empty; var ques: std.ArrayList([]const u8) = .empty; var seen: std.StringHashMapUnmanaged(void) = .empty; var hour: [24]u32 = @splat(0);
+for (mess) |one| { outp.msgz += 1; if (std.mem.eql(u8, one.kind, "text")) outp.text += 1 else if (std.mem.eql(u8, one.kind, "photo")) outp.phot += 1 else outp.othr += 1; const from = if (one.from.len > 0) one.from else "?"; try bump(allo, &cntz, from); if (one.name.len > 0) try namz.put(allo, from, one.name); hour[dayz.hourOf(one.tsms, opts.utcz)] += 1; if (!std.mem.eql(u8, one.kind, "text") or one.text.len == 0) continue;
+const mask = try maskNums(allo, one.text); const low = try allo.dupe(u8, mask); foldCase(low); var ix: usize = 0; while (ix < low.len) { if (!wordChar(low[ix])) { ix += 1; continue; } var jx = ix; while (jx < low.len and wordChar(low[jx])) jx += 1; if (wordOk(low[ix..jx], opts.stop)) try bump(allo, &word, low[ix..jx]); ix = jx; }
+var lines = std.mem.splitScalar(u8, mask, '\n'); while (lines.next()) |line| { const trim = std.mem.trim(u8, line, " \t\r"); if (std.mem.indexOfScalar(u8, trim, '?') == null or !hasLetter(trim) or ques.items.len >= opts.ques_maxz) continue; const cut = clip(trim, CF.clip); if (seen.contains(cut)) continue; try seen.put(allo, cut, {}); try ques.append(allo, cut); } }
+outp.from = @intCast(cntz.count()); var senz: std.StringArrayHashMapUnmanaged(u32) = .empty; var iter = cntz.iterator(); while (iter.next()) |ent| { const got = try senz.getOrPut(allo, namz.get(ent.key_ptr.*) orelse ent.key_ptr.*); if (!got.found_existing) got.value_ptr.* = 0; got.value_ptr.* += ent.value_ptr.*; } outp.topf = try topOf(allo, &senz, CF.topz);
+for (hour, 0..) |cnt, hh| { if (cnt > outp.hcnt) { outp.hcnt = cnt; outp.hour = @intCast(hh); } } outp.word = try topOf(allo, &word, opts.word_maxz); outp.ques = ques.items; return outp; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

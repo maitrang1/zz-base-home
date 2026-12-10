@@ -1,0 +1,19 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: The quot command: AI market price per due product > one plain line + one line per product (or JSON); one lock for live writes
+// Flo: Ctxz > niche paths > lock run-quot.lock (live; its own file, so a mark or an impo is never held up by the AI wait) > quotRun > format > exit 0, or 1 for a live run whose AI tool is silent or paused
+// I/O: Ctxz > stdout; our DB changes only with --live; the AI tool is run only by a live quot
+// ===================================================================
+const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const lock = @import("ru-lock-main.zig"); const qm = @import("ru-quot-main.zig"); const qs = @import("st-quot-sqli.zig"); const sq = @import("st-stor-sqli.zig"); const schm = @import("st-prod-schm.zig");
+const CF = .{ .lokz = "run-quot.lock" };
+fn pf(ctx2: *const ctx3.Ctxz, comptime fmt: []const u8, args: anytype) ![]const u8 { return std.fmt.allocPrint(ctx2.allo, fmt, args); }
+pub fn runzQuot(ctx2: *ctx3.Ctxz) !u8 { const args = ctx2.args; const dirz = try ctx3.dirsGet(ctx2); var held: ?lock.Lock = null; if (args.live) held = try lock.take(ctx2.allo, ctx2.iozz, dirz.data, CF.lokz); defer if (held) |*hld| hld.release();
+const r = try qm.quotRun(.{ .allo = ctx2.allo, .iozz = ctx2.iozz, .conf = ctx2.conf, .nich = args.nich, .dirs = dirz, .live = args.live, .maxz = args.maxz orelse 0, .nowz = std.Io.Clock.real.now(ctx2.iozz).toMilliseconds() });
+var plai: std.ArrayList(u8) = .empty; const cost = @as(f64, @floatFromInt(r.cost_u)) / 1000000.0; try plai.appendSlice(ctx2.allo, try pf(ctx2, "quot | {s} | {s} | due {d} | asked {d} good {d} weak {d} failed {d} | calls left today {d} | cost est. ${d:.6} | {s}", .{ r.mode, r.nich, r.due, r.asked, r.good, r.weak, r.failed, r.left_today, cost, r.out })); if (r.paused) try plai.appendSlice(ctx2.allo, "\npaused: the AI tool gave no answer in the last hour");
+for (r.list) |one| { if (std.mem.eql(u8, one.resu, "would ask")) { try plai.appendSlice(ctx2.allo, try pf(ctx2, "\nwould ask {s}", .{one.publ})); } else if (std.mem.eql(u8, one.resu, "fail")) { try plai.appendSlice(ctx2.allo, try pf(ctx2, "\n{s} | fail | {s}", .{ one.publ, one.whyz })); } else try plai.appendSlice(ctx2.allo, try pf(ctx2, "\n{s} | {s} | {d} ({d}-{d}) | {s}", .{ one.publ, one.resu, one.pric_mark, one.pric_lowz, one.pric_high, one.conf })); }
+try ctx3.outz(ctx2, try ctx3.jsonOrzz(ctx2, r, plai.items)); return if (args.live and (r.silent or r.paused)) 1 else 0; }
+// the newest market-price notes of one product for show: "quot <time> <conf> <mid> (<low>-<high>) n=<samp> gap <ask vs mid %>"; a DB older than hist_note (schema 3) has none
+pub fn quotLines(ctx2: *const ctx3.Ctxz, path: [:0]const u8, priv: []const u8) ![]const u8 { var db = try sq.Db.openRo(path); defer db.close(); const ver = try db.verGet(); if (ver < 3 or ver > schm.STEP.len) return ""; const list = try qs.listOf(&db, ctx2.allo, priv, 5); var plai: std.ArrayList(u8) = .empty;
+for (list) |one| { if (std.mem.eql(u8, one.conf, "fail")) { try plai.appendSlice(ctx2.allo, try pf(ctx2, "\nquot {d} fail ({s})", .{ one.time_chek, one.whyz })); continue; } const gap: i64 = if (one.pric_mark > 0) @divTrunc((one.pric_aske - one.pric_mark) * 100, one.pric_mark) else 0; try plai.appendSlice(ctx2.allo, try pf(ctx2, "\nquot {d} {s} {d} ({d}-{d}) n={d} asking {d} gap {d}% km {d} band {d} | {s}", .{ one.time_chek, one.conf, one.pric_mark, one.pric_lowz, one.pric_high, one.samp_coun, one.pric_aske, gap, one.atkm, one.pric_band, if (one.sour_list.len > 0) one.sour_list else "-" })); } return plai.items; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

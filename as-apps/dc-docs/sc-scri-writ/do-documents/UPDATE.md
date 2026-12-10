@@ -1,0 +1,32 @@
+# UPDATE
+
+## 2026-12-10 (0.4.0)
+1. Price, trim and engine now come from pm-prod-mast 0.4.0 (needs its database upgraded first).
+2. A "base" spec sheet no longer puts "Base", an engine, a drive, a gear or a fuel in titles and captions; only what the post proves is written.
+3. Most titles change once, so qp-post-queu queues them again at the back.
+
+## 2026-12-09 (0.1.0)
+1. First version: `stat`, `draf`, `list`, `show`, `chek`.
+2. Rule copy per channel from templates (Marketplace `fbmp`, Shorts `shor`); only the asking price is shown.
+3. Every version kept; products no longer for sale have their copy marked dropped.
+4. Optional AI rewrite (off by default), capped and checked.
+
+## 2026-12-09 (0.2.0)
+1. Two copies per product: `shor` (every small post: Marketplace, Facebook group and profile, Zalo ...; was `fbmp`) and `long` (the video voice script; was the Shorts `shor`). The DB ids are moved by schema step 2; every version and event is kept.
+2. New title patterns (ICE and EV) with spec-sheet slots `{trim} {fuel} {engn} {seat} {vanz} {pino} {batt}`; `{gear}` is an abbreviation (MT, AT ...); `{pric}` is `799triệu` or `3.799tỷ`; odo in vạn (`odo3.9v`).
+3. Reads the shared pt-prod-temp sheets (read-only); no sheet = `Base` and no spec parts. A fall-back sheet is ignored.
+4. A product year outside 1940 to next year is too thin.
+5. New config keys: `titl_elec` (channel), `titl_none`, `trim_none`, `gear_mapz`, `fuel_mapz` (niche).
+6. Captions and scripts are unchanged. Consumers renamed to the new ids: qp-post-queu (`shor`), pp-post-send (`shor`), yt-vide-seoz (`long`), rf-prom-rank (`shor` in the pp ledger).
+7. (same day) Title trim is cleaned: a Vietnamese trim ("Tiêu chuẩn") = `Base`; gear words, engine sizes and the model's own words are cut out. A product with no km gets no `odo...v` part (was `odo0.0v`).
+
+## 2026-12-09 (0.3.0)
+1. New caption (ICE and EV): full Vietnamese sentences from the spec sheet (body, origin, gearbox, fuel, engine size, drive, seats, km), then price, code and contact. A fact we do not have is left out; a caption never repeats its title.
+2. The app writes a title and a caption only. The video script and the channel `long` are gone (the old `long` rows are marked dropped, kept). One channel, `shor`, serves every small post.
+3. New conf: `capt_elec`, the word maps `gear_capz` `body_capz` `orig_capz` `driv_capz` `driv_4wdz` `pino_capz`; VinFast names without a space (VF3, VF8, VFe34); contact line `Gọi/Zalo: 0834_017_147`.
+4. `chek` has a new finding kind `dupl`.
+
+## 2026-12-09 (0.3.1)
+1. Fixed: the caption-vs-title check now ignores case for Vietnamese letters too (Đ, Ă, Ơ, Ư and the accented block), not only ASCII.
+2. Fixed: the optional AI rewrite (off) is told the caption words and no longer mentions a script.
+3. Internal: the draft and fingerprint code moved to its own file; nothing changes in the text (the fingerprints are the same, no copy was rewritten).

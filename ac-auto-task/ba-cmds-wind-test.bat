@@ -37,37 +37,66 @@ call :runapp face-watc "%FBX%" "alive --acct all"
 call :runapp zalo-watc "%ZAX%" "alive --acct all"
 set "ZLX=%T%\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe" & set "DAX=%T%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
 call :runapp zalo-mess "%ZLX%" "watch --max-checks 1"
-call :runapp zalo-keep "%ZLX%" "watch"
-rem zalo-keep: a clean end returns at once; a failed end keeps its exit code and waits first (ZALO_KEEP_WAIT, seconds)
-set "ZALO_KEEP_WAIT=2" & set "FAKE_RC=4"
-set "S0=%TIME:~6,2%"
-call "%DISP%" zalo-keep
-set "RCK=%errorlevel%" & set "S1=%TIME:~6,2%"
-set /a DTK=(1%S1% - 1%S0% + 60) %% 60
-if "%RCK%"=="4" (echo PASS  zalo-keep keeps the exit code of a failed watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep keeps the exit code of a failed watch& set /a FAILZ+=1)
-if %DTK% GEQ 1 (echo PASS  zalo-keep waits after a failed watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep waits after a failed watch& set /a FAILZ+=1)
-set "FAKE_RC=0"
-set "S0=%TIME:~6,2%"
-call "%DISP%" zalo-keep
-set "RCK=%errorlevel%" & set "S1=%TIME:~6,2%"
-set /a DTK=(1%S1% - 1%S0% + 60) %% 60
-if "%RCK%"=="0" (echo PASS  zalo-keep returns 0 after a clean watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep returns 0 after a clean watch& set /a FAILZ+=1)
-if %DTK% LEQ 1 (echo PASS  zalo-keep does not wait after a clean watch& set /a PASSZ+=1) else (echo FAIL  zalo-keep does not wait after a clean watch& set /a FAILZ+=1)
-set "ZALO_KEEP_WAIT="
 set "VCX=%T%\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe"
-call :runapp text-cars "%VCX%" "sync --live"
-call :runapp text-cars "%VCX%" "sync --cars --live"
-call :runapp text-cars "%VCX%" "revi --live"
+call :runapp text-cars "%VCX%" "sync --nich cars --live"
+call :runapp text-cars "%VCX%" "revi --nich cars --live"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" text-cars
 if "%errorlevel%"=="5" (call :ok "text-cars exits with the first failure") else (call :bad "text-cars exits with the first failure")
-findstr /x /c:"mise exec -- \"%VCX%\" revi --live" "%LOGZ%" >nul && call :ok "text-cars still runs revi after a failure" || call :bad "text-cars still runs revi after a failure"
+findstr /x /c:"mise exec -- \"%VCX%\" revi --nich cars --live" "%LOGZ%" >nul && call :ok "text-cars still runs revi after a failure" || call :bad "text-cars still runs revi after a failure"
+findstr /x /c:"mise exec -- \"%VCX%\" sync --live" "%LOGZ%" >nul && call :bad "text-cars skips the all-text sync" || call :ok "text-cars skips the all-text sync"
 set "FAKE_RC=0"
+set "PBX=%T%\as-apps\op-oper\pb-prod-bund\zig-out\bin\pb-prod-bund.exe"
+call :runapp bund-cars "%PBX%" "bund --nich cars --live"
+set "MBX=%T%\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe"
+findstr /x /c:"mise exec -- \"%MBX%\" link --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars then runs mb link" || call :bad "bund-cars then runs mb link"
+findstr /x /c:"mise exec -- \"%MBX%\" copy --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars then runs mb copy" || call :bad "bund-cars then runs mb copy"
+set "FAKE_RC=4" & type nul > "%LOGZ%"
+call "%DISP%" bund-cars
+if "%errorlevel%"=="4" (call :ok "bund-cars exits with the first failure") else (call :bad "bund-cars exits with the first failure")
+findstr /x /c:"mise exec -- \"%MBX%\" copy --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs mb copy after a failure" || call :bad "bund-cars still runs mb copy after a failure"
+findstr /x /c:"mise exec -- \"%MBX%\" dele --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs mb dele after a failure" || call :bad "bund-cars still runs mb dele after a failure"
+set "DDX=%T%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
+findstr /x /c:"mise exec -- \"%DDX%\" hash --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs dd hash after a failure" || call :bad "bund-cars still runs dd hash after a failure"
+findstr /x /c:"mise exec -- \"%DDX%\" find --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs dd find after a failure" || call :bad "bund-cars still runs dd find after a failure"
+set "FAKE_RC=0"
+call :runapp bund-chek "%PBX%" "chek --nich cars"
+set "PTX=%T%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
+call :runapp spec-cars "%PTX%" "spec sync --nich cars --live"
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --live" "%LOGZ%" >nul && call :ok "spec-cars then runs pt spec find" || call :bad "spec-cars then runs pt spec find"
+set "FAKE_RC=5" & type nul > "%LOGZ%"
+call "%DISP%" spec-cars
+if "%errorlevel%"=="5" (call :ok "spec-cars exits with the first failure") else (call :bad "spec-cars exits with the first failure")
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --live" "%LOGZ%" >nul && call :ok "spec-cars still runs pt spec find after a failure" || call :bad "spec-cars still runs pt spec find after a failure"
+set "FAKE_RC=0"
+set "PMX=%T%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
+call :runapp prod-cars "%PMX%" "impo --nich cars --live"
+findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && call :ok "prod-cars then runs pm quot" || call :bad "prod-cars then runs pm quot"
+set "FAKE_RC=5" & type nul > "%LOGZ%"
+call "%DISP%" prod-cars
+if "%errorlevel%"=="5" (call :ok "prod-cars exits with the first failure") else (call :bad "prod-cars exits with the first failure")
+findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && call :ok "prod-cars still runs pm quot after a failure" || call :bad "prod-cars still runs pm quot after a failure"
+set "FAKE_RC=0"
+set "SCX=%T%\as-apps\dc-docs\sc-scri-writ\zig-out\bin\sc-scri-writ.exe"
+call :runapp scri-cars "%SCX%" "draf --nich cars --live"
+set "QPX=%T%\as-apps\mk-mark\qp-post-queu\zig-out\bin\qp-post-queu.exe"
+call :runapp queu-cars "%QPX%" "runz --nich cars --live"
 call :runapp loca-clou "%DAX%" "sync --live"
 set "DRX=%T%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"
 call :runapp loca-driv "%DRX%" "sync --live"
 set "SLX=%T%\as-apps\ch-chat\sl-tick-time\zig-out\bin\sl-tick-time.exe"
 call :runapp tick-scan "%SLX%" "scan --live"
+call :runapp heal-boar "%T%\as-apps\mn-moni\hb-apps-stat\zig-out\bin\hb-apps-stat.exe" "runz --live"
+call :runapp aler-dedu "%T%\as-apps\mn-moni\ax-aler-dedu\zig-out\bin\ax-aler-dedu.exe" "runz --live"
+call :runapp chat-dige "%T%\as-apps\ch-chat\gp-chat-dige\zig-out\bin\gp-chat-dige.exe" "dige --live"
+call :runapp cust-view "%T%\as-apps\sa-sale\cm-cust-view\zig-out\bin\cm-cust-view.exe" "bild --live"
+call :runapp data-back "%T%\as-apps\da-data\db-data-back\zig-out\bin\db-data-back.exe" "runz --live"
+call :runapp reti-poli "%T%\as-apps\da-data\rv-reti-poli\zig-out\bin\rv-reti-poli.exe" "runz --live"
+call :runapp repo-week "%T%\as-apps\mn-moni\wr-repo-week\zig-out\bin\wr-repo-week.exe" "make --live"
+call :runapp post-cars "%T%\as-apps\mk-mark\pp-post-send\zig-out\bin\pp-post-send.exe" "runz --nich cars"
+call :runapp rank-cars "%T%\as-apps\mk-mark\rf-prom-rank\zig-out\bin\rf-prom-rank.exe" "runz --nich cars --live"
+call :runapp seoz-cars "%T%\as-apps\mk-mark\yt-vide-seoz\zig-out\bin\yt-vide-seoz.exe" "runz --nich cars --live"
+call :runapp conv-cars "%T%\as-apps\de-desi\px-imag-batc\zig-out\bin\px-imag-batc.exe" "runz --nich cars --live"
 call :runapp face-scra "%FBX%" "read feed --live --acct all"
 call :runapp zalo-scra "%ZAX%" "run read --live --acct all"
 call :runapp zalo-scra "%ZAX%" "feed --live --acct all"

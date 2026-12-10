@@ -1,0 +1,14 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Database schema and migration for brie.db: briefs and events
+// Flo: open db > check the application id (not ours = FileClash) > migrate to the newest step > stamp the id
+// I/O: path + read-only flag + Conf (caller) > open Dbzz
+// ===================================================================
+const std = @import("std"); const sqli = @import("st-brie-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
+pub const CF = .{ .appd = 0x62666272, .dbfn = "brie.db" };
+const STEP = [_][:0]const u8{ "CREATE TABLE brie(keyz INTEGER PRIMARY KEY, plat TEXT NOT NULL, hand TEXT NOT NULL, camp TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('once','long','amba','rost')), star INTEGER NOT NULL DEFAULT 0, endd INTEGER NOT NULL DEFAULT 0, fee INTEGER NOT NULL DEFAULT 0 CHECK(fee >= 0), dlvr INTEGER NOT NULL DEFAULT 0 CHECK(dlvr >= 0), post TEXT NOT NULL DEFAULT '', tmpl TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', stat TEXT NOT NULL CHECK(stat IN ('draf','redy','sent','sign','canc')), cret INTEGER NOT NULL, updt INTEGER NOT NULL, UNIQUE(plat, hand, camp), CHECK(endd = 0 OR endd >= star)) STRICT; CREATE INDEX brie_stat ON brie(stat, updt); CREATE TABLE evnt(seqz INTEGER PRIMARY KEY AUTOINCREMENT, idkz TEXT NOT NULL UNIQUE, kind TEXT NOT NULL, body TEXT NOT NULL, timz INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0) STRICT; CREATE INDEX evnt_sent ON evnt(sent, seqz);" };
+fn idzzOkay(dbzz: *sqli.Dbzz) !i64 { const have = try dbzz.pragGet("PRAGMA application_id;"); if (have != 0 and have != CF.appd) return error.FileClash; return have; }
+pub fn brieOpen(allo: std.mem.Allocator, path: [:0]const u8, only: bool, conf: cfgz.Conf) !sqli.Dbzz { var dbzz = try sqli.Dbzz.open(path, only, conf.busy_msec, conf.sqli_sync_mode); errdefer dbzz.close(); const have = try idzzOkay(&dbzz); if (only) return dbzz; try dbzz.migr(allo, &STEP); if (have == 0) try dbzz.exec(std.fmt.comptimePrint("PRAGMA application_id={d};", .{CF.appd})); return dbzz; }
+pub fn memoOpen(allo: std.mem.Allocator, conf: cfgz.Conf) !sqli.Dbzz { return brieOpen(allo, ":memory:", false, conf); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

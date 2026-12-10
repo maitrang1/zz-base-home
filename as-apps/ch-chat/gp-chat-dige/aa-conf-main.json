@@ -1,0 +1,13 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze",
+"part_fold": "a000/b000/c000",
+"utcz_mins": 420,
+"busy_minz": 20,
+"grpz_only": true,
+"word_maxz": 10,
+"ques_maxz": 5,
+"ai_call": { "enab": false, "exec": "claude", "argz": ["-p"], "time_secs": 180, "line_maxz": 300 },
+"list_maxz": 30
+}

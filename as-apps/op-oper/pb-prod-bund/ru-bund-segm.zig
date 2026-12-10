@@ -1,0 +1,53 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: The split: one seller's free messages in one group (texts + photos, time order) > bundles, sold events, orphans, open
+// Flo: cut segments at gaps > link > skip unsettled (source clock) > recl = orph, sold = evnt, its photo = orph sold > captions (split caption joins) > photo bursts to a caption (one side, habit, nearer; a late burst may also take a final caption of the seller = slot fixd) or noca > follow-ups > late flag
+// I/O: []Msg sorted by time then id + Tune (caller) > Resu: one Slot per message + bundles; pure, no disk, no clock
+// ===================================================================
+const std = @import("std");
+pub const Kind = enum { text, card, phot };
+pub const Fild = struct { name: []const u8, valu: []const u8 };
+pub const Msg = struct { mess: []const u8, time: i64, kind: Kind, recl: bool = false, sold: bool = false, fild: []const Fild = &.{} };
+pub const Habi = enum { none, next, prev };
+pub const Tune = struct { burs_ms: i64, link_ms: i64, grac_ms: i64, cloc: i64, habi: Habi = .none, frzn: ?i64 = null, fixd: []const i64 = &.{} };
+pub const Plac = enum { open, bund, evnt, orph, fixd };
+pub const Memb = enum { capt, foll, medi };
+pub const Side = enum { none, befo, aftr };
+pub const Slot = struct { plac: Plac = .open, bund: u32 = 0, memb: Memb = .capt, side: Side = .none, why: []const u8 = "" };
+pub const WARN_NEAR: u8 = 1; pub const WARN_LATE: u8 = 2;
+pub const Bund = struct { anch: u32, noca: bool, warn: u8 = 0 };
+pub const Resu = struct { slot: []Slot, bund: []Bund };
+const Burs = struct { frst: u32, last: u32, bund: ?u32 = null };
+const Run = struct { allo: std.mem.Allocator, msgs: []const Msg, tune: Tune, slot: []Slot, bund: std.ArrayList(Bund) = .empty, fset: std.ArrayList(std.ArrayList([]const u8)) = .empty };
+fn isCapt(msg: Msg) bool { return msg.kind == .text and msg.fild.len > 0; }
+fn putz(run: *Run, idx: u32, bnd: u32, memb: Memb, side: Side, why: []const u8) void { run.slot[idx] = .{ .plac = .bund, .bund = bnd, .memb = memb, .side = side, .why = why }; }
+fn bundNew(run: *Run, anch: u32, noca: bool) !u32 { try run.bund.append(run.allo, .{ .anch = anch, .noca = noca }); try run.fset.append(run.allo, .empty); return @intCast(run.bund.items.len - 1); }
+fn disjoint(set: []const []const u8, fild: []const Fild) bool { for (fild) |one| { for (set) |name| { if (std.mem.eql(u8, name, one.name)) return false; } } return true; }
+fn fsetAdd(run: *Run, bnd: u32, fild: []const Fild) !void { for (fild) |one| try run.fset.items[bnd].append(run.allo, one.name); }
+// captions: a caption joins the bundle before it only if no photo came between, the gap fits and it adds fields without setting one twice (a split caption)
+fn captDo(run: *Run, list: []const u32) !void { var cur: ?u32 = null; var last: i64 = 0; var phot = false; for (list) |idx| { const msg = run.msgs[idx]; if (msg.kind == .phot) { phot = true; continue; } if (!isCapt(msg)) continue; if (cur) |bnd| { if (!phot and msg.time - last <= run.tune.link_ms and disjoint(run.fset.items[bnd].items, msg.fild)) { putz(run, idx, bnd, .capt, .none, "join"); try fsetAdd(run, bnd, msg.fild); last = msg.time; continue; } } const bnd = try bundNew(run, idx, false); putz(run, idx, bnd, .capt, .none, "anch"); try fsetAdd(run, bnd, msg.fild); cur = bnd; last = msg.time; phot = false; } }
+fn burstsOf(run: *Run, list: []const u32) ![]Burs { var outp: std.ArrayList(Burs) = .empty; var prev: ?u32 = null; for (list) |idx| { const msg = run.msgs[idx]; if (msg.kind != .phot) { prev = null; continue; } if (prev) |pix| { if (msg.time - run.msgs[pix].time <= run.tune.burs_ms) { outp.items[outp.items.len - 1].last = idx; prev = idx; continue; } } try outp.append(run.allo, .{ .frst = idx, .last = idx }); prev = idx; } return outp.items; }
+fn captBefore(run: *Run, list: []const u32, at: u32) ?u32 { var best: ?u32 = null; for (list) |idx| { if (idx >= at) break; if (isCapt(run.msgs[idx]) and run.slot[idx].plac == .bund and run.msgs[at].time - run.msgs[idx].time <= run.tune.link_ms) best = idx; } return best; }
+fn captAfter(run: *Run, list: []const u32, at: u32) ?u32 { for (list) |idx| { if (idx <= at) continue; if (isCapt(run.msgs[idx]) and run.slot[idx].plac == .bund) { if (run.msgs[idx].time - run.msgs[at].time <= run.tune.link_ms) return idx; return null; } } return null; }
+fn bursSet(run: *Run, list: []const u32, bur: Burs, bnd: u32, side: Side, why: []const u8) void { for (list) |idx| { if (idx < bur.frst or idx > bur.last) continue; if (run.msgs[idx].kind == .phot) putz(run, idx, bnd, .medi, side, why); } }
+// a burst goes to the caption after it or before it (within link); both fit: the seller's habit, else the nearer one + warn; none: its own noca bundle
+// a target: a caption of this split (bund = local bundle) or, for a late burst, a final caption of this seller (fix, bund = its index in tune.fixd)
+const Tgt = struct { gap: i64, bund: u32, fix: bool };
+// late burst = its first photo is at or before the frozen edge: the final captions of the seller count too; the nearest wins, a caption of this split wins a tie
+fn isLate(run: *Run, bur: Burs) bool { const frzn = run.tune.frzn orelse return false; return run.msgs[bur.frst].time <= frzn; }
+fn tgtPrev(run: *Run, list: []const u32, bur: Burs) ?Tgt { const tim = run.msgs[bur.frst].time; var best: ?Tgt = null; if (captBefore(run, list, bur.frst)) |cix| best = .{ .gap = tim - run.msgs[cix].time, .bund = run.slot[cix].bund, .fix = false }; if (!isLate(run, bur)) return best; for (run.tune.fixd, 0..) |ftm, fix| { if (ftm > tim or tim - ftm > run.tune.link_ms) continue; const gap = tim - ftm; if (best == null or gap < best.?.gap or (best.?.fix and gap <= best.?.gap)) best = .{ .gap = gap, .bund = @intCast(fix), .fix = true }; } return best; }
+fn tgtNext(run: *Run, list: []const u32, bur: Burs) ?Tgt { const tim = run.msgs[bur.last].time; var best: ?Tgt = null; if (captAfter(run, list, bur.last)) |cix| best = .{ .gap = run.msgs[cix].time - tim, .bund = run.slot[cix].bund, .fix = false }; if (!isLate(run, bur)) return best; for (run.tune.fixd, 0..) |ftm, fix| { if (ftm < tim or ftm - tim > run.tune.link_ms) continue; const gap = ftm - tim; if (best == null or gap < best.?.gap) best = .{ .gap = gap, .bund = @intCast(fix), .fix = true }; } return best; }
+fn tset(run: *Run, list: []const u32, bur: Burs, tgt: Tgt, side: Side, why: []const u8) void { if (!tgt.fix) return bursSet(run, list, bur, tgt.bund, side, why); for (list) |idx| { if (idx < bur.frst or idx > bur.last) continue; if (run.msgs[idx].kind == .phot) run.slot[idx] = .{ .plac = .fixd, .bund = tgt.bund, .memb = .medi, .side = side, .why = "late" }; } }
+fn bursDo(run: *Run, list: []const u32, burs: []Burs) !void { for (burs) |*bur| { const prev = tgtPrev(run, list, bur.*); const next = tgtNext(run, list, bur.*); if (prev == null and next == null) { const bnd = try bundNew(run, bur.frst, true); bursSet(run, list, bur.*, bnd, .none, "noca"); bur.bund = bnd; continue; } if (prev == null or next == null) { if (next) |nxt| tset(run, list, bur.*, nxt, .befo, "one") else tset(run, list, bur.*, prev.?, .aftr, "one"); continue; }
+switch (run.tune.habi) { .next => tset(run, list, bur.*, next.?, .befo, "habi"), .prev => tset(run, list, bur.*, prev.?, .aftr, "habi"), .none => { const usen = next.?.gap <= prev.?.gap; const tgt = if (usen) next.? else prev.?; tset(run, list, bur.*, tgt, if (usen) .befo else .aftr, "near"); if (!tgt.fix) run.bund.items[tgt.bund].warn |= WARN_NEAR; } } } }
+fn nocaNear(run: *Run, burs: []const Burs, idx: u32) ?u32 { const tim = run.msgs[idx].time; for (burs) |bur| { const bnd = bur.bund orelse continue; if (tim >= run.msgs[bur.frst].time - run.tune.link_ms and tim <= run.msgs[bur.last].time + run.tune.link_ms) return bnd; } return null; }
+// follow-ups (no fields, cards): the caption before (within link), else the caption after, else a noca burst near it, else an orphan
+fn follDo(run: *Run, list: []const u32, burs: []const Burs) void { for (list) |idx| { const msg = run.msgs[idx]; if (msg.kind == .phot or isCapt(msg)) continue; if (captBefore(run, list, idx)) |cix| { putz(run, idx, run.slot[cix].bund, .foll, .none, "prev"); continue; } if (captAfter(run, list, idx)) |cix| { putz(run, idx, run.slot[cix].bund, .foll, .none, "next"); continue; } if (nocaNear(run, burs, idx)) |bnd| { putz(run, idx, bnd, .foll, .none, "noca"); continue; } run.slot[idx] = .{ .plac = .orph, .why = "alone" }; } }
+// a photo with a sold line within burst gap after it and no caption between is the sold notice's photo, never a listing's
+fn soldPhot(run: *Run, at: u32, endz: u32) bool { var idx = at + 1; while (idx < endz) : (idx += 1) { const msg = run.msgs[idx]; if (msg.time - run.msgs[at].time > run.tune.burs_ms) return false; if (msg.recl) continue; if (msg.kind != .phot and msg.sold) return true; if (isCapt(msg)) return false; } return false; }
+fn segmDo(run: *Run, frst: u32, endz: u32) !void { var list: std.ArrayList(u32) = .empty; var idx = frst; while (idx < endz) : (idx += 1) { const msg = run.msgs[idx]; if (msg.recl) { run.slot[idx] = .{ .plac = .orph, .why = "recl" }; continue; } if (msg.kind != .phot and msg.sold) { run.slot[idx] = .{ .plac = .evnt, .why = "sold" }; continue; } if (msg.kind == .phot and soldPhot(run, idx, endz)) { run.slot[idx] = .{ .plac = .orph, .why = "sold" }; continue; } try list.append(run.allo, idx); }
+try captDo(run, list.items); const burs = try burstsOf(run, list.items); try bursDo(run, list.items, burs); follDo(run, list.items, burs); for (list.items) |lix| { if (run.slot[lix].plac == .open) return error.SegmLeak; } }
+fn lateDo(run: *Run) void { const frzn = run.tune.frzn orelse return; for (run.slot, 0..) |slz, idx| { if (slz.plac == .bund and run.msgs[idx].time <= frzn) run.bund.items[slz.bund].warn |= WARN_LATE; } }
+pub fn segmRun(allo: std.mem.Allocator, msgs: []const Msg, tune: Tune) !Resu { const slot = try allo.alloc(Slot, msgs.len); for (slot) |*one| one.* = .{}; var run: Run = .{ .allo = allo, .msgs = msgs, .tune = tune, .slot = slot }; if (msgs.len == 0) return .{ .slot = slot, .bund = &.{} }; var frst: u32 = 0; var idx: u32 = 1; while (idx <= msgs.len) : (idx += 1) { const cut = idx == msgs.len or msgs[idx].time - msgs[idx - 1].time > tune.link_ms; if (!cut) continue; if (tune.cloc - msgs[idx - 1].time > tune.grac_ms) try segmDo(&run, frst, idx); frst = idx; } lateDo(&run); return .{ .slot = slot, .bund = run.bund.items }; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,0 +1,13 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze",
+"part_fold": "a000/b000/c000",
+"nich_list": {"cars": {"sold_word": ["ngừng giao dịch", "dừng giao dịch", "giao dịch thành công", "đã bán", "có chủ", "chủ mới", "đã chốt", "đã cọc", "nhận cọc", "đã gả", "đã ra đi", "sold"]}},
+"burs_gap_secs": 60,
+"link_gap_secs": 480,
+"bund_grac_secs": 600,
+"habi_minz": 3,
+"habi_pcnt": 80,
+"repo_days_maxz": 7
+}

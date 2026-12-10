@@ -1,0 +1,12 @@
+{
+"data_dirz_wind": "E:\\.zz-base-part\\as-apps\\mn-moni\\ax-aler-dedu",
+"data_dirz_unix": "~/.zz-base-part/as-apps/mn-moni/ax-aler-dedu",
+"hb_dbzz_wind": "E:\\.zz-base-part\\as-apps\\mn-moni\\hb-apps-stat\\hb-apps-stat.db",
+"hb_dbzz_unix": "~/.zz-base-part/as-apps/mn-moni/hb-apps-stat/hb-apps-stat.db",
+"utcz_mins": 420,
+"dbnc_mins": 10,
+"esca_mins": 120,
+"quie_from": 22,
+"quie_toto": 7,
+"list_maxz": 50
+}

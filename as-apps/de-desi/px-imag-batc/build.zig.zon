@@ -1,0 +1,8 @@
+.{
+    .name = .pxim,
+    .version = "0.1.0",
+    .fingerprint = 0x97a58b63ae469324,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

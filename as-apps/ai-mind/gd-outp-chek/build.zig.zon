@@ -1,0 +1,8 @@
+.{
+    .name = .gdoc,
+    .version = "0.1.0",
+    .fingerprint = 0xfeb534d064ca0ed1,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{""},
+}

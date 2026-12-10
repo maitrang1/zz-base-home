@@ -1,7 +1,26 @@
 # Updates
 
+## 2026-12-10 (catch-up after the PC was off)
+Fixed: messages that Zalo filled in a few minutes after the first check could be skipped for good. After a pause of more than 15 minutes the app now stays in catch-up for 3 hours and re-reads every chat back to the last good check minus 24 hours.
+Added: before the first read the app waits until the chat counts stop changing (45 seconds at most, 120 while catching up).
+Added: `status` answers `ok: false` for 24 hours after a chat showed a history gap, or when nothing new came for 6 daytime hours. New fields `quiet_day_min` and `catching_up`.
+Added settings: `catch_hold_mins`, `sync_calm_secs`, `sync_max_secs`, `sync_long_secs`, `news_quiet_hour`, `news_day_hour`, `utc_plus_hour`.
+
+## 2026-12-10
+Added: `status` now shows why `watch` last ended badly (`last bad end`), how long since the last good check (`last good check`), and the median lag (`lag p50`) next to p90. If there has been no good check for more than 90 minutes, `status` answers `ok: false` with a message, so the health board turns red.
+
+## 2026-12-09
+Added: gap-free capture. When a conversation changed, the app now reads older pages until it meets the newest message it already stored, so a burst bigger than one page (for example after the PC was off) is no longer cut off. After a pause of more than 15 minutes it also reads back `late_hour` hours (default 24) before that message, to catch messages that Zalo delivered late with an old time. A big catch-up is spread over several rounds (cap `fill_page_maxz` messages per conversation per round) and nothing is skipped. `status` shows `open gaps` (JSON `gap_open`): conversations where Zalo's page itself starts after our newest stored message, so something may be missing that the page no longer holds.
+Changed (hub): the owner went back to the chain. The job `puls-zalo` is deleted, `zalo-mess` is the first step of `puls-04mi` again, and `zalo-keep` is off (never both on). The gap fill (`late_hour`, `open gaps`) stays and works with the chain too.
+Removed (hub): the dispatcher line `zalo-keep` in `ba-cmds-wind.bat` and `sh-cmds-linu.sh`, and its tests (nothing calls it). Dispatcher tests: Windows 94 pass, Linux 81 pass.
+Added: `status` shows how late messages reach the store: `photo lag p90`, `text lag p90` (minutes, messages sent in the last 24 hours) and `last capture` (minutes ago). The JSON has `photo_lag_p90_min`, `text_lag_p90_min`, `last_capt_age_min`.
+Changed (hub, trial): the capture job `puls-zalo` is off and the standing watch `zalo-keep` is on (one Chrome stays open), because the stored data shows Zalo's page gets photos hours late during a 9-second run. Check `photo lag p90` in `status` after a day (under 30 minutes = it works). To go back: `zalo-keep` off, `puls-zalo` on. `rere_hour` stays 0.
+Added: setting `rere_hour` (0 = off, up to 168). When above 0, every check also re-reads the newest page of each conversation that has a stored message from the last N hours, even if its message count did not change. Off by default; turn it on only after the late-photo test in HOW-TO shows Zalo's page had the photos.
+Changed: the setting `chek_deadl_mins` is now `chek_dead_mins` (same meaning, same default 720; every key name uses 4-letter words). A config file that still has the old name stops with "unknown config key": rename it once.
+Changed (hub): the capture step `zalo-mess` has its own 4-minute job `puls-zalo` instead of being the first step of the long chain, so Zalo is read every 4 minutes even when the slow steps of the chain take longer.
+
 ## 2026-12-07
-Added: a way to keep one Chrome open all day instead of opening a new one every 4 minutes: the hub job `zalo-keep` (off until you switch, see HOW-TO "Keep one Chrome open all day"). It waits 15 minutes after a failed end, so a halted or signed-out page is not reopened every minute.
+Added: a way to keep one Chrome open all day instead of opening a new one every 4 minutes: the hub job `zalo-keep` (not in the job file now; the 4-minute chain is the live way, see HOW-TO "Keep one Chrome open all day" to switch). It waits 15 minutes after a failed end, so a halted or signed-out page is not reopened every minute.
 Changed: `watch` now checks every 3 to 5 minutes (was 20 to 60 seconds) and ends after 12 hours (was never), so the hub starts a fresh Chrome twice a day. The chain step `watch --max-checks 1` is not affected.
 Changed: `brow_wind_left` may go down to -32000. With a value below -100 `watch` parks the window off-screen; `login`, `probe`, `shape` and `backfill` always show it.
 Changed: Chrome now starts with three flags that stop it from slowing down a hidden or off-screen page.

@@ -1,0 +1,28 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: One photo: swap its link to the JPEG copy (urlz_swap, query dropped), check the host, fetch into memory (up to 3 redirects, each host checked), read the luma DC, dHash it
+// Flo: same link already hashed > reuse | swap > host check > human-pace wait > GET (+ redirects) > code rules (401/429 stop, 403/404/410 gone, other non-2xx fail) > html/empty fail > decode (not JPEG / progressive / bad = bad, never retried) > dHash + flat flag
+// I/O: Ctx + Pick (caller) > Outc + Call; never writes our DB
+// ===================================================================
+const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const ob = @import("st-dupe-sqli.zig"); const nh = @import("nt-http-down.zig"); const jd = @import("im-jpeg-deco.zig"); const dh = @import("im-dhas-make.zig");
+const CF = .{ .mebi = 1 << 20, .hops = 3 };
+pub const Ctx = struct { allo: std.mem.Allocator, iozz: std.Io, conf: cfgz.Conf };
+// done: hashed or reused · miss: fail (retried later), gone or bad (never retried) · stop: the server says stop
+pub const Outc = union(enum) { done: struct { dhas: u64, flat: bool, code: []const u8, tryd: bool }, miss: struct { stat: []const u8, tryd: bool, code: []const u8 }, stop: []const u8 };
+pub const Call = struct { made: bool = false, code: u16 = 0, byte: i64 = 0, mill: i64 = 0 };
+fn isMove(code: u16) bool { return code == 301 or code == 302 or code == 303 or code == 307 or code == 308; }
+fn miss(stat: []const u8, tryd: bool, code: []const u8) Outc { return .{ .miss = .{ .stat = stat, .tryd = tryd, .code = code } }; }
+// https (or http when plai_http) to a host in host_list, or a subdomain of one; no user info
+pub fn hostAllowed(conf: cfgz.Conf, url: []const u8) bool { const uric = std.Uri.parse(url) catch return false; const http = std.mem.eql(u8, uric.scheme, "http"); if (!std.mem.eql(u8, uric.scheme, "https") and !(http and conf.plai_http)) return false; if (uric.user != null or uric.password != null) return false; const comp = uric.host orelse return false; var hbuf: [256]u8 = undefined; const host = comp.toRaw(&hbuf) catch return false;
+for (conf.host_list) |one| { if (host.len == one.len and std.ascii.eqlIgnoreCase(host, one)) return true; if (host.len > one.len + 1 and host[host.len - one.len - 1] == '.' and std.ascii.eqlIgnoreCase(host[host.len - one.len ..], one)) return true; } return false; }
+// the JPEG copy of a Zalo photo link: query dropped, then every [from, to] pair replaced
+pub fn swapUrl(allo: std.mem.Allocator, conf: cfgz.Conf, urlz: []const u8) ![]const u8 { const stop = std.mem.indexOfScalar(u8, urlz, '?') orelse urlz.len; var outp: []const u8 = urlz[0..stop]; for (conf.urlz_swap) |pair| outp = try std.mem.replaceOwned(u8, allo, outp, pair[0], pair[1]); return allo.dupe(u8, outp); }
+fn codeWord(allo: std.mem.Allocator, code: u16) ![]const u8 { return std.fmt.allocPrint(allo, "h{d}", .{code}); }
+fn decoWord(err: anyerror) []const u8 { return switch (err) { error.NotJpeg => "notj", error.Progressive => "jpgp", error.Unsupported => "jpgu", error.TooBig => "bigz", else => "jpgb" }; }
+pub fn hashOne(c: Ctx, pick: ob.Pick, out: *ob.Out, call: *Call, wait: u32) !Outc { if (pick.urlz.len == 0) return miss("gone", false, "nurl"); if (try out.urlDone(pick.urlz)) |have| return .{ .done = .{ .dhas = have.dhas, .flat = have.flat, .code = "same", .tryd = false } }; var urlz = try swapUrl(c.allo, c.conf, pick.urlz); if (!hostAllowed(c.conf, urlz)) return miss("bad", false, "host");
+if (wait > 0) std.Io.sleep(c.iozz, .fromMilliseconds(wait), .awake) catch {}; const strt = std.Io.Clock.awake.now(c.iozz).toMilliseconds(); call.made = true; var hops: u8 = 0; var resp = while (true) : (hops += 1) { var one = nh.down(c.iozz, .{ .url = urlz, .agen = c.conf.user_agen, .mill = c.conf.fetc_tmoz_secs * 1000, .maxb = @as(u64, c.conf.file_maxz_mebi) * CF.mebi }) catch |err3| { call.mill = std.Io.Clock.awake.now(c.iozz).toMilliseconds() - strt; return switch (err3) { error.Timeout => miss("fail", true, "tmoz"), error.TooBig => miss("bad", true, "bigz"), error.BodyCut => miss("fail", true, "cutz"), error.BadUrl => miss("gone", false, "burl"), else => miss("fail", true, "netz") }; };
+if (!isMove(one.code) or one.locn == 0 or hops >= CF.hops) break one; const next = try c.allo.dupe(u8, one.locaOf()); nh.bodyFree(&one); if (!hostAllowed(c.conf, next)) { call.mill = std.Io.Clock.awake.now(c.iozz).toMilliseconds() - strt; call.code = one.code; return miss("fail", true, "rhst"); } urlz = next; }; defer nh.bodyFree(&resp);
+call.mill = std.Io.Clock.awake.now(c.iozz).toMilliseconds() - strt; call.code = resp.code; call.byte = @intCast(resp.body.len); if (resp.code == 401) return .{ .stop = "h401" }; if (resp.code == 429) return .{ .stop = "h429" }; if (resp.code == 403 or resp.code == 404 or resp.code == 410) return miss("gone", true, try codeWord(c.allo, resp.code)); if (resp.code < 200 or resp.code >= 300) return miss("fail", true, try codeWord(c.allo, resp.code));
+if (resp.body.len == 0) return miss("fail", true, "empt"); if (std.mem.indexOf(u8, resp.ctypOf(), "html") != null) return miss("fail", true, "html"); const gray = jd.decode(c.allo, resp.body) catch |err3| return miss("bad", true, decoWord(err3)); defer c.allo.free(gray.pixz); const hash = dh.dhasOf(gray) catch return miss("bad", true, "jpgb"); return .{ .done = .{ .dhas = hash, .flat = dh.flat(hash), .code = try codeWord(c.allo, resp.code), .tryd = true } }; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
