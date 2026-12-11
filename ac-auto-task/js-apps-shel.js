@@ -2,7 +2,7 @@
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Mockup shell: routing, tabs, sidebar, panel, footer
 // Flo: read hash > open tab > draw screen > update chrome
-// I/O: URL hash and state > page only, nothing sent
+// I/O: URL hash, state and live data > page
 // ===================================================================
 const CFAP = { homez: 'home/main', slotz: { desk: 4, tab: 3, mobi: 1 }, themz: 'apps_theme', zoomz: [-2, 4], zstep: 0.1, hitz: 12, tick: 15000 };
 const byId = (iden) => document.getElementById(iden);
@@ -28,6 +28,7 @@ const moreBtn = ([todo, labl, icoz]) => { const btnz = butn(labl, null, '', icoz
 const menu = (kids) => make('details', { class: 'apps-more' }, make('summary', { class: 'apps-icob', title: 'more', 'aria-label': 'more' }, icon('more-horizontal')), make('div', { class: 'apps-drop' }, ...kids));
 function drawFlags() { for (const btnz of byId('apps').querySelectorAll('[data-do="wrap"], [data-do="lock"]')) btnz.setAttribute('aria-pressed', String(state[btnz.dataset.do])); byId('apps').classList.toggle('apps-nowrap', !state.wrap); byId('appsLockBtn').replaceChildren(icon(state.lock ? 'lock' : 'lock-open')); }
 function drawHead(route, name, act, scrn) {
+const real = live.on && Boolean(scrn.actz[act].live); byId('appsStat').classList.toggle('apps-live', real); byId('appsStat').title = real ? 'live: real data, buttons really run' : 'fake data, nothing runs'; byId('appsStatText').textContent = real ? 'live' : 'fake';
 byId('appsTitl').textContent = scrn.titl; document.title = scrn.titl + ' · zz-base mockup';
 const mobi = state.view === 'mobi'; const acts = Object.keys(scrn.actz).length > 1 ? Object.entries(scrn.actz) : []; const room = CFAP.slotz[state.view]; const shown = acts.slice(0, room); if (acts.length > room && !shown.some(([key]) => key === act)) shown[shown.length - 1] = acts.find(([key]) => key === act);
 const mkAct = ([key, actn]) => butn(actn.labl, () => goto(name + '/' + key), key === act ? 'apps-on' : '');
@@ -47,15 +48,17 @@ function drawSide() {
 drawRail();
 const body = byId('appsSideBody'); const find = byId('appsSideFind').value.toLowerCase(); const route = nowRoute(); const here = route.split('/')[0];
 byId('appsSideName').textContent = state.side === 'apps' ? 'Apps' : SIDE[state.side][0];
-const link = (text, dest, clas = '') => make('button', { type: 'button', class: 'apps-link ' + clas + (dest === route ? ' apps-on' : ''), text, on: { click: () => goto(dest) } });
-if (state.side !== 'apps') { const [, items, dest] = SIDE[state.side]; const hits = items.filter((text) => text.toLowerCase().includes(find)); body.replaceChildren(...(hits.length ? hits.map((text) => link(text, dest)) : [emptyBox('No match')])); paintIcons(); return; }
+const link = (text, dest, clas = '', pick = null) => make('button', { type: 'button', class: 'apps-link ' + clas + (!pick && dest === route ? ' apps-on' : ''), text, on: { click: () => (pick ? pick(text) : goto(dest)) } });
+if (state.side !== 'apps') { const [, items, dest, pick] = SIDE[state.side]; const hits = items.filter((text) => text.toLowerCase().includes(find)); body.replaceChildren(...(hits.length ? hits.map((text) => link(text, dest, '', pick)) : [emptyBox('No match')])); paintIcons(); return; }
 const daily = ['partners', 'products', 'queue'].filter((name) => SCRN[name].titl.toLowerCase().includes(find)).flatMap((name) => [make('button', { type: 'button', class: 'apps-link apps-dayz' + (here === name ? ' apps-on' : ''), on: { click: () => goto(name) } }, icon(SCRN[name].icon), make('span', { text: SCRN[name].titl })), ...(here === name ? Object.entries(SCRN[name].actz).map(([key, actn]) => link(actn.labl, name + '/' + key, 'apps-kidz')) : [])]);
 const folds = KIND.map((kind) => { const hits = kind.appz.filter((app) => app.includes(find) || kind.name.includes(find)); if (!hits.length) return null; const open = Boolean(find) || state.open.has(kind.name); return make('div', {}, make('button', { type: 'button', class: 'apps-fold', 'aria-expanded': String(open), on: { click: () => { if (state.open.has(kind.name)) state.open.delete(kind.name); else state.open.add(kind.name); drawSide(); } } }, icon(open ? 'chevron-down' : 'chevron-right'), make('span', { text: kind.name + ' ' + hits.length })), ...(open ? hits.map((app) => link(app, app + '/main', 'apps-kidz')) : [])); }).filter(Boolean);
 const all = [...daily, ...folds]; body.replaceChildren(...(all.length ? all : [emptyBox('No app matches')])); paintIcons(); }
 function drawFoot(scrn) {
 const item = (icoz, text, dest, tone = '') => make('button', { type: 'button', class: 'apps-fit apps-tone-' + tone, on: { click: () => goto(dest) } }, icon(icoz), make('span', { text }));
-byId('appsFoot').replaceChildren(make('span', { class: 'apps-fit' }, make('span', { class: 'apps-dot' }), make('span', { text: 'hub' })), item('circle-alert', STAT.red + ' red', 'sche', 'err'), item('check', STAT.appr + ' approve', 'queue', 'warn'), item('send', STAT.due + ' due', 'queue/due'), item('car', STAT.live + ' live', 'products'), make('span', { class: 'apps-fit apps-foor', text: scrn.info }), make('span', { class: 'apps-fit', id: 'appsTime', text: nowTime() })); }
-function drawBubl() { for (const [side, numb] of [['sche', STAT.red], ['apps', STAT.appr]]) { const btnz = byId('appsRail').querySelector('[data-side="' + side + '"]'); if (!btnz.querySelector('.apps-bubl')) btnz.append(make('span', { class: 'apps-bubl', text: String(numb) })); } }
+const data = live.data || {}; const real = () => [item('circle-alert', STAT.red + ' red', 'sche', 'err'), item('play', runnOf().length + ' running', 'term'), item('calendar-clock', (data.armed ?? 0) + '/' + (data.total ?? 0) + ' armed', 'sche')];
+const fake = () => [item('circle-alert', STAT.red + ' red', 'sche', 'err'), item('check', STAT.appr + ' approve', 'queue', 'warn'), item('send', STAT.due + ' due', 'queue/due'), item('car', STAT.live + ' live', 'products')];
+byId('appsFoot').replaceChildren(make('span', { class: 'apps-fit' + (live.on && live.down ? ' apps-tone-err' : '') }, make('span', { class: 'apps-dot' }), make('span', { text: live.on && live.down ? 'hub offline' : 'hub' })), ...(live.on ? real() : fake()), make('span', { class: 'apps-fit apps-foor', text: scrn.info }), make('span', { class: 'apps-fit', id: 'appsTime', text: nowTime() })); }
+function drawBubl() { for (const [side, numb] of [['sche', STAT.red], ['apps', live.on ? 0 : STAT.appr]]) { const btnz = byId('appsRail').querySelector('[data-side="' + side + '"]'); btnz.querySelector('.apps-bubl')?.remove(); if (numb) btnz.append(make('span', { class: 'apps-bubl', text: String(numb) })); } }
 function draw() {
 state.view = viewOf(); const route = nowRoute(); const [name, act] = route.split('/'); const scrn = scrnOf(name);
 if (!state.tabz.includes(route)) state.tabz.push(route);

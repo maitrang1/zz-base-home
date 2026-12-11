@@ -24,8 +24,8 @@ I/O: knobs from cs-apps-vars.css > screen content styles
 .apps-tabl th { text-align: left; font-size: var(--fss); text-transform: uppercase; color: var(--cmute); }
 .apps-tabl th, .apps-tabl td { padding: var(--gaps); border-bottom: var(--line) solid var(--cline); overflow-wrap: anywhere; }
 .apps-badg { display: inline-block; padding: 0 var(--gap); border-radius: var(--tap); border: var(--line) solid var(--cline); font-family: var(--mono); font-size: var(--fss); white-space: nowrap; }
-.apps-badg-ok, .apps-badg-active, .apps-badg-live, .apps-badg-ready, .apps-badg-fair, .apps-badg-approved { color: var(--cmain); border-color: var(--cedge); }
-.apps-badg-pending, .apps-badg-waiting, .apps-badg-redy, .apps-badg-draf, .apps-badg-high { color: var(--cwarn); border-color: var(--cwarn); }
+.apps-badg-running, .apps-badg-ok, .apps-badg-active, .apps-badg-live, .apps-badg-ready, .apps-badg-fair, .apps-badg-approved { color: var(--cmain); border-color: var(--cedge); }
+.apps-badg-paused, .apps-badg-pending, .apps-badg-waiting, .apps-badg-redy, .apps-badg-draf, .apps-badg-high { color: var(--cwarn); border-color: var(--cwarn); }
 .apps-badg-failed, .apps-badg-suspended, .apps-badg-denied { color: var(--cerr); border-color: var(--cerr); }
 .apps-tilz { display: grid; grid-template-columns: repeat(var(--tilz), minmax(0, 1fr)); gap: var(--gap); }
 .apps .apps-tile { display: flex; align-items: center; gap: var(--gap); padding: var(--gap); text-align: left; background: var(--cbar); border: var(--line) solid var(--cline); border-radius: var(--rad); }
@@ -41,6 +41,12 @@ I/O: knobs from cs-apps-vars.css > screen content styles
 .apps-cmdr { display: flex; gap: var(--gaps); }
 .apps-logz { font-size: var(--fss); min-height: var(--panel); }
 .apps-cmdl { color: var(--cmain); }
+.apps-acts { display: flex; flex-wrap: wrap; gap: var(--gaps); }
+.apps .apps-out { max-height: var(--hits); overflow: auto; }
+.apps .apps-out .line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.apps.apps-nowrap .apps-out .line { white-space: pre; overflow-wrap: normal; }
+.apps-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: var(--fss); }
+.apps .apps-stat.apps-live { color: var(--cmain); }
 .apps-empt { display: flex; flex-direction: column; align-items: center; gap: var(--gaps); padding: var(--gap); color: var(--cmute); font-size: var(--fss); text-align: center; }
 /* =======================___THIS_IS_THE_END___=======================
 ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___============== */
