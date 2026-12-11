@@ -4,7 +4,7 @@ Added: a Privacy Policy page at `/privacy/` in 41 languages. The `lega_list` set
 Added: a Terms of Service page at `/terms/` in 41 languages.
 Changed: the menu reads BLOG and PAGE. PAGE shows in every language and links to Trust & Legal and, where there are some, Landing Pages.
 Added: list pages at `/trust-legal/` and `/landing-pages/` with date, title and search, like the blog list.
-Changed: Vietnamese landing pages moved to `/pages/landing-pages/vi/`. Old addresses redirect (`redi_list`).
+Changed: landing pages now work like posts, at `/vi/pages/<name>/` with shorter names. Old addresses redirect (`redi_list`).
 Fixed: running the tests can no longer publish a test site to the live website.
 ## 2026-12-03
 Changed: `serve` now opens on port 4100 by default, because the scheduler holds 4000. Use `--port` to pick another.
