@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Draws each mockup screen from its definition
+// Des: Draws each screen from its definition
 // Flo: pick type > build elements > fake the result
 // I/O: SCRN entry > one page element (nothing sent anywhere)
 // ===================================================================

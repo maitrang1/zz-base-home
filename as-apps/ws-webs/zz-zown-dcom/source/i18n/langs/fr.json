@@ -49,5 +49,97 @@
 "limi_body": "Dans la mesure permise par la loi, nous ne répondons pas des pertes ou dommages liés à nos applis ou à ce site.",
 "chan_head": "CHANGEMENTS ET CONTACT",
 "chan_body": "Nous pouvons modifier une appli ou ces conditions, et nous mettons à jour la date ci-dessus. Questions : zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "DES QUESTIONS",
+"ask_body": "Écrivez à zzown.com@gmail.com. Nous répondons sous 10 jours."
+},
+"data_deletion": {
+"page_title": "Suppression des Données | Comment Nous Demander de les Effacer",
+"updated": "261211 · Supprimer votre e-mail et vos messages : la demande et la suite.",
+"one_head": "QUOI ENVOYER",
+"one_body": "Écrivez-nous depuis l'adresse utilisée, avec les mots « supprimez mes données ».",
+"two_head": "CE QUI SE PASSE",
+"two_body": "Nous supprimons votre e-mail, vos messages et les données de visite liées à vous, sauf si la loi impose de les garder."
+},
+"account_deletion": {
+"page_title": "Suppression de Compte | Aucun Compte à Supprimer Ici",
+"updated": "261211 · Il n'y a pas d'inscription, donc aucun compte à retirer.",
+"one_head": "AUCUN COMPTE",
+"one_body": "Vous ne créez jamais de compte ni de mot de passe sur zzown.com.",
+"two_head": "VOTRE E-MAIL",
+"two_body": "Si vous nous avez donné votre e-mail, demandez et nous le supprimerons avec vos messages."
+},
+"contact": {
+"page_title": "Contactez-Nous | Une Seule Adresse pour Toute Question",
+"updated": "261211 · Question, problème ou idée : écrivez-nous et nous répondrons.",
+"one_head": "PAR E-MAIL",
+"one_body": "zzown.com@gmail.com. Nous répondons sous 10 jours.",
+"two_head": "SUR LE SITE",
+"two_body": "Utilisez la zone de message de la page d'accueil."
+},
+"pricing": {
+"page_title": "Politique Tarifaire | Applis Gratuites pour un Usage Personnel",
+"updated": "261211 · Ce qui est payant ici ou non : rien n'est à vendre.",
+"one_head": "GRATUIT",
+"one_body": "Nos applis ne coûtent rien pour un usage personnel et non commercial. Sans carte ni abonnement.",
+"two_head": "ENTREPRISES",
+"two_body": "Pour un usage professionnel, demandez-nous d'abord. Les dons sont facultatifs et ne débloquent rien."
+},
+"refund": {
+"page_title": "Politique de Remboursement | Rien à Vendre, les Dons Sont Libres",
+"updated": "261211 · Les applis sont gratuites, il n'y a donc aucun achat à rembourser.",
+"one_head": "ACHATS",
+"one_body": "Nous ne vendons rien, il n'y a donc rien à retourner ou rembourser.",
+"two_head": "DONS",
+"two_body": "Les dons sont des cadeaux. Envoyé par erreur ? Écrivez-nous. Les transferts USDT sont irréversibles."
+},
+"cancellation": {
+"page_title": "Politique d'Annulation | Ni Commandes ni Abonnements à Annuler",
+"updated": "261211 · Vous n'achetez rien et ne souscrivez à rien : rien à annuler.",
+"one_head": "COMMANDES",
+"one_body": "Aucune commande, formule ou prélèvement de notre part. Pour ne plus recevoir nos e-mails, écrivez-nous.",
+"two_head": "DONS RÉGULIERS",
+"two_body": "Si vous avez mis en place un don mensuel, arrêtez-le dans votre compte Ko-fi ou PayPal."
+},
+"shipping": {
+"page_title": "Politique de Livraison | Téléchargements Uniquement, Rien par Courrier",
+"updated": "261211 · Aucun objet n'est expédié ; les applis arrivent par lien de téléchargement.",
+"one_head": "LIVRAISON",
+"one_body": "Saisissez votre e-mail et nous envoyons un lien vers le fichier zip. Il expire après 7 jours.",
+"two_head": "PAS DE LIEN ?",
+"two_body": "Vérifiez vos spams. Toujours rien ? Écrivez-nous."
+},
+"payment": {
+"page_title": "Moyens de Paiement | Seulement des Dons Libres, via Trois Services",
+"updated": "261211 · Les applis sont gratuites ; vous ne payez que si vous donnez.",
+"one_head": "COMMENT DONNER",
+"one_body": "Ko-fi, PayPal ou USDT sur le réseau TRC20 (Tron) uniquement.",
+"two_head": "VOTRE CARTE",
+"two_body": "Ces services gèrent le paiement. Nous ne voyons jamais votre numéro de carte."
+},
+"complaints": {
+"page_title": "Réclamations | Dites-Nous par E-mail Ce Qui Cloche",
+"updated": "261211 · Quelque chose a cassé ou vous a déplu : voici la marche.",
+"one_head": "QUOI NOUS DIRE",
+"one_body": "Quelle page ou appli, ce qui s'est passé et ce que vous attendez de nous.",
+"two_head": "CE QUE NOUS FAISONS",
+"two_body": "Nous lisons, répondons sous 10 jours et corrigeons ce que nous pouvons. Vos droits légaux restent entiers."
+},
+"warranty": {
+"page_title": "Politique de Garantie | Applis Gratuites Fournies en l'État",
+"updated": "261211 · Utilisez nos applis à vos risques et sauvegardez avant.",
+"one_head": "AUCUNE GARANTIE",
+"one_body": "Dans les limites de la loi, les applis sont fournies telles quelles, sans promesse d'adéquation.",
+"two_head": "EN CAS DE PANNE",
+"two_body": "Prévenez-nous. Nous essayons de corriger, sans promettre quand ni si."
+},
+"donation": {
+"page_title": "Politique de Dons | Comment Soutenir Nos Applis Gratuites",
+"updated": "261211 · Donner est facultatif ; chaque appli reste gratuite dans tous les cas.",
+"one_head": "COMMENT",
+"one_body": "Touchez Donate en bas de page : Ko-fi, PayPal ou USDT.",
+"two_head": "BON À SAVOIR",
+"two_body": "Un don est un cadeau : il n'achète rien et ne donne aucun reçu fiscal. Il nous aide à créer des applis gratuites."
 }
 }

@@ -49,5 +49,97 @@
 "limi_body": "În măsura permisă de lege, nu răspundem pentru pierderi sau daune din folosirea aplicațiilor ori a site-ului.",
 "chan_head": "MODIFICĂRI ȘI CONTACT",
 "chan_body": "Putem schimba o aplicație sau acești termeni și actualizăm data de mai sus. Întrebări: zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "ÎNTREBĂRI",
+"ask_body": "Scrie la zzown.com@gmail.com. Răspundem în 10 zile."
+},
+"data_deletion": {
+"page_title": "Ștergerea Datelor | Cum Ne Ceri să le Ștergem",
+"updated": "261211 · Elimină e-mailul și mesajele tale: cum ceri și ce urmează.",
+"one_head": "CE TRIMIȚI",
+"one_body": "Scrie-ne de pe adresa folosită, cu textul „ștergeți-mi datele”.",
+"two_head": "CE SE ÎNTÂMPLĂ",
+"two_body": "Ștergem e-mailul, mesajele și datele de vizită legate de tine, dacă legea nu ne obligă să le păstrăm."
+},
+"account_deletion": {
+"page_title": "Ștergerea Contului | Nu Avem Conturi de Șters",
+"updated": "261211 · Aici nu există înregistrare, deci nu există cont de eliminat.",
+"one_head": "FĂRĂ CONT",
+"one_body": "Pe zzown.com nu creezi niciodată cont sau parolă.",
+"two_head": "E-MAILUL TĂU",
+"two_body": "Dacă ne-ai dat e-mailul, cere și îl ștergem împreună cu mesajele tale."
+},
+"contact": {
+"page_title": "Contact | O Singură Adresă pentru Orice Întrebare",
+"updated": "261211 · Întrebări, probleme sau idei: scrie-ne și răspundem.",
+"one_head": "PRIN E-MAIL",
+"one_body": "zzown.com@gmail.com. Răspundem în 10 zile.",
+"two_head": "PE SITE",
+"two_body": "Folosește caseta de mesaje de pe prima pagină."
+},
+"pricing": {
+"page_title": "Politica de Prețuri | Aplicații Gratuite pentru Uz Personal",
+"updated": "261211 · Ce costă aici și ce nu: nimic nu este de vânzare.",
+"one_head": "GRATUIT",
+"one_body": "Pentru uz personal, necomercial, aplicațiile nu costă nimic. Fără card, fără abonament.",
+"two_head": "AFACERI",
+"two_body": "Pentru uz în afaceri, întreabă-ne mai întâi. Donațiile sunt opționale și nu deblochează nimic."
+},
+"refund": {
+"page_title": "Rambursări | Nu Vindem Nimic, iar Donațiile Sunt Daruri",
+"updated": "261211 · Aplicațiile sunt gratuite, deci nu există achiziții de rambursat.",
+"one_head": "ACHIZIȚII",
+"one_body": "Nu vindem nimic, deci nu există nimic de returnat sau rambursat.",
+"two_head": "DONAȚII",
+"two_body": "Donațiile sunt daruri. Ai trimis din greșeală? Scrie-ne. Transferurile USDT nu pot fi anulate."
+},
+"cancellation": {
+"page_title": "Politica de Anulare | Nicio Comandă sau Abonament de Anulat",
+"updated": "261211 · Nu cumperi nimic și nu alegi vreun plan, deci nu ai ce anula.",
+"one_head": "COMENZI",
+"one_body": "Nu avem comenzi, planuri sau taxe automate. Ca să oprești e-mailurile, scrie-ne.",
+"two_head": "DONAȚII RECURENTE",
+"two_body": "Dacă ai setat o donație lunară, oprește-o din contul tău Ko-fi sau PayPal."
+},
+"shipping": {
+"page_title": "Politica de Livrare | Doar Descărcări Digitale, Nimic prin Poștă",
+"updated": "261211 · Nu expediem produse; aplicațiile vin ca linkuri de descărcare.",
+"one_head": "LIVRARE",
+"one_body": "Scrie-ți e-mailul și trimitem linkul fișierului zip. Se închide în 7 zile.",
+"two_head": "NICIUN LINK?",
+"two_body": "Verifică dosarul spam. Tot nu apare? Scrie-ne."
+},
+"payment": {
+"page_title": "Metode de Plată | Doar Donații Opționale, prin Trei Servicii Externe",
+"updated": "261211 · Aplicațiile sunt gratuite; plătești doar dacă alegi să donezi.",
+"one_head": "CUM DONEZI",
+"one_body": "Ko-fi, PayPal sau USDT numai în rețeaua TRC20 (Tron).",
+"two_head": "CARDUL TĂU",
+"two_body": "Plata e procesată de acele servicii. Nu vedem niciodată numărul cardului."
+},
+"complaints": {
+"page_title": "Reclamații | Spune-ne prin E-mail Ce Nu a Mers",
+"updated": "261211 · Ceva s-a stricat sau te-a supărat: iată cum procedăm.",
+"one_head": "CE SĂ NE SPUI",
+"one_body": "Ce pagină sau aplicație, ce s-a întâmplat și ce vrei să facem.",
+"two_head": "CE FACEM",
+"two_body": "Citim, răspundem în 10 zile și reparăm ce putem. Îți păstrezi toate drepturile legale."
+},
+"warranty": {
+"page_title": "Politica de Garanție | Aplicații Gratuite Oferite Ca Atare",
+"updated": "261211 · Folosește aplicațiile pe riscul tău și fă întâi o copie.",
+"one_head": "FĂRĂ GARANȚIE",
+"one_body": "În limitele legii, aplicațiile sunt ca atare, fără promisiunea că ți se potrivesc.",
+"two_head": "DACĂ SE STRICĂ",
+"two_body": "Spune-ne. Încercăm să reparăm, fără să promitem când sau dacă."
+},
+"donation": {
+"page_title": "Politica de Donații | Cum Susții Aplicațiile Noastre Gratuite",
+"updated": "261211 · Donația e opțională; aplicațiile rămân gratuite oricum.",
+"one_head": "CUM",
+"one_body": "Apasă Donate în josul oricărei pagini: Ko-fi, PayPal sau USDT.",
+"two_head": "BINE DE ȘTIUT",
+"two_body": "Donația e un dar: nu cumpără nimic și nu oferă chitanță fiscală. Ne ajută să facem aplicații gratuite."
 }
 }

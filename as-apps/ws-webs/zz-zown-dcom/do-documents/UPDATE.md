@@ -2,6 +2,7 @@
 ## 2026-12-11
 Added: a Privacy Policy page at `/privacy/` in 41 languages. The `lega_list` setting adds more such pages.
 Added: a Terms of Service page at `/terms/` in 41 languages.
+Added: 11 more pages in 41 languages: data deletion, account deletion, contact, pricing, refund, cancellation, shipping, payment, complaints, warranty and donation.
 Changed: the menu reads BLOG and PAGE. PAGE shows in every language and links to Trust & Legal and, where there are some, Landing Pages.
 Added: list pages at `/trust-legal/` and `/landing-pages/` with date, title and search, like the blog list.
 Changed: landing pages now work like posts, at `/vi/pages/<name>/` with shorter names. Old addresses redirect (`redi_list`).

@@ -49,5 +49,97 @@
 "limi_body": "Voor zover de wet het toelaat, zijn we niet aansprakelijk voor verlies of schade door onze apps of site.",
 "chan_head": "WIJZIGINGEN EN CONTACT",
 "chan_body": "We kunnen een app of deze voorwaarden wijzigen en passen dan de datum hierboven aan. Vragen: zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "VRAGEN",
+"ask_body": "Mail naar zzown.com@gmail.com. We antwoorden binnen 10 dagen."
+},
+"data_deletion": {
+"page_title": "Gegevens Verwijderen | Zo Vraag Je Ons Alles te Wissen",
+"updated": "261211 · Je e-mail en berichten wissen: zo vraag je het en dit gebeurt dan.",
+"one_head": "WAT JE STUURT",
+"one_body": "Mail ons vanaf het gebruikte adres met de woorden \"verwijder mijn gegevens\".",
+"two_head": "WAT ER GEBEURT",
+"two_body": "We wissen je e-mail, berichten en bezoekgegevens die aan jou te koppelen zijn, tenzij de wet bewaren verplicht."
+},
+"account_deletion": {
+"page_title": "Account Verwijderen | Er Zijn Geen Accounts te Wissen",
+"updated": "261211 · Je kunt je hier niet aanmelden, dus er is geen account.",
+"one_head": "GEEN ACCOUNT",
+"one_body": "Op zzown.com maak je nooit een account of wachtwoord aan.",
+"two_head": "JE E-MAIL",
+"two_body": "Gaf je ons je e-mail, vraag het en we wissen die samen met je berichten."
+},
+"contact": {
+"page_title": "Contact | Eén E-mailadres voor Elke Vraag",
+"updated": "261211 · Vragen, problemen of ideeën: mail ons en we antwoorden.",
+"one_head": "PER E-MAIL",
+"one_body": "zzown.com@gmail.com. We antwoorden binnen 10 dagen.",
+"two_head": "OP DE SITE",
+"two_body": "Gebruik het berichtvak op onze startpagina."
+},
+"pricing": {
+"page_title": "Prijsbeleid | Onze Apps Zijn Gratis voor Privégebruik",
+"updated": "261211 · Wat hier geld kost en wat niet: niets is te koop.",
+"one_head": "GRATIS",
+"one_body": "Voor persoonlijk, niet-commercieel gebruik kosten onze apps niets. Geen kaart, geen abonnement.",
+"two_head": "ZAKELIJK",
+"two_body": "Voor zakelijk gebruik vraag je het ons eerst. Doneren is vrijwillig en ontgrendelt niets extra."
+},
+"refund": {
+"page_title": "Terugbetaling | We Verkopen Niets, Donaties Zijn Giften",
+"updated": "261211 · Apps kosten niets, dus er is geen aankoop om terug te betalen.",
+"one_head": "AANKOPEN",
+"one_body": "We verkopen niets, dus er valt niets te retourneren of terug te betalen.",
+"two_head": "DONATIES",
+"two_body": "Donaties zijn giften. Per ongeluk gestuurd? Mail ons. USDT-overboekingen zijn niet terug te draaien."
+},
+"cancellation": {
+"page_title": "Annulering | Geen Bestellingen of Abonnementen om Op te Zeggen",
+"updated": "261211 · Je koopt niets en neemt geen abonnement, dus er valt niets op te zeggen.",
+"one_head": "BESTELLINGEN",
+"one_body": "Wij hebben geen bestellingen, abonnementen of automatische kosten. Mail ons om e-mails te stoppen.",
+"two_head": "TERUGKERENDE DONATIES",
+"two_body": "Een maandelijkse donatie stop je in je Ko-fi- of PayPal-account."
+},
+"shipping": {
+"page_title": "Verzendbeleid | Alleen Digitale Downloads, Niets per Post",
+"updated": "261211 · We versturen geen spullen; apps komen als downloadlink.",
+"one_head": "LEVERING",
+"one_body": "Vul je e-mail in en we sturen een link naar het zipbestand. Die sluit na 7 dagen.",
+"two_head": "GEEN LINK?",
+"two_body": "Kijk in je spammap. Nog niets? Mail ons."
+},
+"payment": {
+"page_title": "Betaalmethoden | Alleen Vrijwillige Donaties via Drie Externe Diensten",
+"updated": "261211 · De apps zijn gratis; je betaalt alleen als je wilt geven.",
+"one_head": "ZO GEEF JE",
+"one_body": "Ko-fi, PayPal of USDT alleen op het TRC20-netwerk (Tron).",
+"two_head": "JE KAART",
+"two_body": "Die diensten verwerken de betaling. Je kaartnummer zien wij nooit."
+},
+"complaints": {
+"page_title": "Klachten | Vertel Ons per E-mail Wat Misging",
+"updated": "261211 · Iets is stuk of zit je dwars: zo pakken we het aan.",
+"one_head": "WAT JE ONS VERTELT",
+"one_body": "Welke pagina of app, wat er gebeurde en wat je van ons wilt.",
+"two_head": "WAT WIJ DOEN",
+"two_body": "We lezen het, antwoorden binnen 10 dagen en herstellen wat kan. Je wettelijke rechten blijven."
+},
+"warranty": {
+"page_title": "Garantiebeleid | Gratis Apps, Geleverd Zoals Ze Zijn",
+"updated": "261211 · Gebruik onze apps op eigen risico en maak eerst een back-up.",
+"one_head": "GEEN GARANTIE",
+"one_body": "Voor zover de wet toelaat, zijn apps zoals ze zijn, zonder belofte van geschiktheid.",
+"two_head": "ALS IETS STUK IS",
+"two_body": "Meld het. We proberen het te herstellen, maar beloven niet wanneer of óf."
+},
+"donation": {
+"page_title": "Donatiebeleid | Zo Steun Je Onze Gratis Apps Vandaag",
+"updated": "261211 · Geven is vrijwillig; elke app blijft gratis, ook als je niets geeft.",
+"one_head": "HOE",
+"one_body": "Tik onderaan een pagina op Donate: Ko-fi, PayPal of USDT.",
+"two_head": "GOED OM TE WETEN",
+"two_body": "Een donatie is een gift, koopt niets en levert geen belastingbewijs op. Ze helpt ons gratis apps te maken."
 }
 }

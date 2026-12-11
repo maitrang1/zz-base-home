@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Mockup shell: routing, tabs, sidebar, panel, footer
+// Des: Shell: routing, tabs, sidebar, panel, footer
 // Flo: read hash > open tab > draw screen > update chrome
 // I/O: URL hash, state and live data > page
 // ===================================================================
@@ -29,7 +29,7 @@ const menu = (kids) => make('details', { class: 'apps-more' }, make('summary', {
 function drawFlags() { for (const btnz of byId('apps').querySelectorAll('[data-do="wrap"], [data-do="lock"]')) btnz.setAttribute('aria-pressed', String(state[btnz.dataset.do])); byId('apps').classList.toggle('apps-nowrap', !state.wrap); byId('appsLockBtn').replaceChildren(icon(state.lock ? 'lock' : 'lock-open')); }
 function drawHead(route, name, act, scrn) {
 const real = live.on && Boolean(scrn.actz[act].live); byId('appsStat').classList.toggle('apps-live', real); byId('appsStat').title = real ? 'live: real data, buttons really run' : 'fake data, nothing runs'; byId('appsStatText').textContent = real ? 'live' : 'fake';
-byId('appsTitl').textContent = scrn.titl; document.title = scrn.titl + ' · zz-base mockup';
+byId('appsTitl').textContent = scrn.titl; document.title = scrn.titl + ' · zz-base';
 const mobi = state.view === 'mobi'; const acts = Object.keys(scrn.actz).length > 1 ? Object.entries(scrn.actz) : []; const room = CFAP.slotz[state.view]; const shown = acts.slice(0, room); if (acts.length > room && !shown.some(([key]) => key === act)) shown[shown.length - 1] = acts.find(([key]) => key === act);
 const mkAct = ([key, actn]) => butn(actn.labl, () => goto(name + '/' + key), key === act ? 'apps-on' : '');
 const rest = acts.filter((item) => !shown.includes(item)).map(mkAct); if (mobi) rest.push(butn('new terminal', () => goto('term'), '', 'square-terminal'), butn('close screen', () => shut(route), '', 'x'), butn('hard reload', () => location.reload(), '', 'rotate-cw'));
@@ -59,12 +59,12 @@ const data = live.data || {}; const real = () => [item('circle-alert', STAT.red 
 const fake = () => [item('circle-alert', STAT.red + ' red', 'sche', 'err'), item('check', STAT.appr + ' approve', 'queue', 'warn'), item('send', STAT.due + ' due', 'queue/due'), item('car', STAT.live + ' live', 'products')];
 byId('appsFoot').replaceChildren(make('span', { class: 'apps-fit' + (live.on && live.down ? ' apps-tone-err' : '') }, make('span', { class: 'apps-dot' }), make('span', { text: live.on && live.down ? 'hub offline' : 'hub' })), ...(live.on ? real() : fake()), make('span', { class: 'apps-fit apps-foor', text: scrn.info }), make('span', { class: 'apps-fit', id: 'appsTime', text: nowTime() })); }
 function drawBubl() { for (const [side, numb] of [['sche', STAT.red], ['apps', live.on ? 0 : STAT.appr]]) { const btnz = byId('appsRail').querySelector('[data-side="' + side + '"]'); btnz.querySelector('.apps-bubl')?.remove(); if (numb) btnz.append(make('span', { class: 'apps-bubl', text: String(numb) })); } }
+function drawPage(route) { const [name, act] = route.split('/'); if (!state.pagez.has(route)) state.pagez.set(route, make('div', { class: 'apps-page' }, ...pageCells(name, act, scrnOf(name), goto, (kind, text, cmdz) => emit(route, kind, text, cmdz)))); byId('appsView').replaceChildren(state.pagez.get(route)); }
 function draw() {
 state.view = viewOf(); const route = nowRoute(); const [name, act] = route.split('/'); const scrn = scrnOf(name);
 if (!state.tabz.includes(route)) state.tabz.push(route);
-if (!state.pagez.has(route)) state.pagez.set(route, make('div', { class: 'apps-page' }, ...pageCells(name, act, scrn, goto, (kind, text, cmdz) => emit(route, kind, text, cmdz))));
 if (!state.outp.has(route)) byId('apps').classList.remove('apps-panl-open');
-byId('appsView').replaceChildren(state.pagez.get(route)); drawHead(route, name, act, scrn); drawTabs(route); drawSide(); drawPanel(route); drawFoot(scrn); drawBubl();
+drawPage(route); drawHead(route, name, act, scrn); drawTabs(route); drawSide(); drawPanel(route); drawFoot(scrn); drawBubl();
 paintIcons(); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

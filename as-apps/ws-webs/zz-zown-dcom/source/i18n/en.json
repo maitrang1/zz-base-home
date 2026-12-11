@@ -49,5 +49,97 @@
 "limi_body": "As far as the law allows, we are not liable for loss or damage from using our apps or site.",
 "chan_head": "CHANGES AND CONTACT",
 "chan_body": "We may change an app or these terms, and we update the date above. Questions: zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "QUESTIONS",
+"ask_body": "Write to zzown.com@gmail.com. We reply within 10 days."
+},
+"data_deletion": {
+"page_title": "Data Deletion | How to Ask Us to Erase It",
+"updated": "261211 · Remove your email and messages: how to ask, and what happens next.",
+"one_head": "WHAT TO SEND",
+"one_body": "Email us from the address you used, with the words \"delete my data\".",
+"two_head": "WHAT HAPPENS",
+"two_body": "We delete your email, messages, and visit details we can link to you, unless a law requires us to keep them."
+},
+"account_deletion": {
+"page_title": "Account Deletion | We Have No User Accounts to Delete",
+"updated": "261211 · There is no sign-up here, so there is no account to remove.",
+"one_head": "NO ACCOUNT",
+"one_body": "You never create an account or a password on zzown.com.",
+"two_head": "YOUR EMAIL",
+"two_body": "If you gave us your email, ask us and we will delete it and your messages."
+},
+"contact": {
+"page_title": "Contact Us | One Email Address for All Your Questions",
+"updated": "261211 · Questions, problems, or ideas: write to us and we will answer.",
+"one_head": "BY EMAIL",
+"one_body": "zzown.com@gmail.com. We reply within 10 days.",
+"two_head": "ON THE SITE",
+"two_body": "Use the message box on our home page."
+},
+"pricing": {
+"page_title": "Pricing Policy | Our Apps Are Free for Personal Use",
+"updated": "261211 · What costs money here and what does not: nothing is for sale.",
+"one_head": "FREE",
+"one_body": "Our apps cost nothing for personal, non-commercial use. No card, no subscription.",
+"two_head": "BUSINESS",
+"two_body": "For business use, ask us first. Donations are optional and unlock nothing extra."
+},
+"refund": {
+"page_title": "Refund Policy | We Sell Nothing, and Donations Are Gifts",
+"updated": "261211 · We take no money for apps, so there is no purchase to refund.",
+"one_head": "PURCHASES",
+"one_body": "We sell nothing, so there is nothing to return or refund.",
+"two_head": "DONATIONS",
+"two_body": "Donations are gifts. Sent one by mistake? Write to us. USDT transfers cannot be reversed."
+},
+"cancellation": {
+"page_title": "Cancellation Policy | No Orders and No Subscriptions to Cancel",
+"updated": "261211 · You buy nothing and join no plan, so nothing to cancel.",
+"one_head": "ORDERS",
+"one_body": "There are no orders, plans, or automatic charges from us. To stop our emails, write to us.",
+"two_head": "REPEAT GIFTS",
+"two_body": "If you set up a monthly donation, stop it in your Ko-fi or PayPal account."
+},
+"shipping": {
+"page_title": "Shipping Policy | Digital Downloads Only, Nothing Sent by Post",
+"updated": "261211 · We ship no physical goods; our apps arrive as download links.",
+"one_head": "DELIVERY",
+"one_body": "Type your email and we send a zip file link. It closes in 7 days.",
+"two_head": "NO LINK?",
+"two_body": "Check your spam folder. Still missing? Write to us."
+},
+"payment": {
+"page_title": "Payment Methods | Only Optional Donations, Through Three Outside Services",
+"updated": "261211 · Apps are free; you only pay if you choose to give.",
+"one_head": "HOW TO GIVE",
+"one_body": "Ko-fi, PayPal, or USDT on the TRC20 (Tron) network only.",
+"two_head": "YOUR CARD",
+"two_body": "Those services handle the payment. We never see your card number."
+},
+"complaints": {
+"page_title": "Complaints Process | Tell Us What Went Wrong by Email",
+"updated": "261211 · Something broke or upset you: here is how we handle it.",
+"one_head": "WHAT TO TELL US",
+"one_body": "Which page or app, what happened, and what you want us to do.",
+"two_head": "WHAT WE DO",
+"two_body": "We read it, answer within 10 days, and fix what we can. You keep all your legal rights."
+},
+"warranty": {
+"page_title": "Warranty Policy | Free Apps That Come As They Are",
+"updated": "261211 · Use our apps at your own risk, and back up first.",
+"one_head": "NO WARRANTY",
+"one_body": "As far as the law allows, apps come as they are, with no promise they fit your needs.",
+"two_head": "IF IT BREAKS",
+"two_body": "Tell us. We try to fix it, but we do not promise when or if."
+},
+"donation": {
+"page_title": "Donation Policy | How to Support Our Free Apps Today",
+"updated": "261211 · Giving is optional; every app stays free whether you give or not.",
+"one_head": "HOW",
+"one_body": "Tap Donate at the bottom of any page: Ko-fi, PayPal, or USDT.",
+"two_head": "GOOD TO KNOW",
+"two_body": "A donation is a gift, buys nothing, and gives no tax receipt. It helps us keep making free apps."
 }
 }

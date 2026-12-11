@@ -49,5 +49,97 @@
 "limi_body": "Pokud to zákon dovoluje, neodpovídáme za ztráty ani škody z používání našich aplikací nebo webu.",
 "chan_head": "ZMĚNY A KONTAKT",
 "chan_body": "Aplikaci nebo tyto podmínky můžeme změnit a upravíme datum nahoře. Dotazy: zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "DOTAZY",
+"ask_body": "Pište na zzown.com@gmail.com. Odpovídáme do 10 dnů."
+},
+"data_deletion": {
+"page_title": "Smazání Údajů | Jak Nás Požádat o Jejich Vymazání",
+"updated": "261211 · Odstranění vašeho e-mailu a zpráv: jak požádat a co bude dál.",
+"one_head": "CO POSLAT",
+"one_body": "Napište z adresy, kterou jste použili, se slovy „smažte moje údaje“.",
+"two_head": "CO SE STANE",
+"two_body": "Smažeme e-mail, zprávy a údaje o návštěvách spojené s vámi, pokud zákon nenařizuje je uchovat."
+},
+"account_deletion": {
+"page_title": "Smazání Účtu | Žádné Účty ke Smazání Nemáme",
+"updated": "261211 · Není tu registrace, takže ani účet k odstranění.",
+"one_head": "BEZ ÚČTU",
+"one_body": "Na zzown.com si nikdy nezakládáte účet ani heslo.",
+"two_head": "VÁŠ E-MAIL",
+"two_body": "Pokud jste nám dali e-mail, napište a smažeme ho i s vašimi zprávami."
+},
+"contact": {
+"page_title": "Kontakt | Jedna E-mailová Adresa pro Každou Otázku",
+"updated": "261211 · Otázky, potíže nebo nápady: napište a odpovíme.",
+"one_head": "E-MAILEM",
+"one_body": "zzown.com@gmail.com. Odpovídáme do 10 dnů.",
+"two_head": "NA WEBU",
+"two_body": "Použijte pole pro zprávu na úvodní stránce."
+},
+"pricing": {
+"page_title": "Ceník | Naše Aplikace Jsou pro Osobní Použití Zdarma",
+"updated": "261211 · Co tu stojí peníze a co ne: nic neprodáváme.",
+"one_head": "ZDARMA",
+"one_body": "Pro osobní, nekomerční použití aplikace nic nestojí. Bez karty a předplatného.",
+"two_head": "FIRMY",
+"two_body": "Pro firemní použití se nejdřív zeptejte. Dary jsou dobrovolné a nic navíc neodemykají."
+},
+"refund": {
+"page_title": "Vracení Peněz | Nic Neprodáváme a Dary Jsou Dárky",
+"updated": "261211 · Za aplikace nic neúčtujeme, takže není co vracet.",
+"one_head": "NÁKUPY",
+"one_body": "Nic neprodáváme, takže není co vracet ani refundovat.",
+"two_head": "DARY",
+"two_body": "Dary jsou dárky. Poslali jste omylem? Napište nám. Převody USDT nelze vrátit."
+},
+"cancellation": {
+"page_title": "Zrušení | Žádné Objednávky ani Předplatné ke Zrušení",
+"updated": "261211 · Nic nekupujete a žádný tarif nemáte, takže není co rušit.",
+"one_head": "OBJEDNÁVKY",
+"one_body": "Nemáme objednávky, tarify ani automatické platby. Chcete-li zastavit e-maily, napište.",
+"two_head": "OPAKOVANÉ DARY",
+"two_body": "Měsíční dar zrušíte ve svém účtu Ko-fi nebo PayPal."
+},
+"shipping": {
+"page_title": "Doručení | Pouze Digitální Stahování, Nic Poštou",
+"updated": "261211 · Žádné zboží neposíláme; aplikace přicházejí jako odkazy ke stažení.",
+"one_head": "DODÁNÍ",
+"one_body": "Zadejte e-mail a pošleme odkaz na soubor zip. Za 7 dní se uzavře.",
+"two_head": "NEPŘIŠEL ODKAZ?",
+"two_body": "Zkontrolujte spam. Stále nic? Napište nám."
+},
+"payment": {
+"page_title": "Způsoby Platby | Jen Dobrovolné Dary přes Tři Externí Služby",
+"updated": "261211 · Aplikace jsou zdarma; platíte, jen když chcete přispět.",
+"one_head": "JAK PŘISPĚT",
+"one_body": "Ko-fi, PayPal nebo USDT pouze v síti TRC20 (Tron).",
+"two_head": "VAŠE KARTA",
+"two_body": "Platbu zpracují tyto služby. Číslo vaší karty nikdy nevidíme."
+},
+"complaints": {
+"page_title": "Stížnosti | Napište Nám E-mailem, Co Se Pokazilo",
+"updated": "261211 · Něco se rozbilo nebo vás rozčílilo: takto to řešíme.",
+"one_head": "CO NÁM SDĚLIT",
+"one_body": "Která stránka nebo aplikace, co se stalo a co od nás chcete.",
+"two_head": "CO UDĚLÁME",
+"two_body": "Přečteme, do 10 dnů odpovíme a napravíme, co lze. Vaše zákonná práva zůstávají."
+},
+"warranty": {
+"page_title": "Záruka | Bezplatné Aplikace Dodávané Tak, Jak Jsou",
+"updated": "261211 · Aplikace používejte na vlastní riziko a nejdřív zálohujte.",
+"one_head": "BEZ ZÁRUKY",
+"one_body": "Pokud to zákon dovoluje, aplikace jsou, jak jsou, bez slibu vhodnosti.",
+"two_head": "KDYŽ SE ROZBIJE",
+"two_body": "Dejte vědět. Zkusíme to opravit, ale neslibujeme kdy ani zda."
+},
+"donation": {
+"page_title": "Dary | Jak Dnes Podpořit Naše Bezplatné Aplikace",
+"updated": "261211 · Přispět je dobrovolné; aplikace zůstávají zdarma tak či tak.",
+"one_head": "JAK",
+"one_body": "Klepněte na Donate dole na kterékoli stránce: Ko-fi, PayPal nebo USDT.",
+"two_head": "DOBRÉ VĚDĚT",
+"two_body": "Dar je dárek: nic nekupuje a nedává daňové potvrzení. Pomáhá nám tvořit bezplatné aplikace."
 }
 }

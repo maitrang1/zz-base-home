@@ -49,5 +49,97 @@
 "limi_body": "Até onde a lei permite, não respondemos por perdas ou danos pelo uso das nossas apps ou do site.",
 "chan_head": "ALTERAÇÕES E CONTACTO",
 "chan_body": "Podemos mudar uma app ou estes termos, e atualizamos a data acima. Dúvidas: zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "DÚVIDAS",
+"ask_body": "Escreva para zzown.com@gmail.com. Respondemos no prazo de 10 dias."
+},
+"data_deletion": {
+"page_title": "Eliminação de Dados | Como Pedir que os Apaguemos",
+"updated": "261211 · Apagar o seu e-mail e mensagens: como pedir e o que acontece.",
+"one_head": "O QUE ENVIAR",
+"one_body": "Escreva do endereço que usou, com as palavras \"apaguem os meus dados\".",
+"two_head": "O QUE ACONTECE",
+"two_body": "Apagamos o e-mail, mensagens e dados de visita ligados a si, salvo se a lei exigir a sua conservação."
+},
+"account_deletion": {
+"page_title": "Eliminação de Conta | Não Há Contas para Eliminar",
+"updated": "261211 · Aqui não há registo, por isso não há conta a remover.",
+"one_head": "SEM CONTA",
+"one_body": "Nunca cria conta nem palavra-passe no zzown.com.",
+"two_head": "O SEU E-MAIL",
+"two_body": "Se nos deu o seu e-mail, peça e apagamo-lo com as suas mensagens."
+},
+"contact": {
+"page_title": "Contacte-nos | Um Só E-mail para Cada Pergunta",
+"updated": "261211 · Dúvidas, problemas ou ideias: escreva e nós respondemos.",
+"one_head": "POR E-MAIL",
+"one_body": "zzown.com@gmail.com. Respondemos no prazo de 10 dias.",
+"two_head": "NO SITE",
+"two_body": "Use a caixa de mensagem na página inicial."
+},
+"pricing": {
+"page_title": "Política de Preços | Apps Grátis para Uso Pessoal",
+"updated": "261211 · O que custa dinheiro aqui e o que não: nada está à venda.",
+"one_head": "GRÁTIS",
+"one_body": "As nossas apps não custam nada para uso pessoal e não comercial. Sem cartão nem subscrição.",
+"two_head": "EMPRESAS",
+"two_body": "Para uso em empresas, pergunte-nos primeiro. Doar é opcional e não desbloqueia nada."
+},
+"refund": {
+"page_title": "Política de Reembolso | Não Vendemos Nada, Doar é Oferecer",
+"updated": "261211 · Não cobramos pelas apps, por isso não há compra a reembolsar.",
+"one_head": "COMPRAS",
+"one_body": "Não vendemos nada, por isso não há o que devolver ou reembolsar.",
+"two_head": "DONATIVOS",
+"two_body": "Os donativos são ofertas. Enviou por engano? Escreva-nos. Transferências em USDT não se revertem."
+},
+"cancellation": {
+"page_title": "Política de Cancelamento | Sem Encomendas nem Subscrições a Cancelar",
+"updated": "261211 · Não compra nada nem adere a planos, por isso nada há a cancelar.",
+"one_head": "ENCOMENDAS",
+"one_body": "Não há encomendas, planos nem cobranças automáticas. Para parar os e-mails, escreva-nos.",
+"two_head": "DONATIVOS RECORRENTES",
+"two_body": "Se criou um donativo mensal, termine-o na sua conta Ko-fi ou PayPal."
+},
+"shipping": {
+"page_title": "Política de Envio | Apenas Transferências Digitais, Nada pelo Correio",
+"updated": "261211 · Não enviamos produtos físicos; as apps chegam como ligações de transferência.",
+"one_head": "ENTREGA",
+"one_body": "Escreva o seu e-mail e enviamos a ligação do ficheiro zip. Fecha em 7 dias.",
+"two_head": "SEM LIGAÇÃO?",
+"two_body": "Veja a pasta de spam. Continua sem aparecer? Escreva-nos."
+},
+"payment": {
+"page_title": "Métodos de Pagamento | Só Donativos Opcionais, por Três Serviços Externos",
+"updated": "261211 · As apps são grátis; só paga se quiser doar.",
+"one_head": "COMO DOAR",
+"one_body": "Ko-fi, PayPal ou USDT apenas na rede TRC20 (Tron).",
+"two_head": "O SEU CARTÃO",
+"two_body": "Esses serviços processam o pagamento. Nunca vemos o número do seu cartão."
+},
+"complaints": {
+"page_title": "Reclamações | Conte-nos por E-mail o que Correu Mal",
+"updated": "261211 · Algo avariou ou incomodou-o: eis como tratamos.",
+"one_head": "O QUE NOS DIZER",
+"one_body": "Qual página ou app, o que aconteceu e o que quer que façamos.",
+"two_head": "O QUE FAZEMOS",
+"two_body": "Lemos, respondemos no prazo de 10 dias e corrigimos o possível. Mantém os seus direitos legais."
+},
+"warranty": {
+"page_title": "Política de Garantia | Apps Grátis Fornecidas Como Estão",
+"updated": "261211 · Use as nossas apps por sua conta e risco e faça cópia antes.",
+"one_head": "SEM GARANTIA",
+"one_body": "Até onde a lei permite, as apps vêm como estão, sem promessa de adequação.",
+"two_head": "SE AVARIAR",
+"two_body": "Diga-nos. Tentamos corrigir, mas não prometemos quando nem se."
+},
+"donation": {
+"page_title": "Política de Donativos | Como Apoiar Hoje as Apps Grátis",
+"updated": "261211 · Doar é opcional; todas as apps continuam grátis de qualquer forma.",
+"one_head": "COMO",
+"one_body": "Toque em Donate no fundo de qualquer página: Ko-fi, PayPal ou USDT.",
+"two_head": "CONVÉM SABER",
+"two_body": "Um donativo é uma oferta, não compra nada nem dá recibo fiscal. Ajuda-nos a continuar a criar apps grátis."
 }
 }

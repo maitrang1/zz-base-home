@@ -49,5 +49,97 @@
 "limi_body": "A törvény által megengedett mértékig nem felelünk az alkalmazások vagy az oldal használatából eredő kárért.",
 "chan_head": "VÁLTOZÁSOK ÉS KAPCSOLAT",
 "chan_body": "Módosíthatunk egy alkalmazást vagy e feltételeket, és frissítjük a fenti dátumot. Kérdés: zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "KÉRDÉSEK",
+"ask_body": "Írjon a(z) zzown.com@gmail.com címre. 10 napon belül válaszolunk."
+},
+"data_deletion": {
+"page_title": "Adattörlés | Így Kérheti Tőlünk az Adatai Törlését",
+"updated": "261211 · E-mail címe és üzenetei törlése: hogyan kérje, és mi történik.",
+"one_head": "MIT KÜLDJÖN",
+"one_body": "Írjon a használt címről ezekkel a szavakkal: „töröljék az adataimat”.",
+"two_head": "MI TÖRTÉNIK",
+"two_body": "Töröljük e-mail címét, üzeneteit és az Önhöz köthető látogatási adatokat, hacsak törvény nem írja elő megőrzésüket."
+},
+"account_deletion": {
+"page_title": "Fióktörlés | Nincsenek Fiókok, Amiket Törölni Kellene",
+"updated": "261211 · Itt nincs regisztráció, így törlendő fiók sincs.",
+"one_head": "NINCS FIÓK",
+"one_body": "A zzown.com oldalon soha nem hoz létre fiókot vagy jelszót.",
+"two_head": "AZ ÖN E-MAILJE",
+"two_body": "Ha megadta e-mail címét, kérésére töröljük azt és üzeneteit."
+},
+"contact": {
+"page_title": "Kapcsolat | Egyetlen E-mail Cím Minden Kérdéshez",
+"updated": "261211 · Kérdés, gond vagy ötlet: írjon, és válaszolunk.",
+"one_head": "E-MAILBEN",
+"one_body": "zzown.com@gmail.com. 10 napon belül válaszolunk.",
+"two_head": "AZ OLDALON",
+"two_body": "Használja a kezdőlap üzenetmezőjét."
+},
+"pricing": {
+"page_title": "Árazás | Alkalmazásaink Személyes Használatra Ingyenesek",
+"updated": "261211 · Mi kerül itt pénzbe és mi nem: semmi sem eladó.",
+"one_head": "INGYENES",
+"one_body": "Személyes, nem kereskedelmi célra az alkalmazások ingyenesek. Nincs kártya, nincs előfizetés.",
+"two_head": "ÜZLETI",
+"two_body": "Üzleti használat előtt kérdezzen meg minket. Az adomány önkéntes, és nem old fel semmit."
+},
+"refund": {
+"page_title": "Visszatérítés | Semmit Sem Árulunk, az Adomány Ajándék",
+"updated": "261211 · Az alkalmazásokért nem kérünk pénzt, így nincs mit visszatéríteni.",
+"one_head": "VÁSÁRLÁS",
+"one_body": "Semmit sem árulunk, így nincs mit visszaküldeni vagy visszatéríteni.",
+"two_head": "ADOMÁNY",
+"two_body": "Az adomány ajándék. Tévedésből küldte? Írjon nekünk. Az USDT átutalás nem vonható vissza."
+},
+"cancellation": {
+"page_title": "Lemondás | Nincs Lemondandó Rendelés vagy Előfizetés",
+"updated": "261211 · Semmit sem vásárol és nincs csomagja, így nincs mit lemondani.",
+"one_head": "RENDELÉSEK",
+"one_body": "Nálunk nincs rendelés, csomag vagy automatikus díj. Az e-mailek leállításához írjon.",
+"two_head": "RENDSZERES ADOMÁNY",
+"two_body": "A havi adományt Ko-fi vagy PayPal fiókjában állíthatja le."
+},
+"shipping": {
+"page_title": "Szállítás | Csak Digitális Letöltés, Postán Semmi",
+"updated": "261211 · Tárgyakat nem küldünk; az alkalmazások letöltési linkként érkeznek.",
+"one_head": "KÉZBESÍTÉS",
+"one_body": "Adja meg e-mail címét, és küldjük a zip fájl linkjét. 7 nap után lezárul.",
+"two_head": "NINCS LINK?",
+"two_body": "Nézze meg a spam mappát. Még mindig nincs? Írjon nekünk."
+},
+"payment": {
+"page_title": "Fizetési Módok | Csak Önkéntes Adomány, Három Külső Szolgáltatáson Át",
+"updated": "261211 · Az alkalmazások ingyenesek; csak akkor fizet, ha adakozni szeretne.",
+"one_head": "HOGYAN ADHAT",
+"one_body": "Ko-fi, PayPal vagy USDT kizárólag a TRC20 (Tron) hálózaton.",
+"two_head": "AZ ÖN KÁRTYÁJA",
+"two_body": "A fizetést ezek a szolgáltatások kezelik. Kártyaszámát sosem látjuk."
+},
+"complaints": {
+"page_title": "Panaszkezelés | Írja Meg E-mailben, Mi Ment Félre",
+"updated": "261211 · Valami elromlott vagy bosszantotta: így kezeljük.",
+"one_head": "MIT ÍRJON MEG",
+"one_body": "Melyik oldal vagy alkalmazás, mi történt, és mit vár tőlünk.",
+"two_head": "MIT TESZÜNK",
+"two_body": "Elolvassuk, 10 napon belül válaszolunk, és javítjuk, amit lehet. Törvényes jogai megmaradnak."
+},
+"warranty": {
+"page_title": "Szavatosság | Ingyenes Alkalmazások Adott Állapotukban",
+"updated": "261211 · Saját felelősségére használja, és előbb készítsen mentést.",
+"one_head": "NINCS GARANCIA",
+"one_body": "A törvény keretein belül az alkalmazások adott állapotukban elérhetők, alkalmassági ígéret nélkül.",
+"two_head": "HA ELROMLIK",
+"two_body": "Szóljon. Megpróbáljuk javítani, de nem ígérjük, mikor és hogy sikerül-e."
+},
+"donation": {
+"page_title": "Adományozás | Így Támogathatja Ingyenes Alkalmazásainkat Még Ma",
+"updated": "261211 · Az adomány önkéntes; az alkalmazások mindenképp ingyenesek maradnak.",
+"one_head": "HOGYAN",
+"one_body": "Koppintson a Donate gombra bármely oldal alján: Ko-fi, PayPal vagy USDT.",
+"two_head": "JÓ TUDNI",
+"two_body": "Az adomány ajándék: nem vásárol vele semmit, és adóigazolás sem jár. Segít további ingyenes alkalmazásokat készíteni."
 }
 }

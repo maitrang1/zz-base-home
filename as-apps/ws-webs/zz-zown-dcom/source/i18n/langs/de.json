@@ -49,5 +49,97 @@
 "limi_body": "Soweit das Gesetz es erlaubt, haften wir nicht für Verluste oder Schäden durch unsere Apps oder Seite.",
 "chan_head": "ÄNDERUNGEN UND KONTAKT",
 "chan_body": "Wir können eine App oder diese Bedingungen ändern und aktualisieren dann das Datum oben. Fragen: zzown.com@gmail.com"
+},
+"legal": {
+"ask_head": "FRAGEN",
+"ask_body": "Schreib an zzown.com@gmail.com. Wir antworten innerhalb von 10 Tagen."
+},
+"data_deletion": {
+"page_title": "Datenlöschung | So Bittest Du Uns ums Löschen",
+"updated": "261211 · E-Mail und Nachrichten löschen: so fragst du an, und das passiert dann.",
+"one_head": "WAS DU SENDEST",
+"one_body": "Schreib uns von der genutzten Adresse mit den Worten \"Meine Daten löschen\".",
+"two_head": "WAS PASSIERT",
+"two_body": "Wir löschen E-Mail, Nachrichten und zuordenbare Besuchsdaten, außer ein Gesetz verlangt die Aufbewahrung."
+},
+"account_deletion": {
+"page_title": "Kontolöschung | Es Gibt Keine Konten zum Löschen",
+"updated": "261211 · Hier gibt es keine Anmeldung, also auch kein Konto zu entfernen.",
+"one_head": "KEIN KONTO",
+"one_body": "Auf zzown.com legst du nie ein Konto oder Passwort an.",
+"two_head": "DEINE E-MAIL",
+"two_body": "Hast du uns deine E-Mail gegeben, löschen wir sie und deine Nachrichten auf Wunsch."
+},
+"contact": {
+"page_title": "Kontakt | Eine E-Mail-Adresse für Jede Frage",
+"updated": "261211 · Fragen, Probleme oder Ideen: Schreib uns und wir antworten.",
+"one_head": "PER E-MAIL",
+"one_body": "zzown.com@gmail.com. Wir antworten innerhalb von 10 Tagen.",
+"two_head": "AUF DER SEITE",
+"two_body": "Nutze das Nachrichtenfeld auf unserer Startseite."
+},
+"pricing": {
+"page_title": "Preise | Unsere Apps Sind für Private Nutzung Kostenlos",
+"updated": "261211 · Was hier Geld kostet und was nicht: Nichts wird verkauft.",
+"one_head": "KOSTENLOS",
+"one_body": "Für private, nicht gewerbliche Nutzung kosten unsere Apps nichts. Keine Karte, kein Abo.",
+"two_head": "GESCHÄFTLICH",
+"two_body": "Für geschäftliche Nutzung frag uns zuerst. Spenden sind freiwillig und schalten nichts frei."
+},
+"refund": {
+"page_title": "Rückerstattung | Wir Verkaufen Nichts, Spenden Sind Geschenke",
+"updated": "261211 · Die Apps kosten nichts, also gibt es keinen Kauf zu erstatten.",
+"one_head": "KÄUFE",
+"one_body": "Wir verkaufen nichts, also gibt es nichts zurückzugeben oder zu erstatten.",
+"two_head": "SPENDEN",
+"two_body": "Spenden sind Geschenke. Aus Versehen gesendet? Schreib uns. USDT-Überweisungen sind unumkehrbar."
+},
+"cancellation": {
+"page_title": "Stornierung | Keine Bestellungen und Keine Abos zum Kündigen",
+"updated": "261211 · Du kaufst nichts und schließt keinen Tarif ab, also gibt es nichts zu kündigen.",
+"one_head": "BESTELLUNGEN",
+"one_body": "Bei uns gibt es keine Bestellungen, Tarife oder Abbuchungen. Schreib uns, um E-Mails zu stoppen.",
+"two_head": "REGELMÄSSIGE SPENDEN",
+"two_body": "Eine monatliche Spende beendest du in deinem Ko-fi- oder PayPal-Konto."
+},
+"shipping": {
+"page_title": "Versand | Nur Digitale Downloads, Nichts per Post",
+"updated": "261211 · Wir verschicken keine Waren; die Apps kommen als Download-Link.",
+"one_head": "LIEFERUNG",
+"one_body": "Gib deine E-Mail ein und wir senden einen Link zur ZIP-Datei. Er gilt 7 Tage.",
+"two_head": "KEIN LINK?",
+"two_body": "Sieh im Spam-Ordner nach. Immer noch nichts? Schreib uns."
+},
+"payment": {
+"page_title": "Zahlungsarten | Nur Freiwillige Spenden, über Drei Externe Dienste",
+"updated": "261211 · Die Apps sind gratis; du zahlst nur, wenn du spenden willst.",
+"one_head": "SO SPENDEST DU",
+"one_body": "Ko-fi, PayPal oder USDT ausschließlich im TRC20-Netzwerk (Tron).",
+"two_head": "DEINE KARTE",
+"two_body": "Diese Dienste wickeln die Zahlung ab. Deine Kartennummer sehen wir nie."
+},
+"complaints": {
+"page_title": "Beschwerden | Sag Uns per E-Mail, Was Schiefging",
+"updated": "261211 · Etwas ist kaputt oder ärgert dich: So gehen wir damit um.",
+"one_head": "WAS WIR WISSEN MÜSSEN",
+"one_body": "Welche Seite oder App, was passiert ist und was du von uns erwartest.",
+"two_head": "WAS WIR TUN",
+"two_body": "Wir lesen es, antworten binnen 10 Tagen und beheben, was wir können. Deine Rechte bleiben."
+},
+"warranty": {
+"page_title": "Garantie | Kostenlose Apps, so Wie Sie Sind",
+"updated": "261211 · Nutze unsere Apps auf eigenes Risiko und sichere vorher deine Daten.",
+"one_head": "KEINE GARANTIE",
+"one_body": "Soweit das Gesetz es erlaubt, kommen die Apps wie sie sind, ohne Zusage zur Eignung.",
+"two_head": "WENN ETWAS KAPUTTGEHT",
+"two_body": "Sag uns Bescheid. Wir versuchen es zu beheben, versprechen aber weder wann noch ob."
+},
+"donation": {
+"page_title": "Spenden | So Unterstützt Du Heute Unsere Gratis-Apps",
+"updated": "261211 · Spenden ist freiwillig; alle Apps bleiben kostenlos, ob du gibst oder nicht.",
+"one_head": "SO GEHT'S",
+"one_body": "Tippe unten auf einer Seite auf Donate: Ko-fi, PayPal oder USDT.",
+"two_head": "GUT ZU WISSEN",
+"two_body": "Eine Spende ist ein Geschenk, kauft nichts und bringt keine Steuerquittung. Sie hilft uns weiterzumachen."
 }
 }

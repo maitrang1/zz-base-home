@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Search popup and every click of the mockup
+// Des: Search popup and every click of the all-apps UI
 // Flo: wire buttons > wire keys > draw first screen
 // I/O: clicks and keys > page; in live mode also the hub
 // ===================================================================

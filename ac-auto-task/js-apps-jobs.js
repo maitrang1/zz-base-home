@@ -11,11 +11,11 @@ if (!data || !data.ready || !data.fileOk) return { why: 'task file is not loaded
 const list = data.tasks.map(taskStri); const indx = list.findIndex((task) => task.id === next.id);
 if (!orig) return indx >= 0 ? { why: 'id already used: ' + next.id } : { list: [...list, next] };
 if (indx < 0 || JSON.stringify(list[indx]) !== JSON.stringify(orig)) return { why: 'job changed since you opened it, open it again' }; list[indx] = next; return { list }; }
-async function jobAct(path, iden, emit) { const resp = await call(path, { id: iden }); emit(resp.ok ? 'okay' : 'err', path.slice(1) + ' ' + iden + ': ' + (resp.ok ? 'ok' : whyOf(resp)), 'POST ' + path); await liveLoad(); }
+async function jobAct(path, iden, emit, more) { const resp = await call(path, { id: iden, ...more }); emit(resp.ok ? 'okay' : 'err', path.slice(1) + ' ' + iden + ': ' + (resp.ok ? 'ok' : whyOf(resp)), 'POST ' + path); await liveLoad(); }
 const sure = (text, func) => () => { if (window.confirm(text)) func(); };
 const jobOpen = (iden) => { live.edit = iden; state.pagez.delete('sche/edit'); goto('sche/edit'); };
 function jobBtns(task, emit, show) {
-const iden = task.id; const list = [butn('run', sure('Run "' + iden + '" now? This runs a real command.', () => jobAct('/task/fire', iden, emit)), '', 'play'), butn(task.on ? 'turn off' : 'turn on', sure('Turn ' + (task.on ? 'off' : 'on') + ' "' + iden + '"?', () => jobAct('/task/toggle', iden, emit)), '', 'power')];
+const iden = task.id; const list = [butn('run', sure('Run "' + iden + '" now? This runs a real command.', () => jobAct('/task/fire', iden, emit)), '', 'play'), butn(task.on ? 'turn off' : 'turn on', sure('Turn ' + (task.on ? 'off' : 'on') + ' "' + iden + '"?', () => jobAct('/task/toggle', iden, emit, { on: !task.on })), '', 'power')];
 if (task.chain) list.push(butn(task.chain.paused ? 'resume' : 'pause', () => jobAct(task.chain.paused ? '/resume' : '/pause', iden, emit), '', task.chain.paused ? 'play' : 'pause'), butn('stop', sure('Stop the running chain "' + iden + '"?', () => jobAct('/task/abort', iden, emit)), 'apps-dang', 'square'));
 list.push(butn('log', () => show(iden), '', 'scroll-text'), butn('edit', () => jobOpen(iden), '', 'pencil')); return make('div', { class: 'apps-acts' }, ...list); }
 function drawJobs(actn, emit) {

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Made-up data for the all-apps mockup screens
+// Des: Made-up data for the screens not wired yet
 // Flo: list apps > define screens > expose both
 // I/O: none (static) > KIND, SCRN, SIDE globals
 // ===================================================================
