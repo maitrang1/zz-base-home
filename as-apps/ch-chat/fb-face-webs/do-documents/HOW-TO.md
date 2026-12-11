@@ -89,6 +89,7 @@ A person you never wrote to needs your OK (`--force`). Buyers on Marketplace get
 ```
 fb-face-webs run list --title "Red bike" --price 2000000 --desc "Like new" --group "Bike Club HN" --live
 fb-face-webs run list --title "Red bike" --price 2000000 --catg Bikes --cond Used --loca Hanoi --live
+fb-face-webs run list --title "Red bike" --price 2000000 --photo "C:\pics\a.jpg|C:\pics\b.jpg" --live
 fb-face-webs run renewall --live
 fb-face-webs run sold --title "Red bike" --live
 fb-face-webs run mark-share --title "Red bike" --group "Bike Club HN, Home Goods" --live

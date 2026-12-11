@@ -1,49 +1,47 @@
 /* ===================================================================
 Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-Des: Forms, tables, cards and tiles of mockup screens
-Flo: style page > fields > tables > cards > states
-I/O: theme vars from cs-base-styl.css > screen content styles
+Des: Card grid, forms, tables and tiles of screens
+Flo: lay card grid > fields > tables > badges > states
+I/O: knobs from cs-apps-vars.css > screen content styles
 =================================================================== */
-:root { --apps-page:900px; --apps-form:520px; --apps-tile:150px; }
-.apps-page { display: flex; flex-direction: column; gap: var(--sp-12); padding: var(--sp-14); max-width: var(--apps-page); }
-.apps-crum { font-family: var(--mono); font-size: var(--font-11); color: var(--muted); }
-.apps-stak { display: flex; flex-direction: column; gap: var(--sp-12); }
-.apps-card { display: flex; flex-direction: column; gap: var(--sp-10); padding: var(--sp-12); background: var(--surface); border: var(--size-1) solid var(--border); border-radius: var(--radius-lg); }
-.apps-card h2 { font-size: var(--font-14); }
-.apps-form { max-width: var(--apps-form); }
-.apps-fiel { display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--font-12); color: var(--muted); }
-.apps .apps-inpt { width: 100%; min-height: var(--apps-tap); padding: var(--sp-4) var(--sp-8); background: var(--bg); color: var(--text); border: var(--size-1) solid var(--border); border-radius: var(--radius); }
-.apps-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-8); }
-.apps .apps-btns .apps-btn, .apps .apps-cmdr .apps-btn { min-height: var(--apps-tap); padding: var(--sp-2) var(--sp-14); }
-.apps .apps-btn.apps-prim { color: var(--accent); border-color: var(--acce-bord); background: var(--acce-bg); }
-.apps .apps-btn.apps-dang { color: var(--err); border-color: var(--err-bord); }
+.apps-page { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); align-items: start; gap: var(--gap); padding: var(--gap); }
+.apps-cell { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.apps-two { grid-column: span min(2, var(--cols)); }
+.apps-all { grid-column: 1 / -1; }
+.apps-card { display: flex; flex-direction: column; gap: var(--gaps); padding: var(--gap); background: var(--cbar); border: var(--line) solid var(--cline); border-radius: var(--rad); min-width: 0; }
+.apps-head { display: flex; align-items: center; justify-content: space-between; gap: var(--gaps); }
+.apps .apps-card h2 { font-size: var(--fss); text-transform: uppercase; color: var(--cmute); }
+.apps-fiel { display: flex; flex-direction: column; font-size: var(--fss); color: var(--cmute); }
+.apps .apps-inpt { width: 100%; min-width: 0; height: var(--tap); padding: 0 var(--gap); font-size: var(--fs); background: var(--cbg); color: var(--ctext); border: var(--line) solid var(--cline); border-radius: var(--rad); }
+.apps textarea.apps-inpt { height: calc(var(--tap) * 2); padding: var(--gaps) var(--gap); }
+.apps-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gaps); }
+.apps .apps-btns .apps-btn, .apps .apps-cmdr .apps-btn { height: var(--tap); }
+.apps .apps-btn.apps-prim { color: var(--cmain); border-color: var(--cedge); background: var(--cfill); }
+.apps .apps-btn.apps-dang { color: var(--cerr); border-color: var(--cerr); }
 .apps .apps-btn:disabled { opacity: .4; cursor: not-allowed; }
-.apps-warn { color: var(--err); font-size: var(--font-12); }
+.apps-warn { color: var(--cerr); font-size: var(--fss); }
 .apps-warn:empty { display: none; }
-.apps-tabl { width: 100%; border-collapse: collapse; font-size: var(--font-13); }
-.apps-tabl th { text-align: left; font-size: var(--font-11); text-transform: uppercase; color: var(--muted); }
-.apps-tabl th, .apps-tabl td { padding: var(--sp-6) var(--sp-8); border-bottom: var(--size-1) solid var(--border); }
-.apps-badg { display: inline-block; padding: 0 var(--sp-8); border-radius: var(--radius-lg); border: var(--size-1) solid var(--border); font-family: var(--mono); font-size: var(--font-11); }
-.apps-badg-ok, .apps-badg-active, .apps-badg-live, .apps-badg-ready, .apps-badg-fair, .apps-badg-approved { color: var(--accent); border-color: var(--acce-bord); }
-.apps-badg-pending, .apps-badg-waiting, .apps-badg-redy, .apps-badg-draf, .apps-badg-high { color: var(--warn); border-color: var(--warn); }
-.apps-badg-failed, .apps-badg-suspended, .apps-badg-denied { color: var(--err); border-color: var(--err-bord); }
-.apps-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); }
-.apps-tilz { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--apps-tile), 1fr)); gap: var(--sp-10); }
-.apps .apps-tile { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--sp-2) var(--sp-10); padding: var(--sp-12); text-align: left; background: var(--surface); border: var(--size-1) solid var(--border); border-radius: var(--radius-lg); }
-.apps .apps-tile b { font-size: var(--font-32); line-height: 1; }
-.apps .apps-tile span { grid-column: 1 / -1; color: var(--muted); font-size: var(--font-12); }
-.apps .apps-need { display: flex; align-items: center; gap: var(--sp-10); width: 100%; padding: var(--sp-8); text-align: left; border-radius: var(--radi-4); }
-.apps .apps-need:hover, .apps .apps-tile:hover { background: var(--surface2); }
-.apps-need svg { margin-left: auto; }
-.apps .apps-tone-err, .apps .apps-tone-err svg { color: var(--err); }
-.apps .apps-tone-warn, .apps .apps-tone-warn svg { color: var(--warn); }
-.apps .apps-tone-info { color: var(--info); }
-.apps-need .apps-dot { background: currentColor; }
+.apps-tabl { width: 100%; border-collapse: collapse; }
+.apps-tabl th { text-align: left; font-size: var(--fss); text-transform: uppercase; color: var(--cmute); }
+.apps-tabl th, .apps-tabl td { padding: var(--gaps); border-bottom: var(--line) solid var(--cline); overflow-wrap: anywhere; }
+.apps-badg { display: inline-block; padding: 0 var(--gap); border-radius: var(--tap); border: var(--line) solid var(--cline); font-family: var(--mono); font-size: var(--fss); white-space: nowrap; }
+.apps-badg-ok, .apps-badg-active, .apps-badg-live, .apps-badg-ready, .apps-badg-fair, .apps-badg-approved { color: var(--cmain); border-color: var(--cedge); }
+.apps-badg-pending, .apps-badg-waiting, .apps-badg-redy, .apps-badg-draf, .apps-badg-high { color: var(--cwarn); border-color: var(--cwarn); }
+.apps-badg-failed, .apps-badg-suspended, .apps-badg-denied { color: var(--cerr); border-color: var(--cerr); }
+.apps-tilz { display: grid; grid-template-columns: repeat(var(--tilz), minmax(0, 1fr)); gap: var(--gap); }
+.apps .apps-tile { display: flex; align-items: center; gap: var(--gap); padding: var(--gap); text-align: left; background: var(--cbar); border: var(--line) solid var(--cline); border-radius: var(--rad); }
+.apps .apps-tile b { font-size: var(--fsl); line-height: 1; }
+.apps .apps-tile span { color: var(--cmute); font-size: var(--fss); }
+.apps .apps-need { display: flex; align-items: center; gap: var(--gap); width: 100%; padding: var(--gaps); text-align: left; border-radius: var(--rad); font-size: var(--fs); }
+.apps .apps-need:hover, .apps .apps-tile:hover { background: var(--chov); }
+.apps-need > :last-child { margin-left: auto; font-size: var(--fss); color: var(--cmute); white-space: nowrap; }
+.apps .apps-tone-err, .apps .apps-tone-err svg { color: var(--cerr); }
+.apps .apps-tone-warn, .apps .apps-tone-warn svg { color: var(--cwarn); }
+.apps .apps-tone-info { color: var(--cinfo); }
 .apps-mono, .apps .apps-mono { font-family: var(--mono); }
-.apps-cmdr { display: flex; gap: var(--sp-8); }
-.apps-logz { font-size: var(--font-12); gap: var(--sp-2); }
-.apps-cmdl { color: var(--accent); }
-.apps-empt { display: flex; flex-direction: column; align-items: center; gap: var(--sp-6); padding: var(--sp-24); color: var(--muted); font-size: var(--font-12); text-align: center; }
-.apps .apps-empt svg { width: var(--size-24); height: var(--size-24); }
+.apps-cmdr { display: flex; gap: var(--gaps); }
+.apps-logz { font-size: var(--fss); min-height: var(--panel); }
+.apps-cmdl { color: var(--cmain); }
+.apps-empt { display: flex; flex-direction: column; align-items: center; gap: var(--gaps); padding: var(--gap); color: var(--cmute); font-size: var(--fss); text-align: center; }
 /* =======================___THIS_IS_THE_END___=======================
 ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___============== */

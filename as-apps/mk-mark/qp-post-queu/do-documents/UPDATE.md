@@ -1,5 +1,11 @@
 # UPDATE
 
+## 2026-12-11 (0.2.0)
+1. No more time slots: a post that passed the checks is ready at once, oldest first. Posting hours and daily caps are set in the channel app.
+2. No more yes or no asks, also for AI-written copy. The label stays.
+3. A label tool that is busy no longer blocks a post for good; it is tried again.
+4. On first run, old slotted, asked and expired items are checked and labeled again.
+
 ## 2026-12-11 (0.1.2)
 1. A car you drop stays dropped when its text changes.
 2. A car keeps its place in line when its text changes, instead of going to the back.

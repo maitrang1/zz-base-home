@@ -11,7 +11,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | qpzz_exez_wind / qpzz_exez_unix | qp-post-queu exe in the repo / `qp-post-queu` | the publish queue tool, told each result |
 | pmzz_exez_wind / pmzz_exez_unix | pm-prod-mast exe in the repo / `pm-prod-mast` | the product master tool, told `live` after a product is posted |
 | tool_secs | 900 | longest wait for one tool run, seconds (10-3600) |
-| list_maxz | 50 | rows `list` shows by default (1-1000) |
+| list_maxz | 50 | rows `list` shows by default, and plan lines `runz` prints (1-1000) |
 | phot_chan | `fbmp` | the px-imag-batc preset (4 lowercase letters) whose JPEG replaces a JPEG XL photo; the JPEG tree is read from the px-imag-batc data folder of the niche |
 
 ## Settings

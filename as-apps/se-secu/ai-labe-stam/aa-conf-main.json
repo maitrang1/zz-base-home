@@ -14,7 +14,7 @@
 "chan_list": [
 { "chan_name": "zalo_oa", "kind_list": ["mesg", "post"], "limi_char": 2000, "posi_labl": "head" },
 { "chan_name": "messenger", "kind_list": ["mesg"], "limi_char": 2000, "posi_labl": "head" },
-{ "chan_name": "facebook", "kind_list": ["post", "adsz"], "limi_char": 0, "posi_labl": "tail", "botz_viet": "Lưu ý: nội dung do AI tạo từ thông tin thật", "both_viet": "Lưu ý: nội dung do AI tạo từ thông tin thật" },
+{ "chan_name": "facebook", "kind_list": ["post", "adsz"], "limi_char": 0, "posi_labl": "tail", "botz_viet": "Lưu ý: tin được đăng tự động", "both_viet": "Lưu ý: nội dung do AI tạo từ thông tin thật" },
 { "chan_name": "tiktok", "kind_list": ["post", "adsz"], "limi_char": 0, "posi_labl": "head" },
 { "chan_name": "meta_ads", "kind_list": ["adsz"], "limi_char": 0, "posi_labl": "head" },
 { "chan_name": "google_ads", "kind_list": ["adsz"], "limi_char": 0, "posi_labl": "head" },

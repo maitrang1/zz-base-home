@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-11 (several photos, quiet nights)
+Added: `--photo` takes several files in one go, split by `|`: `--photo "C:\pics\a.jpg|C:\pics\b.jpg"`.
+Changed: this install's quiet hours are now 21:00 to 08:00 (was 02:00 to 04:00), for every action that writes.
+
 ## 2026-11-29 (proof level)
 Added: every job now has a proof level: mock (tested on the fake site), fixture (checked against a real page) or live (worked on the real Facebook). `fb-face-webs status` shows the totals, `fb-face-webs jobs` shows each job. A good `--live` run on facebook.com lifts a job to live by itself; the levels never go down. New command `fb-face-webs verify <job> fixture|live` notes what you proved by hand.
 Tested on the fake site only: nothing counts as live until you run it on your own account.

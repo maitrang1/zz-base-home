@@ -14,31 +14,45 @@ Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 <script> (() => { try { const saved = localStorage.getItem('apps_theme') || localStorage.getItem('cmrn_theme'); const h = new Date().getHours(); document.documentElement.dataset.theme = saved || (h >= 6 && h < 18 ? 'light' : 'dark'); } catch {} })(); </script>
 <link rel="icon" href="ic-main-icon.ico" />
 <link rel="stylesheet" href="cs-base-styl.css" />
+<link rel="stylesheet" href="cs-apps-vars.css" />
 <link rel="stylesheet" href="cs-apps-shel.css" />
 <link rel="stylesheet" href="cs-apps-page.css" />
 <link rel="stylesheet" href="cs-apps-mobi.css" />
 </head>
 <body>
 <div class="apps" id="apps">
-<header class="apps-top"> <button type="button" class="apps-icob apps-sidb" id="appsSideBtn" aria-label="Show or hide sidebar"><i data-lucide="panel-left"></i></button> <div class="apps-name"><span class="apps-dot"></span><span id="appsTitl">Home</span></div> <nav class="apps-slot" id="appsSlot" aria-label="App actions"></nav> <div class="apps-glob"> <button type="button" class="apps-btn" id="appsFindBtn" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)"><i data-lucide="search"></i><span class="apps-wide">ctrl+K</span></button> <button type="button" class="apps-icob apps-wide" id="appsThemeBtn" aria-label="Light or dark"><i data-lucide="sun-moon"></i></button> <button type="button" class="apps-icob apps-wide" id="appsFontDec" aria-label="Smaller text">A-</button> <button type="button" class="apps-icob apps-wide" id="appsFontInc" aria-label="Bigger text">A+</button> <span class="apps-conn"><span class="apps-dot"></span><span class="apps-wide">fake data</span></span> </div> </header>
+<header class="apps-top"> <button type="button" class="apps-icob apps-sidb apps-bare" id="appsSideBtn" title="toggle sidebar" aria-label="toggle sidebar"><i data-lucide="panel-left"></i></button> <div class="apps-name"><span class="apps-dot"></span><span id="appsTitl">Home</span></div> <select id="appsPick" class="apps-inpt apps-pick" aria-label="Open screens"></select> <nav class="apps-slot" id="appsSlot" aria-label="App actions"></nav> <div class="apps-glob">
+<button type="button" class="apps-icob" id="appsFindBtn" title="command palette (Ctrl+K)" aria-label="command palette (Ctrl+K)"><i data-lucide="command"></i></button>
+<button type="button" class="apps-icob apps-slim" data-do="newz" title="new terminal" aria-label="new terminal"><i data-lucide="square-terminal"></i></button>
+<button type="button" class="apps-icob apps-wide" data-do="favo" title="save to favorite" aria-label="save to favorite"><i data-lucide="star"></i></button>
+<button type="button" class="apps-icob apps-slim" data-do="wrap" title="toggle word wrap" aria-label="toggle word wrap" aria-pressed="true"><i data-lucide="wrap-text"></i></button>
+<button type="button" class="apps-icob apps-wide" data-do="lock" title="lock scroll position" aria-label="lock scroll position" aria-pressed="false"><i data-lucide="lock-open"></i></button>
+<button type="button" class="apps-icob apps-wide" data-do="expo" title="export session" aria-label="export session"><i data-lucide="download"></i></button>
+<button type="button" class="apps-icob apps-wide" data-do="sess" title="named session" aria-label="named session"><i data-lucide="layout-dashboard"></i></button>
+<button type="button" class="apps-icob apps-slim" data-do="load" title="hard reload" aria-label="hard reload"><i data-lucide="rotate-cw"></i></button>
+<button type="button" class="apps-icob" data-do="them" title="toggle theme" aria-label="toggle theme"><i data-lucide="sun-moon"></i></button>
+<button type="button" class="apps-icob apps-wide" data-do="fdec" title="smaller font" aria-label="smaller font">A-</button>
+<button type="button" class="apps-icob apps-wide" data-do="finc" title="larger font" aria-label="larger font">A+</button>
+<span class="apps-icob apps-stat apps-slim" title="fake data, nothing runs"><span class="apps-dot"></span><span class="apps-wide">fake</span></span> </div> </header>
 <div class="apps-body">
-<nav class="apps-rail" id="appsRail" aria-label="Main"> <button type="button" data-dest="home" aria-label="Home" title="Home"><i data-lucide="house"></i></button> <button type="button" data-side="apps" aria-label="Apps" title="Apps"><i data-lucide="layout-grid"></i></button> <button type="button" data-side="sche" aria-label="Schedule" title="Schedule"><i data-lucide="calendar-clock"></i></button> <button type="button" data-side="favo" aria-label="Favorite" title="Favorite"><i data-lucide="star"></i></button> <button type="button" data-side="hist" aria-label="History" title="History"><i data-lucide="history"></i></button> <button type="button" data-dest="conf" class="apps-last" aria-label="Settings" title="Settings"><i data-lucide="settings"></i></button> </nav>
-<aside class="apps-side" aria-label="Sidebar"> <h2 id="appsSideName">Apps</h2> <input class="apps-inpt" id="appsSideFind" type="search" placeholder="filter list…" aria-label="Filter sidebar" /> <div class="apps-sidl" id="appsSideBody"></div> </aside>
+<nav class="apps-rail" id="appsRail" aria-label="Main"> <button type="button" data-dest="home" aria-label="Home" title="Home"><i data-lucide="house"></i></button> <button type="button" data-side="apps" aria-label="Apps" title="Apps"><i data-lucide="layout-grid"></i></button> <button type="button" data-side="sche" aria-label="schedule" title="schedule"><i data-lucide="calendar-clock"></i></button> <button type="button" data-side="favo" aria-label="favorite" title="favorite"><i data-lucide="star"></i></button> <button type="button" data-side="hist" aria-label="history" title="history"><i data-lucide="history"></i></button> <button type="button" data-dest="term" aria-label="output" title="output"><i data-lucide="square-terminal"></i></button> <button type="button" data-dest="conf" class="apps-last" aria-label="Settings" title="Settings"><i data-lucide="settings"></i></button> </nav>
+<aside class="apps-side" aria-label="Sidebar"> <div class="apps-sideh apps-bare"> <h2 id="appsSideName">Apps</h2> <button type="button" class="apps-icob" id="appsSideAdd" title="add" aria-label="add"><i data-lucide="plus"></i></button> <button type="button" class="apps-icob" id="appsSideFold" title="collapse all" aria-label="collapse all"><i data-lucide="chevrons-down-up"></i></button> </div> <input class="apps-inpt" id="appsSideFind" type="search" placeholder="search…" aria-label="Filter sidebar" /> <div class="apps-sidl" id="appsSideBody"></div> <div class="apps-sidf"> <button type="button" class="apps-btn" data-do="expo"><i data-lucide="download"></i>export</button> <button type="button" class="apps-btn" data-do="impo"><i data-lucide="upload"></i>import</button> </div> </aside>
 <div class="apps-veil" id="appsSideVeil"></div>
 <main class="apps-main">
 <div class="apps-tabs" id="appsTabs" role="tablist"></div>
-<div class="apps-pick"> <select id="appsPick" class="apps-inpt" aria-label="Open screens"></select> <button type="button" class="apps-icob" id="appsPickNewz" aria-label="New terminal"><i data-lucide="plus"></i></button> <button type="button" class="apps-icob" id="appsPickShut" aria-label="Close screen"><i data-lucide="x"></i></button> </div>
 <div class="apps-view" id="appsView"></div>
-<section class="apps-panl" aria-label="Result and logs"> <div class="apps-panh"> <div id="appsPanlTabs" role="tablist"> <button type="button" role="tab" data-panl="outp">Output</button> <button type="button" role="tab" data-panl="cmdz">Command</button> <button type="button" role="tab" data-panl="logz">Logs</button> </div> <button type="button" class="apps-peek" id="appsPanlBtn" aria-label="Open or close results"><span id="appsPanlPeek">Result · Logs</span><i data-lucide="chevrons-up-down"></i></button> </div> <div class="apps-panb apps-mono" id="appsPanlBody" aria-live="polite"></div> </section>
+<section class="apps-panl" aria-label="Result and logs"> <div class="apps-panh apps-bare"> <div id="appsPanlTabs" role="tablist"> <button type="button" role="tab" data-panl="outp">Output</button> <button type="button" role="tab" data-panl="cmdz">Command</button> <button type="button" role="tab" data-panl="logz">Logs</button> </div> <span class="apps-peek" id="appsPanlPeek">Result · Logs</span> <button type="button" class="apps-icob" data-do="copy" title="copy output" aria-label="copy output"><i data-lucide="copy"></i></button> <button type="button" class="apps-icob" data-do="wipe" title="clear output" aria-label="clear output"><i data-lucide="trash-2"></i></button> <button type="button" class="apps-icob" id="appsPanlBtn" title="open or close results" aria-label="open or close results"><i data-lucide="chevrons-up-down"></i></button> </div> <div class="apps-panb apps-mono" id="appsPanlBody" aria-live="polite"></div> </section>
 </main>
 </div>
-<footer class="apps-foot"> <span class="apps-fool"><span class="apps-dot"></span>hub</span> <button type="button" id="appsWarnBtn" class="apps-tone-err">1 red</button> <button type="button" id="appsApprBtn" class="apps-tone-warn">2 to approve</button> <span class="apps-foor" id="appsInfo"></span> <span id="appsTime"></span> </footer>
+<footer class="apps-foot" id="appsFoot"></footer>
 <dialog class="apps-find-box" id="appsFind" aria-label="Search"> <div class="apps-find-in"> <input class="apps-inpt" id="appsFindInpt" placeholder="search apps and actions…" autocomplete="off" spellcheck="false" aria-label="Search apps and actions" /> <div class="apps-hits" id="appsFindList"></div> </div> </dialog>
 </div>
 <script src="lucide.min.js"></script>
 <script src="js-apps-data.js"></script>
 <script src="js-apps-page.js"></script>
+<script src="js-apps-extr.js"></script>
 <script src="js-apps-shel.js"></script>
+<script src="js-apps-bind.js"></script>
 </body>
 </html>
 <!-- =======================___THIS_IS_THE_END___=======================

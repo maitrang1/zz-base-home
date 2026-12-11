@@ -5,7 +5,7 @@ Every command below works the same on Windows, Linux and macOS.
 ```
 pp-post-send runz --nich cars
 ```
-Each due post shows `redy` (would go out) or `bloc` with the reason. Nothing is posted or saved.
+Each queued post shows `redy` (would go out) or `bloc` with the reason. Nothing is posted or saved.
 
 ## Post for real
 ```

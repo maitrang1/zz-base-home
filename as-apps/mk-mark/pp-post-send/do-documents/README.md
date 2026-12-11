@@ -2,7 +2,7 @@
 The poster: when a queued post's time comes, it posts it on Facebook Marketplace, records the result and tells the publish queue. It never posts the same item twice.
 
 ## What it does
-It takes the posts whose time slot has come, checks each product is still for sale with a price and a JPEG or PNG photo, and posts the ready ones through the Facebook agent. Anything it cannot post is listed with the reason.
+It takes the posts ready in the publish queue, oldest first, checks each product is still for sale with a price and JPEG or PNG photos, and posts the ready ones (up to 10 photos each) through the Facebook agent. Anything it cannot post is listed with the reason.
 
 ## Requirements
 Windows, Linux or macOS. The publish queue (qp-post-queu), product master (pm-prod-mast) and Facebook agent (fb-face-webs) on the same machine.
