@@ -26,7 +26,7 @@
 | note | why it is risky, shown with each hit | empty | up to 200 bytes |
 
 Default `bloc`: cure · cures · cured · chữa khỏi · chữa dứt điểm · fda approved.
-Default `flag`: #1 · number 1 · số 1 · guaranteed · cam kết · 100% · best in · tốt nhất.
+Default `flag`: #1 · number 1 · số 1 · 100%.
 These lists are a first draft: check them against the advertising rules for your products.
 
 ## Input

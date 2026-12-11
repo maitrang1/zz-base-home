@@ -18,4 +18,4 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | utcz_mins | 420 | local time in minutes from UTC (times shown) |
 
 ## Files
-Read only: `<partner folder>/op-oper/mb-medi-bund/data/mb-medi-bund-<nich>.db` and the photos it lists. Written: `<partner folder>/de-desi/px-imag-batc/data/<nich>/<preset>/<2 hex>/<hash>.jpg`, `px-imag-batc-<nich>.db`, and `run-conv.lock` while a live run is active.
+Read only: `<partner folder>/op-oper/mb-medi-bund/data/mb-medi-bund-<nich>.db` and `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`, with the photos they list. Written: `<partner folder>/de-desi/px-imag-batc/data/<nich>/<preset>/<2 hex>/<hash>.jpg`, `px-imag-batc-<nich>.db`, and `run-conv.lock` while a live run is active.

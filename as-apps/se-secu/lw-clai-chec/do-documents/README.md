@@ -1,6 +1,6 @@
 # lw-clai-chec
 
-Checks your ad and post text for risky claims ("cures", "#1", "guaranteed", "100%", "best") before it goes out.
+Checks your ad and post text for risky claims ("cures", "#1", "100%") before it goes out.
 
 ## What it does
 You give it a text. It looks for banned phrases from a list you control and tells you if the text is clean, flagged or blocked, and which phrase it found. It reads Vietnamese with or without accents, and ignores case and punctuation. A word only counts as a whole word: "secure" never counts as "cure". A few phrases you list as safe (like "100% cotton") are allowed. Blocked phrases (like cure claims) are never allowed.
@@ -11,13 +11,13 @@ Windows, Linux or macOS. No install, no internet.
 ## Quick start
 1. Check a text:
 ```
-E:\zz-base-home\as-apps\se-secu\lw-clai-chec\zig-out\bin\lw-clai-chec.exe chek --text "Kem này chữa khỏi mụn, cam kết hiệu quả"
+E:\zz-base-home\as-apps\se-secu\lw-clai-chec\zig-out\bin\lw-clai-chec.exe chek --text "Kem này chữa khỏi mụn, số 1 hiệu quả"
 ```
 Output (exit code 3):
 ```
-blocked | 52 bytes
+blocked | 49 bytes
   bloc "chữa khỏi" at 8: medical cure claim, Vietnamese
-  flag "cam kết" at 22: guarantee claim, Vietnamese
+  flag "số 1" at 22: unverifiable ranking claim, Vietnamese
 ```
 2. A clean text:
 ```

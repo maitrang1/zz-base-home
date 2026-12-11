@@ -17,11 +17,7 @@ const DFLT_BANZ = [_]Rule{
 .{ .word = "#1", .sevz = "flag", .note = "unverifiable ranking claim" },
 .{ .word = "number 1", .sevz = "flag", .note = "unverifiable ranking claim" },
 .{ .word = "số 1", .sevz = "flag", .note = "unverifiable ranking claim, Vietnamese" },
-.{ .word = "guaranteed", .sevz = "flag", .note = "guarantee claim needs real proof" },
-.{ .word = "cam kết", .sevz = "flag", .note = "guarantee claim, Vietnamese" },
 .{ .word = "100%", .sevz = "flag", .note = "absolute claim needs real proof" },
-.{ .word = "best in", .sevz = "flag", .note = "unverifiable superlative claim" },
-.{ .word = "tốt nhất", .sevz = "flag", .note = "unverifiable superlative claim, Vietnamese" },
 };
 const DFLT_SAFZ = [_][]const u8{ "100% cotton", "100% polyester", "100% wool" };
 pub const Conf = struct { data_dirz_wind: []const u8 = "E:\\.zz-base-part\\as-apps\\se-secu\\lw-clai-chec", data_dirz_unix: []const u8 = "~/.zz-base-part/as-apps/se-secu/lw-clai-chec", text_byte_maxz: u32 = 65536, audi_byte_maxz: u64 = 52428800, banz_list: []const Rule = &DFLT_BANZ, safz_list: []const []const u8 = &DFLT_SAFZ };

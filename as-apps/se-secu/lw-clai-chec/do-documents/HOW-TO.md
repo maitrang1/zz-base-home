@@ -4,13 +4,13 @@ Short name used below: `lw-clai-chec` = `E:\zz-base-home\as-apps\se-secu\lw-clai
 
 ## Check a text
 ```
-lw-clai-chec chek --text "The #1 brand, guaranteed"
+lw-clai-chec chek --text "The #1 brand, 100%"
 ```
 Output (exit code 3):
 ```
-flagged | 24 bytes
+flagged | 18 bytes
   flag "#1" at 4: unverifiable ranking claim
-  flag "guaranteed" at 13: guarantee claim needs real proof
+  flag "100%" at 13: absolute claim needs real proof
 ```
 `at N` counts from the start of the cleaned text (lowercase, no accents, single spaces). With `--json` you get that cleaned text in the `fold` field.
 

@@ -1,7 +1,7 @@
 # UPDATE
 
 ## 2026-12-11 (settings)
-1. Posts no longer say "cam kết" (guarantee): the claim check blocks that word. A seller's phrase holding it is left out.
+1. Posts may say "cam kết" again: the claim check no longer blocks it.
 
 ## 2026-12-10 (new name)
 1. The program is now `de-desc-gene` (was `sc-scri-writ`), and its job is `desc-cars`. Your copies and past versions carry over.

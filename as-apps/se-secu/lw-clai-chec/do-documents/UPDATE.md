@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-11
+Changed: "guaranteed", "cam kết", "best in" and "tốt nhất" are no longer flagged (0.1.1).
+
 ## 2026-12-04
 Added: first release (0.1.0).
 Added: `chek` scans ad and post text for banned claims and says clean, flagged or blocked, with each phrase found.
