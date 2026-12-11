@@ -67,7 +67,7 @@ excerpt: ทุกเช้าคุณเปิดแอปเดิมด้�
 </div>
 
 > กรอกอีเมลของคุณ เราส่งลิงก์ไฟล์ zip ข้างในมีสามไฟล์:
-> - `start-window-auto-open-apps.vbs` — เครื่องมือ
+> - `start-window-auto-open-apps.vbs` — แอป
 > - `start-window-how-to-set-up.md` — วิธีตั้งค่า ทีละขั้นตอน
 > - `start-window-how-to-use-it.md` — ห้าวิธีในการรัน
 

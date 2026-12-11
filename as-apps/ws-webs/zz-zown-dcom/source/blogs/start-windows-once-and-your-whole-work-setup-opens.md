@@ -67,7 +67,7 @@ Most people pick startup. You set it once. You forget it.
 </div>
 
 > Type your email. We send a zip file link. Inside, three files:
-> - `start-window-auto-open-apps.vbs` — the tool
+> - `start-window-auto-open-apps.vbs` — the app
 > - `start-window-how-to-set-up.md` — set it up, one step at a time
 > - `start-window-how-to-use-it.md` — five ways to run it
 

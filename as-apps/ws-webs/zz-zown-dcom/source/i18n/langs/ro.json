@@ -1,20 +1,20 @@
 {
   "meta": {
-    "description": "Creăm unelte ca să lucrezi mai repede. Fişiere mici. Fără instalare. Funcţionează offline. Le împărtășim gratuit cu toată lumea."
+    "description": "Creăm aplicații ca să lucrezi mai repede. Fişiere mici. Fără instalare. Funcţionează offline. Le împărtășim gratuit cu toată lumea."
   },
   "home": {
-    "page_title": "Unelte gratuite pe care le ai repede ca să lucrezi mai repede",
+    "page_title": "Aplicații gratuite pe care le ai repede ca să lucrezi mai repede",
     "h1_line1": "Ai-Le Repede",
     "h1_line2": "Lucrează Mai Repede",
     "sub": "Fără cont. Fără contract. Fără plată.",
-    "loop_lead": "Creăm des unelte noi.",
-    "loop_body": "Când o unealtă e gata, îți trimitem un singur e-mail. Fără spam. Dezabonează-te oricând."
+    "loop_lead": "Creăm des aplicații noi.",
+    "loop_body": "Când o aplicație e gata, îți trimitem un singur e-mail. Fără spam. Dezabonează-te oricând."
   },
   "about": {
     "page_title": "Despre noi — Ai-le repede, lucrează mai repede",
-    "why_body": "Creăm unelte ca să lucrezi mai repede. Le împărtășim gratuit cu toată lumea.",
-    "how_body": "Alege o unealtă de care ai nevoie. Scrie-ți e-mailul. Îți trimitem linkul fişierului zip. Linkul expiră în 7 zile.",
-    "tool_body_1": "Fiecare unealtă face un singur lucru. Fişier mic, nimic în plus.",
+    "why_body": "Creăm aplicații ca să lucrezi mai repede. Le împărtășim gratuit cu toată lumea.",
+    "how_body": "Alege o aplicație de care ai nevoie. Scrie-ți e-mailul. Îți trimitem linkul fişierului zip. Linkul expiră în 7 zile.",
+    "tool_body_1": "Fiecare aplicație face un singur lucru. Fişier mic, nimic în plus.",
     "tool_body_2": "Fără internet. Fără servicii cloud. Deschide şi pornește."
   },
   "blogs": {

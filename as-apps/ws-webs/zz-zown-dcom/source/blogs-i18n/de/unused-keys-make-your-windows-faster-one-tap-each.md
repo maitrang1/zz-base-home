@@ -36,7 +36,7 @@ Eine Sache solltest du wissen. Doppelt auf die End-Taste tippen. Das schaltet de
 </div>
 
 > Gib deine E-Mail ein. Wir schicken einen zip-Datei-Link. Darin sind zwei Dateien:
-> - `keys-short-script-autohotkey.ahk` — das Tool-script
+> - `keys-short-script-autohotkey.ahk` — das App-script
 > - `README.md` — Einrichtung und Nutzung, Schritt für Schritt
 
 Ist eine Taste kaputt? Du brauchst keine neue Tastatur. Weise einem freien Key die Aufgabe dieser Taste zu. Eine kleine Änderung. Du arbeitest weiter.

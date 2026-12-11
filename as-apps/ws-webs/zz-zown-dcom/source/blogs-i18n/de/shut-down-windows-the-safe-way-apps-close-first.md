@@ -16,13 +16,13 @@ Jedes Schließen ist klein. Aber es summiert sich. Du verlierst jeden Abend Minu
 
 ## Ein Durchlauf schließt alles
 
-Dieses kleine Tool schließt jede App auf einmal. Du klickst nicht auf jede einzelne.
+Diese kleine App schließt jedes Programm auf einmal. Du klickst nicht auf jedes einzelne.
 
 Es fordert jede App auf, sich zu schließen. Es repariert Chrome und VSCode, damit sie dich beim nächsten Mal nicht warnen. Dann fährt es herunter. Du führst es einmal aus.
 
 Und es hetzt dich nie. Zwei Countdowns, einer bevor es irgendwas schließt, einer bevor es herunterfährt. Drück eine beliebige Taste, um es zu stoppen.
 
-**Ihre Verantwortung:** Speicher zuerst deine Arbeit. Das kann das Tool nicht für dich tun.
+**Ihre Verantwortung:** Speicher zuerst deine Arbeit. Das kann die App nicht für dich tun.
 
 Die meisten Apps haben eine Auto-Speichern-Funktion. Such sie, schalt sie ein, und vergiss sie.
 
@@ -50,7 +50,7 @@ Wähl den Weg, der zu dir passt.
 
 > Gib deine E-Mail ein. Wir schicken einen Link zu einer Zip-Datei. Darin vier Dateien:
 > - `shutdown-windows.bat` — der Starter, den du doppelklickst
-> - `shutdown-windows.ps1` — das Tool, das die Arbeit erledigt
+> - `shutdown-windows.ps1` — die App, die die Arbeit erledigt
 > - `how-to-set-up.md` — wie du es einrichtest, Schritt für Schritt
 > - `how-to-use-it.md` — fünf Wege, es auszuführen
 

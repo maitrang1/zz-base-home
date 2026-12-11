@@ -36,7 +36,7 @@ C'è una cosa da sapere. Tocca due volte il tasto End. Spegne il PC. Non lo vuoi
 </div>
 
 > Digita la tua email. Mandiamo un link a un file zip. Dentro, due file:
-> - `keys-short-script-autohotkey.ahk` — lo script dello strumento
+> - `keys-short-script-autohotkey.ahk` — lo script dell'app
 > - `README.md` — come configurarlo e usarlo, passo dopo passo
 
 Un tasto è rotto? Non ti serve una tastiera nuova. Assegna il lavoro di quel tasto a un tasto di riserva. Un piccolo cambiamento. Continui a lavorare.

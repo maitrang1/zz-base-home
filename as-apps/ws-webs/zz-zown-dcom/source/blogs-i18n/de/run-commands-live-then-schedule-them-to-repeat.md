@@ -26,7 +26,7 @@ Das kann ein Terminal für dich nicht.
 
 Wähl einen Befehl, dann wähl, wann er läuft. Jeden Tag um 9 Uhr. Nur einmal, an einem Datum deiner Wahl. In dem Moment, in dem dein Computer startet. In dem Moment, in dem sich eine Datei ändert. Sogar in dem Moment, in dem du dein Ladegerät einsteckst.
 
-Du musst nicht ständig auf die Uhr schauen. Das Tool tut es für dich und führt den Befehl genau in dem Moment aus, in dem er fällig ist.
+Du musst nicht ständig auf die Uhr schauen. Die App tut es für dich und führt den Befehl genau in dem Moment aus, in dem er fällig ist.
 
 Klick jederzeit auf einen Job, um zu sehen, wann er zuletzt lief, und lies seine echte Ausgabe. Schalte einen Job aus, ohne ihn zu löschen. Schalte ihn später wieder ein.
 
@@ -55,4 +55,4 @@ Du solltest dir nicht merken müssen, einen Befehl auszuführen, oder dasitzen u
 
 Diesmal hat es echte Stunden gekostet, das Timing auf die Sekunde genau hinzubekommen. Wenn es dir jetzt still deine täglichen Aufgaben abnimmt, käme mir ein Eistee gerade recht.
 
-Spenden helfen mir, das nächste Tool zu bauen. Danke.
+Spenden helfen mir, die nächste App zu bauen. Danke.

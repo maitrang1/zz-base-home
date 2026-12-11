@@ -36,7 +36,7 @@ Yksi asia tiedettäväksi. Kaksoisnaputa End-näppäintä. Se sammuttaa tietokon
 </div>
 
 > Kirjoita sähköpostisi. Lähetämme zip-tiedoston linkin. Sisällä kaksi tiedostoa:
-> - `keys-short-script-autohotkey.ahk` — työkalun script
+> - `keys-short-script-autohotkey.ahk` — sovelluksen script
 > - `README.md` — kuinka se asetetaan ja käytetään, askel askeleelta
 
 Onko näppäin rikki? Et tarvitse uutta näppäimistöä. Anna sen näppäimen tehtävä varanäppäimelle. Yksi pieni muutos. Jatkat työskentelyä.

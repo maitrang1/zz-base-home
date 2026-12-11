@@ -33,10 +33,10 @@ excerpt: 一个链接，简单轻量的应用。任何人都能将照片和表�
 在 Cloudflare Pages 上免费托管。一次性设置约 15 分钟。之后分享链接，它自己运行。
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: 一个链接，简单轻量的应用。任何人都能将照片和表�
 
 照片不再淹没在邮件里，数据不再散落在某人的笔记里。一个链接，所有内容从第一天起就整齐地存在 Drive 里。
 
-这个工具花了大量测试才做对。照片进了 Drive，收件箱清净了，数据也不再乱飘——如果这帮到了你，请我喝杯珍珠奶茶。这点甜，是让我继续做下去的动力。
+这个应用花了大量测试才做对。照片进了 Drive，收件箱清净了，数据也不再乱飘——如果这帮到了你，请我喝杯珍珠奶茶。这点甜，是让我继续做下去的动力。
 
-捐助不是广告，是让这个工具对所有人保持免费的方式。谢谢你。
+捐助不是广告，是让这个应用对所有人保持免费的方式。谢谢你。

@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Taip kurang, dapat lebih. Satu kekunci mengarahkan AI anda kepada jawapan ringkas dan jujur. Berfungsi dalam mana-mana AI.
 ---
 
-**Keperluan:** mana-mana alat chat AI yang anda gunakan. Tiada apa yang perlu dipasang.
+**Keperluan:** mana-mana aplikasi chat AI yang anda gunakan. Tiada apa yang perlu dipasang.
 
 AI bercakap terlalu banyak dan masih tersalah. Prompt ini menghentikan kedua-duanya.
 

@@ -67,7 +67,7 @@ Kebanyakan orang memilih autostart. Anda tetapkan sekali. Lupakan sahaja.
 </div>
 
 > Taip e-mel anda. Kami hantar pautan fail zip. Di dalamnya, tiga fail:
-> - `start-window-auto-open-apps.vbs` — alat
+> - `start-window-auto-open-apps.vbs` — aplikasi
 > - `start-window-how-to-set-up.md` — cara tetapkan, langkah demi langkah
 > - `start-window-how-to-use-it.md` — lima cara untuk menjalankannya
 

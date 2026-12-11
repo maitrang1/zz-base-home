@@ -26,7 +26,7 @@ Aquesta és la part que un terminal no pot fer per tu.
 
 Tria una comanda, després tria quan s'executa. Cada dia a les 9 del matí. Només una vegada, en una data que triïs. En el moment en què el teu ordinador s'encén. En el moment en què un fitxer canvia. Fins i tot en el moment en què connectes el carregador.
 
-No cal que estiguis pendent del rellotge. Aquesta eina hi està pendent per tu, i executa la comanda just en el moment adequat.
+No cal que estiguis pendent del rellotge. Aquesta app hi està pendent per tu, i executa la comanda just en el moment adequat.
 
 Fes clic en una tasca quan vulguis per veure quan es va executar per última vegada, i llegeix la seva sortida real. Desactiva qualsevol tasca sense esborrar-la. Torna-la a activar més tard.
 
@@ -55,4 +55,4 @@ No hauries de necessitar recordar executar una comanda, ni seure a esperar el mo
 
 Ajustar el temps al segon exacte m'ha costat de veritat hores de feina. Si comença a fer les teves tasques diàries en silenci per tu, ara mateix em vindria de gust un te gelat.
 
-Els donatius m'ajuden a construir la següent eina. Gràcies.
+Els donatius m'ajuden a construir la següent app. Gràcies.

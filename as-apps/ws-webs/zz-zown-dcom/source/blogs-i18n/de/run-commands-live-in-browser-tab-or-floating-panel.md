@@ -47,7 +47,7 @@ Nichts verlässt deinen PC. Kein Account, keine Cloud, kein Upload. Es läuft au
 
 > Gib deine E-Mail ein. Wir schicken dir einen Link zu einer Zip-Datei. Darin ein Ordner, `command-line-local-runner/`:
 > - `00-start/` — Doppelklick-Starter, eine Datei pro Betriebssystem
-> - `cli-run/` — das Tool selbst, Browser-Version
+> - `cli-run/` — die App selbst, Browser-Version
 >   - `css/` — Styles (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — Logik (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — die App-Dateien
@@ -58,4 +58,4 @@ Du solltest keine zehn Terminalfenster brauchen, um zehn Befehle auszuführen. E
 
 Wähl deine Ansicht, führ deine Befehle aus, und geh weiter mit deinem Tag. Wenn dir das erspart hat, jemals wieder die Terminal-Historie zu durchwühlen, würde mich ein Croissant sehr freuen.
 
-Spenden halten dieses Tool kostenlos. Danke dir.
+Spenden halten diese App kostenlos. Danke dir.

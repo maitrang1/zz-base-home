@@ -67,7 +67,7 @@ De meeste mensen kiezen voor automatisch opstarten. Je stelt het één keer in. 
 </div>
 
 > Typ je e-mail. We sturen een zip-bestandslink. Binnen, drie bestanden:
-> - `start-window-auto-open-apps.vbs` — het gereedschap
+> - `start-window-auto-open-apps.vbs` — de app
 > - `start-window-how-to-set-up.md` — instellen, stap voor stap
 > - `start-window-how-to-use-it.md` — vijf manieren om het uit te voeren
 

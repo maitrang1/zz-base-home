@@ -16,13 +16,13 @@ Cada cierre es pequeño. Pero se suman. Pierdes minutos cada noche, solo para ap
 
 ## Un Solo Comando Lo Cierra Todo
 
-Esta pequeña herramienta cierra todas las apps a la vez. No haces clic en cada una.
+Esta pequeña app cierra todos los programas a la vez. No haces clic en cada uno.
 
 Le pide a cada app que se cierre. Arregla Chrome y VSCode, para que no te avisen la próxima vez. Luego se apaga. La ejecutas una vez.
 
 Y nunca te mete prisa. Dos cuentas atrás, una antes de cerrar nada, y otra antes de apagar. Pulsa cualquier tecla para detenerla.
 
-**Responsabilidad del usuario:** Guarda tu trabajo primero. La herramienta no puede hacerlo por ti.
+**Responsabilidad del usuario:** Guarda tu trabajo primero. La app no puede hacerlo por ti.
 
 La mayoría de las apps tienen autoguardado. Búscalo, actívalo, y olvídate del tema.
 
@@ -50,7 +50,7 @@ Elige la forma que mejor te venga.
 
 > Escribe tu correo. Te enviamos un enlace a un archivo zip. Dentro, cuatro archivos:
 > - `shutdown-windows.bat` — el arranque, haces doble clic en este
-> - `shutdown-windows.ps1` — la herramienta que hace el trabajo
+> - `shutdown-windows.ps1` — la app que hace el trabajo
 > - `how-to-set-up.md` — cómo configurarlo, paso a paso
 > - `how-to-use-it.md` — cinco formas de ejecutarlo
 

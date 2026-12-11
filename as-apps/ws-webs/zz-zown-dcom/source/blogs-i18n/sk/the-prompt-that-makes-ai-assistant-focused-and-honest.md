@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Píš menej, získaj viac. Jeden kláves nasmeruje tvoju AI ku krátkym, úprimným odpovediam. Funguje v akejkoľvek AI.
 ---
 
-**Vyžaduje sa:** akýkoľvek AI chat nástroj, ktorý už používaš. Nič na inštaláciu.
+**Vyžaduje sa:** akákoľvek AI chat aplikácia, ktorú už používaš. Nič na inštaláciu.
 
 AI veľa rozpráva a aj tak sa mýli. Tento prompt to zastaví.
 

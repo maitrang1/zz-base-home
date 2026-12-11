@@ -33,10 +33,10 @@ Tämä on puhdas selainpohjainen sovellus. Se toimii selaimen välilehdessä. Ei
 Hostaat sen ilmaiseksi Cloudflare Pagesissa. Asennus kestää noin 15 minuuttia, kerran. Sen jälkeen jaat linkin ja se toimii itsestään.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Avaa ensin `how-to-set-up.md`. Se opastaa jokaisen vaiheen läpi — Google Clou
 
 Yksi linkki. Kuvat Drivessa, tiedot tallennettu, järjestetty ensimmäisestä päivästä lähtien.
 
-Kuvat Drivessa, ei palvelinta, ei postilaatikkokaaosta — jos tämä työkalu helpotti arkeasi, osta minulle korvapuusti. Pieni ele, mutta auttaa minua rakentamaan seuraavan.
+Kuvat Drivessa, ei palvelinta, ei postilaatikkokaaosta — jos tämä sovellus helpotti arkeasi, osta minulle korvapuusti. Pieni ele, mutta auttaa minua rakentamaan seuraavan.
 
-Lahjoituksesi pitää tämän työkalun ilmaisena kaikille. Kiitos.
+Lahjoituksesi pitää tämän sovelluksen ilmaisena kaikille. Kiitos.

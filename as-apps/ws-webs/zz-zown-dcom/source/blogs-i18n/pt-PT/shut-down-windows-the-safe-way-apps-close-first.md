@@ -16,13 +16,13 @@ Cada fecho é pequeno. Mas acumulam-se. Perdes minutos todas as noites, só para
 
 ## Uma Execução Fecha Tudo
 
-Esta pequena ferramenta fecha todas as aplicações ao mesmo tempo. Não clicas em cada uma.
+Esta pequena app fecha todos os programas ao mesmo tempo. Não clicas em cada um.
 
 Pede a cada aplicação que se feche. Corrige o Chrome e o VSCode, para que não te avisem da próxima vez. Depois desliga-se. Executa-la uma vez.
 
 E nunca te apressa. Duas contagens decrescentes, uma antes de fechar seja o que for, outra antes do desligamento. Carrega em qualquer tecla para a parar.
 
-**Da tua responsabilidade:** Guarda primeiro o teu trabalho. A ferramenta não pode fazer isso por ti.
+**Da tua responsabilidade:** Guarda primeiro o teu trabalho. A app não pode fazer isso por ti.
 
 A maioria das aplicações tem gravação automática. Encontra-a, ativa-a, e esquece.
 
@@ -50,7 +50,7 @@ Escolhe a forma que te convém.
 
 > Escreve o teu e-mail. Enviamos um link para um ficheiro zip. Dentro, quatro ficheiros:
 > - `shutdown-windows.bat` — o arranque, é neste que fazes duplo clique
-> - `shutdown-windows.ps1` — a ferramenta que faz o trabalho
+> - `shutdown-windows.ps1` — a app que faz o trabalho
 > - `how-to-set-up.md` — como configurar, passo a passo
 > - `how-to-use-it.md` — cinco formas de a executar
 

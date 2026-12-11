@@ -47,7 +47,7 @@ Nic nie opuszcza twojego komputera. Bez konta, bez chmury, bez przesyłania. Dzi
 
 > Wpisz swój e-mail. Wyślemy link do pliku zip. W środku jeden folder, `command-line-local-runner/`:
 > - `00-start/` — uruchamianie dwukrotnym kliknięciem, jeden plik na system operacyjny
-> - `cli-run/` — samo narzędzie, wersja przeglądarkowa
+> - `cli-run/` — sama aplikacja, wersja przeglądarkowa
 >   - `css/` — style (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logika (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — pliki aplikacji
@@ -58,4 +58,4 @@ Nie powinieneś potrzebować dziesięciu okien terminala, żeby uruchomić dzies
 
 Wybierz swój widok, uruchom polecenia i idź dalej ze swoim dniem. Jeśli to uchroniło cię przed ponownym grzebaniem w historii terminala, pączek umili mi dzień.
 
-Darowizna utrzymuje to narzędzie za darmo. Dziękuję.
+Darowizna utrzymuje tę aplikację za darmo. Dziękuję.

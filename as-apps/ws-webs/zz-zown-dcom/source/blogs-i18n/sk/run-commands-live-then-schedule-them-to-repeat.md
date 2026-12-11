@@ -26,7 +26,7 @@ Toto je časť, ktorú terminál za teba neurobí.
 
 Vyber príkaz, potom vyber, kedy sa spustí. Každý deň o 9 ráno. Iba raz, v deň, ktorý si vyberieš. V okamihu, keď sa zapne tvoj počítač. V okamihu, keď sa zmení súbor. Dokonca aj v okamihu, keď zapojíš nabíjačku.
 
-Nemusíš sám sledovať hodiny. Tento nástroj ich sleduje za teba a spustí príkaz presne v správnej chvíli.
+Nemusíš sám sledovať hodiny. Táto aplikácia ich sleduje za teba a spustí príkaz presne v správnej chvíli.
 
 Klikni na úlohu kedykoľvek, aby si videl, kedy naposledy bežala, a prečítaj si jej skutočný výstup. Vypni ktorúkoľvek úlohu bez toho, aby si ju vymazal. Zapni ju znova neskôr.
 
@@ -55,4 +55,4 @@ Nemalo by ti to nútiť pamätať si spustenie príkazu, ani sedieť a čakať n
 
 Doladiť časovanie na sekundu presne mi zabralo naozaj hodiny práce. Keby to potichu začalo robiť tvoje každodenné úlohy za teba, ľadový čaj by teraz padol vhod.
 
-Dary mi pomáhajú postaviť ďalší nástroj. Ďakujem.
+Dary mi pomáhajú postaviť ďalšiu aplikáciu. Ďakujem.

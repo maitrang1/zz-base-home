@@ -24,4 +24,4 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 Posting hours and daily caps are settings of the channel app (Facebook: `quie_hour_rang`, `capz_mark_dayz` in fb-face-webs).
 
 ## Files
-Our DB: `<data root>/pn-part-data/<fold>/<part>/APPs-zzOWN.com/mk-mark/qp-post-queu/data/qp-post-queu-<id>.db` + `run-queu.lock` while a live run is active. Source (read-only): `.../dc-docs/de-desc-gene/data/de-desc-gene-<id>.db`.
+Our DB: `<data root>/pn-part-data/<fold>/<part>/APPs-zzOWN.com/mk-mark/pq-prod-queu/data/pq-prod-queu-<id>.db` + `run-queu.lock` while a live run is active. Source (read-only): `.../dc-docs/de-desc-gene/data/de-desc-gene-<id>.db`.

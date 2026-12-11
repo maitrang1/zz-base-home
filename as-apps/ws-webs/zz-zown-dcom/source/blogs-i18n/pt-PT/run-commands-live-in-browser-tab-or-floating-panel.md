@@ -47,7 +47,7 @@ Nada sai do teu computador. Sem conta, sem nuvem, sem envios. Corre na tua máqu
 
 > Escreve o teu e-mail. Enviamos a ligação de um ficheiro zip. Lá dentro, uma pasta, `command-line-local-runner/`:
 > - `00-start/` — lançador de duplo clique, um ficheiro por sistema operativo
-> - `cli-run/` — a própria ferramenta, versão navegador
+> - `cli-run/` — a própria app, versão navegador
 >   - `css/` — estilos (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — lógica (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — os ficheiros da aplicação
@@ -58,4 +58,4 @@ Não devias precisar de dez janelas de terminal para executar dez comandos. Um s
 
 Escolhe a tua vista, executa os teus comandos, e segue com o teu dia. Se isto te poupou de andar a escavar o histórico do terminal outra vez, um pastel de nata fazia-me o dia.
 
-O donativo mantém esta ferramenta gratuita. Obrigado.
+O donativo mantém esta app gratuita. Obrigado.

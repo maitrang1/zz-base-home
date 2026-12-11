@@ -26,7 +26,7 @@ Ini bagian yang tidak bisa dilakukan terminal biasa untuk Anda.
 
 Pilih sebuah perintah, lalu pilih kapan ia berjalan. Setiap hari jam 9 pagi. Sekali saja, pada tanggal pilihan Anda. Saat komputer Anda menyala. Saat sebuah file berubah. Bahkan saat Anda mencolokkan charger.
 
-Anda tidak perlu terus memantau jam. Alat ini yang memantau untuk Anda, dan menjalankan perintah tepat saat waktunya tiba.
+Anda tidak perlu terus memantau jam. Aplikasi ini yang memantau untuk Anda, dan menjalankan perintah tepat saat waktunya tiba.
 
 Klik sebuah tugas kapan saja untuk melihat kapan terakhir dijalankan, dan baca hasil sebenarnya. Matikan tugas apa pun tanpa menghapusnya. Nyalakan lagi nanti.
 
@@ -55,4 +55,4 @@ Anda tidak perlu ingat-ingat untuk menjalankan sebuah perintah, atau duduk menun
 
 Butuh waktu berjam-jam sungguhan untuk membuat waktunya tepat, sampai ke detik. Kalau ia diam-diam mulai mengerjakan tugas harian Anda, es teh sekarang rasanya pas sekali.
 
-Donasi membantu saya membangun alat berikutnya. Terima kasih.
+Donasi membantu saya membangun aplikasi berikutnya. Terima kasih.

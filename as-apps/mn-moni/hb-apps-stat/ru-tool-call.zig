@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Run one app check as a child process: capped stdout, timeout, exit code; forked from qp-post-queu ru-tool-call
+// Des: Run one app check as a child process: capped stdout, timeout, exit code; forked from pq-prod-queu ru-tool-call
 // Flo: spawn exe + args (cwd = our data folder) > write stdin, close > read stdout + stderr (cap, timeout) > wait > Outp (exit code, stdout)
 // I/O: exe + args + stdin text (caller) > Outp; ToolFail when it cannot run or is stopped
 // ===================================================================

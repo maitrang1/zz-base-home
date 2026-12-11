@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Scrie mai puțin, obține mai mult. O tastă direcționează AI-ul tău spre răspunsuri scurte și oneste. Funcționează în orice AI.
 ---
 
-**Necesar:** orice instrument de chat AI pe care îl folosești deja. Nimic de instalat.
+**Necesar:** orice aplicație de chat AI pe care o folosești deja. Nimic de instalat.
 
 AI vorbește prea mult și tot greșește. Acest prompt oprește ambele.
 

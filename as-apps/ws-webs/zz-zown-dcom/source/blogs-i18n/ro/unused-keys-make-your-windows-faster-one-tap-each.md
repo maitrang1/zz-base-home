@@ -36,7 +36,7 @@ Un lucru de știut. Apasă de două ori tasta End. Îți închide PC-ul. Nu vrei
 </div>
 
 > Scrie-ți e-mailul. Trimitem un link la fișierul zip. Înăuntru, două fișiere:
-> - `keys-short-script-autohotkey.ahk` — script-ul instrumentului
+> - `keys-short-script-autohotkey.ahk` — script-ul aplicației
 > - `README.md` — cum să îl configurezi și să îl folosești, pas cu pas
 
 O tastă s-a stricat? Nu ai nevoie de o tastatură nouă. Atribuie sarcina acelei taste unei taste de rezervă. O mică schimbare. Continui să lucrezi.

@@ -26,7 +26,7 @@ C'est la partie qu'un terminal ne peut pas faire pour vous.
 
 Choisissez une commande, puis choisissez quand elle s'exécute. Tous les jours à 9h. Une seule fois, à une date de votre choix. Dès que votre ordinateur démarre. Dès qu'un fichier change. Même dès que vous branchez votre chargeur.
 
-Vous n'avez pas à surveiller l'horloge. L'outil le fait pour vous, et exécute la commande à l'instant précis où le moment arrive.
+Vous n'avez pas à surveiller l'horloge. L'appli le fait pour vous, et exécute la commande à l'instant précis où le moment arrive.
 
 Cliquez sur une tâche à tout moment pour voir sa dernière exécution, et lire sa vraie sortie. Désactivez une tâche sans la supprimer. Réactivez-la plus tard.
 

@@ -1,4 +1,4 @@
-# qp-post-queu
+# pq-prod-queu
 The publish queue: every sale copy gets a claims check and a bot or AI label here, then waits to be posted.
 
 ## What it does
@@ -9,11 +9,11 @@ Windows, Linux or macOS. de-desc-gene run at least once. lw-clai-chec and ai-lab
 
 ## Quick start
 ```
-qp-post-queu stat --nich cars
-qp-post-queu runz --nich cars
-qp-post-queu runz --nich cars --live
-qp-post-queu list --nich cars --stat redy
-qp-post-queu show cars_QPJ9_WNMY --nich cars
+pq-prod-queu stat --nich cars
+pq-prod-queu runz --nich cars
+pq-prod-queu runz --nich cars --live
+pq-prod-queu list --nich cars --stat redy
+pq-prod-queu show cars_QPJ9_WNMY --nich cars
 ```
 The first `runz` is a practice run: it shows what would change, writes nothing and calls no tool.
 

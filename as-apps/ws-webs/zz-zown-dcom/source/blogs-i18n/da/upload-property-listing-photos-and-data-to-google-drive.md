@@ -33,10 +33,10 @@ Dette er en ren browser-app. Den kører i en browserfane. Ingen backend. Ingen d
 Du hoster den gratis på Cloudflare Pages. Opsætningen tager cirka 15 minutter, én gang. Derefter deler du linket, og det kører af sig selv.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Du hoster den gratis på Cloudflare Pages. Opsætningen tager cirka 15 minutter,
 
 Ét link. Billeder i Drive, data gemt, organiseret fra dag ét.
 
-Billeder i Drive, ingen server, ingen roderi i indbakken — hvis dette værktøj har gjort det nemmere for dig, så giv mig en pølse. Lille ting, men det hjælper mig med at bygge det næste.
+Billeder i Drive, ingen server, ingen roderi i indbakken — hvis denne app har gjort det nemmere for dig, så giv mig en pølse. Lille ting, men det hjælper mig med at bygge det næste.
 
-Din donation holder dette værktøj gratis for alle. Tak.
+Din donation holder denne app gratis for alle. Tak.

@@ -55,4 +55,4 @@ Du borde inte behöva komma ihåg att köra ett kommando, eller sitta och vänta
 
 Att få timingen exakt rätt, ner till sekunden, tog riktigt många timmar. Om det tyst börjar sköta dina vardagssysslor åt dig, skulle en iste passa perfekt just nu.
 
-Donationer hjälper mig bygga nästa verktyg. Tack.
+Donationer hjälper mig bygga nästa app. Tack.

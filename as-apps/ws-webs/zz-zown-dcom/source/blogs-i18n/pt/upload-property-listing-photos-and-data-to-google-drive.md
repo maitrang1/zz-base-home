@@ -33,10 +33,10 @@ O formulário vem pronto para imóveis: tipo de anúncio, preço, área, quartos
 Hospede de graça no Cloudflare Pages. A configuração leva uns 15 minutos, uma vez só. Depois é só compartilhar o link e ele funciona sozinho.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Abra o `how-to-set-up.md` primeiro. Ele guia cada passo — projeto no Google Cl
 
 As fotos param de se perder em conversas de e-mail. Os dados param de ficar nas anotações de alguém. Um link e tudo está no Drive, organizado, desde o primeiro dia.
 
-Foto no Drive, sem servidor, sem bagunça no inbox — se isso te salvou tempo e estresse, me paga um pastel. Nada demais, só um combustível pra eu continuar fazendo mais ferramenta boa.
+Foto no Drive, sem servidor, sem bagunça no inbox — se isso te salvou tempo e estresse, me paga um pastel. Nada demais, só um combustível pra eu continuar fazendo mais app bom.
 
 Doação pequena ajuda muito. Obrigado.

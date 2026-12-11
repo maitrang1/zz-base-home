@@ -47,7 +47,7 @@ Res no surt del teu ordinador. Sense compte, sense núvol, sense pujades. Funcio
 
 > Escriu el teu correu. T'enviem l'enllaç d'un fitxer zip. A dins, una carpeta, `command-line-local-runner/`:
 > - `00-start/` — llançador de doble clic, un fitxer per sistema operatiu
-> - `cli-run/` — l'eina en si, versió navegador
+> - `cli-run/` — l'app en si, versió navegador
 >   - `css/` — estils (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — lògica (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — els fitxers de l'aplicació
@@ -58,4 +58,4 @@ No hauries de necessitar deu finestres de terminal per executar deu ordres. Una 
 
 Tria la teva vista, executa les teves ordres, i continua amb el teu dia. Si això t'ha estalviat tornar a remenar l'historial del terminal, una xocolata amb melindros m'alegraria el dia.
 
-El donatiu manté aquesta eina gratuïta. Gràcies.
+El donatiu manté aquesta app gratuïta. Gràcies.

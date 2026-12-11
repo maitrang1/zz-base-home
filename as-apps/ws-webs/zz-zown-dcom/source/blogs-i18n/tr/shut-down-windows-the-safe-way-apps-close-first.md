@@ -16,13 +16,13 @@ Her kapanış küçük. Ama toplanıyor. Sadece bilgisayarını kapatmak için h
 
 ## Tek Çalıştırma, Tüm Uygulamaları Kapatır
 
-Bu küçük araç her uygulamayı aynı anda kapatır. Her birine tek tek tıklamazsın.
+Bu küçük uygulama her programı aynı anda kapatır. Her birine tek tek tıklamazsın.
 
 Her uygulamadan kapanmasını ister. Chrome ve VSCode'u düzeltir, böylece bir dahaki sefere seni uyarmazlar. Sonra bilgisayarı kapatır. Bir kere çalıştırırsın.
 
 Ve seni asla acele ettirmez. İki geri sayım, biri herhangi bir şeyi kapatmadan önce, diğeri kapanmadan önce. Durdurmak için herhangi bir tuşa bas.
 
-**Bir sorumluluk size ait:** Önce işini kaydet. Araç bunu senin yerine yapamaz.
+**Bir sorumluluk size ait:** Önce işini kaydet. Uygulama bunu senin yerine yapamaz.
 
 Çoğu uygulamada otomatik kaydetme özelliği var. Onu bul, aç, ve unut gitsin.
 
@@ -50,7 +50,7 @@ Sana uygun olanı seç.
 
 > E-postanı yaz. Bir zip dosya bağlantısı gönderiyoruz. İçinde dört dosya var:
 > - `shutdown-windows.bat` — başlatıcı, çift tıkladığın dosya
-> - `shutdown-windows.ps1` — işi yapan araç
+> - `shutdown-windows.ps1` — işi yapan uygulama
 > - `how-to-set-up.md` — nasıl kurulur, adım adım
 > - `how-to-use-it.md` — çalıştırmanın beş yolu
 

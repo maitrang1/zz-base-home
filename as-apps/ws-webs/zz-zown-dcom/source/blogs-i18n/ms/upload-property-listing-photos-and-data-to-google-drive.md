@@ -33,10 +33,10 @@ Ini aplikasi pelayar tulen. Berjalan dalam tab pelayar. Tiada backend. Tiada pan
 Host percuma di Cloudflare Pages. Persediaan ambil masa lebih kurang 15 minit, sekali sahaja. Selepas itu, kongsi pautan dan ia jalan sendiri.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Buka `how-to-set-up.md` dahulu. Ia pandu setiap langkah — projek Google Cloud,
 
 Satu pautan. Foto dalam Drive, data tersimpan, tersusun dari hari pertama.
 
-Foto masuk Drive, tiada pelayan, peti masuk tak bersepah — kalau alat ni dah jimatkan masa awak, belanja saya teh tarik sekali. Kecil je, tapi cukup buat saya teruskan bina yang seterusnya.
+Foto masuk Drive, tiada pelayan, peti masuk tak bersepah — kalau aplikasi ni dah jimatkan masa awak, belanja saya teh tarik sekali. Kecil je, tapi cukup buat saya teruskan bina yang seterusnya.
 
-Derma anda bantu kekalkan alat ini percuma untuk semua orang. Terima kasih.
+Derma anda bantu kekalkan aplikasi ini percuma untuk semua orang. Terima kasih.

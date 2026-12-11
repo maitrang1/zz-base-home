@@ -16,13 +16,13 @@ Fiecare închidere e mică. Dar se adună. Pierzi minute în fiecare seară, doa
 
 ## O Singură Execuție Le Închide Pe Toate
 
-Această mică unealtă închide toate aplicațiile odată. Nu dai clic pe fiecare.
+Această mică aplicație închide toate programele odată. Nu dai clic pe fiecare.
 
 Cere fiecărei aplicații să se închidă. Repară Chrome și VSCode, ca să nu te mai avertizeze data viitoare. Apoi se închide. O rulezi o dată.
 
 Și nu te grăbește niciodată. Două numărători inverse, una înainte să închidă ceva, una înainte de oprire. Apasă orice tastă ca s-o oprești.
 
-**O singură responsabilitate rămâne a ta:** Salvează-ți mai întâi munca. Unealta nu poate face asta în locul tău.
+**O singură responsabilitate rămâne a ta:** Salvează-ți mai întâi munca. Aplicația nu poate face asta în locul tău.
 
 Majoritatea aplicațiilor au salvare automată. Găsește-o, activeaz-o, și uită de ea.
 
@@ -50,7 +50,7 @@ Alege calea care ți se potrivește.
 
 > Scrie-ți e-mailul. Trimitem un link pentru fișierul zip. Înăuntru, patru fișiere:
 > - `shutdown-windows.bat` — starterul, pe acesta dai dublu clic
-> - `shutdown-windows.ps1` — unealta care face treaba
+> - `shutdown-windows.ps1` — aplicația care face treaba
 > - `how-to-set-up.md` — cum să-l configurezi, pas cu pas
 > - `how-to-use-it.md` — cinci moduri de a-l rula
 

@@ -33,10 +33,10 @@ excerpt: رابط واحد، تطبيق بسيط وخفيف. يستطيع أي �
 استضفه مجاناً على Cloudflare Pages. الإعداد يستغرق حوالي 15 دقيقة، مرة واحدة فقط. بعد ذلك شارك الرابط وسيعمل من تلقاء نفسه.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: رابط واحد، تطبيق بسيط وخفيف. يستطيع أي �
 
 الصور لن تضيع بعد الآن في سلاسل البريد الإلكتروني. البيانات لن تعيش في ملاحظات شخص ما. رابط واحد وكل شيء في Drive، منظم، من اليوم الأول.
 
-الصور في Drive، لا سيرفر، لا فوضى في البريد — إن كانت هذه الأداة سهّلت عليك الأمر، اشترِ لي شاورما. مجرد وجبة بسيطة تساعدني على بناء الأداة التالية.
+الصور في Drive، لا سيرفر، لا فوضى في البريد — إن كان هذا التطبيق سهّل عليك الأمر، اشترِ لي شاورما. مجرد وجبة بسيطة تساعدني على بناء التطبيق التالي.
 
 تبرعك، لا الإعلانات، يُبقي هذا مجاناً للجميع. شكراً لك.

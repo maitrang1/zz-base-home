@@ -33,10 +33,10 @@ excerpt: หนึ่งลิงก์ แอปเบาและใช้ง�
 โฮสต์ฟรีบน Cloudflare Pages ตั้งค่าครั้งเดียวประมาณ 15 นาที หลังจากนั้นแชร์ลิงก์แล้วปล่อยให้มันทำงานเอง
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: หนึ่งลิงก์ แอปเบาและใช้ง�
 
 หนึ่งลิงก์ รูปภาพอยู่ใน Drive ข้อมูลบันทึกไว้ จัดระเบียบตั้งแต่วันแรก
 
-รูปไม่หายในอีเมล ข้อมูลไม่ต้องพึ่งโน้ตใคร — ถ้าเครื่องมือนี้ช่วยคุณได้จริง ลองซื้อชาเย็นให้ผมสักแก้ว เป็นกำลังใจให้สร้างเครื่องมือต่อไป
+รูปไม่หายในอีเมล ข้อมูลไม่ต้องพึ่งโน้ตใคร — ถ้าแอปนี้ช่วยคุณได้จริง ลองซื้อชาเย็นให้ผมสักแก้ว เป็นกำลังใจให้สร้างแอปต่อไป
 
-บริจาคช่วยให้เครื่องมือนี้ฟรีสำหรับทุกคน ขอบคุณครับ
+บริจาคช่วยให้แอปนี้ฟรีสำหรับทุกคน ขอบคุณครับ

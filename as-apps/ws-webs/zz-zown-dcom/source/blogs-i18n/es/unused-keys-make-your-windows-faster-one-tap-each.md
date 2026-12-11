@@ -36,7 +36,7 @@ Una cosa a saber. Doble toque en la tecla End. Apaga tu PC. ¿No quieres eso? Ab
 </div>
 
 > Escribe tu email. Enviamos un enlace a un archivo zip. Dentro, dos archivos:
-> - `keys-short-script-autohotkey.ahk` — el script de la herramienta
+> - `keys-short-script-autohotkey.ahk` — el script de la app
 > - `README.md` — cómo configurarlo y usarlo, paso a paso
 
 ¿Se te rompió una tecla? No necesitas un teclado nuevo. Dale el trabajo de esa tecla a una tecla de repuesto. Un pequeño cambio. Sigues trabajando.

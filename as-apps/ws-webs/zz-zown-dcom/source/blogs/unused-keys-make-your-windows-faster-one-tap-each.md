@@ -36,7 +36,7 @@ One thing to know. Double-tap the End key. It shuts down your PC. Do not want th
 </div>
 
 > Type your email. We send a zip file link. Inside, two files:
-> - `keys-short-script-autohotkey.ahk` — the tool script
+> - `keys-short-script-autohotkey.ahk` — the app script
 > - `README.md` — how to set it up and use it, step by step
 
 Is a key broken? You do not need a new keyboard. Give that key's job to a spare key. One small change. You keep working.

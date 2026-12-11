@@ -33,10 +33,10 @@ Aceasta este o aplicație pur browser. Rulează într-o filă de browser. Fără
 O găzduiești gratuit pe Cloudflare Pages. Configurarea durează aproximativ 15 minute, o singură dată. După aceea, partajezi link-ul și rulează singură.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Deschide `how-to-set-up.md` mai întâi. Te ghidează prin fiecare pas — proie
 
 Un link. Fotografii în Drive, date salvate, organizate din prima zi.
 
-Fotografii în Drive, fără server, fără haos în căsuța de e-mail — dacă unealta asta ți-a ușurat munca, dă-mi un covrig. Mic lucru, dar mă ajută să construiesc următorul.
+Fotografii în Drive, fără server, fără haos în căsuța de e-mail — dacă aplicația asta ți-a ușurat munca, dă-mi un covrig. Mic lucru, dar mă ajută să construiesc următorul.
 
-Donația ta mă ajută să fac mai multe unelte. Mulțumesc.
+Donația ta mă ajută să fac mai multe aplicații. Mulțumesc.

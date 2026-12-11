@@ -67,7 +67,7 @@ Die meisten wählen den Autostart. Einmal einrichten. Vergessen.
 </div>
 
 > Gib deine E-Mail ein. Wir schicken einen Zip-Datei-Link. Darin sind drei Dateien:
-> - `start-window-auto-open-apps.vbs` — das Werkzeug
+> - `start-window-auto-open-apps.vbs` — die App
 > - `start-window-how-to-set-up.md` — Schritt für Schritt einrichten
 > - `start-window-how-to-use-it.md` — fünf Möglichkeiten zum Ausführen
 

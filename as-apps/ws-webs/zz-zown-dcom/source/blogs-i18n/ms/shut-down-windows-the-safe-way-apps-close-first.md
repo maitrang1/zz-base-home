@@ -16,13 +16,13 @@ Setiap penutupan kecil. Tetapi semuanya bertambah. Anda kehilangan beberapa mini
 
 ## Satu Pelaksanaan, Semua Ditutup
 
-Alat kecil ini menutup setiap aplikasi sekaligus. Anda tidak klik satu demi satu.
+Aplikasi kecil ini menutup setiap program sekaligus. Anda tidak klik satu demi satu.
 
 Ia meminta setiap aplikasi untuk ditutup. Ia membetulkan Chrome dan VSCode, supaya mereka tidak memberi amaran pada kali seterusnya. Kemudian ia dimatikan. Anda jalankan sekali.
 
 Dan ia tidak pernah mengejar anda. Dua pengiraan mundur, satu sebelum ia menutup apa-apa, satu sebelum dimatikan. Tekan sebarang kekunci untuk menghentikannya.
 
-**Satu tanggungjawab kekal pada anda:** Simpan kerja anda dahulu. Alat tidak boleh melakukan itu untuk anda.
+**Satu tanggungjawab kekal pada anda:** Simpan kerja anda dahulu. Aplikasi tidak boleh melakukan itu untuk anda.
 
 Kebanyakan aplikasi ada ciri simpan automatik. Cari ia, hidupkan, dan lupakan.
 
@@ -50,7 +50,7 @@ Pilih cara yang sesuai dengan anda.
 
 > Taip e-mel anda. Kami hantar pautan fail zip. Di dalamnya, empat fail:
 > - `shutdown-windows.bat` — pemula, anda klik dua kali yang ini
-> - `shutdown-windows.ps1` — alat yang buat kerja sebenar
+> - `shutdown-windows.ps1` — aplikasi yang buat kerja sebenar
 > - `how-to-set-up.md` — cara tetapkan, langkah demi langkah
 > - `how-to-use-it.md` — lima cara untuk menjalankannya
 

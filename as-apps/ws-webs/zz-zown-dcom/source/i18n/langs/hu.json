@@ -1,20 +1,20 @@
 {
   "meta": {
-    "description": "Eszközöket készítünk, hogy gyorsabban dolgozz. Kicsi fájlok. Nincs telepítés. Offline is működik. Ingyen megosztjuk mindenkivel."
+    "description": "Alkalmazásokat készítünk, hogy gyorsabban dolgozz. Kicsi fájlok. Nincs telepítés. Offline is működik. Ingyen megosztjuk mindenkivel."
   },
   "home": {
-    "page_title": "Ingyenes eszközök, amiket gyorsan megszerzel, hogy gyorsabban dolgozz",
+    "page_title": "Ingyenes alkalmazások, amiket gyorsan megszerzel, hogy gyorsabban dolgozz",
     "h1_line1": "Szerezd Meg Gyorsan",
     "h1_line2": "Dolgozz Gyorsabban",
     "sub": "Nincs fiók. Nincs szerződés. Nincs fizetés.",
-    "loop_lead": "Gyakran készítünk új eszközöket.",
-    "loop_body": "Amint elkészül egy eszköz, küldünk neked egyetlen e-mailt. Semmi spam. Bármikor leiratkozhatsz."
+    "loop_lead": "Gyakran készítünk új alkalmazásokat.",
+    "loop_body": "Amint elkészül egy alkalmazás, küldünk neked egyetlen e-mailt. Semmi spam. Bármikor leiratkozhatsz."
   },
   "about": {
     "page_title": "Rólunk — Szerezd meg gyorsan, dolgozz gyorsabban",
-    "why_body": "Eszközöket készítünk, hogy gyorsabban dolgozz. Ingyen megosztjuk mindenkivel.",
-    "how_body": "Válassz egy eszközt, amire szükséged van. Írd be az e-mailed. Elküldjük a zip fájl linkjét. A link 7 nap múlva lejár.",
-    "tool_body_1": "Minden eszköz egy dolgot csinál. Kicsi fájl, semmi felesleges.",
+    "why_body": "Alkalmazásokat készítünk, hogy gyorsabban dolgozz. Ingyen megosztjuk mindenkivel.",
+    "how_body": "Válassz egy alkalmazást, amire szükséged van. Írd be az e-mailed. Elküldjük a zip fájl linkjét. A link 7 nap múlva lejár.",
+    "tool_body_1": "Minden alkalmazás egy dolgot csinál. Kicsi fájl, semmi felesleges.",
     "tool_body_2": "Nincs internet. Nincs felhőszolgáltatás. Csak nyisd meg és indítsd."
   },
   "blogs": {

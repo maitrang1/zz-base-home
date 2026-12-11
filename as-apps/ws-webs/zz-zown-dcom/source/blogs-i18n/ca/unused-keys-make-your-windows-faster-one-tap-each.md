@@ -36,7 +36,7 @@ Una cosa a saber. Toca dues vegades la tecla End. Això apaga el teu PC. No ho v
 </div>
 
 > Escriu el teu email. Enviem un enllaç a un fitxer zip. A dins, dos fitxers:
-> - `keys-short-script-autohotkey.ahk` — el script de l'eina
+> - `keys-short-script-autohotkey.ahk` — el script de l'app
 > - `README.md` — com configurar-lo i utilitzar-lo, pas a pas
 
 S'ha trencat una tecla? No necessites un teclat nou. Assigna la feina d'aquesta tecla a una de reserva. Un petit canvi. Continues treballant.

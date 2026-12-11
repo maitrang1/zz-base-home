@@ -36,7 +36,7 @@ script 在后台安静地运行。在浏览器和编辑器里一直工作。
 </div>
 
 > 输入你的 email。我们发送一个 zip 文件链接。里面有两个文件：
-> - `keys-short-script-autohotkey.ahk` — 工具 script
+> - `keys-short-script-autohotkey.ahk` — 应用 script
 > - `README.md` — 如何设置和使用，一步一步
 
 键坏了？不需要买新键盘。把那个键的功能分配给备用键。一个小改动。继续工作。

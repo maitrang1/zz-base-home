@@ -36,7 +36,7 @@ Jedno trzeba wiedzieć. Dwukrotnie naciśnij klawisz End. To wyłącza twój kom
 </div>
 
 > Wpisz swój e-mail. Wyślemy link do pliku zip. Wewnątrz, dwa pliki:
-> - `keys-short-script-autohotkey.ahk` — script narzędzia
+> - `keys-short-script-autohotkey.ahk` — script aplikacji
 > - `README.md` — jak go skonfigurować i używać, krok po kroku
 
 Klawisz się zepsuł? Nie potrzebujesz nowej klawiatury. Przypisz zadanie tego klawisza do zapasowego. Jedna mała zmiana. Pracujesz dalej.

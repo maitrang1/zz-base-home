@@ -36,7 +36,7 @@ script가 배경에서 조용히 실행됩니다. 브라우저와 에디터에�
 </div>
 
 > 이메일을 입력하세요. zip 파일 링크를 보내드립니다. 안에 두 개의 파일이 있습니다:
-> - `keys-short-script-autohotkey.ahk` — 도구 script
+> - `keys-short-script-autohotkey.ahk` — 앱 script
 > - `README.md` — 설치 및 사용 방법, 단계별
 
 키가 고장났나요? 새 키보드가 필요하지 않습니다. 그 키의 역할을 예비 키에 할당하세요. 작은 변경 하나. 계속 작업할 수 있습니다.

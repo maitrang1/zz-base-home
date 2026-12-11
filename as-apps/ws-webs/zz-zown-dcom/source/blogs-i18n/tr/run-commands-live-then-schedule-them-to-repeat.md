@@ -26,7 +26,7 @@ Bu, bir terminalin senin için yapamayacağı kısım.
 
 Bir komut seç, sonra ne zaman çalışacağını seç. Her gün sabah 9'da. Sadece bir kez, seçtiğin bir tarihte. Bilgisayarın açıldığı an. Bir dosyanın değiştiği an. Şarj cihazını taktığın an bile.
 
-Saati sürekli izlemek zorunda değilsin. Bu araç senin yerine izler, ve tam doğru an geldiğinde komutu çalıştırır.
+Saati sürekli izlemek zorunda değilsin. Bu uygulama senin yerine izler, ve tam doğru an geldiğinde komutu çalıştırır.
 
 İstediğin an bir işe tıkla, en son ne zaman çalıştığını gör, gerçek çıktısını oku. Bir işi silmeden kapatabilirsin. Sonra tekrar açabilirsin.
 
@@ -55,4 +55,4 @@ Bir komutu çalıştırmayı hatırlamak zorunda kalmamalısın, doğru anı bek
 
 Zamanlamayı saniyesine kadar doğru ayarlamak gerçekten saatler sürdü. Sessizce her gün senin işlerini yapmaya başlarsa, şu an bir buzlu çay tam kararında olur.
 
-Bağışlar bir sonraki aracı yapmama yardımcı oluyor. Teşekkürler.
+Bağışlar bir sonraki uygulamayı yapmama yardımcı oluyor. Teşekkürler.

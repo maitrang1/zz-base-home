@@ -67,7 +67,7 @@ excerpt: Всяка сутрин отваряш едни и същи прило�
 </div>
 
 > Въведи имейла си. Изпращаме линк към zip файл. Вътре три файла:
-> - `start-window-auto-open-apps.vbs` — инструментът
+> - `start-window-auto-open-apps.vbs` — приложението
 > - `start-window-how-to-set-up.md` — как да го настроиш, стъпка по стъпка
 > - `start-window-how-to-use-it.md` — пет начина за пускане
 

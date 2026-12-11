@@ -36,7 +36,7 @@ Eén ding om te weten. Dubbel tik op de End-toets. Dat schakelt je pc uit. Wil j
 </div>
 
 > Typ je e-mail. We sturen een zip-bestand link. Binnen, twee bestanden:
-> - `keys-short-script-autohotkey.ahk` — het script van de tool
+> - `keys-short-script-autohotkey.ahk` — het script van de app
 > - `README.md` — hoe het in te stellen en te gebruiken, stap voor stap
 
 Is een toets kapot? Je hebt geen nieuw toetsenbord nodig. Geef de taak van die toets aan een reservetoets. Een kleine verandering. Je blijft werken.

@@ -1,20 +1,20 @@
 {
   "meta": {
-    "description": "Stvaramo alate da radiš brže. Male datoteke. Bez instalacije. Rade offline. Dijelimo ih besplatno sa svima."
+    "description": "Stvaramo aplikacije da radiš brže. Male datoteke. Bez instalacije. Rade offline. Dijelimo ih besplatno sa svima."
   },
   "home": {
-    "page_title": "Besplatni alati koje imaš brzo da radiš brže",
+    "page_title": "Besplatne aplikacije koje imaš brzo da radiš brže",
     "h1_line1": "Imaj Brzo",
     "h1_line2": "Radi Brže",
     "sub": "Bez računa. Bez ugovora. Bez plaćanja.",
-    "loop_lead": "Često pravimo nove alate.",
-    "loop_body": "Kada je alat spreman, pošaljemo ti jedan e-mail. Bez spama. Odjavi se kad god želiš."
+    "loop_lead": "Često pravimo nove aplikacije.",
+    "loop_body": "Kada je aplikacija spremna, pošaljemo ti jedan e-mail. Bez spama. Odjavi se kad god želiš."
   },
   "about": {
     "page_title": "O nama — Imaj brzo, radi brže",
-    "why_body": "Stvaramo alate da radiš brže. Dijelimo ih besplatno sa svima.",
-    "how_body": "Izaberi alat koji ti treba. Upiši svoj e-mail. Poslat ćemo ti poveznicu na zip datoteku. Poveznica istječe za 7 dana.",
-    "tool_body_1": "Svaki alat radi jednu stvar. Mala datoteka, ništa ekstra.",
+    "why_body": "Stvaramo aplikacije da radiš brže. Dijelimo ih besplatno sa svima.",
+    "how_body": "Izaberi aplikaciju koja ti treba. Upiši svoj e-mail. Poslat ćemo ti poveznicu na zip datoteku. Poveznica istječe za 7 dana.",
+    "tool_body_1": "Svaka aplikacija radi jednu stvar. Mala datoteka, ništa ekstra.",
     "tool_body_2": "Bez interneta. Bez usluga u oblaku. Samo otvori i počni."
   },
   "blogs": {

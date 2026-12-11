@@ -26,7 +26,7 @@ Questa è la parte che un terminale non può fare per te.
 
 Scegli un comando, poi scegli quando parte. Ogni giorno alle 9 del mattino. Una sola volta, in una data scelta da te. Nel momento in cui il tuo computer si accende. Nel momento in cui un file cambia. Persino nel momento in cui attacchi il caricabatterie.
 
-Non devi restare a guardare l'orologio. Ci pensa lo strumento al posto tuo, ed esegue il comando esattamente quando arriva il momento.
+Non devi restare a guardare l'orologio. Ci pensa l'app al posto tuo, ed esegue il comando esattamente quando arriva il momento.
 
 Clicca su un job in qualsiasi momento per vedere quando è partito l'ultima volta, e leggere il suo vero output. Spegni un job senza cancellarlo. Riaccendilo più tardi.
 
@@ -55,4 +55,4 @@ Non dovresti doverti ricordare di eseguire un comando, né sederti ad aspettare 
 
 Per mettere a punto il tempismo al secondo ci sono volute ore vere. Se iniziasse a farti le faccende di ogni giorno in silenzio, un caffè freddo ci starebbe proprio bene adesso.
 
-Le donazioni mi aiutano a costruire il prossimo strumento. Grazie.
+Le donazioni mi aiutano a costruire la prossima app. Grazie.

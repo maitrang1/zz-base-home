@@ -33,10 +33,10 @@ C'est une application entièrement dans le navigateur. Elle tourne dans un ongle
 Hébergez-la gratuitement sur Cloudflare Pages. La configuration prend environ 15 minutes, une seule fois. Ensuite, partagez le lien et ça tourne tout seul.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Ouvrez d'abord `how-to-set-up.md`. Il vous guide à chaque étape — projet Goo
 
 Les photos ne se perdent plus dans les fils d'e-mails. Les données ne vivent plus dans les notes de quelqu'un. Un lien et tout est dans Drive, organisé, dès le premier jour.
 
-Photos dans Drive, boite mail au calme, données bien rangées — si tout ça vous a simplifié la vie, offrez-moi un café. Ce petit geste m'aide à continuer à construire des outils comme celui-ci.
+Photos dans Drive, boite mail au calme, données bien rangées — si tout ça vous a simplifié la vie, offrez-moi un café. Ce petit geste m'aide à continuer à construire des applis comme celle-ci.
 
-Votre donation garde cet outil gratuit pour tous. Merci.
+Votre donation garde cette appli gratuite pour tous. Merci.

@@ -16,13 +16,13 @@ Jokainen sulkeminen on pieni. Mutta ne kertyvät. Menetät minuutteja joka ilta 
 
 ## Yksi Suoritus Sulkee Kaiken
 
-Tämä pieni työkalu sulkee kaikki sovellukset kerralla. Et klikkaa jokaista erikseen.
+Tämä pieni sovellus sulkee kaikki ohjelmat kerralla. Et klikkaa jokaista erikseen.
 
 Se pyytää jokaista sovellusta sulkeutumaan. Se korjaa Chromen ja VSCoden, jotta ne eivät varoita sinua ensi kerralla. Sitten se sammuttaa koneen. Suoritat sen kerran.
 
 Eikä se koskaan kiirehdi sinua. Kaksi laskuria, yksi ennen kuin se sulkee mitään, toinen ennen sammutusta. Paina mitä tahansa näppäintä pysäyttääksesi sen.
 
-**Huomioitava seikka:** Tallenna ensin työsi. Sitä työkalu ei voi tehdä puolestasi.
+**Huomioitava seikka:** Tallenna ensin työsi. Sitä sovellus ei voi tehdä puolestasi.
 
 Useimmissa sovelluksissa on automaattitallennus. Etsi se, laita se päälle, ja unohda koko juttu.
 
@@ -50,7 +50,7 @@ Valitse se, mikä sopii sinulle.
 
 > Kirjoita sähköpostiosoitteesi. Lähetämme zip-tiedoston linkin. Sisällä neljä tiedostoa:
 > - `shutdown-windows.bat` — käynnistäjä, tätä kaksoisnapsautat
-> - `shutdown-windows.ps1` — työkalu, joka tekee työn
+> - `shutdown-windows.ps1` — sovellus, joka tekee työn
 > - `how-to-set-up.md` — kuinka se asetetaan, askel askeleelta
 > - `how-to-use-it.md` — viisi tapaa suorittaa se
 

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: One weekly report: per niche the qp-post-queu status changes in the week and the queue now, per fb-face-webs account the Marketplace listings made, sold and live and the actions in the week; one plain body + the numbers as JSON; live saves it as a new version
+// Des: One weekly report: per niche the pq-prod-queu status changes in the week and the queue now, per fb-face-webs account the Marketplace listings made, sold and live and the actions in the week; one plain body + the numbers as JSON; live saves it as a new version
 // Flo: week (given or the last full one) > each niche: qp DB there? > week + now counts · each fb account: ledger + actions > body text + JSON > live: save (same body = not saved)
 // I/O: Ctx (paths, settings, now, week) > Resu; sources only read; the report DB changes only when live
 // ===================================================================

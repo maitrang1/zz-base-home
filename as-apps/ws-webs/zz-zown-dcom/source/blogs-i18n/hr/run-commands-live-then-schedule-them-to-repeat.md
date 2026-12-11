@@ -26,7 +26,7 @@ Ovo je dio koji terminal ne može učiniti umjesto tebe.
 
 Odaberi naredbu, zatim odaberi kad se pokreće. Svaki dan u 9 ujutro. Samo jednom, na datum koji odabereš. U trenutku kad se tvoje računalo uključi. U trenutku kad se datoteka promijeni. Čak i u trenutku kad spojiš punjač.
 
-Ne moraš sam gledati sat. Ovaj alat gleda umjesto tebe, i pokreće naredbu točno u pravom trenutku.
+Ne moraš sam gledati sat. Ova aplikacija gleda umjesto tebe, i pokreće naredbu točno u pravom trenutku.
 
 Klikni na zadatak bilo kada da vidiš kad je zadnji put radio, i pročitaj njegov stvarni izlaz. Isključi bilo koji zadatak bez brisanja. Uključi ga ponovno kasnije.
 
@@ -55,4 +55,4 @@ Ne bi trebao pamtiti da pokreneš naredbu, niti sjediti i čekati pravi trenutak
 
 Namještanje vremena do sekunde je stvarno oduzelo sate rada. Kad bi tiho počeo obavljati tvoje svakodnevne poslove umjesto tebe, ledeni čaj bi sad baš dobro sjeo.
 
-Donacije mi pomažu izgraditi sljedeći alat. Hvala.
+Donacije mi pomažu izgraditi sljedeću aplikaciju. Hvala.

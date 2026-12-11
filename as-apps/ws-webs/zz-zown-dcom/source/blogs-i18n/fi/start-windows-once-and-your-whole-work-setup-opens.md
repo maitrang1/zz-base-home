@@ -67,7 +67,7 @@ Useimmat valitsevat automaattikäynnistyksen. Asetat sen kerran. Unohdat sen.
 </div>
 
 > Kirjoita sähköpostiosoitteesi. Lähetämme zip-tiedoston linkin. Sisällä kolme tiedostoa:
-> - `start-window-auto-open-apps.vbs` — työkalu
+> - `start-window-auto-open-apps.vbs` — sovellus
 > - `start-window-how-to-set-up.md` — kuinka se asetetaan, askel askeleelta
 > - `start-window-how-to-use-it.md` — viisi tapaa suorittaa se
 

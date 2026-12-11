@@ -17,7 +17,7 @@
 "pt-prod-temp": {"path": "as-apps/op-oper/pt-prod-temp", "argz": ["stat", "--nich", "cars", "--json"]},
 "pm-prod-mast": {"path": "as-apps/op-oper/pm-prod-mast", "argz": ["stat", "--nich", "cars", "--json"]},
 "de-desc-gene": {"path": "as-apps/dc-docs/de-desc-gene", "argz": ["stat", "--nich", "cars", "--json"]},
-"qp-post-queu": {"path": "as-apps/mk-mark/qp-post-queu", "argz": ["stat", "--nich", "cars", "--json"]},
+"pq-prod-queu": {"path": "as-apps/mk-mark/pq-prod-queu", "argz": ["stat", "--nich", "cars", "--json"]},
 "lw-clai-chec": {"path": "as-apps/se-secu/lw-clai-chec", "argz": ["stat", "--json"]},
 "ai-labe-stam": {"path": "as-apps/se-secu/ai-labe-stam", "argz": ["stat", "--json"]},
 "ap-queu-gate": {"path": "as-apps/se-secu/ap-queu-gate", "argz": ["stat", "--json"]},

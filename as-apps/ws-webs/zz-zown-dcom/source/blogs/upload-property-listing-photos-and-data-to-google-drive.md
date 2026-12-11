@@ -33,10 +33,10 @@ This is a pure browser app. It runs in a browser tab. No backend. No database. N
 You host it free on Cloudflare Pages. Setup takes about 15 minutes, one time. After that, share the link and it runs itself.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Open `how-to-set-up.md` first. It walks you through every step — Google Cloud 
 
 One link. Photos in Drive, data saved, organized from day one.
 
-Photos filed, data saved, no inbox chaos — if this tool did that for you, grab me a hot dog.
+Photos filed, data saved, no inbox chaos — if this app did that for you, grab me a hot dog.
 
 Donate if it saved you time. Thank you.

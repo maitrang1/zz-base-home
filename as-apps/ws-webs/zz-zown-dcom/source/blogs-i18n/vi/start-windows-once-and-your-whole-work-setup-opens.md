@@ -67,7 +67,7 @@ Hầu hết mọi người chọn tự động khởi động. Bạn cài một 
 </div>
 
 > Nhập email của bạn. Chúng tôi gửi một link file zip. Bên trong có ba file:
-> - `start-window-auto-open-apps.vbs` — công cụ
+> - `start-window-auto-open-apps.vbs` — ứng dụng
 > - `start-window-how-to-set-up.md` — cách thiết lập, từng bước một
 > - `start-window-how-to-use-it.md` — năm cách để chạy
 

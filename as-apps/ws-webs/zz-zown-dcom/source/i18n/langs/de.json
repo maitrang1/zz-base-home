@@ -1,20 +1,20 @@
 {
   "meta": {
-    "description": "Wir bauen Tools, mit denen du schneller arbeitest. Kleine Dateien. Keine Installation. Funktioniert offline. Wir teilen sie kostenlos mit allen."
+    "description": "Wir bauen Apps, mit denen du schneller arbeitest. Kleine Dateien. Keine Installation. Funktioniert offline. Wir teilen sie kostenlos mit allen."
   },
   "home": {
-    "page_title": "Kostenlose Tools, die du schnell hast, um schneller zu arbeiten",
+    "page_title": "Kostenlose Apps, die du schnell hast, um schneller zu arbeiten",
     "h1_line1": "Schnell holen",
     "h1_line2": "Schneller arbeiten",
     "sub": "Kein Konto. Kein Vertrag. Keine Zahlung.",
-    "loop_lead": "Wir bauen oft neue Tools.",
-    "loop_body": "Ist ein Tool fertig, schicken wir dir eine einzige E-Mail. Kein Spam. Du kannst jederzeit aussteigen."
+    "loop_lead": "Wir bauen oft neue Apps.",
+    "loop_body": "Ist eine App fertig, schicken wir dir eine einzige E-Mail. Kein Spam. Du kannst jederzeit aussteigen."
   },
   "about": {
     "page_title": "Über uns — Schnell holen, schneller arbeiten",
-    "why_body": "Wir bauen Tools, mit denen du schneller arbeitest. Wir teilen sie kostenlos mit allen.",
-    "how_body": "Wähl ein Tool, das du brauchst. Gib deine E-Mail ein. Wir schicken dir den Zip-Link. Der Link läuft nach 7 Tagen ab.",
-    "tool_body_1": "Jedes Tool macht eine Sache. Kleine Datei, nichts Überflüssiges.",
+    "why_body": "Wir bauen Apps, mit denen du schneller arbeitest. Wir teilen sie kostenlos mit allen.",
+    "how_body": "Wähl eine App, die du brauchst. Gib deine E-Mail ein. Wir schicken dir den Zip-Link. Der Link läuft nach 7 Tagen ab.",
+    "tool_body_1": "Jede App macht eine Sache. Kleine Datei, nichts Überflüssiges.",
     "tool_body_2": "Kein Internet. Keine Cloud-Dienste. Einfach öffnen und loslegen."
   },
   "blogs": {

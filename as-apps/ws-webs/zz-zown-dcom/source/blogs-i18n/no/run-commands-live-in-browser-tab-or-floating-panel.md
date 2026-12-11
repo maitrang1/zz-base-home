@@ -47,7 +47,7 @@ Ingenting forlater PC-en din. Ingen konto, ingen sky, ingen opplasting. Den kjø
 
 > Skriv inn e-posten din. Vi sender en lenke til en zip-fil. Inni ligger én mappe, `command-line-local-runner/`:
 > - `00-start/` — dobbeltklikk-starter, én fil per operativsystem
-> - `cli-run/` — selve verktøyet, nettleserversjonen
+> - `cli-run/` — selve appen, nettleserversjonen
 >   - `css/` — stiler (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logikk (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — app-filene
@@ -58,4 +58,4 @@ Du burde ikke trenge ti terminalvinduer for å kjøre ti kommandoer. Én fane, e
 
 Velg visningen din, kjør kommandoene dine, og fortsett med dagen din. Hvis dette reddet deg fra å grave i terminalhistorikk igjen, ville en skillingsbolle gjort dagen min.
 
-Donasjon hjelper meg å lage flere verktøy. Takk.
+Donasjon hjelper meg å lage flere apper. Takk.

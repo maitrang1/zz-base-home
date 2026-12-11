@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Read one qp-post-queu DB (read-only): status changes in a week per channel + kind, and the queue now per channel + status
+// Des: Read one pq-prod-queu DB (read-only): status changes in a week per channel + kind, and the queue now per channel + status
 // Flo: file there? > open read-only > shape check (item + evnt columns) > grouped counts
 // I/O: DB path + week edges > Cnt rows (arena owned); null when the file is missing; QpSchema when the shape is unknown
 // ===================================================================

@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Weniger tippen, mehr bekommen. Eine Taste lenkt deine KI zu kurzen, ehrlichen Antworten. Funktioniert in jeder KI.
 ---
 
-**Erforderlich:** jedes KI-Chat-Tool, das du bereits nutzt. Nichts zu installieren.
+**Erforderlich:** jede KI-Chat-App, die du bereits nutzt. Nichts zu installieren.
 
 KI redet zu viel und liegt trotzdem oft falsch. Dieser Prompt stoppt beides.
 

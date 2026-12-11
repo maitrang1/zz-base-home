@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Type less, get more. One key steers your AI to short, honest answers. Works in any AI.
 ---
 
-**Require:** any AI chat tool you already use. Nothing to install.
+**Require:** any AI chat app you already use. Nothing to install.
 
 AI talks too much and still gets things wrong. This prompt stops both.
 

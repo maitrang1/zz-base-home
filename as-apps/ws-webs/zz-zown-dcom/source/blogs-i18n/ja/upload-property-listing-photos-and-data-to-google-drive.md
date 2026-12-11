@@ -33,10 +33,10 @@ excerpt: リンク一つ、シンプルで軽量なアプリ。誰でも写真�
 Cloudflare Pagesで無料ホスト。セットアップは一度だけ、約15分。あとはリンクを共有すれば自動で動く。
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Cloudflare Pagesで無料ホスト。セットアップは一度だけ、約15�
 
 写真がメールスレッドの中に埋もれることがなくなる。データが誰かのメモの中で眠ることもなくなる。リンク一つで、初日からすべてがDriveに整理された状態で入っている。
 
-写真はDriveへ、受信トレイは静かに、データは迷子にならない——それが実現できたなら、たこ焼きを一皿おごってほしい。その分だけ、次のツールを作る力になる。
+写真はDriveへ、受信トレイは静かに、データは迷子にならない——それが実現できたなら、たこ焼きを一皿おごってほしい。その分だけ、次のアプリを作る力になる。
 
-寄付はこのツールを無料で使い続けるための支えになる。ありがとう。
+寄付はこのアプリを無料で使い続けるための支えになる。ありがとう。

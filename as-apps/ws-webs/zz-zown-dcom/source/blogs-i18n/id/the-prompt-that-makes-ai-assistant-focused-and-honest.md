@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Ketik lebih sedikit, dapatkan lebih banyak. Satu tombol mengarahkan AI ke jawaban singkat dan jujur. Bekerja di AI mana pun.
 ---
 
-**Persyaratan:** alat obrolan AI apa pun yang sudah kamu gunakan. Tidak perlu instalasi.
+**Persyaratan:** aplikasi obrolan AI apa pun yang sudah kamu gunakan. Tidak perlu instalasi.
 
 AI terlalu banyak bicara dan tetap saja salah. Prompt ini menghentikan keduanya.
 

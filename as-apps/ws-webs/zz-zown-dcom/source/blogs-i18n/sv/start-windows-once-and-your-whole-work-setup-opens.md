@@ -67,7 +67,7 @@ De flesta väljer autostart. Du ställer in den en gång. Glömmer den.
 </div>
 
 > Skriv in din e-post. Vi skickar en länk till en zip-fil. Inuti tre filer:
-> - `start-window-auto-open-apps.vbs` — verktyget
+> - `start-window-auto-open-apps.vbs` — appen
 > - `start-window-how-to-set-up.md` — hur du ställer in det, ett steg i taget
 > - `start-window-how-to-use-it.md` — fem sätt att köra den
 

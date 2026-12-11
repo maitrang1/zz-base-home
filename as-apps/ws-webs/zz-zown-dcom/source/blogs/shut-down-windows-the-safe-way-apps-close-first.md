@@ -16,13 +16,13 @@ Each close is small. But they add up. You lose minutes every night, just to turn
 
 ## One Run Closes All
 
-This small tool closes every app at once. You do not click each one.
+This small app closes every app at once. You do not click each one.
 
 It asks every app to close. It fixes Chrome and VSCode, so they do not warn you next time. Then it shuts down. You run it once.
 
 And it never rushes you. Two countdowns, one before it closes anything, one before shutdown. Press any key to stop it.
 
-**One Requirement Remains:** Save your work first. The tool cannot do that for you.
+**One Requirement Remains:** Save your work first. The app cannot do that for you.
 
 Most apps have auto-save. Find it, switch it on, and forget about it.
 
@@ -50,7 +50,7 @@ Pick the way that fits you.
 
 > Type your email. We send a zip file link. Inside, four files:
 > - `shutdown-windows.bat` — the starter, you double-click this
-> - `shutdown-windows.ps1` — the tool that does the work
+> - `shutdown-windows.ps1` — the app that does the work
 > - `how-to-set-up.md` — set it up, one step at a time
 > - `how-to-use-it.md` — five ways to run it
 

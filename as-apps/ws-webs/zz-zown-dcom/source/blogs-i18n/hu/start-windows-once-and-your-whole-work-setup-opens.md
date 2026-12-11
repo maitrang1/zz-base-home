@@ -67,7 +67,7 @@ A legtöbb ember az automatikus indítást választja. Egyszer beállítod. Elfe
 </div>
 
 > Írd be az e-mail-ed. Küldünk egy zip fájl linket. Belül három fájl:
-> - `start-window-auto-open-apps.vbs` — az eszköz
+> - `start-window-auto-open-apps.vbs` — az alkalmazás
 > - `start-window-how-to-set-up.md` — hogyan kell beállítani, lépésről lépésre
 > - `start-window-how-to-use-it.md` — öt módja a futtatásnak
 

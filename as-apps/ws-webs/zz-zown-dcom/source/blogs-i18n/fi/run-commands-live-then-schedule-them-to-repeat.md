@@ -26,7 +26,7 @@ Tämä on se osa, jota terminaali ei tee puolestasi.
 
 Valitse komento, valitse sitten milloin se käynnistyy. Joka päivä kello 9. Vain kerran, valitsemanasi päivänä. Sillä hetkellä, kun tietokoneesi käynnistyy. Sillä hetkellä, kun tiedosto muuttuu. Jopa sillä hetkellä, kun kytket laturin.
 
-Sinun ei tarvitse itse tuijottaa kelloa. Tämä työkalu vahtii sitä puolestasi ja käynnistää komennon juuri oikealla hetkellä.
+Sinun ei tarvitse itse tuijottaa kelloa. Tämä sovellus vahtii sitä puolestasi ja käynnistää komennon juuri oikealla hetkellä.
 
 Klikkaa tehtävää milloin tahansa nähdäksesi, milloin se viimeksi käynnistyi, ja lue sen todellinen tulos. Sammuta mikä tahansa tehtävä poistamatta sitä. Käynnistä se uudelleen myöhemmin.
 
@@ -55,4 +55,4 @@ Sinun ei pitäisi tarvita muistaa komennon käynnistämistä, eikä istua odotta
 
 Ajoituksen hiominen sekunnilleen oikeaksi vei todella monta tuntia. Jos se alkaisi hiljaa hoitaa päivittäisiä askareitasi puolestasi, jääteetä sopisi juuri nyt.
 
-Lahjoitukset auttavat minua rakentamaan seuraavan työkalun. Kiitos.
+Lahjoitukset auttavat minua rakentamaan seuraavan sovelluksen. Kiitos.

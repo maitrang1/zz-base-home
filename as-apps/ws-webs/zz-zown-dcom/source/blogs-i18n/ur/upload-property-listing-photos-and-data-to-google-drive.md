@@ -33,10 +33,10 @@ excerpt: ایک لنک، سادہ اور ہلکی ایپ۔ کوئی بھی اپ�
 Cloudflare Pages پر مفت ہوسٹ کریں۔ سیٹ اپ ایک بار تقریباً 15 منٹ لیتا ہے۔ اس کے بعد لنک شیئر کریں اور یہ خود چلتا رہتا ہے۔
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Cloudflare Pages پر مفت ہوسٹ کریں۔ سیٹ اپ ایک بار تق�
 
 ایک لنک۔ تصاویر ڈرائیو میں، ڈیٹا محفوظ، پہلے دن سے ترتیب میں۔
 
-تصاویر ڈرائیو میں، کوئی سرور نہیں، ان باکس کا جھنجھٹ نہیں — اگر اس ٹول نے آپ کا کام آسان کیا، تو مجھے ایک سموسہ کھلائیں۔ چھوٹی سی بات ہے، مگر اگلا ٹول بنانے میں مدد کرتی ہے۔
+تصاویر ڈرائیو میں، کوئی سرور نہیں، ان باکس کا جھنجھٹ نہیں — اگر اس ایپ نے آپ کا کام آسان کیا، تو مجھے ایک سموسہ کھلائیں۔ چھوٹی سی بات ہے، مگر اگلی ایپ بنانے میں مدد کرتی ہے۔
 
-آپ کا عطیہ اس ٹول کو سب کے لیے مفت رکھتا ہے۔ شکریہ۔
+آپ کا عطیہ اس ایپ کو سب کے لیے مفت رکھتا ہے۔ شکریہ۔

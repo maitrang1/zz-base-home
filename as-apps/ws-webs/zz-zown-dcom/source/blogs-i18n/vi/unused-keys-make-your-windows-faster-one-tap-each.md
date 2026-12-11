@@ -36,7 +36,7 @@ Có một điều cần biết. Nhấn đúp phím End. Nó tắt máy tính c�
 </div>
 
 > Nhập email của bạn. Chúng tôi gửi một liên kết tệp zip. Bên trong, hai tệp:
-> - `keys-short-script-autohotkey.ahk` — script công cụ
+> - `keys-short-script-autohotkey.ahk` — script ứng dụng
 > - `README.md` — cách thiết lập và sử dụng, từng bước
 
 Có phím bị hỏng? Bạn không cần bàn phím mới. Giao nhiệm vụ của phím đó cho một phím dự phòng. Một thay đổi nhỏ. Bạn tiếp tục làm việc.

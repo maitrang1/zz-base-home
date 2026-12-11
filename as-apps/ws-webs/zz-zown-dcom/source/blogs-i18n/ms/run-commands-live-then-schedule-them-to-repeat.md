@@ -26,7 +26,7 @@ Inilah bahagian yang terminal tak boleh buat untuk anda.
 
 Pilih satu arahan, kemudian pilih bila ia berjalan. Setiap hari jam 9 pagi. Sekali sahaja, pada tarikh pilihan anda. Saat komputer anda dihidupkan. Saat sesuatu fail berubah. Malah saat anda menyambungkan pengecas.
 
-Anda tak perlu asyik tengok jam. Alat ini yang tengok untuk anda, dan jalankan arahan tepat pada waktunya.
+Anda tak perlu asyik tengok jam. Aplikasi ini yang tengok untuk anda, dan jalankan arahan tepat pada waktunya.
 
 Klik mana-mana tugas bila-bila masa untuk lihat bila ia terakhir berjalan, dan baca output sebenar. Matikan mana-mana tugas tanpa memadamnya. Hidupkan semula kemudian.
 
@@ -55,4 +55,4 @@ Anda tak perlu ingat untuk jalankan sesuatu arahan, atau duduk menunggu waktu ya
 
 Menepatkan masa sampai ke saat itu betul-betul ambil masa berjam-jam. Kalau ia diam-diam mula buat kerja harian anda, satu teh ais sekarang memang sesuai sekali.
 
-Derma membantu saya bina alat seterusnya. Terima kasih.
+Derma membantu saya bina aplikasi seterusnya. Terima kasih.

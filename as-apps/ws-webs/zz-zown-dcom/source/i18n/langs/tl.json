@@ -1,20 +1,20 @@
 {
   "meta": {
-    "description": "Gumagawa kami ng mga tool para mas mabilis ka magtrabaho. Maliliit na file. Walang i-install. Gumagana offline. Ibinabahagi namin nang libre sa lahat."
+    "description": "Gumagawa kami ng mga app para mas mabilis ka magtrabaho. Maliliit na file. Walang i-install. Gumagana offline. Ibinabahagi namin nang libre sa lahat."
   },
   "home": {
-    "page_title": "Mga libreng tool na mabilis mong makukuha para magtrabaho nang mas mabilis",
+    "page_title": "Mga libreng app na mabilis mong makukuha para magtrabaho nang mas mabilis",
     "h1_line1": "Mabilis Makuha",
     "h1_line2": "Magtrabaho Nang Mas Mabilis",
     "sub": "Walang account. Walang kontrata. Walang bayad.",
-    "loop_lead": "Madalas kaming gumagawa ng mga bagong tool.",
-    "loop_body": "Kapag handa na ang isang tool, isang beses ka naming e-email. Walang spam. Mag-unsubscribe anumang oras."
+    "loop_lead": "Madalas kaming gumagawa ng mga bagong app.",
+    "loop_body": "Kapag handa na ang isang app, isang beses ka naming e-email. Walang spam. Mag-unsubscribe anumang oras."
   },
   "about": {
     "page_title": "Tungkol sa amin — Mabilis makuha, magtrabaho nang mas mabilis",
-    "why_body": "Gumagawa kami ng mga tool para mas mabilis ka magtrabaho. Ibinabahagi namin nang libre sa lahat.",
-    "how_body": "Pumili ng tool na kailangan mo. I-type ang iyong email. Ipapadala namin ang link ng zip file. Mawawala ang link sa loob ng 7 araw.",
-    "tool_body_1": "Bawat tool ay gumagawa ng isang bagay. Maliit na file, walang labis.",
+    "why_body": "Gumagawa kami ng mga app para mas mabilis ka magtrabaho. Ibinabahagi namin nang libre sa lahat.",
+    "how_body": "Pumili ng app na kailangan mo. I-type ang iyong email. Ipapadala namin ang link ng zip file. Mawawala ang link sa loob ng 7 araw.",
+    "tool_body_1": "Bawat app ay gumagawa ng isang bagay. Maliit na file, walang labis.",
     "tool_body_2": "Walang internet. Walang cloud services. Buksan mo lang at simulan."
   },
   "blogs": {

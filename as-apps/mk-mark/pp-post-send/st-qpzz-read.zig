@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Read the qp-post-queu DB (read-only): the items ready to post (view redy_fina), oldest first
+// Des: Read the pq-prod-queu DB (read-only): the items ready to post (view redy_fina), oldest first
 // Flo: file there? > open read-only > shape check > ready rows
 // I/O: DB path > Item rows (arena owned); null when the file is missing; QpSchema when the shape is unknown
 // ===================================================================

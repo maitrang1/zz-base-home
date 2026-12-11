@@ -36,7 +36,7 @@ Bilinmesi gereken bir şey var. End tuşuna iki kez dokun. Bu bilgisayarını ka
 </div>
 
 > E-postanı yaz. Bir zip dosya bağlantısı gönderiyoruz. İçinde iki dosya var:
-> - `keys-short-script-autohotkey.ahk` — araç scripti
+> - `keys-short-script-autohotkey.ahk` — uygulama scripti
 > - `README.md` — nasıl kurulacağı ve kullanılacağı, adım adım
 
 Bir tuş bozuldu mu? Yeni bir klavyeye ihtiyacın yok. O tuşun görevini yedek bir tuşa ata. Küçük bir değişiklik. Çalışmaya devam edersin.

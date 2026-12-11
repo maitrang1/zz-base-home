@@ -33,10 +33,10 @@ excerpt: קישור אחד, אפליקציה פשוטה וקלה. כל אחד י
 מארח בחינם ב-Cloudflare Pages. ההתקנה לוקחת כ-15 דקות, פעם אחת. אחר כך משתף את הקישור והכל עובד לבד.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: קישור אחד, אפליקציה פשוטה וקלה. כל אחד י
 
 קישור אחד. תמונות ב-Drive, נתונים שמורים, מסודרים מהיום הראשון.
 
-תמונות ב-Drive, אין שרת, אין בלאגן בתיבת הדואר — אם הכלי הזה חסך לך זמן, תקנה לי פלאפל. קטן עליך, אבל עוזר לי לבנות את הכלי הבא.
+תמונות ב-Drive, אין שרת, אין בלאגן בתיבת הדואר — אם האפליקציה הזו חסכה לך זמן, תקנה לי פלאפל. קטן עליך, אבל עוזר לי לבנות את האפליקציה הבאה.
 
-התרומה שלך שומרת על הכלי הזה חינמי לכולם. תודה.
+התרומה שלך שומרת על האפליקציה הזו חינמית לכולם. תודה.

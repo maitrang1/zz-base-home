@@ -26,7 +26,7 @@ Dette er delen en terminal ikke kan gjøre for deg.
 
 Velg en kommando, velg deretter når den kjører. Hver dag klokken 9. Bare én gang, på en dato du velger. I det øyeblikket datamaskinen din slår seg på. I det øyeblikket en fil endres. Selv i det øyeblikket du kobler til laderen.
 
-Du trenger ikke selv holde øye med klokken. Dette verktøyet holder øye med den for deg, og kjører kommandoen akkurat i det rette øyeblikket.
+Du trenger ikke selv holde øye med klokken. Dette appen holder øye med den for deg, og kjører kommandoen akkurat i det rette øyeblikket.
 
 Klikk på en jobb når som helst for å se når den sist kjørte, og les det faktiske resultatet. Slå av en jobb uten å slette den. Slå den på igjen senere.
 
@@ -55,4 +55,4 @@ Du burde ikke trenge å huske å kjøre en kommando, eller sitte og vente på ri
 
 Å få timingen helt riktig, ned til sekundet, tok virkelig mange timer. Hvis den stille begynner å gjøre de daglige gjøremålene dine for deg, ville en iste passet perfekt akkurat nå.
 
-Donasjoner hjelper meg å bygge det neste verktøyet. Takk.
+Donasjoner hjelper meg å bygge det neste appen. Takk.

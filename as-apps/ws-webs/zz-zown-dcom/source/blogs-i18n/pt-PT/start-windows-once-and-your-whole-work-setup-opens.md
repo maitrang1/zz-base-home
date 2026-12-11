@@ -67,7 +67,7 @@ A maioria das pessoas escolhe o arranque automático. Defines uma vez. Esqueces.
 </div>
 
 > Escreve o teu e-mail. Enviamos um link para um ficheiro zip. Dentro, três ficheiros:
-> - `start-window-auto-open-apps.vbs` — a ferramenta
+> - `start-window-auto-open-apps.vbs` — a app
 > - `start-window-how-to-set-up.md` — como configurar, passo a passo
 > - `start-window-how-to-use-it.md` — cinco formas de o executar
 

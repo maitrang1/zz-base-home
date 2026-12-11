@@ -36,7 +36,7 @@ Jedna věc k vědomí. Dvakrát klepni na klávesu End. Vypne ti to počítač. 
 </div>
 
 > Napiš svůj e-mail. Posíláme odkaz na zip soubor. Uvnitř, dva soubory:
-> - `keys-short-script-autohotkey.ahk` — script nástroje
+> - `keys-short-script-autohotkey.ahk` — script aplikace
 > - `README.md` — jak ho nastavit a používat, krok za krokem
 
 Klávesa se pokazila? Nepotřebuješ novou klávesnici. Přiřaď úkol té klávesy náhradní klávese. Jedna malá změna. Pracuješ dál.

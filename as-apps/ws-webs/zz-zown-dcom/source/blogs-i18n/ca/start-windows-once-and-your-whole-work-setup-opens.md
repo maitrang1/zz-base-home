@@ -67,7 +67,7 @@ La majoria de gent tria l'inici automàtic. El configures una vegada. L'oblides.
 </div>
 
 > Escriu el teu email. Enviem un enllaç al fitxer zip. A dins, tres fitxers:
-> - `start-window-auto-open-apps.vbs` — l'eina
+> - `start-window-auto-open-apps.vbs` — l'app
 > - `start-window-how-to-set-up.md` — com configurar-lo, pas a pas
 > - `start-window-how-to-use-it.md` — cinc maneres d'executar-lo
 

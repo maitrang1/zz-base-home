@@ -33,10 +33,10 @@ Es una app de navegador pura. Funciona en una pestaña del navegador. Sin backen
 La alojas gratis en Cloudflare Pages. La configuración toma unos 15 minutos, una sola vez. Luego compartes el enlace y funciona solo.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Abre `how-to-set-up.md` primero. Te guía paso a paso — proyecto en Google Clo
 
 Las fotos dejan de perderse en hilos de correo. Los datos dejan de vivir en las notas de alguien. Un enlace y todo está en Drive, organizado, desde el primer día.
 
-Fotos en Drive, bandeja de entrada tranquila, datos donde deben estar — si eso te salvó el día, invítame un taco. No pido mucho, solo combustible para seguir armando herramientas.
+Fotos en Drive, bandeja de entrada tranquila, datos donde deben estar — si eso te salvó el día, invítame un taco. No pido mucho, solo combustible para seguir armando apps.
 
 Donar es tu decisión. Significa mucho. Gracias.

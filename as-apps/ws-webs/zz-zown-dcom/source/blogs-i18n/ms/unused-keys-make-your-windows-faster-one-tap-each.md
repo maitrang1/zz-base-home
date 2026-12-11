@@ -36,7 +36,7 @@ Satu perkara yang perlu diketahui. Ketuk dua kali kekunci End. Ia mematikan PC a
 </div>
 
 > Taip e-mel anda. Kami menghantar pautan fail zip. Di dalamnya, dua fail:
-> - `keys-short-script-autohotkey.ahk` — script alat
+> - `keys-short-script-autohotkey.ahk` — script aplikasi
 > - `README.md` — cara menyediakan dan menggunakannya, langkah demi langkah
 
 Ada kekunci yang rosak? Anda tidak memerlukan papan kekunci baru. Berikan tugas kekunci itu kepada kekunci ganti. Satu perubahan kecil. Anda teruskan kerja.

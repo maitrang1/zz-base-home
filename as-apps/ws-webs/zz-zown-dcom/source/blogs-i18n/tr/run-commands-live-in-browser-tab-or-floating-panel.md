@@ -47,7 +47,7 @@ Bilgisayarından hiçbir şey çıkmaz. Hesap yok, bulut yok, yükleme yok. Sade
 
 > E-postanı yaz. Sana bir zip dosyası bağlantısı gönderelim. İçinde tek bir klasör var, `command-line-local-runner/`:
 > - `00-start/` — çift tıkla başlat, işletim sistemi başına bir dosya
-> - `cli-run/` — aracın kendisi, tarayıcı sürümü
+> - `cli-run/` — uygulamanın kendisi, tarayıcı sürümü
 >   - `css/` — stiller (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — mantık (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — uygulama dosyaları
@@ -58,4 +58,4 @@ On komut çalıştırmak için on terminal penceresine ihtiyacın olmamalı. Bir
 
 Görünümünü seç, komutlarını çalıştır, ve gününe devam et. Eğer bu seni terminal geçmişini bir daha eşelemekten kurtardıysa, bir simit günümü güzelleştirir.
 
-Bağış bu aracı ücretsiz tutar. Teşekkürler.
+Bağış bu uygulamayı ücretsiz tutar. Teşekkürler.

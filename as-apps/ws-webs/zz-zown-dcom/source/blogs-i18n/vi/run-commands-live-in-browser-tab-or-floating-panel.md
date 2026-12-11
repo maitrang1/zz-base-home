@@ -47,7 +47,7 @@ Không có gì rời khỏi máy tính của bạn. Không tài khoản, không 
 
 > Gõ email của bạn. Chúng tôi gửi một liên kết tệp zip. Bên trong chỉ có một thư mục, `command-line-local-runner/`:
 > - `00-start/` — trình khởi chạy nhấp đúp, một tệp cho mỗi hệ điều hành
-> - `cli-run/` — công cụ chính, bản trình duyệt
+> - `cli-run/` — ứng dụng chính, bản trình duyệt
 >   - `css/` — kiểu dáng (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logic (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — các tệp chính của ứng dụng
@@ -58,4 +58,4 @@ Bạn không cần mười cửa sổ terminal để chạy mười lệnh. Ch�
 
 Chọn kiểu hiển thị bạn thích, chạy lệnh của bạn, rồi tiếp tục công việc. Nếu cái này giúp bạn không phải lục lại lịch sử terminal nữa, một ly cà phê sữa đá sẽ làm ngày của tôi vui hơn nhiều.
 
-Ủng hộ giúp tôi làm thêm nhiều công cụ hơn. Cảm ơn bạn.
+Ủng hộ giúp tôi làm thêm nhiều ứng dụng hơn. Cảm ơn bạn.

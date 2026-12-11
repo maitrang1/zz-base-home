@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Scrivi meno, ottieni di più. Un tasto guida la tua IA verso risposte brevi e oneste. Funziona con qualsiasi IA.
 ---
 
-**Requisito:** qualsiasi strumento di chat IA che usi già. Niente da installare.
+**Requisito:** qualsiasi app di chat IA che usi già. Niente da installare.
 
 L'IA parla troppo e continua a sbagliare. Questo prompt ferma entrambe le cose.
 

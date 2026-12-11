@@ -26,7 +26,7 @@ Dit is het deel dat een terminal niet voor je kan doen.
 
 Kies een commando, kies dan wanneer het draait. Elke dag om 9 uur. Eén keer, op een datum die jij kiest. Op het moment dat je computer aangaat. Op het moment dat een bestand verandert. Zelfs op het moment dat je je oplader insteekt.
 
-Je hoeft niet zelf de klok in de gaten te houden. Het tool doet dat voor je, en voert het commando precies op het juiste moment uit.
+Je hoeft niet zelf de klok in de gaten te houden. De app doet dat voor je, en voert het commando precies op het juiste moment uit.
 
 Klik op een taak wanneer je maar wilt om te zien wanneer hij voor het laatst draaide, en lees de echte uitvoer. Zet een taak uit zonder hem te verwijderen. Zet hem later weer aan.
 

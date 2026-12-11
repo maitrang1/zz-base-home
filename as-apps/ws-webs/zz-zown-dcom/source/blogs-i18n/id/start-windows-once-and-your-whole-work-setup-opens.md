@@ -67,10 +67,10 @@ Kebanyakan orang memilih startup. Kamu atur sekali. Kamu lupakan.
 </div>
 
 > Ketik emailmu. Kami mengirimkan link file zip. Di dalam, tiga file:
-> - `start-window-auto-open-apps.vbs` — alatnya
+> - `start-window-auto-open-apps.vbs` — aplikasinya
 > - `start-window-how-to-set-up.md` — cara mengaturnya, satu langkah demi satu langkah
 > - `start-window-how-to-use-it.md` — lima cara untuk menjalankannya
 
 PC-mu harus bekerja untukmu. Bukan sebaliknya.
 
-Sekali klik kini membuka seluruh pagimu. Klik-klik harian yang dulu jadi bebanmu, aku yang ambil alih. Kalau ini menghemat waktumu, traktir aku gorengan seporsi aja, dari situ lahir alat-alat berikutnya. Terima kasih.
+Sekali klik kini membuka seluruh pagimu. Klik-klik harian yang dulu jadi bebanmu, aku yang ambil alih. Kalau ini menghemat waktumu, traktir aku gorengan seporsi aja, dari situ lahir aplikasi-aplikasi berikutnya. Terima kasih.

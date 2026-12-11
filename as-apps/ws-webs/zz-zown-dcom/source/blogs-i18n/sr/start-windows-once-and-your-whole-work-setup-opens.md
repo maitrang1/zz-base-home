@@ -67,7 +67,7 @@ excerpt: Сваког јутра ручно отвараш исте аплика
 </div>
 
 > Упиши свој имејл. Шаљемо линк за zip датотеку. Унутра три датотеке:
-> - `start-window-auto-open-apps.vbs` — алат
+> - `start-window-auto-open-apps.vbs` — апликација
 > - `start-window-how-to-set-up.md` — како поставити, корак по корак
 > - `start-window-how-to-use-it.md` — пет начина покретања
 

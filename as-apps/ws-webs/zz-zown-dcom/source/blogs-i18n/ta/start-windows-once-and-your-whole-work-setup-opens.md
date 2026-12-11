@@ -67,7 +67,7 @@ Chrome ஐ தானாகவே கண்டுபிடிக்கும். 
 </div>
 
 > உங்கள் மின்னஞ்சல் தட்டச்சு செய்யுங்கள். zip கோப்பு இணைப்பை அனுப்புகிறோம். உள்ளே மூன்று கோப்புகள்:
-> - `start-window-auto-open-apps.vbs` — கருவி
+> - `start-window-auto-open-apps.vbs` — செயலி
 > - `start-window-how-to-set-up.md` — எப்படி அமைப்பது, படிப்படியாக
 > - `start-window-how-to-use-it.md` — இயக்க ஐந்து வழிகள்
 

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Run one channel tool (fb-face-webs) or qp-post-queu mark as a child process: text on stdin, capped stdout, timeout, exit code; forked from qp-post-queu
+// Des: Run one channel tool (fb-face-webs) or pq-prod-queu mark as a child process: text on stdin, capped stdout, timeout, exit code; forked from pq-prod-queu
 // Flo: spawn exe + args (cwd = our data folder) > write stdin, close > read stdout + stderr (cap, timeout) > wait > Outp (exit code, stdout)
 // I/O: exe + args + stdin text (caller) > Outp; ToolFail when it cannot run or is stopped
 // ===================================================================

@@ -79,7 +79,7 @@ findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && 
 set "FAKE_RC=0"
 set "SCX=%T%\as-apps\dc-docs\de-desc-gene\zig-out\bin\de-desc-gene.exe"
 call :runapp desc-cars "%SCX%" "draf --nich cars --live"
-set "QPX=%T%\as-apps\mk-mark\qp-post-queu\zig-out\bin\qp-post-queu.exe"
+set "QPX=%T%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 call :runapp queu-cars "%QPX%" "runz --nich cars --live"
 call :runapp loca-clou "%DAX%" "sync --live"
 set "DRX=%T%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"

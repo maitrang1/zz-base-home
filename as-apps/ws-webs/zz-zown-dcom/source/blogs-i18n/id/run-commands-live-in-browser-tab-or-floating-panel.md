@@ -47,7 +47,7 @@ Tidak ada yang keluar dari PC Anda. Tanpa akun, tanpa cloud, tanpa unggahan. Ber
 
 > Ketik email Anda. Kami akan kirimkan link file zip. Di dalamnya, satu folder, `command-line-local-runner/`:
 > - `00-start/` — peluncur klik-ganda, satu file per sistem operasi
-> - `cli-run/` — alatnya sendiri, versi browser
+> - `cli-run/` — aplikasinya sendiri, versi browser
 >   - `css/` — gaya tampilan (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logika (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — file aplikasi
@@ -58,4 +58,4 @@ Anda tidak seharusnya butuh sepuluh jendela terminal untuk menjalankan sepuluh p
 
 Pilih tampilan Anda, jalankan perintah Anda, dan lanjutkan hari Anda. Jika ini menyelamatkan Anda dari mengorek riwayat terminal lagi, semangkuk bakso akan membuat hari saya.
 
-Donasi membantu tool ini tetap gratis. Terima kasih.
+Donasi membantu aplikasi ini tetap gratis. Terima kasih.

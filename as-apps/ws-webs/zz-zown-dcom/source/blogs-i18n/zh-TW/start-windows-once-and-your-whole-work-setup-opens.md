@@ -67,7 +67,7 @@ excerpt: 每天早上你都手動開啟同樣的應用程式。一個小檔案�
 </div>
 
 > 輸入你的 Email。我們會寄送一個 zip 檔連結。裡面有三個檔案：
-> - `start-window-auto-open-apps.vbs` — 工具本體
+> - `start-window-auto-open-apps.vbs` — 應用程式本體
 > - `start-window-how-to-set-up.md` — 如何設定，一步一步說明
 > - `start-window-how-to-use-it.md` — 五種執行方式
 

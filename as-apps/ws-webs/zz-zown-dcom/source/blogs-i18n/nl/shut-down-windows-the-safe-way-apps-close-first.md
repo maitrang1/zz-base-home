@@ -16,13 +16,13 @@ Elke afsluiting is klein. Maar ze tellen op. Je verliest elke avond minuten, all
 
 ## Eén Uitvoering Sluit Alles Af
 
-Dit kleine tool sluit alle apps tegelijk. Je klikt niet op elke afzonderlijke.
+Deze kleine app sluit alle programma's tegelijk. Je klikt niet op elke afzonderlijke.
 
 Het vraagt elke app om te sluiten. Het repareert Chrome en VSCode, zodat ze je de volgende keer niet waarschuwen. Dan wordt het afgesloten. Je voert het één keer uit.
 
 En het haast je nooit. Twee aftellingen, één voordat het iets sluit en één voor het afsluiten. Druk op een willekeurige toets om het te stoppen.
 
-**Eén verantwoordelijkheid blijft bij jou:** Sla eerst je werk op. Dat kan het tool niet voor je doen.
+**Eén verantwoordelijkheid blijft bij jou:** Sla eerst je werk op. Dat kan de app niet voor je doen.
 
 De meeste apps hebben automatisch opslaan. Zoek het op, zet het aan, en vergeet het.
 
@@ -50,7 +50,7 @@ Kies de manier die bij je past.
 
 > Typ je e-mail. We sturen een zip-bestandslink. Binnen, vier bestanden:
 > - `shutdown-windows.bat` — de starter, hier dubbelklik je op
-> - `shutdown-windows.ps1` — het tool dat het werk doet
+> - `shutdown-windows.ps1` — de app die het werk doet
 > - `how-to-set-up.md` — instellen, stap voor stap
 > - `how-to-use-it.md` — vijf manieren om het uit te voeren
 

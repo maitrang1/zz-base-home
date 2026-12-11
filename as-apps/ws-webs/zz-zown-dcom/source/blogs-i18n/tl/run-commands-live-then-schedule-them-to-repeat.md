@@ -26,7 +26,7 @@ Ito ang parte na hindi kayang gawin ng terminal para sa iyo.
 
 Pumili ng command, tapos piliin kung kailan ito tatakbo. Araw-araw ng alas-9 ng umaga. Isang beses lang, sa petsang pipiliin mo. Sa sandaling mag-on ang computer mo. Sa sandaling magbago ang isang file. Kahit sa sandaling i-plug mo ang charger mo.
 
-Hindi mo na kailangang bantayan ang orasan. Ang tool na ito ang babantay para sa iyo, at magpapatakbo ng command mismo sa tamang sandali.
+Hindi mo na kailangang bantayan ang orasan. Ang app na ito ang babantay para sa iyo, at magpapatakbo ng command mismo sa tamang sandali.
 
 I-click ang isang task anumang oras para makita kung kailan ito huling tumakbo, at basahin ang totoong resulta nito. I-off ang kahit anong task nang hindi ito binubura. I-on ulit ito mamaya.
 
@@ -55,4 +55,4 @@ Hindi mo dapat kailangang tandaan na patakbuhin ang isang command, o umupo at ma
 
 Ang pagtatakda ng timing hanggang sa segundo ay tumagal talaga ng maraming oras. Kung tahimik itong magsimulang gawin ang mga pang-araw-araw mong gawain para sa iyo, bagay na bagay ang isang iced tea ngayon.
 
-Tumutulong ang donasyon na makabuo ako ng susunod na tool. Salamat.
+Tumutulong ang donasyon na makabuo ako ng susunod na app. Salamat.

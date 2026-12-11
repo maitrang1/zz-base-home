@@ -33,10 +33,10 @@ Ovo je čista aplikacija za preglednik. Radi u kartici preglednika. Bez backenda
 Besplatno ga hostajte na Cloudflare Pages. Postavljanje traje oko 15 minuta, jednom. Nakon toga podijelite poveznicu i sve radi samo.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Prvo otvorite `how-to-set-up.md`. Vodi vas kroz svaki korak — Google Cloud pro
 
 Jedna poveznica. Fotografije na Driveu, podaci sačuvani, organizirani od prvog dana.
 
-Slike na Driveu, nema poslužitelja, nema kaosa u pristigloj pošti — ako vam je ovaj alat olakšao posao, počastite me kavom. Sitnica, ali pomaže mi napraviti sljedeći alat.
+Slike na Driveu, nema poslužitelja, nema kaosa u pristigloj pošti — ako vam je ova aplikacija olakšala posao, počastite me kavom. Sitnica, ali pomaže mi napraviti sljedeću aplikaciju.
 
-Vaša donacija pomaže mi graditi više alata. Hvala.
+Vaša donacija pomaže mi graditi više aplikacija. Hvala.

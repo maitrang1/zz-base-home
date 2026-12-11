@@ -47,7 +47,7 @@ Ništa ne izlazi s vašeg računala. Nema računa, nema oblaka, nema prijenosa. 
 
 > Upišite svoj e-mail. Poslat ćemo vam poveznicu na zip datoteku. Unutra se nalazi jedna mapa, `command-line-local-runner/`:
 > - `00-start/` — pokretač dvostrukim klikom, jedna datoteka po operativnom sustavu
-> - `cli-run/` — sam alat, verzija za preglednik
+> - `cli-run/` — sama aplikacija, verzija za preglednik
 >   - `css/` — stilovi (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logika (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — datoteke aplikacije
@@ -58,4 +58,4 @@ Ne trebate deset prozora terminala da biste pokrenuli deset naredbi. Jedna karti
 
 Odaberite svoj prikaz, pokrenite svoje naredbe, i nastavite sa svojim danom. Ako vas je ovo spasilo od ponovnog kopanja po povijesti terminala, burek bi mi uljepšao dan.
 
-Donacija mi pomaže napraviti više alata. Hvala vam.
+Donacija mi pomaže napraviti više aplikacija. Hvala vam.

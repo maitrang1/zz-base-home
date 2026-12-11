@@ -16,13 +16,13 @@ Chaque fermeture est petite. Mais elles s'accumulent. Vous perdez des minutes ch
 
 ## Une Seule Exécution Ferme Tout
 
-Ce petit outil ferme toutes les applications d'un coup. Vous ne cliquez pas sur chacune.
+Cette petite appli ferme tous les programmes d'un coup. Vous ne cliquez pas sur chacun.
 
 Il demande à chaque application de se fermer. Il répare Chrome et VSCode, pour qu'ils ne vous avertissent plus la prochaine fois. Puis ça s'éteint. Vous l'exécutez une fois.
 
 Et il ne vous presse jamais. Deux comptes à rebours, un avant qu'il ne ferme quoi que ce soit, un avant l'extinction. Appuyez sur n'importe quelle touche pour l'arrêter.
 
-**Une responsabilité vous incombe :** Sauvegardez d'abord votre travail. L'outil ne peut pas le faire pour vous.
+**Une responsabilité vous incombe :** Sauvegardez d'abord votre travail. L'appli ne peut pas le faire pour vous.
 
 La plupart des applications ont une sauvegarde automatique. Trouvez-la, activez-la, et n'y pensez plus.
 
@@ -50,7 +50,7 @@ Choisissez la façon qui vous convient.
 
 > Tapez votre e-mail. Nous envoyons un lien vers un fichier zip. À l'intérieur, quatre fichiers :
 > - `shutdown-windows.bat` — le démarreur, c'est sur celui-ci que vous double-cliquez
-> - `shutdown-windows.ps1` — l'outil qui fait le travail
+> - `shutdown-windows.ps1` — l'appli qui fait le travail
 > - `how-to-set-up.md` — comment le configurer, étape par étape
 > - `how-to-use-it.md` — cinq façons de l'exécuter
 

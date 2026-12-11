@@ -1,20 +1,20 @@
 {
   "meta": {
-    "description": "Nous créons des outils pour travailler plus vite. Petits fichiers. Aucune installation. Fonctionne hors ligne. Nous les partageons gratuitement avec tous."
+    "description": "Nous créons des applis pour travailler plus vite. Petits fichiers. Aucune installation. Fonctionne hors ligne. Nous les partageons gratuitement avec tous."
   },
   "home": {
-    "page_title": "Des outils gratuits que vous avez vite pour travailler plus vite",
+    "page_title": "Des applis gratuites que vous avez vite pour travailler plus vite",
     "h1_line1": "Ayez-Les Vite",
     "h1_line2": "Travaillez Plus Vite",
     "sub": "Pas de compte. Pas de contrat. Pas de paiement.",
-    "loop_lead": "Nous créons souvent de nouveaux outils.",
-    "loop_body": "Quand un outil est prêt, nous vous envoyons un seul e-mail. Pas de spam. Partez quand vous voulez."
+    "loop_lead": "Nous créons souvent de nouvelles applis.",
+    "loop_body": "Quand une appli est prête, nous vous envoyons un seul e-mail. Pas de spam. Partez quand vous voulez."
   },
   "about": {
     "page_title": "À propos — Ayez-les vite, travaillez plus vite",
-    "why_body": "Nous créons des outils pour travailler plus vite. Nous les partageons gratuitement avec tous.",
-    "how_body": "Choisissez un outil dont vous avez besoin. Saisissez votre e-mail. Nous vous envoyons le lien du fichier zip. Le lien expire dans 7 jours.",
-    "tool_body_1": "Chaque outil fait une seule chose. Petit fichier, rien de plus.",
+    "why_body": "Nous créons des applis pour travailler plus vite. Nous les partageons gratuitement avec tous.",
+    "how_body": "Choisissez une appli dont vous avez besoin. Saisissez votre e-mail. Nous vous envoyons le lien du fichier zip. Le lien expire dans 7 jours.",
+    "tool_body_1": "Chaque appli fait une seule chose. Petit fichier, rien de plus.",
     "tool_body_2": "Pas d'Internet. Aucun service cloud. Ouvrez et démarrez."
   },
   "blogs": {

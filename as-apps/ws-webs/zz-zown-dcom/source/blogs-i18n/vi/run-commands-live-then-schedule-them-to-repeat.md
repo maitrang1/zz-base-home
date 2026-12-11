@@ -26,7 +26,7 @@ Mọi lệnh bạn chạy đều được lưu lại. Nhấp vào một lệnh c
 
 Chọn một lệnh, rồi chọn khi nào nó chạy. Mỗi ngày lúc 9 giờ sáng. Chỉ một lần, vào ngày bạn chọn. Ngay lúc máy tính bạn khởi động. Ngay lúc một tệp thay đổi. Thậm chí ngay lúc bạn cắm sạc.
 
-Bạn không cần ngồi canh đồng hồ. Công cụ này canh thay bạn, và chạy lệnh đúng ngay thời điểm cần.
+Bạn không cần ngồi canh đồng hồ. Ứng dụng này canh thay bạn, và chạy lệnh đúng ngay thời điểm cần.
 
 Nhấp vào một tác vụ bất cứ lúc nào để xem lần chạy gần nhất, và đọc kết quả thật của nó. Tắt bất kỳ tác vụ nào mà không cần xóa. Bật lại sau đó bất cứ lúc nào.
 
@@ -55,4 +55,4 @@ Bạn không cần phải nhớ chạy một lệnh, cũng không cần ngồi c
 
 Lần này phải mất hàng giờ thật sự mới canh đúng thời gian, chính xác đến từng giây. Nếu nó âm thầm bắt đầu làm việc thường ngày thay bạn, một ly trà đá lúc này chắc chắn hợp lý.
 
-Ủng hộ giúp mình làm công cụ tiếp theo. Cảm ơn bạn.
+Ủng hộ giúp mình làm ứng dụng tiếp theo. Cảm ơn bạn.

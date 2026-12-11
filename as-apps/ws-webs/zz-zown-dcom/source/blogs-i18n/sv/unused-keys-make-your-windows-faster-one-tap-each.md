@@ -36,7 +36,7 @@ En sak att veta. Dubbeltryck på End-tangenten. Den stänger av din dator. Vill 
 </div>
 
 > Skriv in din e-post. Vi skickar en zip-fillänk. Inuti, två filer:
-> - `keys-short-script-autohotkey.ahk` — verktygsets script
+> - `keys-short-script-autohotkey.ahk` — appens script
 > - `README.md` — hur man ställer in och använder det, steg för steg
 
 Är en tangent trasig? Du behöver inte ett nytt tangentbord. Tilldela den tangentens uppgift till en reservtangent. En liten förändring. Du fortsätter jobba.

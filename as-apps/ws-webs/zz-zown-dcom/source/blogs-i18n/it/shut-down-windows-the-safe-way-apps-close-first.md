@@ -16,13 +16,13 @@ Ogni chiusura è piccola. Ma si sommano. Ogni sera perdi minuti solo per spegner
 
 ## Un'Unica Esecuzione Chiude Tutto
 
-Questo piccolo strumento chiude tutte le app in una volta. Non fai clic su ognuna.
+Questa piccola app chiude tutti i programmi in una volta. Non fai clic su ognuno.
 
 Chiede a ogni app di chiudersi. Sistema Chrome e VSCode, così non ti avvertono la prossima volta. Poi si spegne. Lo esegui una volta.
 
 E non ti mette mai fretta. Due conti alla rovescia, uno prima di chiudere qualsiasi cosa, uno prima dello spegnimento. Premi un tasto qualsiasi per fermarlo.
 
-**Un aspetto resta a tuo carico:** Salva prima il tuo lavoro. Lo strumento non può farlo al posto tuo.
+**Un aspetto resta a tuo carico:** Salva prima il tuo lavoro. L'app non può farlo al posto tuo.
 
 La maggior parte delle app ha il salvataggio automatico. Trovalo, attivalo, e dimenticatene.
 
@@ -50,7 +50,7 @@ Scegli il modo che fa per te.
 
 > Digita la tua email. Ti mandiamo un link a un file zip. Dentro, quattro file:
 > - `shutdown-windows.bat` — l'avviatore, è su questo che fai doppio clic
-> - `shutdown-windows.ps1` — lo strumento che fa il lavoro
+> - `shutdown-windows.ps1` — l'app che fa il lavoro
 > - `how-to-set-up.md` — come configurarlo, un passo alla volta
 > - `how-to-use-it.md` — cinque modi per eseguirlo
 

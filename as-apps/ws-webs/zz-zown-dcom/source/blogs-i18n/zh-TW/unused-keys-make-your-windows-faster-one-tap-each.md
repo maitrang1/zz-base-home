@@ -36,7 +36,7 @@ script 在背景靜靜地運行。在瀏覽器和編輯器裡一直工作。
 </div>
 
 > 輸入你的 email。我們發送一個 zip 檔案連結。裡面有兩個檔案：
-> - `keys-short-script-autohotkey.ahk` — 工具 script
+> - `keys-short-script-autohotkey.ahk` — 應用程式 script
 > - `README.md` — 如何設定和使用，一步一步
 
 按鍵壞了？不需要買新鍵盤。把那個按鍵的功能分配給備用按鍵。一個小改動。繼續工作。

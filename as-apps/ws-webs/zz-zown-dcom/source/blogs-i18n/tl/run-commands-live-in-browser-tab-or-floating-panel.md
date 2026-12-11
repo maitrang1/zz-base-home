@@ -47,7 +47,7 @@ Walang aalis sa PC mo. Walang account, walang cloud, walang pag-upload. Tumatakb
 
 > I-type ang email mo. Magpapadala kami ng link sa zip file. Sa loob, may isang folder, `command-line-local-runner/`:
 > - `00-start/` — double-click launcher, isang file kada OS
-> - `cli-run/` — ang tool mismo, bersyon para sa browser
+> - `cli-run/` — ang app mismo, bersyon para sa browser
 >   - `css/` — mga estilo (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — lohika (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — mga file ng app
@@ -58,4 +58,4 @@ Hindi mo na kailangan ng sampung terminal window para makapagpatakbo ng sampung 
 
 Piliin ang tanawin mo, patakbuhin ang mga command mo, at ituloy ang araw mo. Kung nailigtas ka nito sa paghukay ulit sa terminal history, ang isang taho ay ikatutuwa ko na.
 
-Ang donasyon ay tumutulong sa akin na gumawa ng mas maraming tool. Salamat.
+Ang donasyon ay tumutulong sa akin na gumawa ng mas maraming app. Salamat.

@@ -16,13 +16,13 @@ Hver lukning er lille. Men de lægger sig sammen. Du mister minutter hver aften,
 
 ## Én Handling Lukker Alt
 
-Dette lille værktøj lukker alle apps på én gang. Du klikker ikke på hver enkelt.
+Denne lille app lukker alle apps på én gang. Du klikker ikke på hver enkelt.
 
 Det beder hver app om at lukke. Det fikser Chrome og VSCode, så de ikke advarer dig næste gang. Så lukker den ned. Du kører det én gang.
 
 Og det jager dig aldrig. To nedtællinger, en før det lukker noget, en før nedlukning. Tryk på en vilkårlig tast for at stoppe det.
 
-**Dit ansvar:** Gem dit arbejde først. Det kan værktøjet ikke gøre for dig.
+**Dit ansvar:** Gem dit arbejde først. Det kan appen ikke gøre for dig.
 
 De fleste apps har automatisk gem. Find det, slå det til, og glem det.
 
@@ -50,7 +50,7 @@ Vælg den måde, der passer til dig.
 
 > Skriv din e-mail. Vi sender et zip-fil link. Indeni, fire filer:
 > - `shutdown-windows.bat` — starteren, den dobbeltklikker du på
-> - `shutdown-windows.ps1` — værktøjet, der gør arbejdet
+> - `shutdown-windows.ps1` — appen, der gør arbejdet
 > - `how-to-set-up.md` — sådan sætter du det op, et skridt ad gangen
 > - `how-to-use-it.md` — fem måder at køre det på
 

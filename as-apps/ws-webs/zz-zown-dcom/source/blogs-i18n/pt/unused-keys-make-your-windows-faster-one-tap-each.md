@@ -36,7 +36,7 @@ Uma coisa para saber. Toque duas vezes na tecla End. Isso desliga o seu PC. Não
 </div>
 
 > Digite seu e-mail. Enviamos um link de arquivo zip. Dentro, dois arquivos:
-> - `keys-short-script-autohotkey.ahk` — o script da ferramenta
+> - `keys-short-script-autohotkey.ahk` — o script do app
 > - `README.md` — como configurar e usar, passo a passo
 
 Uma tecla está quebrada? Você não precisa de um teclado novo. Dê o trabalho dessa tecla a uma tecla reserva. Uma pequena mudança. Você continua trabalhando.

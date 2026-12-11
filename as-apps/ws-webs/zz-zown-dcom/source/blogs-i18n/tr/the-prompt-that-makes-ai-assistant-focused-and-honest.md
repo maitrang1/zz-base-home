@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Daha az yaz, daha fazla al. Bir tuş yapay zekanı kısa ve dürüst cevaplara yönlendirir. Her AI ile çalışır.
 ---
 
-**Gereksinimler:** halihazırda kullandığınız herhangi bir AI sohbet aracı. Kurulacak bir şey yok.
+**Gereksinimler:** halihazırda kullandığınız herhangi bir AI sohbet uygulaması. Kurulacak bir şey yok.
 
 AI çok konuşuyor ve yine de yanılıyor. Bu prompt ikisini de durdurur.
 

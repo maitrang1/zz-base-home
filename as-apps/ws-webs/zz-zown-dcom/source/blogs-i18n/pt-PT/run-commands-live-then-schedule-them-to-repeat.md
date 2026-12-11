@@ -26,7 +26,7 @@ Esta é a parte que um terminal não pode fazer por ti.
 
 Escolhe um comando, depois escolhe quando corre. Todos os dias às 9h. Só uma vez, numa data que escolhas. No momento em que o teu computador liga. No momento em que um ficheiro muda. Até no momento em que ligas o carregador.
 
-Não precisas de estar a olhar para o relógio. Esta ferramenta olha por ti, e executa o comando exatamente no momento certo.
+Não precisas de estar a olhar para o relógio. Esta app olha por ti, e executa o comando exatamente no momento certo.
 
 Clica numa tarefa a qualquer momento para ver quando correu pela última vez, e lê o seu resultado real. Desliga qualquer tarefa sem a apagar. Volta a ligá-la mais tarde.
 
@@ -55,4 +55,4 @@ Não devias precisar de te lembrares de executar um comando, nem de ficar à esp
 
 Acertar este tempo ao segundo levou-me horas verdadeiras de trabalho. Se começar a fazer as tuas tarefas diárias por ti, em silêncio, um chá gelado agora vinha mesmo a calhar.
 
-Os donativos ajudam-me a construir a próxima ferramenta. Obrigado.
+Os donativos ajudam-me a construir a próxima app. Obrigado.

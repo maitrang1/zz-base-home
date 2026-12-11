@@ -16,13 +16,13 @@ Hver lukking er liten. Men de legger seg sammen. Du mister minutter hver kveld, 
 
 ## En Kjøring Lukker Alt
 
-Dette lille verktøyet lukker alle appene på en gang. Du klikker ikke på hver enkelt.
+Denne lille appen lukker alle programmene på en gang. Du klikker ikke på hver enkelt.
 
 Det ber hver app om å lukke. Det fikser Chrome og VSCode, slik at de ikke advarer deg neste gang. Så slår den seg av. Du kjører det én gang.
 
 Og det stresser deg aldri. To nedtellinger, en før det lukker noe, en før avslutning. Trykk på en hvilken som helst tast for å stoppe den.
 
-**Ditt ansvar:** Lagre arbeidet ditt først. Det kan ikke verktøyet gjøre for deg.
+**Ditt ansvar:** Lagre arbeidet ditt først. Det kan ikke appen gjøre for deg.
 
 De fleste apper har automatisk lagring. Finn den, slå den på, og glem den.
 
@@ -50,7 +50,7 @@ Velg den måten som passer deg.
 
 > Skriv inn e-posten din. Vi sender en zip-fil lenke. Inni, fire filer:
 > - `shutdown-windows.bat` — starteren, den dobbeltklikker du på
-> - `shutdown-windows.ps1` — verktøyet som gjør jobben
+> - `shutdown-windows.ps1` — appen som gjør jobben
 > - `how-to-set-up.md` — hvordan sette det opp, ett steg om gangen
 > - `how-to-use-it.md` — fem måter å kjøre det på
 

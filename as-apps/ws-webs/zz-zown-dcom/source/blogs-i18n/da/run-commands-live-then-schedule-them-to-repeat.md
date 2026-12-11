@@ -55,4 +55,4 @@ Du burde ikke behøve at huske at køre en kommando, eller sidde og vente på de
 
 At få timingen helt rigtig, ned til sekundet, tog rigtig mange timer. Hvis den stille og roligt begynder at klare dine daglige opgaver for dig, ville en iste ramme plet lige nu.
 
-Donationer hjælper mig med at bygge det næste værktøj. Tak.
+Donationer hjælper mig med at bygge den næste app. Tak.

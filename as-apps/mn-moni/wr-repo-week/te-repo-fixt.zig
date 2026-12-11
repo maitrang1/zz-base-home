@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test helper: a scratch data root with a fake qp-post-queu DB (item + evnt in and out of the week), fake fb-face-webs accounts (one with ledger + actions, one without tables, one folder with no DB), make runner
+// Des: Test helper: a scratch data root with a fake pq-prod-queu DB (item + evnt in and out of the week), fake fb-face-webs accounts (one with ledger + actions, one without tables, one folder with no DB), make runner
 // Flo: init > seed > make (dry, live) > counts on the report DB
 // I/O: scratch folder under .zig-cache/tmp (test) > SQLite files; never the real data root
 // Run: used by ru-repo-main-test.zig, te-exez-repo-test.zig

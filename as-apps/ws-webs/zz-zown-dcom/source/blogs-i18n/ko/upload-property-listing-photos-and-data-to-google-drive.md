@@ -33,10 +33,10 @@ excerpt: 링크 하나, 단순하고 가벼운 앱. 누구나 사진과 양식 �
 Cloudflare Pages에서 무료로 호스팅하세요. 설정은 한 번, 약 15분이면 됩니다. 그 다음엔 링크를 공유하면 알아서 돌아갑니다.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Cloudflare Pages에서 무료로 호스팅하세요. 설정은 한 번, 약 15�
 
 사진이 이메일 스레드에서 사라지는 일이 없어집니다. 데이터가 누군가의 메모 속에 묻히는 일도 없어집니다. 링크 하나로, 첫날부터 모든 것이 Drive에 깔끔하게 정리됩니다.
 
-사진은 Drive에, 서버도 없고, 받은 편지함 혼란도 없이 — 이게 진짜 도움이 됐다면 떡볶이 한 접시 사주세요. 그 한 그릇이 다음 도구 만드는 에너지가 됩니다.
+사진은 Drive에, 서버도 없고, 받은 편지함 혼란도 없이 — 이게 진짜 도움이 됐다면 떡볶이 한 접시 사주세요. 그 한 그릇이 다음 앱 만드는 에너지가 됩니다.
 
-기부가 이 도구를 모두에게 무료로 유지해줍니다. 감사합니다.
+기부가 이 앱을 모두에게 무료로 유지해줍니다. 감사합니다.

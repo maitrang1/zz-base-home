@@ -33,10 +33,10 @@ excerpt: یک لینک، برنامه‌ای ساده و سبک. هر کسی م�
 رایگان روی Cloudflare Pages هاست کنید. راه‌اندازی حدود ۱۵ دقیقه طول می‌کشد، یک بار. بعد از آن لینک را به اشتراک بگذارید و خودش اجرا می‌شود.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: یک لینک، برنامه‌ای ساده و سبک. هر کسی م�
 
 یک لینک. عکس‌ها در Drive، داده‌ها ذخیره، از همان روز اول مرتب.
 
-عکس‌ها در Drive، بدون سرور، بدون هرج‌ومرج در صندوق ورودی — اگر این ابزار کارتان را راحت کرد، برایم یک چای بخرید. چیز کمی است ولی کمک می‌کند ابزار بعدی را بسازم.
+عکس‌ها در Drive، بدون سرور، بدون هرج‌ومرج در صندوق ورودی — اگر این برنامه کارتان را راحت کرد، برایم یک چای بخرید. چیز کمی است ولی کمک می‌کند برنامه بعدی را بسازم.
 
-کمک مالی این ابزار را برای همه رایگان نگه می‌دارد. ممنونم.
+کمک مالی این برنامه را برای همه رایگان نگه می‌دارد. ممنونم.

@@ -33,10 +33,10 @@ To czysta aplikacja przeglądarkowa. Działa w karcie przeglądarki. Bez backend
 Hostujesz ją bezpłatnie na Cloudflare Pages. Konfiguracja zajmuje około 15 minut, jednorazowo. Potem udostępniasz link i działa samo.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Najpierw otwórz `how-to-set-up.md`. Przeprowadza przez każdy krok — projekt 
 
 Zdjęcia przestają ginąć w wątkach e-mailowych. Dane przestają żyć w czyjichś notatkach. Jeden link i wszystko jest na Drive, zorganizowane, od pierwszego dnia.
 
-Zdjęcia w Drive, żadnego serwera, żadnego chaosu w skrzynce — jeśli to narzędzie ułatwiło Ci życie, postaw mi obwarzanek. Drobna przyjemność, która pomaga mi zbudować kolejne.
+Zdjęcia w Drive, żadnego serwera, żadnego chaosu w skrzynce — jeśli ta aplikacja ułatwiła Ci życie, postaw mi obwarzanek. Drobna przyjemność, która pomaga mi zbudować kolejne.
 
-Twoja darowizna pomaga mi budować więcej narzędzi. Dziękuję.
+Twoja darowizna pomaga mi budować więcej aplikacji. Dziękuję.

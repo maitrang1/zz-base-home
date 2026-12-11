@@ -47,7 +47,7 @@ Mikään ei lähde koneeltasi. Ei tiliä, ei pilveä, ei latausta. Se toimii kon
 
 > Kirjoita sähköpostisi. Lähetämme linkin zip-tiedostoon. Sisällä on yksi kansio, `command-line-local-runner/`:
 > - `00-start/` — kaksoisnapsautuskäynnistin, yksi tiedosto jokaiselle käyttöjärjestelmälle
-> - `cli-run/` — itse työkalu, selainversio
+> - `cli-run/` — itse sovellus, selainversio
 >   - `css/` — tyylit (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logiikka (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — sovelluksen tiedostot
@@ -58,4 +58,4 @@ Sinun ei pitäisi tarvita kymmentä terminaali-ikkunaa kymmenen komennon ajamise
 
 Valitse näkymäsi, aja komentosi, ja jatka päivääsi. Jos tämä säästi sinut kaivamasta terminaalihistoriaa enää ikinä, korvapuusti tekisi päivästäni paremman.
 
-Lahjoitus auttaa minua rakentamaan lisää työkaluja. Kiitos.
+Lahjoitus auttaa minua rakentamaan lisää sovelluksia. Kiitos.

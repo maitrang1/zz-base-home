@@ -26,7 +26,7 @@ Tohle je část, kterou za tebe terminál neudělá.
 
 Vyber příkaz, pak vyber, kdy se spustí. Každý den v devět ráno. Jen jednou, v den, který si vybereš. Ve chvíli, kdy se zapne tvůj počítač. Ve chvíli, kdy se změní soubor. Dokonce i ve chvíli, kdy zapojíš nabíječku.
 
-Nemusíš sám hlídat hodiny. Hlídá je za tebe tenhle nástroj, a spustí příkaz přesně ve správnou chvíli.
+Nemusíš sám hlídat hodiny. Hlídá je za tebe tenhle aplikace, a spustí příkaz přesně ve správnou chvíli.
 
 Klikni na úlohu kdykoli, abys viděl, kdy naposledy běžela, a přečti si její skutečný výstup. Vypni jakoukoli úlohu, aniž bys ji smazal. Zapni ji znovu později.
 
@@ -55,4 +55,4 @@ Nemuselo by tě to nutit pamatovat si spuštění příkazu, ani sedět a čekat
 
 Doladit časování na sekundu přesně mi zabralo opravdu hodiny práce. Kdyby to potichu začalo dělat tvé každodenní úkoly za tebe, ledový čaj by teď přišel vhod.
 
-Dary mi pomáhají postavit další nástroj. Díky.
+Dary mi pomáhají postavit další aplikaci. Díky.

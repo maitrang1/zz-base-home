@@ -33,10 +33,10 @@ O formulário vem pronto para imóveis: tipo de anúncio, preço, área, quartos
 Aloje-a gratuitamente no Cloudflare Pages. A configuração demora cerca de 15 minutos, uma vez. Depois, partilhe a ligação e funciona sozinha.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Abra primeiro o `how-to-set-up.md`. Guia-o em cada passo — projecto Google Clo
 
 Uma ligação. Fotografias no Drive, dados guardados, organizados desde o primeiro dia.
 
-Fotografias no Drive, sem servidor, sem confusão na caixa de entrada — se esta ferramenta lhe facilitou o trabalho, convide-me a uma pastelaria de nata. Pequeno gesto, mas ajuda-me a fazer a próxima ferramenta.
+Fotografias no Drive, sem servidor, sem confusão na caixa de entrada — se esta app lhe facilitou o trabalho, convide-me a uma pastelaria de nata. Pequeno gesto, mas ajuda-me a fazer a próxima app.
 
-A sua doação mantém esta ferramenta gratuita para todos. Obrigado.
+A sua doação mantém esta app gratuita para todos. Obrigado.

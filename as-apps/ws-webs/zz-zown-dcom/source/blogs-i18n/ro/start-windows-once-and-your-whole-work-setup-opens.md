@@ -67,7 +67,7 @@ Majoritatea oamenilor aleg pornirea automată. Îl setezi o dată. Uiți de el.
 </div>
 
 > Scrie-ți e-mailul. Trimitem un link pentru fișierul zip. Înăuntru, trei fișiere:
-> - `start-window-auto-open-apps.vbs` — instrumentul
+> - `start-window-auto-open-apps.vbs` — aplicația
 > - `start-window-how-to-set-up.md` — cum să îl configurezi, pas cu pas
 > - `start-window-how-to-use-it.md` — cinci moduri de a-l rula
 

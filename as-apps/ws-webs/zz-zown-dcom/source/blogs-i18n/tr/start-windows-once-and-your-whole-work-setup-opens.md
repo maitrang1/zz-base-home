@@ -67,7 +67,7 @@ Chrome'u kendisi buluyor. VSCode'u kendisi buluyor.
 </div>
 
 > E-postanı yaz. Bir zip dosya bağlantısı gönderiyoruz. İçinde üç dosya var:
-> - `start-window-auto-open-apps.vbs` — araç
+> - `start-window-auto-open-apps.vbs` — uygulama
 > - `start-window-how-to-set-up.md` — nasıl kurulur, adım adım
 > - `start-window-how-to-use-it.md` — çalıştırmanın beş yolu
 

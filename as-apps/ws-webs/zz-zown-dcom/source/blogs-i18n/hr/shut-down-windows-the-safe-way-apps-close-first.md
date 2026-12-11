@@ -16,13 +16,13 @@ Svako zatvaranje je malo. Ali se zbrajaju. Gubiš minute svake noći, samo da ug
 
 ## Jedno Pokretanje Sve Zatvara
 
-Ovaj mali alat zatvara sve aplikacije odjednom. Ne klikćeš na svaku.
+Ova mala aplikacija zatvara sve programe odjednom. Ne klikćeš na svaki.
 
 Traži od svake aplikacije da se zatvori. Popravlja Chrome i VSCode, tako da te sljedeći put ne upozoravaju. Onda se gasi. Pokreneš ga jednom.
 
 I nikad te ne požuruje. Dva odbrojavanja, jedno prije nego što išta zatvori, drugo prije gašenja. Pritisni bilo koju tipku da ga zaustaviš.
 
-**Jedina preostala obaveza:** Prvo spremi svoj rad. To alat ne može učiniti umjesto tebe.
+**Jedina preostala obaveza:** Prvo spremi svoj rad. To aplikacija ne može učiniti umjesto tebe.
 
 Većina aplikacija ima automatsko spremanje. Pronađi ga, uključi ga, i zaboravi na to.
 
@@ -50,7 +50,7 @@ Izaberi način koji ti odgovara.
 
 > Upiši svoj e-mail. Šaljemo link na zip datoteku. Unutra, četiri datoteke:
 > - `shutdown-windows.bat` — pokretač, na ovaj dvaput klikneš
-> - `shutdown-windows.ps1` — alat koji obavlja posao
+> - `shutdown-windows.ps1` — aplikacija koja obavlja posao
 > - `how-to-set-up.md` — kako postaviti, korak po korak
 > - `how-to-use-it.md` — pet načina pokretanja
 

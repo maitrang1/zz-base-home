@@ -36,7 +36,7 @@ En ting at vide. Tryk to gange på End-tasten. Det slukker din pc. Vil du ikke d
 </div>
 
 > Skriv din e-mail. Vi sender et zip-fillink. Indenfor, to filer:
-> - `keys-short-script-autohotkey.ahk` — script-et til værktøjet
+> - `keys-short-script-autohotkey.ahk` — script-et til appen
 > - `README.md` — hvordan man opsætter og bruger det, trin for trin
 
 Er en tast gået i stykker? Du behøver ikke et nyt tastatur. Tildel den tasts opgave til en reservetast. En lille ændring. Du fortsætter med at arbejde.

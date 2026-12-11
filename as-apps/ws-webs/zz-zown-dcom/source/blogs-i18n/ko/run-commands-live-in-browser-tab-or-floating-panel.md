@@ -47,7 +47,7 @@ excerpt: 명령어를 입력하거나 붙여넣고, 실시간으로 실행되는
 
 > 이메일을 입력하면 zip 파일 링크를 보내드립니다. 안에는 `command-line-local-runner/` 폴더 하나가 들어 있습니다:
 > - `00-start/` — 더블클릭 실행 파일, OS별로 하나씩
-> - `cli-run/` — 도구 본체, 브라우저 버전
+> - `cli-run/` — 앱 본체, 브라우저 버전
 >   - `css/` — 스타일 (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — 로직 (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — 앱 파일
@@ -58,4 +58,4 @@ excerpt: 명령어를 입력하거나 붙여넣고, 실시간으로 실행되는
 
 원하는 방식을 고르고, 명령어를 실행하고, 하루를 편하게 보내세요. 터미널 기록을 다시 뒤지지 않게 도와드렸다면, 붕어빵 하나 사주셔도 좋습니다.
 
-기부는 이 도구를 무료로 유지하는 힘이 됩니다. 감사합니다.
+기부는 이 앱을 무료로 유지하는 힘이 됩니다. 감사합니다.

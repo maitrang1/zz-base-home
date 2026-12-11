@@ -47,7 +47,7 @@ Semmi nem hagyja el a gépedet. Nincs fiók, nincs felhő, nincs feltöltés. A 
 
 > Írd be az e-mail címed. Küldünk egy linket egy zip fájlhoz. Belül egyetlen mappa van, `command-line-local-runner/`:
 > - `00-start/` — dupla kattintásos indító, egy fájl minden operációs rendszerhez
-> - `cli-run/` — maga az eszköz, böngészős változat
+> - `cli-run/` — maga az alkalmazás, böngészős változat
 >   - `css/` — stílusok (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logika (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — az alkalmazás fájljai
@@ -58,4 +58,4 @@ Nincs szükséged tíz terminálablakra ahhoz, hogy tíz parancsot futtass. Egye
 
 Válaszd ki a nézetedet, futtasd a parancsaidat, és folytasd a napodat. Ha ez megkímélt attól, hogy még egyszer a terminál előzményeiben turkálj, egy kürtőskalács szépen feldobná a napom.
 
-Az adományozás segít, hogy több eszközt készítsek. Köszönöm.
+Az adományozás segít, hogy több alkalmazást készítsek. Köszönöm.

@@ -47,7 +47,7 @@ Nada sai do seu PC. Sem conta, sem nuvem, sem upload. Roda na sua máquina, para
 
 > Digite seu e-mail. Enviamos o link de um arquivo zip. Dentro, uma pasta, `command-line-local-runner/`:
 > - `00-start/` — lançador de clique duplo, um arquivo por sistema operacional
-> - `cli-run/` — a ferramenta em si, versão navegador
+> - `cli-run/` — o app em si, versão navegador
 >   - `css/` — estilos (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — lógica (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — os arquivos do app
@@ -58,4 +58,4 @@ Você não deveria precisar de dez janelas de terminal para rodar dez comandos. 
 
 Escolha sua visualização, rode seus comandos, e siga seu dia. Se isso te poupou de vasculhar histórico de terminal de novo, um brigadeiro faria meu dia.
 
-Doar mantém essa ferramenta gratuita. Obrigado.
+Doar mantém esse app gratuito. Obrigado.

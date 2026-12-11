@@ -16,13 +16,13 @@ Cada tancament és petit. Però se sumen. Perds minuts cada nit, només per apag
 
 ## Una Única Execució Ho Tanca Tot
 
-Aquesta petita eina tanca totes les aplicacions alhora. No fas clic en cadascuna.
+Aquesta petita app tanca totes les aplicacions alhora. No fas clic en cadascuna.
 
 Demana a cada aplicació que es tanqui. Corregeix Chrome i VSCode, perquè no t'avisin la propera vegada. Després s'apaga. L'executes una vegada.
 
 I mai no t'apressa. Dos comptes enrere, un abans de tancar res, un altre abans d'apagar. Prem qualsevol tecla per aturar-la.
 
-**Responsabilitat teva:** Desa primer la teva feina. L'eina no pot fer-ho per tu.
+**Responsabilitat teva:** Desa primer la teva feina. L'app no pot fer-ho per tu.
 
 La majoria d'aplicacions tenen desament automàtic. Troba'l, activa'l, i oblida-te'n.
 
@@ -50,7 +50,7 @@ Tria la manera que et convingui.
 
 > Escriu el teu email. Enviem un enllaç a un fitxer zip. A dins, quatre fitxers:
 > - `shutdown-windows.bat` — l'iniciador, en aquest fas doble clic
-> - `shutdown-windows.ps1` — l'eina que fa la feina
+> - `shutdown-windows.ps1` — l'app que fa la feina
 > - `how-to-set-up.md` — com configurar-lo, pas a pas
 > - `how-to-use-it.md` — cinc maneres d'executar-lo
 

@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Escriu menys, obtén més. Una tecla dirigeix la teva IA cap a respostes breus i honestes. Funciona amb qualsevol IA.
 ---
 
-**Requereix:** qualsevol eina de xat amb IA que ja facis servir. Res a instal·lar.
+**Requereix:** qualsevol app de xat amb IA que ja facis servir. Res a instal·lar.
 
 La IA parla massa i tot i així s'equivoca. Aquest prompt ho atura.
 

@@ -33,10 +33,10 @@ excerpt: Ένας σύνδεσμος, απλή και ελαφριά εφαρμ�
 Το φιλοξενείτε δωρεάν στο Cloudflare Pages. Η ρύθμιση διαρκεί περίπου 15 λεπτά, μία φορά. Μετά μοιράζεστε τον σύνδεσμο και λειτουργεί μόνο του.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: Ένας σύνδεσμος, απλή και ελαφριά εφαρμ�
 
 Ένας σύνδεσμος. Φωτογραφίες στο Drive, δεδομένα αποθηκευμένα, οργανωμένα από την πρώτη μέρα.
 
-Φωτογραφίες στο Drive, χωρίς διακομιστή, χωρίς χάος στα εισερχόμενα — αν αυτό το εργαλείο σας βοήθησε, κεράστε με έναν φραπέ. Μικρό πράγμα, μα με βοηθά να φτιάξω το επόμενο.
+Φωτογραφίες στο Drive, χωρίς διακομιστή, χωρίς χάος στα εισερχόμενα — αν αυτή η εφαρμογή σας βοήθησε, κεράστε με έναν φραπέ. Μικρό πράγμα, μα με βοηθά να φτιάξω το επόμενο.
 
-Η δωρεά σας κρατά αυτό το εργαλείο δωρεάν για όλους. Ευχαριστώ.
+Η δωρεά σας κρατά αυτή την εφαρμογή δωρεάν για όλους. Ευχαριστώ.

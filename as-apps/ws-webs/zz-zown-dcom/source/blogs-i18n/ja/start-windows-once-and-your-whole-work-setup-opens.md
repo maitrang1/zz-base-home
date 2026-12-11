@@ -67,7 +67,7 @@ Chrome は自動で見つける。VSCode も自動で見つける。
 </div>
 
 > メールアドレスを入力する。zip ファイルのリンクを送る。中には3つのファイルがある：
-> - `start-window-auto-open-apps.vbs` — ツール本体
+> - `start-window-auto-open-apps.vbs` — アプリ本体
 > - `start-window-how-to-set-up.md` — セットアップ手順、一歩ずつ
 > - `start-window-how-to-use-it.md` — 5つの実行方法
 

@@ -16,13 +16,13 @@ Každé zatvorenie je malé. Ale sčítavajú sa. Každú noc strácaš minúty,
 
 ## Jedno Spustenie Zatvorí Všetko
 
-Tento malý nástroj zatvorí všetky aplikácie naraz. Neklikáš na každú zvlášť.
+Táto malá aplikácia zatvorí všetky programy naraz. Neklikáš na každý zvlášť.
 
 Požiada každú aplikáciu, aby sa zatvorila. Opraví Chrome a VSCode, takže ťa nabudúce nebudú varovať. Potom sa to vypne. Spustíš to len raz.
 
 A nikdy ťa to nenaháňa. Dve odpočítavania, jedno než čokoľvek zatvorí, druhé pred vypnutím. Stlač ľubovoľný kláves, aby si to zastavil.
 
-**Jedna vec zostáva na tebe:** Najprv si ulož prácu. To za teba nástroj urobiť nemôže.
+**Jedna vec zostáva na tebe:** Najprv si ulož prácu. To za teba aplikácia urobiť nemôže.
 
 Väčšina aplikácií má automatické ukladanie. Nájdi ho, zapni ho, a zabudni na to.
 
@@ -50,7 +50,7 @@ Vyber si spôsob, ktorý ti vyhovuje.
 
 > Napíš svoj e-mail. Pošleme odkaz na zip súbor. Vnútri sú štyri súbory:
 > - `shutdown-windows.bat` — štartér, na tento dvakrát klikneš
-> - `shutdown-windows.ps1` — nástroj, ktorý robí prácu
+> - `shutdown-windows.ps1` — aplikácia, ktorá robí prácu
 > - `how-to-set-up.md` — ako to nastaviť, krok za krokom
 > - `how-to-use-it.md` — päť spôsobov, ako to spustiť
 

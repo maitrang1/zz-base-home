@@ -47,7 +47,7 @@ Rien ne quitte votre PC. Pas de compte, pas de cloud, pas d'envoi. Ça tourne su
 
 > Entrez votre e-mail. Nous vous envoyons le lien d'un fichier zip. À l'intérieur, un dossier, `command-line-local-runner/` :
 > - `00-start/` — lanceur à double clic, un fichier par système d'exploitation
-> - `cli-run/` — l'outil lui-même, version navigateur
+> - `cli-run/` — l'appli elle-même, version navigateur
 >   - `css/` — styles (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logique (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — les fichiers de l'appli
@@ -58,4 +58,4 @@ Dix commandes ne devraient pas exiger dix fenêtres de terminal. Un onglet, ou u
 
 Choisissez votre vue, exécutez vos commandes, et continuez votre journée. Si ça vous a évité de fouiller dans l'historique du terminal, un croissant me ferait très plaisir.
 
-Faire un don garde cet outil gratuit. Merci à vous.
+Faire un don garde cette appli gratuite. Merci à vous.

@@ -47,7 +47,7 @@ excerpt: कोई कमांड टाइप करें या पेस्
 
 > अपना ईमेल टाइप करें। हम एक ज़िप फाइल का लिंक भेजेंगे। अंदर एक फोल्डर होगा, `command-line-local-runner/`:
 > - `00-start/` — डबल-क्लिक लॉन्चर, हर OS के लिए एक फाइल
-> - `cli-run/` — टूल खुद, ब्राउज़र वर्शन
+> - `cli-run/` — ऐप खुद, ब्राउज़र वर्शन
 >   - `css/` — स्टाइल्स (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — लॉजिक (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — ऐप फाइलें
@@ -58,4 +58,4 @@ excerpt: कोई कमांड टाइप करें या पेस्
 
 अपना पसंदीदा तरीका चुनें, कमांड चलाएं, और अपने दिन में आगे बढ़ें। अगर इसने आपको टर्मिनल हिस्ट्री खंगालने से बचाया, तो एक समोसा मेरा दिन बना देगा।
 
-दान इस टूल को मुफ्त बनाए रखता है। धन्यवाद।
+दान इस ऐप को मुफ्त बनाए रखता है। धन्यवाद।

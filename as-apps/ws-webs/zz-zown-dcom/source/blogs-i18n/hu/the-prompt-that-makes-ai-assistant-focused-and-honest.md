@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Kevesebbet írsz, többet kapsz. Egy billentyű vezeti az AI-t rövid, őszinte válaszokhoz. Működik bármilyen AI-ban.
 ---
 
-**Szükséges:** bármely AI chat eszköz, amit már használsz. Nincs mit telepíteni.
+**Szükséges:** bármely AI chat alkalmazás, amit már használsz. Nincs mit telepíteni.
 
 Az AI túl sokat beszél, és még mindig hibázik. Ez a prompt mindkettőt megállítja.
 

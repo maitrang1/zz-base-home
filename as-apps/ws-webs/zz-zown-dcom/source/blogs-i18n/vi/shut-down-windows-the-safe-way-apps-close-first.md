@@ -16,13 +16,13 @@ Mỗi lần đóng nhỏ thôi. Nhưng chúng cộng lại. Bạn mất vài ph�
 
 ## Tự Động Đóng Toàn Bộ Trong Một Lần Chạy
 
-Công cụ nhỏ này đóng tất cả ứng dụng cùng một lúc. Bạn không nhấp vào từng cái.
+Ứng dụng nhỏ này đóng tất cả ứng dụng cùng một lúc. Bạn không nhấp vào từng cái.
 
 Nó yêu cầu mọi ứng dụng đóng lại. Nó sửa Chrome và VSCode, để lần sau chúng không cảnh báo bạn. Rồi nó tắt máy. Bạn chạy nó một lần.
 
 Và nó không bao giờ hối thúc bạn. Hai lần đếm ngược, một trước khi nó đóng bất cứ thứ gì, một trước khi tắt máy. Nhấn phím bất kỳ để dừng lại.
 
-**Lưu ý quan trọng:** Lưu công việc của bạn trước. Công cụ không thể làm điều đó thay bạn.
+**Lưu ý quan trọng:** Lưu công việc của bạn trước. Ứng dụng không thể làm điều đó thay bạn.
 
 Hầu hết ứng dụng đều có tính năng tự động lưu. Tìm nó, bật lên, rồi quên nó đi.
 
@@ -50,7 +50,7 @@ Chọn cách phù hợp với bạn.
 
 > Nhập email của bạn. Chúng tôi gửi một link file zip. Bên trong có bốn file:
 > - `shutdown-windows.bat` — bộ khởi động, bạn nhấp đúp cái này
-> - `shutdown-windows.ps1` — công cụ làm việc thật sự
+> - `shutdown-windows.ps1` — ứng dụng làm việc thật sự
 > - `how-to-set-up.md` — cách thiết lập, từng bước một
 > - `how-to-use-it.md` — năm cách để chạy
 

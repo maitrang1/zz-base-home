@@ -47,7 +47,7 @@ Nothing leaves your PC. No account, no cloud, no upload. It runs on your machine
 
 > Type your email. We send a zip file link. Inside, one folder, `command-line-local-runner/`:
 > - `00-start/` — double-click launcher, one file per OS
-> - `cli-run/` — the tool itself, browser version
+> - `cli-run/` — the app itself, browser version
 >   - `css/` — styles (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logic (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — the app files
@@ -58,4 +58,4 @@ You should not need ten terminal windows to run ten commands. One tab, or one sm
 
 Pick your view, run your commands, and get on with your day. If this saved you from digging through terminal history ever again, a churro would make my day.
 
-Donate helps me make more tools. Thank you.
+Donate helps me make more apps. Thank you.

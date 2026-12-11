@@ -33,10 +33,10 @@ excerpt: Една връзка, просто и леко приложение. �
 Хоствате го безплатно в Cloudflare Pages. Настройката отнема около 15 минути, веднъж. След това споделете връзката и всичко работи само.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: Една връзка, просто и леко приложение. �
 
 Една връзка. Снимки в Drive, данни запазени, наредени от първия ден.
 
-Снимки в Drive, без сървър, без хаос в пощата — ако този инструмент ви е улеснил работата, почерпете ме с баница. Дребна работа, ама ме кара да правя следващото.
+Снимки в Drive, без сървър, без хаос в пощата — ако това приложение ви е улеснило работата, почерпете ме с баница. Дребна работа, ама ме кара да правя следващото.
 
-Дарението ви поддържа инструмента безплатен за всички. Благодаря.
+Дарението ви поддържа приложението безплатно за всички. Благодаря.

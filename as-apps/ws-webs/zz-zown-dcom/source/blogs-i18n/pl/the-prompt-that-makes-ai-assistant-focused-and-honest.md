@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Pisz mniej, dostawaj więcej. Jeden klawisz kieruje AI ku krótkim, szczerym odpowiedziom. Działa w każdej AI.
 ---
 
-**Wymagane:** dowolne narzędzie do czatu z AI, którego już używasz. Nic do zainstalowania.
+**Wymagane:** dowolna aplikacja do czatu z AI, której już używasz. Nic do zainstalowania.
 
 AI mówi za dużo, a i tak się myli. Ten prompt to zatrzymuje.
 

@@ -33,10 +33,10 @@ El formulari ve llest per a immobles: tipus d'anunci, preu, superfície, habitac
 L'allotges gratuïtament a Cloudflare Pages. La configuració dura uns 15 minuts, una sola vegada. Després, comparteix l'enllaç i funciona sol.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Obre primer `how-to-set-up.md`. Et guia pas a pas — projecte de Google Cloud, 
 
 Un enllaç. Fotos al Drive, dades guardades, organitzades des del primer dia.
 
-Fotos al Drive, sense servidor, sense caos a la bústia — si aquesta eina t'ha facilitat la feina, convida'm a un pa amb tomàquet. Poca cosa, però m'ajuda a fer la següent eina.
+Fotos al Drive, sense servidor, sense caos a la bústia — si aquesta app t'ha facilitat la feina, convida'm a un pa amb tomàquet. Poca cosa, però m'ajuda a fer la següent app.
 
-La teva donació manté aquesta eina gratuïta per a tothom. Moltes gràcies.
+La teva donació manté aquesta app gratuïta per a tothom. Moltes gràcies.

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Tests for the qp-post-queu run lock
+// Des: Tests for the pq-prod-queu run lock
 // Flo: temp dir > take twice > stale and garbage files > assert refusal or takeover
 // I/O: temp dirs only
 // Run: zig build test -Dfile=ru-lock-main-test.zig

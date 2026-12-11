@@ -47,7 +47,7 @@ Tiada apa-apa keluar dari komputer awak. Tiada akaun, tiada awan, tiada muat nai
 
 > Taip emel awak. Kami hantar pautan fail zip. Di dalamnya ada satu folder, `command-line-local-runner/`:
 > - `00-start/` — pelancar dwi-klik, satu fail untuk setiap OS
-> - `cli-run/` — alat itu sendiri, versi pelayar
+> - `cli-run/` — aplikasi itu sendiri, versi pelayar
 >   - `css/` — gaya (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logik (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — fail utama aplikasi
@@ -58,4 +58,4 @@ Awak tak perlu sepuluh tetingkap terminal untuk jalankan sepuluh arahan. Satu ta
 
 Pilih paparan yang awak suka, jalankan arahan awak, dan teruskan hari awak. Kalau ni tolong awak elak menggali sejarah terminal lagi, sepinggan cendol pasti buat hari saya lebih ceria.
 
-Derma tolong saya cipta lebih banyak alat. Terima kasih.
+Derma tolong saya cipta lebih banyak aplikasi. Terima kasih.

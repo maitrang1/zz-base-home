@@ -67,10 +67,10 @@ La plupart des gens choisissent le démarrage automatique. Vous le configurez un
 </div>
 
 > Tapez votre e-mail. Nous envoyons un lien vers un fichier zip. À l'intérieur, trois fichiers :
-> - `start-window-auto-open-apps.vbs` — l'outil
+> - `start-window-auto-open-apps.vbs` — l'appli
 > - `start-window-how-to-set-up.md` — comment le configurer, étape par étape
 > - `start-window-how-to-use-it.md` — cinq façons de l'exécuter
 
 Votre PC devrait travailler pour vous. Pas l'inverse.
 
-Un seul clic te déroule maintenant toute ta matinée. Ces clics, c'était ta charge, je te l'enlève des mains. Si tu as gagné du temps, une gaufre m'aide à continuer à pondre ce genre d'outils. Merci à toi, vraiment.
+Un seul clic te déroule maintenant toute ta matinée. Ces clics, c'était ta charge, je te l'enlève des mains. Si tu as gagné du temps, une gaufre m'aide à continuer à pondre ce genre d'applis. Merci à toi, vraiment.

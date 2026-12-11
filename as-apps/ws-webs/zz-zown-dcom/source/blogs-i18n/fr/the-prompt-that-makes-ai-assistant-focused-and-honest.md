@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Tapez moins, obtenez plus. Une touche guide votre IA vers des réponses courtes et honnêtes. Fonctionne dans n'importe quelle IA.
 ---
 
-**Prérequis :** tout outil de chat IA que vous utilisez déjà. Rien à installer.
+**Prérequis :** toute appli de chat IA que vous utilisez déjà. Rien à installer.
 
 L'IA parle trop et se trompe quand même. Ce prompt arrête les deux.
 

@@ -33,10 +33,10 @@ excerpt: एक लिंक, सरल और हल्का ऐप। को�
 Cloudflare Pages पर मुफ़्त होस्ट करें। सेटअप एक बार में लगभग 15 मिनट लेता है। उसके बाद लिंक शेयर करें और यह खुद चलता है।
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Cloudflare Pages पर मुफ़्त होस्ट करें। स�
 
 फ़ोटो अब ईमेल थ्रेड में गुम नहीं होंगी। डेटा किसी के नोट्स में नहीं रहेगा। एक लिंक और सब कुछ पहले दिन से Drive में व्यवस्थित।
 
-फ़ोटो Drive में, कोई सर्वर नहीं, इनबॉक्स का झंझट नहीं — अगर इस टूल ने आपका काम आसान किया, तो मुझे एक समोसा खिलाइए। छोटी सी बात, लेकिन अगला टूल बनाने में बड़ी मदद करती है।
+फ़ोटो Drive में, कोई सर्वर नहीं, इनबॉक्स का झंझट नहीं — अगर इस ऐप ने आपका काम आसान किया, तो मुझे एक समोसा खिलाइए। छोटी सी बात, लेकिन अगला ऐप बनाने में बड़ी मदद करती है।
 
 दान इसे सबके लिए मुफ़्त रखता है। धन्यवाद।

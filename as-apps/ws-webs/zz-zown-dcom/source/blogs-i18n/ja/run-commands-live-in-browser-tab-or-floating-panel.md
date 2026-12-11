@@ -47,7 +47,7 @@ excerpt: コマンドを入力またはコピペして、実行の様子をラ�
 
 > メールアドレスを入力すると、zipファイルのリンクをお送りします。中身は`command-line-local-runner/`というフォルダ1つ：
 > - `00-start/` — ダブルクリックで起動するランチャー、OSごとに1ファイル
-> - `cli-run/` — ツール本体、ブラウザ版
+> - `cli-run/` — アプリ本体、ブラウザ版
 >   - `css/` — スタイル（`base.css`、`input.css`、`sidebar.css`、`output.css`、`modals.css`、`responsive.css`）
 >   - `js/` — ロジック（`state-globals.js`、`tabs-manager.js`、`run-command.js`、`output-display.js`、`history-sidebar.js`、`browse-files.js`、`ui-controls.js`、`init-startup.js`）
 >   - `server.js`、`index.html` — アプリ本体のファイル
@@ -58,4 +58,4 @@ excerpt: コマンドを入力またはコピペして、実行の様子をラ�
 
 好きな表示方法を選んで、コマンドを実行して、あとは一日を楽しんでください。ターミナルの履歴を掘り返す手間から救われたなら、たい焼き一つおごってもらえたら嬉しいです。
 
-寄付はこのツールを無料に保つ支えになります。ありがとうございます。
+寄付はこのアプリを無料に保つ支えになります。ありがとうございます。

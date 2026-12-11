@@ -55,4 +55,4 @@ N-ar trebui să fie nevoie să-ți amintești să rulezi o comandă, sau să sta
 
 Să potrivesc timpul exact, până la secundă, mi-a luat cu adevărat ore întregi. Dacă ar începe liniștit să-ți facă treburile zilnice, un ceai rece acum ar cădea exact la fix.
 
-Donațiile mă ajută să construiesc următorul instrument. Mulțumesc.
+Donațiile mă ajută să construiesc următoarea aplicație. Mulțumesc.

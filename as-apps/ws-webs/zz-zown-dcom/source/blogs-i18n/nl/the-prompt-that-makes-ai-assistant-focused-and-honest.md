@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Minder typen, meer krijgen. Eén toets stuurt je AI naar korte, eerlijke antwoorden. Werkt in elke AI.
 ---
 
-**Vereist:** elk AI-chattool dat je al gebruikt. Niets te installeren.
+**Vereist:** elke AI-chatapp die je al gebruikt. Niets te installeren.
 
 AI praat te veel en vergist zich toch. Deze prompt stopt allebei.
 

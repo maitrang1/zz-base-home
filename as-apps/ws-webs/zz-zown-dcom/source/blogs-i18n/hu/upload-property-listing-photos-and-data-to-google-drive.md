@@ -33,10 +33,10 @@ Ez egy tiszta böngészős alkalmazás. Egy böngészőlapon fut. Nincs backend.
 Ingyenesen hosztolod a Cloudflare Pages-en. A beállítás egyszer kb. 15 percet vesz igénybe. Utána megosztod a linket, és magától fut.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Először nyisd meg a `how-to-set-up.md`-t. Végigvezet minden lépésen — Goo
 
 Egy link. Fotók a Drive-on, adatok mentve, rendszerezve az első naptól.
 
-Fotók a Drive-on, nincs szerver, nincs postaláda-káosz — ha ez az eszköz megkönnyítette a dolgodat, fizess nekem egy lángost. Apró dolog, de segít megcsinálni a következőt.
+Fotók a Drive-on, nincs szerver, nincs postaláda-káosz — ha ez az alkalmazás megkönnyítette a dolgodat, fizess nekem egy lángost. Apró dolog, de segít megcsinálni a következőt.
 
-Az adományod segít nekem több eszközt építeni. Köszönöm.
+Az adományod segít nekem több alkalmazást építeni. Köszönöm.

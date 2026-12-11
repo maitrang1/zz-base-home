@@ -67,7 +67,7 @@ Chrome خود ڈھونڈ لیتا ہے۔ VSCode خود ڈھونڈ لیتا ہے�
 </div>
 
 > اپنا ای میل لکھیں۔ ہم ایک zip فائل لنک بھیجتے ہیں۔ اندر تین فائلیں:
-> - `start-window-auto-open-apps.vbs` — آلہ
+> - `start-window-auto-open-apps.vbs` — ایپ
 > - `start-window-how-to-set-up.md` — کیسے ترتیب دیں، قدم بہ قدم
 > - `start-window-how-to-use-it.md` — چلانے کے پانچ طریقے
 

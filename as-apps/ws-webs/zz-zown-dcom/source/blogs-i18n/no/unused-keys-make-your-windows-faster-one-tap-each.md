@@ -36,7 +36,7 @@ En ting å vite. Dobbelttrykk på End-tasten. Det slår av PC-en din. Vil du ikk
 </div>
 
 > Skriv inn e-posten din. Vi sender en zip-fillenke. Inne, to filer:
-> - `keys-short-script-autohotkey.ahk` — script-et for verktøyet
+> - `keys-short-script-autohotkey.ahk` — script-et for appen
 > - `README.md` — hvordan du setter det opp og bruker det, steg for steg
 
 Er en tast ødelagt? Du trenger ikke et nytt tastatur. Gi oppgaven til den tasten til en reservetast. En liten endring. Du fortsetter å jobbe.

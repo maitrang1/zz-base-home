@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Gõ ít hơn, nhận được nhiều hơn. Một phím dẫn AI của bạn đến câu trả lời ngắn gọn và trung thực. Dùng được với bất kỳ AI nào.
 ---
 
-**Yêu cầu:** Bất kỳ công cụ chat AI nào bạn đang dùng. Không cần cài đặt gì.
+**Yêu cầu:** Bất kỳ ứng dụng chat AI nào bạn đang dùng. Không cần cài đặt gì.
 
 AI nói quá nhiều mà vẫn sai. Prompt này dừng cả hai lại.
 

@@ -26,7 +26,7 @@ Essa é a parte que um terminal não faz por você.
 
 Escolha um comando, depois escolha quando ele roda. Todo dia às 9h. Uma vez só, numa data que você escolher. No momento em que seu computador liga. No momento em que um arquivo muda. Até no momento em que você conecta o carregador.
 
-Você não precisa ficar de olho no relógio. A ferramenta fica de olho por você, e roda o comando exatamente na hora certa.
+Você não precisa ficar de olho no relógio. O app fica de olho por você, e roda o comando exatamente na hora certa.
 
 Clique em qualquer tarefa a qualquer momento para ver quando rodou pela última vez, e leia a saída real dela. Desligue qualquer tarefa sem apagá-la. Ligue de novo depois.
 
@@ -55,4 +55,4 @@ Você não deveria precisar lembrar de rodar um comando, nem ficar esperando o m
 
 Acertar esse timing no segundo certo levou horas de trabalho de verdade. Se ele começar a fazer suas tarefas do dia a dia caladinho por você, um brigadeiro cairia muito bem agora.
 
-Doação ajuda a construir a próxima ferramenta. Obrigado.
+Doação ajuda a construir o próximo app. Obrigado.

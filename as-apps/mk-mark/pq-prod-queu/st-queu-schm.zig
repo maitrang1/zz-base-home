@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Our DB schema (qp-post-queu-<niche>.db), one migration step per entry: 1 = one queue item per product + channel, events (every status change), meta, the old outbox view; 2 = no slots or asks, outbox = ready items; 3 = check and label the ready items again (new label wording)
+// Des: Our DB schema (pq-prod-queu-<niche>.db), one migration step per entry: 1 = one queue item per product + channel, events (every status change), meta, the old outbox view; 2 = no slots or asks, outbox = ready items; 3 = check and label the ready items again (new label wording)
 // Flo: STEP[i] runs once when user_version = i (st-stor-sqli migr); append a STEP, never edit one
 // I/O: none (consts) > used by st-queu-sqli.zig
 // ===================================================================

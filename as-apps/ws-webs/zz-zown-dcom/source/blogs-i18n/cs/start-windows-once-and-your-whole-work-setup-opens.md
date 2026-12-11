@@ -67,7 +67,7 @@ Většina lidí si vybere automatické spuštění. Nastavíš jednou. Zapomene�
 </div>
 
 > Napiš svůj e-mail. Pošleme odkaz na zip soubor. Uvnitř jsou tři soubory:
-> - `start-window-auto-open-apps.vbs` — nástroj
+> - `start-window-auto-open-apps.vbs` — aplikace
 > - `start-window-how-to-set-up.md` — jak ho nastavit, krok za krokem
 > - `start-window-how-to-use-it.md` — pět způsobů, jak ho spustit
 

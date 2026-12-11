@@ -16,13 +16,13 @@ Minden bezárás apró. De összeadódnak. Minden este perceket veszítesz, csak
 
 ## Egy Futtatás Mindent Bezár
 
-Ez a kis eszköz egyszerre zár be minden appot. Nem kattintasz mindegyikre.
+Ez a kis alkalmazás egyszerre zár be minden programot. Nem kattintasz mindegyikre.
 
 Megkér minden appot, hogy záródjon be. Megjavítja a Chrome-ot és a VSCode-ot, hogy legközelebb ne figyelmeztessenek. Aztán leállítja a gépet. Csak egyszer futtatod.
 
 És sosem sürget. Két visszaszámlálás, az egyik mielőtt bármit bezárna, a másik a leállítás előtt. Nyomj meg bármilyen billentyűt, hogy leállítsd.
 
-**Fontos:** Először mentsd el a munkádat. Ezt az eszköz nem tudja megtenni helyetted.
+**Fontos:** Először mentsd el a munkádat. Ezt az alkalmazás nem tudja megtenni helyetted.
 
 A legtöbb alkalmazásban van automatikus mentés. Keresd meg, kapcsold be, és felejtsd el.
 
@@ -50,7 +50,7 @@ Válaszd azt, ami megfelel neked.
 
 > Írd be az e-mail-ed. Küldünk egy zip fájl linket. Belül négy fájl:
 > - `shutdown-windows.bat` — az indító, erre kattintasz duplán
-> - `shutdown-windows.ps1` — az eszköz, ami a munkát végzi
+> - `shutdown-windows.ps1` — az alkalmazás, ami a munkát végzi
 > - `how-to-set-up.md` — hogyan állítsd be, lépésről lépésre
 > - `how-to-use-it.md` — öt módja a futtatásnak
 

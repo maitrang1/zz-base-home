@@ -16,13 +16,13 @@ Varje stängning är liten. Men de adderas. Du förlorar minuter varje kväll ba
 
 ## En Körning Stänger Allt
 
-Det här lilla verktyget stänger alla appar på en gång. Du klickar inte på var och en.
+Den här lilla appen stänger alla program på en gång. Du klickar inte på vart och ett.
 
 Det ber varje app att stänga. Det fixar Chrome och VSCode, så de inte varnar dig nästa gång. Sen stängs den av. Du kör den en gång.
 
 Och det stressar dig aldrig. Två nedräkningar, en innan det stänger något, en innan avstängning. Tryck på valfri tangent för att stoppa det.
 
-**Ditt ansvar:** Spara ditt arbete först. Det kan verktyget inte göra åt dig.
+**Ditt ansvar:** Spara ditt arbete först. Det kan appen inte göra åt dig.
 
 De flesta appar har autospar. Hitta det, slå på det, och glöm bort det.
 
@@ -50,7 +50,7 @@ Välj det sätt som passar dig.
 
 > Skriv in din e-post. Vi skickar en länk till en zip-fil. Inuti, fyra filer:
 > - `shutdown-windows.bat` — startaren, den här dubbelklickar du på
-> - `shutdown-windows.ps1` — verktyget som gör jobbet
+> - `shutdown-windows.ps1` — appen som gör jobbet
 > - `how-to-set-up.md` — hur du ställer in det, ett steg i taget
 > - `how-to-use-it.md` — fem sätt att köra det
 

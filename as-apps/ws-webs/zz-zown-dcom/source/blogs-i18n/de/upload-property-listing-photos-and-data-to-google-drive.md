@@ -33,10 +33,10 @@ Das ist eine reine Browser-App. Sie läuft in einem Browser-Tab. Kein Backend. K
 Du hostest sie kostenlos auf Cloudflare Pages. Die Einrichtung dauert einmalig etwa 15 Minuten. Danach teilst du den Link und er läuft von selbst.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>

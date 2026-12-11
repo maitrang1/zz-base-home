@@ -47,7 +47,7 @@ Niente lascia il tuo PC. Nessun account, nessun cloud, nessun caricamento. Gira 
 
 > Digita la tua email. Ti mandiamo il link di un file zip. Dentro, una cartella, `command-line-local-runner/`:
 > - `00-start/` — avviatore a doppio clic, un file per sistema operativo
-> - `cli-run/` — lo strumento vero e proprio, versione browser
+> - `cli-run/` — l'app vera e propria, versione browser
 >   - `css/` — stili (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logica (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — i file dell'app
@@ -58,4 +58,4 @@ Non dovresti avere bisogno di dieci finestre di terminale per eseguire dieci com
 
 Scegli la tua vista, esegui i tuoi comandi, e vai avanti con la giornata. Se questo ti ha risparmiato di scavare ancora nella cronologia del terminale, un cornetto mi farebbe felice.
 
-Donare mantiene questo strumento gratuito. Grazie.
+Donare mantiene questa app gratuita. Grazie.

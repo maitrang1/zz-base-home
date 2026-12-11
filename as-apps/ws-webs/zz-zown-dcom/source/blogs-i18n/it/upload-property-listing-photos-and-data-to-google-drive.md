@@ -33,10 +33,10 @@ Il modulo è pronto per gli immobili: tipo di annuncio, prezzo, superficie, came
 La ospiti gratis su Cloudflare Pages. La configurazione richiede circa 15 minuti, una volta sola. Dopo condividi il link e funziona da solo.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Apri prima `how-to-set-up.md`. Ti guida in ogni passaggio — progetto Google Cl
 
 Le foto smettono di perdersi nei thread delle email. I dati smettono di vivere negli appunti di qualcuno. Un solo link e tutto è in Drive, organizzato, dal primo giorno.
 
-Foto in Drive, nessun server, nessuna casella di posta nel caos — se questo strumento ti ha tolto un peso, offrimi un espresso. Piccola cosa per te, grande spinta per me a costruire il prossimo.
+Foto in Drive, nessun server, nessuna casella di posta nel caos — se questa app ti ha tolto un peso, offrimi un espresso. Piccola cosa per te, grande spinta per me a costruire il prossimo.
 
 Donare è una tua scelta. Significa molto. Grazie.

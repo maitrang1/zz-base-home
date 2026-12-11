@@ -16,13 +16,13 @@ Bawat pagsasara ay maliit. Subalit nagtitipon ang mga ito. Nawawalan ka ng ilang
 
 ## Iisang Proseso Ang Nagsasara Sa Lahat
 
-Ang maliit na tool na ito ay nagsasara ng bawat app nang sabay-sabay. Hindi mo kino-click ang bawat isa.
+Ang maliit na app na ito ay nagsasara ng bawat programa nang sabay-sabay. Hindi mo kino-click ang bawat isa.
 
 Hinihiling nito sa bawat app na magsara. Inaayos nito ang Chrome at VSCode, para hindi ka babalaan sa susunod. Pagkatapos ay mag-shutdown. Pinapatakbo mo ito minsan.
 
 At hindi ka nito kailanman minamadali. Dalawang countdown, isa bago nito isara ang kahit ano, isa bago mag-shutdown. Pindutin ang anumang key para ihinto ito.
 
-**Responsibilidad mo:** I-save muna ang iyong trabaho. Hindi iyon magagawa ng tool para sa iyo.
+**Responsibilidad mo:** I-save muna ang iyong trabaho. Hindi iyon magagawa ng app para sa iyo.
 
 Karamihan ng mga app ay may auto-save. Hanapin mo, i-on mo, at kalimutan mo na.
 
@@ -50,7 +50,7 @@ Piliin ang paraan na angkop sa iyo.
 
 > I-type ang iyong email. Nagpapadala kami ng zip file link. Sa loob, apat na file:
 > - `shutdown-windows.bat` — ang starter, ito ang dino-double click mo
-> - `shutdown-windows.ps1` — ang tool na gumagawa ng trabaho
+> - `shutdown-windows.ps1` — ang app na gumagawa ng trabaho
 > - `how-to-set-up.md` — paano i-set up, hakbang-hakbang
 > - `how-to-use-it.md` — limang paraan ng pagpapatakbo
 

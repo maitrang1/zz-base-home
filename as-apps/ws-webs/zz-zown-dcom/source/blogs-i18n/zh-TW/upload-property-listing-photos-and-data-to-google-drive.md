@@ -33,10 +33,10 @@ excerpt: 一個連結，簡單輕巧的應用程式。任何人都能將照片�
 免費託管在 Cloudflare Pages。設定一次，大約 15 分鐘。之後分享連結，它就自動運作。
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: 一個連結，簡單輕巧的應用程式。任何人都能將照片�
 
 一個連結。照片在雲端硬碟，資料已儲存，從第一天起就井井有條。
 
-照片進雲端、沒有伺服器、信箱不再亂——如果這工具幫你省了麻煩，請我喝一杯珍珠奶茶吧。小小心意，但夠我繼續做下一個工具。
+照片進雲端、沒有伺服器、信箱不再亂——如果這應用程式幫你省了麻煩，請我喝一杯珍珠奶茶吧。小小心意，但夠我繼續做下一個應用程式。
 
-捐款讓這個工具對所有人保持免費。謝謝你。
+捐款讓這個應用程式對所有人保持免費。謝謝你。

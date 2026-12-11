@@ -67,7 +67,7 @@ De fleste velger automatisk oppstart. Du stiller den inn én gang. Glemmer det.
 </div>
 
 > Skriv inn e-posten din. Vi sender en zip-fil lenke. Inni tre filer:
-> - `start-window-auto-open-apps.vbs` — verktøyet
+> - `start-window-auto-open-apps.vbs` — appen
 > - `start-window-how-to-set-up.md` — hvordan sette det opp, ett steg om gangen
 > - `start-window-how-to-use-it.md` — fem måter å kjøre det på
 

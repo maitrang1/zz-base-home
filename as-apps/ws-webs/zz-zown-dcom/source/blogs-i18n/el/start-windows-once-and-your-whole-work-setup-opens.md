@@ -67,7 +67,7 @@ excerpt: Κάθε πρωί ανοίγεις τις ίδιες εφαρμογές
 </div>
 
 > Γράψε το email σου. Στέλνουμε ένα σύνδεσμο zip αρχείου. Μέσα, τρία αρχεία:
-> - `start-window-auto-open-apps.vbs` — το εργαλείο
+> - `start-window-auto-open-apps.vbs` — η εφαρμογή
 > - `start-window-how-to-set-up.md` — πώς να το ρυθμίσεις, βήμα βήμα
 > - `start-window-how-to-use-it.md` — πέντε τρόποι εκτέλεσης
 

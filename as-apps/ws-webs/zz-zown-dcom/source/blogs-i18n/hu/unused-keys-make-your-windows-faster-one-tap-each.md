@@ -36,7 +36,7 @@ Egy dolgot tudnod kell. Kétszer érintsd meg az End billentyűt. Ez leállítja
 </div>
 
 > Írd be az e-mail címed. Küldünk egy zip fájl linket. Belül két fájl:
-> - `keys-short-script-autohotkey.ahk` — az eszköz script-je
+> - `keys-short-script-autohotkey.ahk` — az alkalmazás script-je
 > - `README.md` — hogyan kell beállítani és használni, lépésről lépésre
 
 Eltört egy billentyű? Nem kell új billentyűzet. Rendeld hozzá annak a billentyűnek a feladatát egy tartalék billentyűhöz. Egy kis változtatás. Dolgozol tovább.

@@ -33,10 +33,10 @@ Bu tamamen bir tarayıcı uygulamasıdır. Tarayıcı sekmesinde çalışır. Ba
 Cloudflare Pages'ta ücretsiz barındırın. Kurulum bir kez yapılır, yaklaşık 15 dakika sürer. Sonrasında bağlantıyı paylaşın ve kendi kendine çalışır.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Cloudflare Pages'ta ücretsiz barındırın. Kurulum bir kez yapılır, yaklaş�
 
 Fotoğraflar artık e-posta dizilerinde kaybolmuyor. Veriler artık birinin notlarında yaşamıyor. Tek bir bağlantı ve her şey Drive'da, ilk günden itibaren düzenli.
 
-Fotoğraflar Drive'da, sunucu yok, gelen kutusu karmaşası yok — bu araç işini kolaylaştırdıysa bana bir simit ısmarla. Küçük bir şey ama bir sonraki aracı yapmam için gerçekten yardımcı oluyor.
+Fotoğraflar Drive'da, sunucu yok, gelen kutusu karmaşası yok — bu uygulama işini kolaylaştırdıysa bana bir simit ısmarla. Küçük bir şey ama bir sonraki uygulamayı yapmam için gerçekten yardımcı oluyor.
 
-Bağışın bu aracı herkes için ücretsiz tutar. Teşekkürler.
+Bağışın bu uygulamayı herkes için ücretsiz tutar. Teşekkürler.

@@ -47,7 +47,7 @@ excerpt: הקלד או הדבק פקודה, וצפה בה רצה בזמן אמת
 
 > הקלד את האימייל שלך. נשלח לך קישור לקובץ zip. בפנים תמצא תיקייה אחת, `command-line-local-runner/`:
 > - `00-start/` — מפעיל בלחיצה כפולה, קובץ אחד לכל מערכת הפעלה
-> - `cli-run/` — הכלי עצמו, גרסת הדפדפן
+> - `cli-run/` — האפליקציה עצמה, גרסת הדפדפן
 >   - `css/` — עיצובים (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — לוגיקה (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — קבצי האפליקציה
@@ -58,4 +58,4 @@ excerpt: הקלד או הדבק פקודה, וצפה בה רצה בזמן אמת
 
 בחר את התצוגה שלך, הרץ את הפקודות שלך, והמשך ביום שלך. אם זה חסך לך חיפוש בהיסטוריית הטרמינל שוב, בורקס אחד יעשה לי את היום.
 
-תרומה עוזרת לי לבנות עוד כלים. תודה.
+תרומה עוזרת לי לבנות עוד אפליקציות. תודה.

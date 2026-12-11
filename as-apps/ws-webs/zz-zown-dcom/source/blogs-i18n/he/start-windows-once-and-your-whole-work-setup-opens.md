@@ -67,7 +67,7 @@ excerpt: כל בוקר אתה פותח את אותן אפליקציות ביד. 
 </div>
 
 > הקלד את הדוא"ל שלך. אנחנו שולחים קישור לקובץ zip. בפנים, שלושה קבצים:
-> - `start-window-auto-open-apps.vbs` — הכלי
+> - `start-window-auto-open-apps.vbs` — האפליקציה
 > - `start-window-how-to-set-up.md` — איך להגדיר, צעד אחר צעד
 > - `start-window-how-to-use-it.md` — חמש דרכים להפעיל אותו
 

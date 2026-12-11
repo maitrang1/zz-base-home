@@ -67,7 +67,7 @@ excerpt: Каждое утро ты открываешь одни и те же �
 </div>
 
 > Напиши свой e-mail. Отправим ссылку на zip-файл. Внутри три файла:
-> - `start-window-auto-open-apps.vbs` — инструмент
+> - `start-window-auto-open-apps.vbs` — приложение
 > - `start-window-how-to-set-up.md` — как настроить, шаг за шагом
 > - `start-window-how-to-use-it.md` — пять способов запустить
 

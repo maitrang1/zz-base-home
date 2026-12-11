@@ -47,7 +47,7 @@ Niets verlaat je pc. Geen account, geen cloud, geen upload. Het draait op jouw m
 
 > Typ je e-mail. We sturen een link naar een zip-bestand. Daarin, één map, `command-line-local-runner/`:
 > - `00-start/` — dubbelklik-starter, één bestand per besturingssysteem
-> - `cli-run/` — de tool zelf, browserversie
+> - `cli-run/` — de app zelf, browserversie
 >   - `css/` — stijlen (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logica (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — de appbestanden
@@ -58,4 +58,4 @@ Je zou geen tien terminalvensters nodig moeten hebben om tien commando's uit te 
 
 Kies je weergave, voer je commando's uit, en ga verder met je dag. Als dit je ooit weer heeft bespaard om door terminalgeschiedenis te graven, maakt een stroopwafel mijn dag goed.
 
-Doneren houdt deze tool gratis. Dank je wel.
+Doneren houdt deze app gratis. Dank je wel.

@@ -47,7 +47,7 @@ excerpt: 输入或粘贴一条命令，实时看它运行。放在浏览器标�
 
 > 输入邮箱，我们会发一个压缩包链接。里面是一个文件夹 `command-line-local-runner/`：
 > - `00-start/` — 双击启动器，每个系统一个文件
-> - `cli-run/` — 工具本体，浏览器版本
+> - `cli-run/` — 应用本体，浏览器版本
 >   - `css/` — 样式文件（`base.css`、`input.css`、`sidebar.css`、`output.css`、`modals.css`、`responsive.css`）
 >   - `js/` — 逻辑文件（`state-globals.js`、`tabs-manager.js`、`run-command.js`、`output-display.js`、`history-sidebar.js`、`browse-files.js`、`ui-controls.js`、`init-startup.js`）
 >   - `server.js`、`index.html` — 应用主文件
@@ -58,4 +58,4 @@ excerpt: 输入或粘贴一条命令，实时看它运行。放在浏览器标�
 
 挑你喜欢的方式，跑你的命令，然后安心去过你的一天。如果这帮你省下了翻终端历史的麻烦，请我吃个煎饼果子就好。
 
-捐赠让这个工具保持免费。谢谢你。
+捐赠让这个应用保持免费。谢谢你。

@@ -47,7 +47,7 @@ Nimic nu iese din calculatorul tău. Fără cont, fără cloud, fără încărca
 
 > Scrie-ți e-mailul. Îți trimitem un link către un fișier zip. Înăuntru, un singur folder, `command-line-local-runner/`:
 > - `00-start/` — lansator cu dublu clic, un fișier pentru fiecare sistem de operare
-> - `cli-run/` — instrumentul în sine, versiunea de browser
+> - `cli-run/` — aplicația în sine, versiunea de browser
 >   - `css/` — stiluri (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logică (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — fișierele aplicației
@@ -58,4 +58,4 @@ Nu ar trebui să ai nevoie de zece ferestre de terminal ca să rulezi zece comen
 
 Alege-ți vederea, rulează-ți comenzile, și continuă-ți ziua. Dacă asta te-a scutit să mai sapi vreodată prin istoricul terminalului, o gogoașă mi-ar face ziua.
 
-Donația mă ajută să construiesc mai multe unelte. Mulțumesc.
+Donația mă ajută să construiesc mai multe aplicații. Mulțumesc.

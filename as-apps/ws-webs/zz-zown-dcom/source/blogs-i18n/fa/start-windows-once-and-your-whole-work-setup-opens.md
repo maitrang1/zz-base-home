@@ -67,7 +67,7 @@ WiFi رو وصل می‌کنی. دو تا پوشه باز می‌کنی. مرو�
 </div>
 
 > ایمیلت رو تایپ کن. ما یه لینک فایل zip می‌فرستیم. داخلش سه تا فایل:
-> - `start-window-auto-open-apps.vbs` — ابزار
+> - `start-window-auto-open-apps.vbs` — برنامه
 > - `start-window-how-to-set-up.md` — چطور تنظیم کنی، گام به گام
 > - `start-window-how-to-use-it.md` — پنج راه برای اجرا
 

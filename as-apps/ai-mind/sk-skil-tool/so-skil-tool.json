@@ -56,7 +56,7 @@
 "pm-prod-mast":"pm-prod-mast|as-apps/op-oper/pm-prod-mast",
 "pt-prod-temp":"pt-prod-temp|as-apps/op-oper/pt-prod-temp",
 "de-desc-gene":"de-desc-gene|as-apps/dc-docs/de-desc-gene",
-"qp-post-queu":"qp-post-queu|as-apps/mk-mark/qp-post-queu",
+"pq-prod-queu":"pq-prod-queu|as-apps/mk-mark/pq-prod-queu",
 "hb-apps-stat":"hb-apps-stat|as-apps/mn-moni/hb-apps-stat",
 "ax-aler-dedu":"ax-aler-dedu|as-apps/mn-moni/ax-aler-dedu",
 "gp-chat-dige":"gp-chat-dige|as-apps/ch-chat/gp-chat-dige",

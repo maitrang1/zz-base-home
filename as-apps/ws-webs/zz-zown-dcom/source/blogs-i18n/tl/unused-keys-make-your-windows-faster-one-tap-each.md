@@ -36,7 +36,7 @@ Isang bagay na dapat malaman. I-double-tap ang End key. Ito ay nagpapanatay ng i
 </div>
 
 > I-type ang iyong email. Magpapadala kami ng zip file link. Sa loob, dalawang file:
-> - `keys-short-script-autohotkey.ahk` — ang script ng tool
+> - `keys-short-script-autohotkey.ahk` — ang script ng app
 > - `README.md` — kung paano ito i-set up at gamitin, hakbang-hakbang
 
 May sirang key? Hindi mo kailangan ng bagong keyboard. Ibigay ang trabaho ng key na iyon sa isang panreserba na key. Isang maliit na pagbabago. Nagpapatuloy kang magtrabaho.

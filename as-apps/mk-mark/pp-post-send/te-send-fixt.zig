@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test helper: a scratch data root with a fake qp-post-queu DB (view redy_fina), a fake pm-prod-mast DB (prod + medi) with real JPEG / JPEG XL photo files, and a fake tool runner that records every call
+// Des: Test helper: a scratch data root with a fake pq-prod-queu DB (view redy_fina), a fake pm-prod-mast DB (prod + medi) with real JPEG / JPEG XL photo files, and a fake tool runner that records every call
 // Flo: init > seed > run (dry, live) with the fake tool > counts on the ledger DB
 // I/O: scratch folder under .zig-cache/tmp (test) > SQLite + photo files; never the real data root, never a real tool
 // Run: used by ru-send-main-test.zig, te-exez-send-test.zig

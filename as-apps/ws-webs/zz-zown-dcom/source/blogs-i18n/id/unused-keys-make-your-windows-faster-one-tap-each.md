@@ -36,7 +36,7 @@ Satu hal yang perlu diketahui. Tekan tombol End dua kali. Itu mematikan PC-mu. T
 </div>
 
 > Ketik emailmu. Kami mengirimkan link file zip. Di dalam, dua file:
-> - `keys-short-script-autohotkey.ahk` — script alat
+> - `keys-short-script-autohotkey.ahk` — script aplikasi
 > - `README.md` — cara mengatur dan menggunakannya, langkah demi langkah
 
 Ada tombol yang rusak? Kamu tidak perlu keyboard baru. Berikan tugas tombol itu ke tombol cadangan. Satu perubahan kecil. Kamu terus bekerja.

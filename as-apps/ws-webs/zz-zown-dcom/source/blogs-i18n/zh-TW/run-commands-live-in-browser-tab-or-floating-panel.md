@@ -47,7 +47,7 @@ excerpt: 輸入或貼上一個命令，看它即時執行。可以在瀏覽器�
 
 > 輸入你的電子郵件，我們會寄一個 zip 檔案連結給你。裡面只有一個資料夾 `command-line-local-runner/`：
 > - `00-start/` — 雙擊啟動器，每個作業系統各一個檔案
-> - `cli-run/` — 工具本體，瀏覽器版本
+> - `cli-run/` — 應用程式本體，瀏覽器版本
 >   - `css/` — 樣式檔（`base.css`、`input.css`、`sidebar.css`、`output.css`、`modals.css`、`responsive.css`）
 >   - `js/` — 邏輯檔（`state-globals.js`、`tabs-manager.js`、`run-command.js`、`output-display.js`、`history-sidebar.js`、`browse-files.js`、`ui-controls.js`、`init-startup.js`）
 >   - `server.js`、`index.html` — 應用程式主檔案
@@ -58,4 +58,4 @@ excerpt: 輸入或貼上一個命令，看它即時執行。可以在瀏覽器�
 
 選你喜歡的畫面，跑你的命令，繼續過你的一天。如果這東西讓你不用再回頭挖終端機紀錄，一杯珍珠奶茶就能讓我開心一整天。
 
-捐款幫助我做出更多工具，謝謝你。
+捐款幫助我做出更多應用程式，謝謝你。

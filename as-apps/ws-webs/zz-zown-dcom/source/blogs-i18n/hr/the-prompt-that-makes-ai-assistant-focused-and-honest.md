@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Piši manje, dobij više. Jedna tipka usmjerava tvoju AI prema kratkim, iskrenim odgovorima. Radi u bilo kojoj AI.
 ---
 
-**Potrebno:** bilo koji AI chat alat koji već koristiš. Ništa za instalirati.
+**Potrebno:** bilo koji AI chat aplikacija koju već koristiš. Ništa za instalirati.
 
 AI previše priča i još uvijek griješi. Ovaj prompt to zaustavlja.
 

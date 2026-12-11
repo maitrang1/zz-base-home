@@ -33,10 +33,10 @@ excerpt: একটি লিঙ্ক, সহজ এবং হালকা অ�
 Cloudflare Pages-এ বিনামূল্যে হোস্ট করুন। সেটআপে একবার মাত্র প্রায় ১৫ মিনিট লাগে। এরপর লিঙ্ক শেয়ার করুন, এটি নিজেই চলবে।
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Cloudflare Pages-এ বিনামূল্যে হোস্ট করুন
 
 ছবি আর ইমেইল থ্রেডে হারিয়ে যাবে না। তথ্য আর কারো নোটে আটকে থাকবে না। একটি লিঙ্ক আর প্রথম দিন থেকেই সব Drive-এ গুছিয়ে।
 
-ছবি Drive-এ, কোনো সার্ভার নেই, ইনবক্সের ঝামেলা নেই — এই টুলটি যদি আপনার কাজ সহজ করে থাকে, আমাকে এক প্লেট ফুচকা খাওয়ান। ছোট্ট একটা আনন্দ, কিন্তু পরের টুল বানানোর অনুপ্রেরণা হয়ে যায়।
+ছবি Drive-এ, কোনো সার্ভার নেই, ইনবক্সের ঝামেলা নেই — এই অ্যাপটি যদি আপনার কাজ সহজ করে থাকে, আমাকে এক প্লেট ফুচকা খাওয়ান। ছোট্ট একটা আনন্দ, কিন্তু পরের অ্যাপ বানানোর অনুপ্রেরণা হয়ে যায়।
 
 দান এটিকে সবার জন্য বিনামূল্যে রাখে। ধন্যবাদ।

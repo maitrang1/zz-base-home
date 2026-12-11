@@ -33,10 +33,10 @@ Ini adalah aplikasi browser murni. Berjalan di tab browser. Tanpa backend. Tanpa
 Host secara gratis di Cloudflare Pages. Setup membutuhkan sekitar 15 menit, satu kali saja. Setelah itu, bagikan link dan semuanya berjalan sendiri.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Buka `how-to-set-up.md` terlebih dahulu. Panduan ini memandu setiap langkah — 
 
 Foto tidak lagi hilang di thread email. Data tidak lagi tersimpan di catatan seseorang. Satu link dan semuanya ada di Drive, terorganisir, sejak hari pertama.
 
-Foto masuk Drive, tanpa server, tanpa kekacauan inbox — kalau alat ini menghemat pusing Anda, traktir saya gorengan. Camilan sederhana, tapi cukup untuk membantu saya bikin yang berikutnya.
+Foto masuk Drive, tanpa server, tanpa kekacauan inbox — kalau aplikasi ini menghemat pusing Anda, traktir saya gorengan. Camilan sederhana, tapi cukup untuk membantu saya bikin yang berikutnya.
 
-Donasi menjaga alat ini tetap gratis untuk semua orang. Terima kasih.
+Donasi menjaga aplikasi ini tetap gratis untuk semua orang. Terima kasih.

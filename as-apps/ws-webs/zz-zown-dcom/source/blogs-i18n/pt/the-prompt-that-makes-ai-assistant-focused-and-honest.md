@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Escreva menos, obtenha mais. Uma tecla guia sua IA para respostas curtas e honestas. Funciona em qualquer IA.
 ---
 
-**Requer:** qualquer ferramenta de chat de IA que você já usa. Nada para instalar.
+**Requer:** qualquer app de chat de IA que você já usa. Nada para instalar.
 
 A IA fala demais e ainda erra. Este prompt para as duas coisas.
 

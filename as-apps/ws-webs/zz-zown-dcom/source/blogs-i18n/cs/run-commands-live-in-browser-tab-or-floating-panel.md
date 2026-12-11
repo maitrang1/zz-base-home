@@ -47,7 +47,7 @@ Nic neopustí váš počítač. Žádný účet, žádný cloud, žádné nahrá
 
 > Napište svůj e-mail. Pošleme vám odkaz na zip soubor. Uvnitř je jedna složka, `command-line-local-runner/`:
 > - `00-start/` — spouštěč na dvojklik, jeden soubor pro každý operační systém
-> - `cli-run/` — samotný nástroj, verze pro prohlížeč
+> - `cli-run/` — samotná aplikace, verze pro prohlížeč
 >   - `css/` — styly (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logika (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — soubory aplikace
@@ -58,4 +58,4 @@ Neměli byste potřebovat deset oken terminálu, abyste spustili deset příkaz�
 
 Vyberte si pohled, spusťte své příkazy, a pokračujte ve svém dni. Pokud vás tohle ušetřilo od hrabání se v historii terminálu, trdelník by mi udělal radost.
 
-Darování mi pomáhá vytvářet další nástroje. Děkuji.
+Darování mi pomáhá vytvářet další aplikace. Děkuji.

@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Skriv mindre, få mere. En tast styrer din AI til korte, ærlige svar. Fungerer i enhver AI.
 ---
 
-**Forudsætning:** ethvert AI chat-værktøj du allerede bruger. Intet at installere.
+**Forudsætning:** enhver AI chat-app du allerede bruger. Intet at installere.
 
 AI taler for meget og fejler stadig. Dette prompt stopper begge dele.
 

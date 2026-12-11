@@ -33,10 +33,10 @@ excerpt: Одне посилання, простий і легкий додат�
 Розміщуєте безкоштовно на Cloudflare Pages. Налаштування займає близько 15 хвилин, один раз. Після цього ділитесь посиланням і воно працює само.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: Одне посилання, простий і легкий додат�
 
 Одне посилання. Фото в Drive, дані збережені, впорядковані з першого дня.
 
-Фото в Drive, без сервера, без хаосу в пошті — якщо цей інструмент полегшив вам роботу, пригостіть мене варениками. Дрібниця, але допомагає зробити наступний інструмент.
+Фото в Drive, без сервера, без хаосу в пошті — якщо цей застосунок полегшив вам роботу, пригостіть мене варениками. Дрібниця, але допомагає зробити наступний застосунок.
 
-Пожертва допомагає мені робити більше інструментів. Дякую.
+Пожертва допомагає мені робити більше застосунків. Дякую.

@@ -16,13 +16,13 @@ Każde zamknięcie jest małe. Ale się sumują. Każdej nocy tracisz minuty tyl
 
 ## Jedno Uruchomienie Zamyka Wszystko
 
-To małe narzędzie zamyka wszystkie aplikacje naraz. Nie klikasz każdej z osobna.
+Ta mała aplikacja zamyka wszystkie programy naraz. Nie klikasz każdego z osobna.
 
 Prosi każdą aplikację, by się zamknęła. Naprawia Chrome i VSCode, więc następnym razem cię nie ostrzegą. Potem się wyłącza. Uruchamiasz to raz.
 
 I nigdy cię nie pogania. Dwa odliczania, jedno zanim cokolwiek zamknie, drugie przed wyłączeniem. Naciśnij dowolny klawisz, by je zatrzymać.
 
-**Jedna rzecz należy do ciebie:** Najpierw zapisz swoją pracę. Tego narzędzie nie zrobi za ciebie.
+**Jedna rzecz należy do ciebie:** Najpierw zapisz swoją pracę. Tego aplikacja nie zrobi za ciebie.
 
 Większość aplikacji ma autozapis. Znajdź go, włącz, i zapomnij o nim.
 
@@ -50,7 +50,7 @@ Wybierz sposób, który ci pasuje.
 
 > Wpisz e-mail. Wyślemy link do pliku zip. Wewnątrz cztery pliki:
 > - `shutdown-windows.bat` — starter, w niego klikasz dwukrotnie
-> - `shutdown-windows.ps1` — narzędzie, które wykonuje pracę
+> - `shutdown-windows.ps1` — aplikacja, która wykonuje pracę
 > - `how-to-set-up.md` — jak skonfigurować, krok po kroku
 > - `how-to-use-it.md` — pięć sposobów uruchamiania
 

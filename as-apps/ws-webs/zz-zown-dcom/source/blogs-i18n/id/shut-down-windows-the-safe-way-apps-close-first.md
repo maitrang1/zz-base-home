@@ -16,13 +16,13 @@ Setiap penutupan kecil. Tapi semuanya bertambah. Kamu kehilangan menit setiap ma
 
 ## Satu Langkah Menutup Semua
 
-Alat kecil ini menutup setiap aplikasi sekaligus. Kamu tidak mengklik satu per satu.
+Aplikasi kecil ini menutup setiap program sekaligus. Kamu tidak mengklik satu per satu.
 
 Ia meminta setiap aplikasi untuk menutup. Ia memperbaiki Chrome dan VSCode, supaya mereka tidak memperingatkanmu lain kali. Lalu mematikan PC. Kamu menjalankannya sekali.
 
 Dan ia tidak pernah terburu-buru. Dua hitungan mundur, satu sebelum menutup apa pun, satu sebelum mematikan. Tekan tombol apa saja untuk menghentikannya.
 
-**Satu Hal Tetap Jadi Tanggung Jawab Anda:** Simpan pekerjaanmu dulu. Alat tidak bisa melakukan itu untukmu.
+**Satu Hal Tetap Jadi Tanggung Jawab Anda:** Simpan pekerjaanmu dulu. Aplikasi tidak bisa melakukan itu untukmu.
 
 Kebanyakan aplikasi punya fitur simpan otomatis. Cari, nyalakan, lalu lupakan saja.
 
@@ -50,7 +50,7 @@ Pilih cara yang cocok untukmu.
 
 > Ketik emailmu. Kami mengirimkan link file zip. Di dalamnya, empat file:
 > - `shutdown-windows.bat` — pemicu, kamu klik dua kali yang ini
-> - `shutdown-windows.ps1` — alat yang melakukan pekerjaannya
+> - `shutdown-windows.ps1` — aplikasi yang melakukan pekerjaannya
 > - `how-to-set-up.md` — cara mengaturnya, satu langkah demi satu langkah
 > - `how-to-use-it.md` — lima cara menjalankannya
 

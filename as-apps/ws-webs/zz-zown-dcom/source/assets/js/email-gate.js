@@ -1,5 +1,5 @@
 //=====================================================================
-// Des: Shared email gate — wires validator + optional GAS capture; used by contact form + blog/tool gates
+// Des: Shared email gate — wires validator + optional GAS capture; used by contact form + blog/app gates
 // Cre: 2026-06-08                         - | Mod: 2026-06-08
 // Who: zzOWN.com - Own Fast. Work Faster. - | Ema: zzown.com@gmail.com
 // Inp: initEmailGate(inputEl) — attaches validator + border feedback to any email input

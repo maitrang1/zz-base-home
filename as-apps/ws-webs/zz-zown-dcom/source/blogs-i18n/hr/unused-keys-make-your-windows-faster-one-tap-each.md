@@ -36,7 +36,7 @@ Jedna stvar za znati. Dvaput pritisni tipku End. To isključuje tvoj PC. Ne žel
 </div>
 
 > Upiši svoj e-mail. Šaljemo link na zip datoteku. Unutra, dvije datoteke:
-> - `keys-short-script-autohotkey.ahk` — script alata
+> - `keys-short-script-autohotkey.ahk` — script aplikacije
 > - `README.md` — kako ga postaviti i koristiti, korak po korak
 
 Tipka se pokvarila? Ne treba ti nova tipkovnica. Dodijeli zadatak te tipke rezervnoj tipki. Jedna mala promjena. Nastavljaš raditi.

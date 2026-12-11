@@ -5,7 +5,7 @@ The weekly Marketplace report: what went through the publish queue and what your
 For each week (Monday to Sunday) it counts the posts that moved through the publish queue, the queue as it is now, and per Facebook account the listings posted, sold and still live. It only reads; each week's report is kept.
 
 ## Requirements
-Windows, Linux or macOS. The publish queue (qp-post-queu) and Facebook agent (fb-face-webs) data on the same machine.
+Windows, Linux or macOS. The publish queue (pq-prod-queu) and Facebook agent (fb-face-webs) data on the same machine.
 
 ## Quick start
 ```

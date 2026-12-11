@@ -36,7 +36,7 @@ scriptがバックグラウンドで静かに動きます。ブラウザでも�
 </div>
 
 > メールアドレスを入力してください。zipファイルのリンクをお送りします。中に2つのファイルがあります：
-> - `keys-short-script-autohotkey.ahk` — ツールscript
+> - `keys-short-script-autohotkey.ahk` — アプリscript
 > - `README.md` — 設定と使い方、ステップごとに
 
 キーが壊れましたか？新しいキーボードは不要です。そのキーの仕事を予備のキーに割り当てましょう。小さな変更1つ。作業を続けられます。

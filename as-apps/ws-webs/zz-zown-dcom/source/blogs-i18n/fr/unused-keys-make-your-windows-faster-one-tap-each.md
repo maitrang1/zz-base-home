@@ -36,7 +36,7 @@ Une chose à savoir. Double appui sur la touche End. Ça éteint votre PC. Vous 
 </div>
 
 > Saisissez votre e-mail. Nous envoyons un lien vers un fichier zip. À l'intérieur, deux fichiers :
-> - `keys-short-script-autohotkey.ahk` — le script de l'outil
+> - `keys-short-script-autohotkey.ahk` — le script de l'appli
 > - `README.md` — comment le configurer et l'utiliser, étape par étape
 
 Une touche est cassée ? Vous n'avez pas besoin d'un nouveau clavier. Donnez le travail de cette touche à une touche de rechange. Un petit changement. Vous continuez à travailler.

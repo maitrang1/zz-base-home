@@ -67,7 +67,7 @@ Karamihan sa mga tao ay pumipili ng awtomatikong startup. Isang beses mo itong i
 </div>
 
 > I-type ang iyong email. Nagpapadala kami ng zip file link. Sa loob, tatlong file:
-> - `start-window-auto-open-apps.vbs` — ang tool
+> - `start-window-auto-open-apps.vbs` — ang app
 > - `start-window-how-to-set-up.md` — paano i-set up, hakbang-hakbang
 > - `start-window-how-to-use-it.md` — limang paraan ng pagpapatakbo
 

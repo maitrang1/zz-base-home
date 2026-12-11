@@ -33,10 +33,10 @@ excerpt: Jedan link, jednostavna i laka aplikacija. Svako može da otpremi fotog
 Бесплатно је хостујете на Cloudflare Pages. Подешавање траје oko 15 минута, једном. После тога поделите линк и она ради сама.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ excerpt: Jedan link, jednostavna i laka aplikacija. Svako može da otpremi fotog
 
 Jedan линк. Фотографије у Drive-у, подаци сачувани, организовани od prvog дана.
 
-Фотографије у Drive-у, bez сервера, bez хаоса у пријемном сандучету — ако вам је овај алат олакшао посао, почастите ме ћевапима. Ситница, ali помаже ми да направим следећи алат.
+Фотографије у Drive-у, bez сервера, bez хаоса у пријемном сандучету — ако вам је ова апликација олакшала посао, почастите ме ћевапима. Ситница, ali помаже ми да направим следећу апликацију.
 
-Ваша донација одржава овај алат бесплатним за све. Хвала вам.
+Ваша донација одржава ову апликацију бесплатном за све. Хвала вам.

@@ -33,10 +33,10 @@ Ito ay isang purong browser app. Tumatakbo ito sa isang browser tab. Walang back
 I-host mo ito nang libre sa Cloudflare Pages. Ang setup ay tumatagal ng mga 15 minuto, isang beses. Pagkatapos nito, ibahagi ang link at tatakbo na ito nang mag-isa.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Buksan muna ang `how-to-set-up.md`. Gagabay ito sa iyo sa bawat hakbang — Goog
 
 Isang link. Mga larawan sa Drive, data naka-save, organisado mula sa unang araw.
 
-Mga larawan sa Drive, walang server, walang gulo sa inbox — kung nakatulong ang tool na ito sa iyo, bilhan mo ako ng fishball. Maliit lang iyon, pero malaking tulong para makagawa ng susunod na tool.
+Mga larawan sa Drive, walang server, walang gulo sa inbox — kung nakatulong ang app na ito sa iyo, bilhan mo ako ng fishball. Maliit lang iyon, pero malaking tulong para makagawa ng susunod na app.
 
-Ang iyong donasyon ay nagpapanatiling libre ang tool na ito para sa lahat. Maraming salamat.
+Ang iyong donasyon ay nagpapanatiling libre ang app na ito para sa lahat. Maraming salamat.

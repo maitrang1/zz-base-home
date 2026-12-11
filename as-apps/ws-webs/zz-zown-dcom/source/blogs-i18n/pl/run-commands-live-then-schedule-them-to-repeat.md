@@ -26,7 +26,7 @@ Tego terminal nie zrobi za ciebie.
 
 Wybierz polecenie, a potem wybierz, kiedy się uruchomi. Codziennie o 9 rano. Tylko raz, w dniu, który wybierzesz. W momencie, gdy włącza się twój komputer. W momencie, gdy zmienia się plik. Nawet w momencie, gdy podłączasz ładowarkę.
 
-Nie musisz sam pilnować zegara. To narzędzie pilnuje go za ciebie i uruchamia polecenie dokładnie wtedy, gdy nadejdzie właściwy moment.
+Nie musisz sam pilnować zegara. Ta aplikacja pilnuje go za ciebie i uruchamia polecenie dokładnie wtedy, gdy nadejdzie właściwy moment.
 
 Kliknij zadanie w dowolnym momencie, żeby zobaczyć, kiedy ostatnio działało, i przeczytać jego prawdziwy wynik. Wyłącz dowolne zadanie bez usuwania go. Włącz je z powrotem później.
 
@@ -55,4 +55,4 @@ Nie powinieneś musieć pamiętać o uruchomieniu polecenia ani siedzieć i czek
 
 Dopracowanie tego czasu co do sekundy zajęło naprawdę wiele godzin. Gdyby to zaczęło po cichu robić za ciebie codzienne sprawy, mrożona herbata przydałaby się właśnie teraz.
 
-Darowizny pomagają mi budować kolejne narzędzia. Dziękuję.
+Darowizny pomagają mi budować kolejne aplikacje. Dziękuję.

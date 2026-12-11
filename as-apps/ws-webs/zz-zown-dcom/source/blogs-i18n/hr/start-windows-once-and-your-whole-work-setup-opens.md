@@ -67,7 +67,7 @@ Većina ljudi bira automatsko pokretanje. Postaviš jednom. Zaboraviš.
 </div>
 
 > Upiši svoju e-mail adresu. Šaljemo link na zip datoteku. Unutra tri datoteke:
-> - `start-window-auto-open-apps.vbs` — alat
+> - `start-window-auto-open-apps.vbs` — aplikacija
 > - `start-window-how-to-set-up.md` — kako postaviti, korak po korak
 > - `start-window-how-to-use-it.md` — pet načina pokretanja
 

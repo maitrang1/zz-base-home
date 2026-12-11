@@ -33,10 +33,10 @@ Dit is een pure browser-app. Hij draait in een browsertabblad. Geen backend. Gee
 Je host hem gratis op Cloudflare Pages. De installatie duurt één keer ongeveer 15 minuten. Daarna deel je de link en hij draait vanzelf.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>

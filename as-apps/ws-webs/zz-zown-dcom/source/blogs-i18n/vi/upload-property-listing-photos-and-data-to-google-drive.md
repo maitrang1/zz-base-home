@@ -33,10 +33,10 @@ Biểu mẫu đã sẵn sàng cho bất động sản: loại tin đăng, giá, 
 Lưu trữ miễn phí trên Cloudflare Pages. Cài đặt mất khoảng 15 phút, một lần duy nhất. Sau đó chia sẻ liên kết và nó tự chạy.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Mở `how-to-set-up.md` trước. Nó hướng dẫn từng bước — dự án
 
 Một liên kết. Ảnh trong Drive, dữ liệu được lưu, ngăn nắp từ ngày đầu tiên.
 
-Ảnh vào Drive, không server, hộp thư không còn lộn xộn — nếu công cụ này giúp được bạn, mời tôi ly cà phê sữa đá. Nhỏ thôi nhưng đủ để tôi làm tiếp công cụ sau.
+Ảnh vào Drive, không server, hộp thư không còn lộn xộn — nếu ứng dụng này giúp được bạn, mời tôi ly cà phê sữa đá. Nhỏ thôi nhưng đủ để tôi làm tiếp ứng dụng sau.
 
-Quyên góp giúp công cụ này miễn phí cho tất cả mọi người. Cảm ơn bạn.
+Quyên góp giúp ứng dụng này miễn phí cho tất cả mọi người. Cảm ơn bạn.

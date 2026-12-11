@@ -76,7 +76,7 @@
 1. A "base" spec sheet now keeps the engine, gearbox or fuel that its `same_list` says is the same on every version of that model year.
 2. The seller's own fuel words ("máy dầu", "bản xăng", "diesel", "hybrid") beat the sheet.
 3. A plug-in hybrid shows "hybrid".
-4. Many titles change once, so qp-post-queu queues them again at the back.
+4. Many titles change once, so pq-prod-queu queues them again at the back.
 
 ## 2026-12-10 (0.4.2)
 1. A car whose seller counts miles now shows km in the caption, matching the title.
@@ -88,7 +88,7 @@
 ## 2026-12-10 (0.4.0)
 1. Price, trim and engine now come from pm-prod-mast 0.4.0 (needs its database upgraded first).
 2. A "base" spec sheet no longer puts "Base", an engine, a drive, a gear or a fuel in titles and captions; only what the post proves is written.
-3. Most titles change once, so qp-post-queu queues them again at the back.
+3. Most titles change once, so pq-prod-queu queues them again at the back.
 
 ## 2026-12-09 (0.1.0)
 1. First version: `stat`, `draf`, `list`, `show`, `chek`.
@@ -102,7 +102,7 @@
 3. Reads the shared pt-prod-temp sheets (read-only); no sheet = `Base` and no spec parts. A fall-back sheet is ignored.
 4. A product year outside 1940 to next year is too thin.
 5. New config keys: `titl_elec` (channel), `titl_none`, `trim_none`, `gear_mapz`, `fuel_mapz` (niche).
-6. Captions and scripts are unchanged. Consumers renamed to the new ids: qp-post-queu (`shor`), pp-post-send (`shor`), yt-vide-seoz (`long`), rf-prom-rank (`shor` in the pp ledger).
+6. Captions and scripts are unchanged. Consumers renamed to the new ids: pq-prod-queu (`shor`), pp-post-send (`shor`), yt-vide-seoz (`long`), rf-prom-rank (`shor` in the pp ledger).
 7. (same day) Title trim is cleaned: a Vietnamese trim ("Tiêu chuẩn") = `Base`; gear words, engine sizes and the model's own words are cut out. A product with no km gets no `odo...v` part (was `odo0.0v`).
 
 ## 2026-12-09 (0.3.0)

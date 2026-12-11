@@ -47,7 +47,7 @@ Inget lämnar din dator. Inget konto, inget moln, ingen uppladdning. Det körs p
 
 > Skriv in din e-post. Vi skickar en länk till en zip-fil. Inuti, en mapp, `command-line-local-runner/`:
 > - `00-start/` — dubbelklicksstartare, en fil per operativsystem
-> - `cli-run/` — själva verktyget, webbläsarversion
+> - `cli-run/` — själva appen, webbläsarversion
 >   - `css/` — stilar (`base.css`, `input.css`, `sidebar.css`, `output.css`, `modals.css`, `responsive.css`)
 >   - `js/` — logik (`state-globals.js`, `tabs-manager.js`, `run-command.js`, `output-display.js`, `history-sidebar.js`, `browse-files.js`, `ui-controls.js`, `init-startup.js`)
 >   - `server.js`, `index.html` — appfilerna
@@ -58,4 +58,4 @@ Du borde inte behöva tio terminalfönster för att köra tio kommandon. En flik
 
 Välj din vy, kör dina kommandon, och fortsätt med din dag. Om det här räddade dig från att gräva i terminalhistorik igen, skulle en kanelbulle göra min dag.
 
-Donationer håller det här verktyget gratis. Tack så mycket.
+Donationer håller den här appen gratis. Tack så mycket.

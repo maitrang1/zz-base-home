@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Skriv mindre, få mer. En tangent styr din AI till korta, ärliga svar. Fungerar i alla AI.
 ---
 
-**Krav:** vilket AI-chattverktyg du än redan använder. Inget att installera.
+**Krav:** vilken AI-chattapp du än redan använder. Inget att installera.
 
 AI pratar för mycket och har ändå ofta fel. Den här prompten stoppar det.
 

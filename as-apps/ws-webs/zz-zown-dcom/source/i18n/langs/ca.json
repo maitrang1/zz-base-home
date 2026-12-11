@@ -1,20 +1,20 @@
 {
   "meta": {
-    "description": "Creem eines perquè treballis més ràpid. Fitxers petits. Sense instal·lació. Funcionen sense connexió. Les compartim gratis amb tothom."
+    "description": "Creem apps perquè treballis més ràpid. Fitxers petits. Sense instal·lació. Funcionen sense connexió. Les compartim gratis amb tothom."
   },
   "home": {
-    "page_title": "Eines gratis que tens ràpid per treballar més ràpid",
+    "page_title": "Apps gratuïtes que tens ràpid per treballar més ràpid",
     "h1_line1": "Tingue'ls Ràpid",
     "h1_line2": "Treballa Més Ràpid",
     "sub": "Sense compte. Sense contracte. Sense pagament.",
-    "loop_lead": "Sovint fem eines noves.",
-    "loop_body": "Quan una eina està a punt, t'enviem un sol correu. Gens d'spam. Dona't de baixa quan vulguis."
+    "loop_lead": "Sovint fem apps noves.",
+    "loop_body": "Quan una app està a punt, t'enviem un sol correu. Gens d'spam. Dona't de baixa quan vulguis."
   },
   "about": {
     "page_title": "Sobre nosaltres — Tingue'ls ràpid, treballa més ràpid",
-    "why_body": "Creem eines perquè treballis més ràpid. Les compartim gratis amb tothom.",
-    "how_body": "Tria una eina que necessitis. Escriu el teu email. T'enviem l'enllaç del fitxer zip. L'enllaç caduca en 7 dies.",
-    "tool_body_1": "Cada eina fa una cosa. Fitxer petit, res de més.",
+    "why_body": "Creem apps perquè treballis més ràpid. Les compartim gratis amb tothom.",
+    "how_body": "Tria una app que necessitis. Escriu el teu email. T'enviem l'enllaç del fitxer zip. L'enllaç caduca en 7 dies.",
+    "tool_body_1": "Cada app fa una cosa. Fitxer petit, res de més.",
     "tool_body_2": "Sense internet. Sense serveis al núvol. Obre i comença."
   },
   "blogs": {

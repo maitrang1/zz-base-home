@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Settings: data root + partner folder, the niches whose qp-post-queu DBs are read, the fb-face-webs accounts folder, local time, list size
+// Des: Settings: data root + partner folder, the niches whose pq-prod-queu DBs are read, the fb-face-webs accounts folder, local time, list size
 // Flo: aa-conf-main.json (missing = defaults) > parse (unknown keys refused) > range checks
 // I/O: JSON file > Conf; BadConfig with a log line
 // ===================================================================

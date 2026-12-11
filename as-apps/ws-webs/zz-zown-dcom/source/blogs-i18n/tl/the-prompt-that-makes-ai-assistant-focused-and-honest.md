@@ -4,7 +4,7 @@ date: 2026-06-29
 excerpt: Mag-type nang kaunti, kumuha nang higit. Isang key ang nag-aakay sa iyong AI sa maikli at tapat na mga sagot. Gumagana sa anumang AI.
 ---
 
-**Kinakailangan:** anumang AI chat tool na ginagamit mo na. Walang dapat i-install.
+**Kinakailangan:** anumang AI chat app na ginagamit mo na. Walang dapat i-install.
 
 Masyadong madaldal ang AI at nagkakamali pa rin. Pinipigilan ito ng prompt na ito.
 

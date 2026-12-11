@@ -33,10 +33,10 @@ Toto je čistá browserová aplikácia. Beží v karte prehliadača. Žiadny bac
 Hostujete ju zadarmo na Cloudflare Pages. Nastavenie trvá asi 15 minút, raz. Potom zdieľajte odkaz a funguje samo.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ Najprv otvorte `how-to-set-up.md`. Prevedie vás každým krokom — projekt Goo
 
 Jeden odkaz. Fotky v Drive, dáta uložené, usporiadané od prvého dňa.
 
-Fotky v Drive, žiadny server, žiadny chaos v schránke — ak vám tento nástroj uľahčil prácu, dajte mi langošu. Malá vec, ale pomôže mi vytvoriť ďalší nástroj.
+Fotky v Drive, žiadny server, žiadny chaos v schránke — ak vám táto aplikácia uľahčila prácu, dajte mi langošu. Malá vec, ale pomôže mi vytvoriť ďalšiu aplikáciu.
 
-Vaša donácia pomáha mi robiť viac nástrojov. Ďakujem.
+Vaša donácia pomáha mi robiť viac aplikácií. Ďakujem.

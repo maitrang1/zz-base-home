@@ -26,7 +26,7 @@ Ezt a részt egy terminál nem tudja megcsinálni helyetted.
 
 Válassz egy parancsot, aztán válaszd ki, mikor fusson. Minden nap reggel 9-kor. Csak egyszer, egy általad választott napon. Abban a pillanatban, amikor a számítógéped bekapcsol. Abban a pillanatban, amikor egy fájl megváltozik. Még abban a pillanatban is, amikor bedugod a töltődet.
 
-Nem kell folyamatosan az órát nézned. Ez az eszköz figyeli helyetted, és pontosan a megfelelő pillanatban futtatja a parancsot.
+Nem kell folyamatosan az órát nézned. Ez az alkalmazás figyeli helyetted, és pontosan a megfelelő pillanatban futtatja a parancsot.
 
 Kattints egy feladatra bármikor, hogy lásd, mikor futott utoljára, és olvasd el a valódi kimenetét. Kapcsolj ki bármelyik feladatot anélkül, hogy törölnéd. Kapcsold vissza később.
 
@@ -55,4 +55,4 @@ Nem kellene emlékezned rá, hogy futtass egy parancsot, sem ülnöd és várnod
 
 Órákba telt valóban, mire másodpercre pontosra sikerült beállítani az időzítést. Ha csendben elkezdené elvégezni helyetted a napi teendőidet, egy jeges tea pont most jönne jól.
 
-Az adományok segítenek megépíteni a következő eszközt. Köszönöm.
+Az adományok segítenek megépíteni a következő alkalmazást. Köszönöm.

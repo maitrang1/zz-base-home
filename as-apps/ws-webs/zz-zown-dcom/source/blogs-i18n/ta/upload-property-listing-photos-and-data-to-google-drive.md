@@ -33,10 +33,10 @@ excerpt: ஒரு இணைப்பு, எளிய மற்றும் இ
 cloudflare pages-ல் இலவசமாக host செய்யவும். அமைப்பு ஒரே ஒரு முறை, சுமார் 15 நிமிடங்கள் எடுக்கும். அதன் பிறகு இணைப்பை பகிரவும், அது தானாகவே இயங்கும்.
 
 <div class="wrap-form">
-<form class="cont-form" data-msg="the gg-drive upload tool">
+<form class="cont-form" data-msg="the gg-drive upload app">
 <div class="cont-row">
 <input id="cont-email" class="cont-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
-<button class="nav-cta form" type="submit">SEND THE UPLOAD TOOL</button>
+<button class="nav-cta form" type="submit">SEND THE UPLOAD APP</button>
 </div>
 </form>
 <p class="cont-status" aria-live="polite"></p>
@@ -55,6 +55,6 @@ cloudflare pages-ல் இலவசமாக host செய்யவும். 
 
 ஒரு இணைப்பு. புகைப்படங்கள் drive-ல், தரவு சேமிக்கப்பட்டது, முதல் நாளிலிருந்தே ஒழுங்காக.
 
-புகைப்படங்கள் drive-ல், சேவையகம் இல்லை, inbox குழப்பம் இல்லை — இந்த கருவி உங்கள் வேலையை எளிதாக்கியிருந்தால், எனக்கு ஒரு சுண்டல் வாங்கிக் கொடுங்கள். சிறிய விஷயம்தான், ஆனால் அடுத்த கருவி செய்ய உதவுகிறது.
+புகைப்படங்கள் drive-ல், சேவையகம் இல்லை, inbox குழப்பம் இல்லை — இந்த செயலி உங்கள் வேலையை எளிதாக்கியிருந்தால், எனக்கு ஒரு சுண்டல் வாங்கிக் கொடுங்கள். சிறிய விஷயம்தான், ஆனால் அடுத்த செயலி செய்ய உதவுகிறது.
 
-உங்கள் நன்கொடை இந்த கருவியை அனைவருக்கும் இலவசமாக வைக்கிறது. நன்றி.
+உங்கள் நன்கொடை இந்த செயலியை அனைவருக்கும் இலவசமாக வைக்கிறது. நன்றி.
