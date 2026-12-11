@@ -5,7 +5,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | key | default | meaning |
 |---|---|---|
 | data_loca_wind / data_loca_unix | `E:\.zz-base-part` / `~/.zz-base-part` | data root on Windows / other OS |
-| part_iden / part_fold | empty | partner id and folder (copy from sc-scri-writ) |
+| part_iden / part_fold | empty | partner id and folder (copy from de-desc-gene) |
 | list_maxz | 50 | rows `list` shows by default (1-1000) |
 
 ## Settings
@@ -24,7 +24,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | ap_kind | `publish` | ap-queu-gate kind of the ask |
 | day_maxz | 6 | posts per local day (1-200) |
 | hour_from / hour_toto | 8 / 21 | posting hours, local time |
-| gap_mins | 60 | minutes between two posts (1-1440) |
+| gap_mins | 60 | minutes between two posts (1-1440); a post later than this loses its slot and gets a new one |
 
 ## Files
-Our DB: `<data root>/pn-part-data/<fold>/<part>/APPs-zzOWN.com/mk-mark/qp-post-queu/data/qp-post-queu-<id>.db` + `run-queu.lock` while a live run is active. Source (read-only): `.../dc-docs/sc-scri-writ/data/sc-scri-writ-<id>.db`.
+Our DB: `<data root>/pn-part-data/<fold>/<part>/APPs-zzOWN.com/mk-mark/qp-post-queu/data/qp-post-queu-<id>.db` + `run-queu.lock` while a live run is active. Source (read-only): `.../dc-docs/de-desc-gene/data/de-desc-gene-<id>.db`.

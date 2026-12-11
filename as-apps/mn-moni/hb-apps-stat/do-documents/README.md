@@ -13,7 +13,7 @@ hb-apps-stat stat
 hb-apps-stat runz
 hb-apps-stat runz --live
 hb-apps-stat list --stat redz
-hb-apps-stat show scri-cars
+hb-apps-stat show desc-cars
 ```
 The first `runz` is a practice run: it checks everything and saves nothing.
 

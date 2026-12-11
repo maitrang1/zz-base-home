@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-11 (config)
+- Changed: one download run now stops after 2 minutes (was 10 minutes), so the 4-minute chain is not held up; the rest is picked up next run (setting only: `runz_maxz_secs`).
+
 ## 2026-12-07 (0.1.0, dele)
 - Added: `dele` moves files downloaded more than 24 hours ago (`dele_aged_hour`) to the trash folder `zz-dele-auto`, keeping their path; practice run unless `--live`. It never deletes.
 - Added: `copy --moved` downloads moved files again. `stat`, `chek` and `show` count and show `moved`.

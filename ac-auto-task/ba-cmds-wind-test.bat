@@ -77,8 +77,8 @@ call "%DISP%" prod-cars
 if "%errorlevel%"=="5" (call :ok "prod-cars exits with the first failure") else (call :bad "prod-cars exits with the first failure")
 findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && call :ok "prod-cars still runs pm quot after a failure" || call :bad "prod-cars still runs pm quot after a failure"
 set "FAKE_RC=0"
-set "SCX=%T%\as-apps\dc-docs\sc-scri-writ\zig-out\bin\sc-scri-writ.exe"
-call :runapp scri-cars "%SCX%" "draf --nich cars --live"
+set "SCX=%T%\as-apps\dc-docs\de-desc-gene\zig-out\bin\de-desc-gene.exe"
+call :runapp desc-cars "%SCX%" "draf --nich cars --live"
 set "QPX=%T%\as-apps\mk-mark\qp-post-queu\zig-out\bin\qp-post-queu.exe"
 call :runapp queu-cars "%QPX%" "runz --nich cars --live"
 call :runapp loca-clou "%DAX%" "sync --live"

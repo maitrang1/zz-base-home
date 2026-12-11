@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Undo one run from its journal, also failed-run rollback
-// Flo: dry pass finds conflicts (paths seen through every done rename) > stop if any > live pass walks the journal backwards: rename back (main + mirror folders), restore snapshots by hash > mark rolled
+// Flo: dry pass finds conflicts (paths seen through every done rename, also a file renamed inside a folder renamed later) > stop if any > live pass walks the journal backwards: rename back (main + mirror folders), restore snapshots by hash > mark rolled
 // I/O: run id + live/force flags > state restored byte-identical; counts
 // ===================================================================
 const std = @import("std");
@@ -36,6 +36,10 @@ return list.toOwnedSlice(ctxz.allo);
 }
 fn mapPath(ctxz: *const cx.Ctxz, path: []const u8, pend: []const jour.Jent) ![]const u8 {
 for (pend) |ren| { if (osys.insid(ctxz.osy, path, ren.a)) return std.fmt.allocPrint(ctxz.allo, "{s}{s}", .{ ren.b, path[ren.a.len..] }); }
+return path;
+}
+fn innrPath(ctxz: *const cx.Ctxz, path: []const u8, pend: []const jour.Jent) ![]const u8 {
+for (pend) |ren| { if (path.len > ren.a.len and osys.insid(ctxz.osy, path, ren.a)) return std.fmt.allocPrint(ctxz.allo, "{s}{s}", .{ ren.b, path[ren.a.len..] }); }
 return path;
 }
 const Verd = enum { done, same, conf };
@@ -79,8 +83,8 @@ indx -= 1;
 const ent = ents[indx];
 if (std.mem.eql(u8, ent.op, "rena")) {
 if (skipRena(ents, indx)) continue;
-const hasb = ctxz.exists(ent.b);
-const hasa = ctxz.exists(ent.a);
+const hasb = ctxz.exists(try innrPath(ctxz, ent.b, pend));
+const hasa = ctxz.exists(try innrPath(ctxz, ent.a, pend));
 if (rena.caseOnly(ctxz.osy, ent.a, ent.b) or (hasb and !hasa)) { if (live) try rena.renaDo(ctxz, ent.b, ent.a, id); rsl.restd += 1; }
 else if (hasa and !hasb) rsl.skip += 1
 else rsl.conf += 1;

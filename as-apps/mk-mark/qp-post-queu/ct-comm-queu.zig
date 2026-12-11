@@ -2,7 +2,7 @@
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: The 5 commands: stat, runz, list, show, mark > one plain line (or JSON) each; one lock for live writes
 // Flo: Ctxz > niche paths > lock (live runz / mark) > run > format > exit code
-// I/O: Ctxz > stdout (plain text or JSON); our DB changes only with --live; sc-scri-writ never
+// I/O: Ctxz > stdout (plain text or JSON); our DB changes only with --live; de-desc-gene never
 // ===================================================================
 const std = @import("std"); const ctx3 = @import("ct-ctrl-ctxz.zig"); const cfgz = @import("cf-conf-load.zig"); const lock = @import("ru-lock-main.zig"); const rm = @import("ru-queu-main.zig"); const st = @import("st-queu-sqli.zig");
 const CF = .{ .lokz = "run-queu.lock" };

@@ -1,4 +1,4 @@
-# sc-scri-writ
+# de-desc-gene
 Sale copy writer: a title and a caption per channel (`shor` = every small post) for every product the shop is about to post.
 
 ## What it does
@@ -9,12 +9,12 @@ Windows, Linux or macOS. pm-prod-mast run at least once. Optional: the Claude Co
 
 ## Quick start
 ```
-sc-scri-writ stat --nich cars
-sc-scri-writ draf --nich cars
-sc-scri-writ draf --nich cars --live
-sc-scri-writ list --nich cars
-sc-scri-writ show cars_QPJ9_WNMY --nich cars
-sc-scri-writ chek --nich cars
+de-desc-gene stat --nich cars
+de-desc-gene draf --nich cars
+de-desc-gene draf --nich cars --live
+de-desc-gene list --nich cars
+de-desc-gene show cars_QPJ9_WNMY --nich cars
+de-desc-gene chek --nich cars
 ```
 The first `draf` is a practice run: it shows what would be written and writes nothing.
 

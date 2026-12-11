@@ -1,12 +1,12 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Build every text form a path can take
-// Flo: normalized abs path > url, double-slash, native, forward forms > or relative forms from a file dir > or the bare name, stem and (folder) exe names
+// Flo: normalized abs path > url, double-slash, native, forward forms > or relative forms from a file dir > or the bare name, stem, (folder) exe names and database file names
 // I/O: normalized path (+ file dir) > list of Vari {kind, text, tail, rlen, alid = exe and link folders}; same shape for old and new
 // ===================================================================
 const std = @import("std");
 const osys = @import("ut-osys-adap.zig");
-pub const Kind = enum { nati, fwds, dbls, urlz, rela, bare, u16l, name, stem };
+pub const Kind = enum { nati, fwds, dbls, urlz, rela, bare, u16l, name, stem, data };
 pub const Vari = struct { kind: Kind, text: []const u8, tail: []const []const u8 = &.{}, rlen: u8 = 0, alid: []const []const u8 = &.{} };
 fn sepSwap(allo: std.mem.Allocator, text: []const u8, with: []const u8) ![]u8 {
 var outz: std.ArrayList(u8) = .empty;
@@ -80,14 +80,14 @@ const dotz = std.mem.lastIndexOfScalar(u8, name, '.') orelse return name;
 return if (dotz == 0) name else name[0..dotz];
 }
 pub const Pair = struct { olds: []const Vari, news: []const Vari };
-pub const More = struct { rlen: u8 = 0, exes: []const []const u8 = &.{}, exed: []const []const u8 = &.{}, link: []const []const u8 = &.{} };
+pub const More = struct { rlen: u8 = 0, exes: []const []const u8 = &.{}, exed: []const []const u8 = &.{}, link: []const []const u8 = &.{}, anch: []const []const u8 = &.{}, datz: []const []const u8 = &.{} };
 pub fn nameVari(allo: std.mem.Allocator, old: []const u8, new: []const u8, dirz: bool, more: More) !Pair {
 const tail = try comps(allo, osys.dirOf(old));
 const bold = osys.baseOf(old);
 const bnew = osys.baseOf(new);
 var olds: std.ArrayList(Vari) = .empty;
 var news: std.ArrayList(Vari) = .empty;
-const alid = try std.mem.concat(allo, []const u8, &.{ if (dirz) more.exed else &.{}, more.link });
+const alid = try std.mem.concat(allo, []const u8, &.{ if (dirz) more.exed else &.{}, more.link, more.anch });
 try olds.append(allo, .{ .kind = .name, .text = bold, .tail = tail, .rlen = more.rlen, .alid = alid });
 try news.append(allo, .{ .kind = .name, .text = bnew });
 const sold = stemOf(bold);
@@ -100,6 +100,10 @@ if (dirz) for (more.exes) |exte| {
 try olds.append(allo, .{ .kind = .name, .text = try std.mem.concat(allo, u8, &.{ bold, exte }) });
 try news.append(allo, .{ .kind = .name, .text = try std.mem.concat(allo, u8, &.{ bnew, exte }) });
 };
+for (more.datz) |sufx| {
+try olds.append(allo, .{ .kind = .data, .text = try std.mem.concat(allo, u8, &.{ bold, sufx }) });
+try news.append(allo, .{ .kind = .data, .text = try std.mem.concat(allo, u8, &.{ bnew, sufx }) });
+}
 return .{ .olds = try olds.toOwnedSlice(allo), .news = try news.toOwnedSlice(allo) };
 }
 // =======================___THIS_IS_THE_END___=======================

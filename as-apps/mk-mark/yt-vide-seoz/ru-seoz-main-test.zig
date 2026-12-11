@@ -1,11 +1,11 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Tests for the SEO text: title clip + #Shorts, description parts and limit, tags (order, no repeats, caps), chapters (times, rules), the run: dry-run saves nothing, live saves once per product, cap, skips, missing sources
-// Flo: fixture (fake rf + sc + pm DBs) > run > assert items and saved rows
+// Flo: fixture (fake rf + de + pm DBs) > run > assert items and saved rows
 // I/O: scratch folder only; never the real data root
 // Run: zig build test -Dfile=ru-seoz-main-test.zig
 // ===================================================================
-const std = @import("std"); const fx = @import("te-seoz-fixt.zig"); const tx = @import("ru-seoz-text.zig"); const cfgz = @import("cf-conf-load.zig"); const sc = @import("st-sczz-read.zig"); const pm = @import("st-pmzz-read.zig");
+const std = @import("std"); const fx = @import("te-seoz-fixt.zig"); const tx = @import("ru-seoz-text.zig"); const cfgz = @import("cf-conf-load.zig"); const de = @import("st-dezz-read.zig"); const pm = @import("st-pmzz-read.zig");
 const tt = std.testing; const eq = tt.expectEqual;
 fn item(r: anytype, code: []const u8) @TypeOf(r.items[0]) { for (r.items) |one| { if (std.mem.eql(u8, one.code, code)) return one; } unreachable; }
 test "clip: whole when it fits, else cut at a word with an ellipsis, counted in characters" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); try tt.expectEqualStrings("Xe đẹp", try tx.clip(aa, "  Xe đẹp \n", 10)); const c = try tx.clip(aa, "Kia Morning 2020 xe gia đình đẹp", 20); try tt.expect(tx.chrCount(c) <= 20); try tt.expect(std.mem.endsWith(u8, c, "…")); try tt.expectEqualStrings("Kia Morning 2020 xe…", c); const d = try tx.clip(aa, "đẹpđẹpđẹpđẹpđẹpđẹp", 8); try eq(@as(usize, 8), tx.chrCount(d)); }
@@ -20,7 +20,7 @@ const p1 = item(r, "C_p1"); try tt.expectEqualStrings("made", p1.stat); try tt.e
 test "live: saved once per product, cap, re-run adds nothing, missing sources" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); const none = try f.run(true); try eq(@as(usize, 0), none.picks); try f.all(); f.conf.run_maxz = 2; const r1 = try f.run(true); try eq(@as(usize, 2), r1.made); try tt.expectEqualStrings("wait", item(r1, "C_p4").stat); try eq(@as(i64, 2), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM seoz;"));
 const r2 = try f.run(true); try tt.expectEqualStrings("done", item(r2, "C_p1").stat); try eq(@as(usize, 1), r2.made); try eq(@as(usize, 1), r2.skip); try eq(@as(i64, 3), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM seoz;")); const r3 = try f.run(true); try eq(@as(usize, 0), r3.made); try eq(@as(i64, 3), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM seoz;")); try eq(@as(i64, 4), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM runz;"));
 try eq(@as(i64, 3), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM seoz WHERE json_valid(tags) AND json_valid(chap);")); }
-// a posted car turns live in pm and sc marks its copy drop: that kept copy is still the text of the listing
-test "a dropped copy (the car is live now) still gives the SEO text" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try f.all(); { var db = try f.dbAt(f.dirz.scdb); defer db.close(); try db.exec("UPDATE copy SET stat='drop';"); } const r = try f.run(false); try eq(@as(usize, 3), r.made); try eq(@as(usize, 1), r.skip); try tt.expect(std.mem.endsWith(u8, item(r, "C_p1").titl, " #Shorts")); }
+// a posted car turns live in pm and de marks its copy drop: that kept copy is still the text of the listing
+test "a dropped copy (the car is live now) still gives the SEO text" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try f.all(); { var db = try f.dbAt(f.dirz.dedb); defer db.close(); try db.exec("UPDATE copy SET stat='drop';"); } const r = try f.run(false); try eq(@as(usize, 3), r.made); try eq(@as(usize, 1), r.skip); try tt.expect(std.mem.endsWith(u8, item(r, "C_p1").titl, " #Shorts")); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

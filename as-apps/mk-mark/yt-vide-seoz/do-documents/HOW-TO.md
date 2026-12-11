@@ -20,7 +20,7 @@ yt-vide-seoz show cars_GYKB_X48G --nich cars
 ```
 
 ## Why a product is skipped
-`no copy on the Short channel yet`: sc-scri-writ has not written the Short copy for it. It is tried again next run.
+`no copy on the Short channel yet`: de-desc-gene has not written the Short copy for it. It is tried again next run.
 
 ## Exit codes
 0 ok (also nothing to do) · 1 failed · 2 usage, partner not set, unknown niche or no saved text · 4 blocked (another run, unknown DB).

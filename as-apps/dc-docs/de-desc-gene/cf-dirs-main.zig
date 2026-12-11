@@ -5,7 +5,7 @@
 // I/O: Conf + OS + home + niche id (caller) > Dirs (arena owned); pure, no disk access
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const pexp = @import("ut-path-expa.zig");
-const CF = .{ .pnrt = "pn-part-data", .apps = "APPs-zzOWN.com", .data = "data", .pmkd = "op-oper", .pmza = "pm-prod-mast", .ourk = "dc-docs", .outa = "sc-scri-writ", .asap = "as-apps", .ptza = "pt-prod-temp" };
+const CF = .{ .pnrt = "pn-part-data", .apps = "APPs-zzOWN.com", .data = "data", .pmkd = "op-oper", .pmza = "pm-prod-mast", .ourk = "dc-docs", .outa = "de-desc-gene", .asap = "as-apps", .ptza = "pt-prod-temp" };
 // prdz = pm DB (products, posts), spcz = pt-prod-temp DB (spec sheets; shared by all partners, read-only), data = our folder (DB, lock), outz = our DB
 pub const Dirs = struct { prdz: [:0]const u8, spcz: [:0]const u8, data: []const u8, outz: [:0]const u8 };
 fn rootIn(allo: std.mem.Allocator, cfg: cfgz.Conf, home: []const u8, base: []const u8, kind: []const u8, appz: []const u8) ![]u8 { const tena = pexp.pathExpa(allo, home, base) catch return error.BadConfig; const fold = cfg.part_fold; return std.fs.path.join(allo, &.{ tena, CF.pnrt, fold[0..4], fold[5..9], fold[10..14], cfg.part_iden, CF.apps, kind, appz, CF.data }); }

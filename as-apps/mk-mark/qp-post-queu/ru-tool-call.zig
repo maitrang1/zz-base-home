@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Run one gate tool (lw-clai-chec, ai-labe-stam, ap-queu-gate) as a child process: text on stdin, capped stdout, timeout, exit code; forked from sc-scri-writ ru-copy-call
+// Des: Run one gate tool (lw-clai-chec, ai-labe-stam, ap-queu-gate) as a child process: text on stdin, capped stdout, timeout, exit code; forked from de-desc-gene ru-copy-call
 // Flo: spawn exe + args (cwd = our data folder) > write stdin, close > read stdout + stderr (cap, timeout) > wait > Outp (exit code, stdout)
 // I/O: exe + args + stdin text (caller) > Outp; ToolFail when it cannot run or is stopped
 // ===================================================================

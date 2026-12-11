@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Our DB schema (sc-scri-writ-<niche>.db), one migration step per entry: 1 = current copy per product and channel, every version kept, events (the outbox), meta
+// Des: Our DB schema (de-desc-gene-<niche>.db), one migration step per entry: 1 = current copy per product and channel, every version kept, events (the outbox), meta
 // Flo: STEP[i] runs once when user_version = i (st-stor-sqli migr); append a STEP, never edit one
 // I/O: none (consts) > used by st-copy-sqli.zig
 // ===================================================================

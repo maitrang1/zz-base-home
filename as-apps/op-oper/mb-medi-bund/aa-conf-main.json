@@ -13,7 +13,7 @@
 "copy_dayz_maxz": 1500,
 "copy_tryz": 4,
 "back_base_secs": 600,
-"runz_maxz_secs": 600,
+"runz_maxz_secs": 120,
 "gone_stop_rowz": 10,
 "pace_shor_mill": 2500,
 "pace_long_mill": 20000,

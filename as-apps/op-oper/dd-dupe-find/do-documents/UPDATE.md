@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-11 (config)
+- Changed: one download run now stops after 1 minute (was 4 minutes), so the 4-minute chain is not held up; the rest is picked up next run (setting only: `runz_maxz_secs`).
+
 ## 2026-12-10 (config)
 - Fixed: "Innova Cross" is its own model, not an Innova with the version "Cross" (setting only).
 

@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Tell a whole-path match from a word piece
-// Flo: look at the byte before > look at the byte after > allow or reject (utf16 looks at the low byte of each unit) | a bare name: walk the folders written before it, each must be the old parent's; once all repo folders match, any prefix may follow (mirror roots, copies); a name right after an exe folder (`bin/old`, folders only) or a link folder mapped to old's parent (`.claude/skills/old`) is old
+// Flo: look at the byte before > look at the byte after > allow or reject (utf16 looks at the low byte of each unit) | a bare name: walk the folders written before it, each must be the old parent's; once all repo folders match, any prefix may follow (mirror roots, copies); a name right after an exe folder (`bin/old`, folders only) or a link folder mapped to old's parent (`.claude/skills/old`) is old; the partner anchor folder stands in for the top repo folder
 // I/O: text + match offset/length + kind > bool; text + name offset + old parent folders + repo folder count + exe and link folders > folders matched, or null (another path)
 // ===================================================================
 const std = @import("std");
@@ -10,7 +10,7 @@ const vari = @import("ut-path-vari.zig");
 fn nameChar(byte: u8) bool { return std.ascii.isAlphanumeric(byte) or byte == '_' or byte == '-'; }
 fn befoByte(kind: vari.Kind, prev: u8) bool {
 if (kind == .urlz) return !std.ascii.isAlphanumeric(prev);
-if (kind == .name or kind == .stem) return !(nameChar(prev) or prev == '.');
+if (kind == .name or kind == .stem or kind == .data) return !(nameChar(prev) or prev == '.');
 return !(nameChar(prev) or prev == '.' or prev == '/' or prev == '\\');
 }
 fn afteByte(next: u8, nex2: ?u8) bool {
@@ -79,7 +79,7 @@ continue;
 }
 var segb = posz;
 while (segb > 0 and segChar(text[segb - 1])) segb -= 1;
-if (segb == posz or stopper(text[segb..posz]) or (rlen > 0 and deep >= rlen) or (deep == 0 and anyEnd(osy, text, posz, alid))) return deep;
+if (segb == posz or stopper(text[segb..posz]) or (rlen > 0 and deep >= rlen) or ((deep == 0 or (rlen > 0 and deep + 1 == rlen)) and anyEnd(osy, text, posz, alid))) return deep;
 return null;
 }
 return deep;

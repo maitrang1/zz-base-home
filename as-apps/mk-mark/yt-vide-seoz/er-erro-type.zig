@@ -15,7 +15,7 @@ error.NoPart => .{ .what = "partner folder not set", .whyz = "part_iden and part
 error.NoNich => .{ .what = "unknown niche", .whyz = "--nich is missing or not in nich_list", .fixz = "run: yt-vide-seoz stat (it lists the niches)" },
 error.Locked => .{ .what = "another run is active", .whyz = "run-seoz.lock in the data folder is held by a live process", .fixz = "wait for that run to end, then run again" },
 error.RfSchema => .{ .what = "the rf-prom-rank DB has an unknown shape", .whyz = "view pick_fina or a needed column is missing", .fixz = "update rf-prom-rank and yt-vide-seoz to matching versions" },
-error.ScSchema => .{ .what = "the sc-scri-writ DB has an unknown shape", .whyz = "view copy_fina or a needed column is missing", .fixz = "update sc-scri-writ and yt-vide-seoz to matching versions" },
+error.ScSchema => .{ .what = "the de-desc-gene DB has an unknown shape", .whyz = "view copy_fina or a needed column is missing", .fixz = "update de-desc-gene and yt-vide-seoz to matching versions" },
 error.PmSchema => .{ .what = "the pm-prod-mast DB has an unknown shape", .whyz = "view prod_fina or a needed column is missing", .fixz = "update pm-prod-mast and yt-vide-seoz to matching versions" },
 error.OutSchema => .{ .what = "SEO DB is not usable", .whyz = "it is not a yt-vide-seoz DB, or its schema is newer than this app", .fixz = "update yt-vide-seoz, or move that file aside by hand" },
 error.NoShow => .{ .what = "no SEO text for that code", .whyz = "show reads a saved row", .fixz = "run: yt-vide-seoz list --nich <id>" },

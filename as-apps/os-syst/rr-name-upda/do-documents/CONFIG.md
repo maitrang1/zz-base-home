@@ -28,6 +28,7 @@ Paths in lists may use `\` or `/`.
 | exez_exte_list | Endings that turn a folder name into its program name. `old.exe` is changed with folder `old` | `[".exe", ".pdb"]` | list of endings |
 | exez_dirz_list | Program folders. On Linux and macOS a program has no ending, so `bin/old` is changed with folder `old` | `["bin", ".zz-base-bins", "linux-x86_64", "linux-aarch64", "macos-x86_64", "macos-aarch64"]` | list of folder names |
 | link_dirz_list | Link folders and the repo folder they point to, as `link=repo`. `~/.claude/skills/old` is changed with `sk-skil-tool/old` | `[".claude/skills=as-apps/ai-mind/sk-skil-tool"]` | list of `link folder=repo folder` (use `/`) |
+| part_loca_list | Where partner data folders sit under each data root, as `repo-folder=path`. `*` is any one folder. `<name>.db` and `<name>-<nich>.db` files in any of these folders are renamed too | `["as-apps=pn-part-data/*/*/*/*/APPs-zzOWN.com"]` | list of `folder=path` |
 | scan_alls_driv | On Windows with `--alls`, search every fixed drive. If false, only the drive of the old path | `true` | true, false |
 | scan_maxz | Biggest text file to read, in MB | `64` | whole number |
 | scan_binz_maxz | Biggest binary file to read, in MB. 0 = never read binaries | `4` | whole number |

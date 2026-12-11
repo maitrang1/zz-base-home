@@ -1,5 +1,10 @@
 # What changed
 
+## 2026-12-10
+
+Fixed
+- Renaming an app now also renames its partner data folder and the database files named after it (`old.db`, `old-cars.db` and their `-wal` and `-shm` files), and changes those names in your notes and code. Undo puts them back.
+
 ## 2026-12-07
 
 Added

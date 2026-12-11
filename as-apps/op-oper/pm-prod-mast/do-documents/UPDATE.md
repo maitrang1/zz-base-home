@@ -12,7 +12,7 @@
 - Added: a public price per product (`pric_publ`): the post's public price, else the seller's price x `priv_pcnt` (102%) rounded up to 1,000,000; 0 = none.
 - Added: trim and engine read from the post text (`trim`, `engn`); empty when the post does not prove them. Trim names come from `trim_list`.
 - Changed: a proven trim links the matching spec sheet instead of the "base" one.
-- Changed: the database gets the new columns on the first real run (`--live`). Needs sc-scri-writ 0.4.0 and pp-post-send 0.2.0 to be read.
+- Changed: the database gets the new columns on the first real run (`--live`). Needs de-desc-gene 0.4.0 and pp-post-send 0.2.0 to be read.
 
 ## 2026-12-10 (0.3.4)
 - Fixed: a dropped post no longer overrides a live one (model, price, spec sheet).

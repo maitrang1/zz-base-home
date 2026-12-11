@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test helper: a scratch data root with fake rf-prom-rank (pick_fina), sc-scri-writ (copy_fina) and pm-prod-mast (prod_fina) DBs, run helper
+// Des: Test helper: a scratch data root with fake rf-prom-rank (pick_fina), de-desc-gene (copy_fina) and pm-prod-mast (prod_fina) DBs, run helper
 // Flo: init > seed > run (dry, live) > counts on the SEO DB
 // I/O: scratch folder under .zig-cache/tmp (test) > SQLite files; never the real data root
 // Run: used by ru-seoz-main-test.zig, te-exez-seoz-test.zig
@@ -17,10 +17,10 @@ pub fn dbAt(self: *Fx, path: []const u8) !sq.Db { try std.Io.Dir.cwd().createDir
 // picks p1..p4 in order
 pub fn rfSeed(self: *Fx) !void { var db = try self.dbAt(self.dirz.rfdb); defer db.close(); try db.exec("CREATE TABLE pick(prod_priv TEXT, prod_publ TEXT, name TEXT, dayz TEXT, slot INTEGER, scor INTEGER); CREATE VIEW pick_fina AS SELECT * FROM pick; INSERT INTO pick VALUES('p1','C_p1','Kia Morning 2020','2026-12-09',9,80),('p2','C_p2','Honda City','2026-12-09',9,70),('p3','C_p3','Ford Ranger','2026-12-09',13,60),('p4','C_p4','Mazda 3','2026-12-09',13,50);"); }
 // p1: long title + 3 long script lines; p2: short script (no chapters); p3: no Short copy (only fbmp); p4: fine copy but no pm row
-pub fn scSeed(self: *Fx) !void { var db = try self.dbAt(self.dirz.scdb); defer db.close(); const aa = self.ar.allocator(); try db.exec("CREATE TABLE copy(prod_priv TEXT, prod_publ TEXT, chan TEXT, vers INTEGER, sorc TEXT, titl TEXT, capt TEXT, scri TEXT, time_updt INTEGER, stat TEXT); CREATE VIEW copy_fina AS SELECT prod_priv, prod_publ, chan, vers, sorc, titl, capt, scri, time_updt FROM copy WHERE stat='curr';");
+pub fn deSeed(self: *Fx) !void { var db = try self.dbAt(self.dirz.dedb); defer db.close(); const aa = self.ar.allocator(); try db.exec("CREATE TABLE copy(prod_priv TEXT, prod_publ TEXT, chan TEXT, vers INTEGER, sorc TEXT, titl TEXT, capt TEXT, scri TEXT, time_updt INTEGER, stat TEXT); CREATE VIEW copy_fina AS SELECT prod_priv, prod_publ, chan, vers, sorc, titl, capt, scri, time_updt FROM copy WHERE stat='curr';");
 try db.exec(try std.fmt.allocPrintSentinel(aa, "INSERT INTO copy VALUES('p1','C_p1','long',1,'rule','Kia Morning 2020 - xe gia đình đẹp, số tự động, một chủ từ đầu, giá chỉ 285 triệu, xem xe ngay hôm nay','Kia Morning 2020, odo 39.000 km, giá 285 triệu.','{s}\n{s}\n{s}',1,'curr'),('p2','C_p2','long',1,'rule','Honda City 2021 - 459 triệu','Honda City 2021.','Xin chào\nXe đẹp\nGiá tốt',1,'curr'),('p3','C_p3','fbmp',1,'rule','Ford Ranger','x','',1,'curr'),('p4','C_p4','long',1,'rule','Mazda 3 2019','Mazda 3 2019 đẹp.','',1,'curr');", .{ LONG, LONG, LONG }, 0)); }
 pub fn pmSeed(self: *Fx) !void { var db = try self.dbAt(self.dirz.pmdb); defer db.close(); try db.exec("CREATE TABLE prod(prod_priv TEXT, bran TEXT, modl TEXT, year INTEGER); CREATE VIEW prod_fina AS SELECT * FROM prod; INSERT INTO prod VALUES('p1','Kia','Morning',2020),('p2','Honda','City',0),('p3','Ford','Ranger',2022);"); }
-pub fn all(self: *Fx) !void { try self.rfSeed(); try self.scSeed(); try self.pmSeed(); }
+pub fn all(self: *Fx) !void { try self.rfSeed(); try self.deSeed(); try self.pmSeed(); }
 pub fn run(self: *Fx, live: bool) !rs.Resu { return rs.runzRun(.{ .allo = self.ar.allocator(), .iozz = std.testing.io, .dirs = self.dirz, .conf = self.conf, .live = live, .nowz = NOW }); }
 pub fn cntz(_: *Fx, path: [:0]const u8, sqlz: [:0]const u8) !i64 { var db = try sq.Db.openRo(path); defer db.close(); var stm = try db.prep(sqlz); defer stm.fini(); if (!try stm.step()) return 0; return stm.colInt(0); }
 pub fn has(_: *Fx, path: []const u8) bool { _ = std.Io.Dir.cwd().statFile(std.testing.io, path, .{}) catch return false; return true; }

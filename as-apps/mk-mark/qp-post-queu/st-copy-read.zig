@@ -1,8 +1,8 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Read-only source: sc-scri-writ current copy (view copy_fina), one row per product + channel
+// Des: Read-only source: de-desc-gene current copy (view copy_fina), one row per product + channel
 // Flo: open read-only > shape check (schema 1+, query prepares, prof = niche) > Copy rows
-// I/O: sc SQLite path + niche (caller) > Copy rows (arena owned); never writes; NoCopy / CopySchema
+// I/O: de SQLite path + niche (caller) > Copy rows (arena owned); never writes; NoCopy / CopySchema
 // ===================================================================
 const std = @import("std"); const sq = @import("st-stor-sqli.zig");
 const SQ = .{ .copy = "SELECT prod_priv, prod_publ, chan, vers, sorc, titl, capt, scri FROM copy_fina ORDER BY time_updt, prod_priv, chan;", .meta = "SELECT valu FROM metz WHERE keyz='prof';" };

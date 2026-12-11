@@ -12,10 +12,10 @@ pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag, channel, status or missing value", .fixz = "run: qp-post-queu help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" },
 error.NoNich => .{ .what = "niche not in the config", .whyz = "--nich names a niche that nich_list in aa-conf-main.json does not have", .fixz = "add the niche to nich_list, or fix the id" },
-error.NoPart => .{ .what = "partner folder not set", .whyz = "part_iden and part_fold are empty or bad in aa-conf-main.json", .fixz = "copy both values from the sc-scri-writ config" },
+error.NoPart => .{ .what = "partner folder not set", .whyz = "part_iden and part_fold are empty or bad in aa-conf-main.json", .fixz = "copy both values from the de-desc-gene config" },
 error.Locked => .{ .what = "another run is active", .whyz = "run-queu.lock in the data folder is held by a live process", .fixz = "wait for that run to end, then run again" },
-error.NoCopy => .{ .what = "sc-scri-writ DB not found", .whyz = "sc-scri-writ-<niche>.db is missing in the partner folder, so there is no copy to queue", .fixz = "run: sc-scri-writ draf --nich <niche> --live" },
-error.CopySchema => .{ .what = "sc-scri-writ DB has an unknown shape", .whyz = "view copy_fina or a needed column is missing, or it is another niche's DB", .fixz = "update sc-scri-writ and qp-post-queu to matching versions" },
+error.NoCopy => .{ .what = "de-desc-gene DB not found", .whyz = "de-desc-gene-<niche>.db is missing in the partner folder, so there is no copy to queue", .fixz = "run: de-desc-gene draf --nich <niche> --live" },
+error.CopySchema => .{ .what = "de-desc-gene DB has an unknown shape", .whyz = "view copy_fina or a needed column is missing, or it is another niche's DB", .fixz = "update de-desc-gene and qp-post-queu to matching versions" },
 error.OutSchema => .{ .what = "output DB is not usable", .whyz = "it is not a qp-post-queu DB, it is another niche's, or its schema is newer than this app", .fixz = "update qp-post-queu, or move that file aside by hand" },
 error.NoShow => .{ .what = "item not found", .whyz = "no queue item in this niche has that product code (and channel)", .fixz = "copy the code from list" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }

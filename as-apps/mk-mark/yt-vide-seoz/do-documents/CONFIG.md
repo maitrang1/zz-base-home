@@ -13,7 +13,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | key | default | meaning |
 |---|---|---|
 | nich_list | `["cars"]` | niches it writes for (lowercase letters and digits) |
-| copy_chan | `long` | the sc-scri-writ channel that holds the video (Short) copy (4 lowercase letters; was `shor` before sc 0.2.0) |
+| copy_chan | `long` | the de-desc-gene channel that holds the video (Short) copy (4 lowercase letters; was `shor` before de 0.2.0) |
 | run_maxz | 6 | new texts per live run (1-100) |
 | titl_maxz | 100 | title length incl. `#Shorts` (20-100) |
 | desc_maxz | 5000 | description length (100-5000) |
@@ -26,4 +26,4 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | utcz_mins | 420 | local time in minutes from UTC (times shown) |
 
 ## Files
-Read only: `<partner folder>/mk-mark/rf-prom-rank/data/rf-prom-rank-<nich>.db`, `<partner folder>/dc-docs/sc-scri-writ/data/sc-scri-writ-<nich>.db`, `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`. Written: `<partner folder>/mk-mark/yt-vide-seoz/data/yt-vide-seoz-<nich>.db` + `run-seoz.lock` while a live run is active.
+Read only: `<partner folder>/mk-mark/rf-prom-rank/data/rf-prom-rank-<nich>.db`, `<partner folder>/dc-docs/de-desc-gene/data/de-desc-gene-<nich>.db`, `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`. Written: `<partner folder>/mk-mark/yt-vide-seoz/data/yt-vide-seoz-<nich>.db` + `run-seoz.lock` while a live run is active.

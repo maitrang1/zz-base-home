@@ -16,7 +16,7 @@
 "hash_dayz_maxz": 400,
 "hash_tryz": 4,
 "back_base_secs": 600,
-"runz_maxz_secs": 240,
+"runz_maxz_secs": 60,
 "gone_stop_rowz": 10,
 "pace_shor_mill": 2500,
 "pace_long_mill": 20000,

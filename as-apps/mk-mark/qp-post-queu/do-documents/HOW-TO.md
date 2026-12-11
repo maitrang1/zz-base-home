@@ -33,7 +33,7 @@ Statuses: new, bloc (claim found, label refused or you said no), askd (waiting f
 ```
 qp-post-queu mark cars_QPJ9_WNMY new --nich cars --chan shor --live
 ```
-`new` sends it through the checks and the ask again (use it after an expired or blocked item). `sent`, `fail` and `drop` are for the poster or for you. A sent item stays sent when its copy changes. To list that car again: set it back to `draf` in pm-prod-mast, then mark it `new` here.
+`new` sends it through the checks and the ask again (use it after an expired or blocked item). `sent`, `fail` and `drop` are for the poster or for you. A sent item, or one you dropped, stays that way when its copy changes; to reopen a dropped one, mark it `new`. To list a sent car again: set it back to `draf` in pm-prod-mast, then mark it `new` here.
 
 ## Exit codes
-0 ok · 1 failed (also: a check tool would not run; the item waits) · 2 usage or product not found · 4 blocked (another run, sc-scri-writ DB missing or unknown).
+0 ok · 1 failed (also: a check tool would not run; the item waits) · 2 usage or product not found · 4 blocked (another run, de-desc-gene DB missing or unknown).

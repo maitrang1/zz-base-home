@@ -70,8 +70,8 @@ if (kept.items.len > 0) try facts.append(ctxz.allo, cx.mkfa("tomb", .drif, try s
 fn brake(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), summ: []const u8, acts: []const plan.Act, nown: usize, totl: usize) !bool {
 var dels: usize = 0;
 for (acts) |act| { if (plan.isDele(act.kind)) dels += 1; }
-if (nown == 0 and totl > 0 and dels > 0) { try facts.append(ctxz.allo, cx.mkfa("brak", .bloc, try std.fmt.allocPrint(ctxz.allo, "{s}; secr is empty but the vault has {d} file(s) (missing drive or wrong home?): review, then rerun with --bigz", .{ summ, totl }))); return true; }
-if (dels > ctxz.conf.vaul_bigz_file or dels * 100 > ctxz.conf.vaul_dele_pcnt * totl) { try facts.append(ctxz.allo, cx.mkfa("brak", .bloc, try std.fmt.allocPrint(ctxz.allo, "{s}; {d} delete(s) of {d} file(s), over {d} files or {d}%: review, then rerun with --bigz", .{ summ, dels, totl, ctxz.conf.vaul_bigz_file, ctxz.conf.vaul_dele_pcnt }))); return true; }
+if (nown == 0 and totl > 0 and dels > 0) { try facts.append(ctxz.allo, cx.mkfa("brak", .fail, try std.fmt.allocPrint(ctxz.allo, "{s}; secr is empty but the vault has {d} file(s) (missing drive or wrong home?): review, then rerun with --bigz", .{ summ, totl }))); return true; }
+if (dels > ctxz.conf.vaul_bigz_file or dels * 100 > ctxz.conf.vaul_dele_pcnt * totl) { try facts.append(ctxz.allo, cx.mkfa("brak", .fail, try std.fmt.allocPrint(ctxz.allo, "{s}; {d} delete(s) of {d} file(s), over {d} files or {d}%: review, then rerun with --bigz", .{ summ, dels, totl, ctxz.conf.vaul_bigz_file, ctxz.conf.vaul_dele_pcnt }))); return true; }
 return false;
 }
 fn baseSave(ctxz: *const cx.Ctxz, opts: Opts, skip: []const []const u8, root: []const u8, newf: *const gitz.Bund, bful: *const std.StringHashMap([]const u8)) !void {

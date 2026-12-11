@@ -9,6 +9,7 @@
 "exez_exte_list": [".exe", ".pdb"],
 "exez_dirz_list": ["bin", ".zz-base-bins", "linux-x86_64", "linux-aarch64", "macos-x86_64", "macos-aarch64"],
 "link_dirz_list": [".claude/skills=as-apps/ai-mind/sk-skil-tool"],
+"part_loca_list": ["as-apps=pn-part-data/*/*/*/*/APPs-zzOWN.com"],
 "scan_alls_driv": true,
 "scan_maxz": 64,
 "scan_deep": 96,
