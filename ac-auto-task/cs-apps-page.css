@@ -15,7 +15,6 @@ I/O: knobs from cs-apps-vars.css > screen content styles
 .apps .apps-inpt { width: 100%; min-width: 0; height: var(--tap); padding: 0 var(--gap); font-size: var(--fs); background: var(--cbg); color: var(--ctext); border: var(--line) solid var(--cline); border-radius: var(--rad); }
 .apps textarea.apps-inpt { height: calc(var(--tap) * 2); padding: var(--gaps) var(--gap); }
 .apps-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gaps); }
-.apps .apps-btns .apps-btn, .apps .apps-cmdr .apps-btn { height: var(--tap); }
 .apps .apps-btn.apps-prim { color: var(--cmain); border-color: var(--cedge); background: var(--cfill); }
 .apps .apps-btn.apps-dang { color: var(--cerr); border-color: var(--cerr); }
 .apps .apps-btn:disabled { opacity: var(--fade); cursor: not-allowed; }
