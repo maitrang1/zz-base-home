@@ -21,12 +21,12 @@
     "page_title": "Blog"
   },
   "privacy": {
-    "page_title": "Kebijakan Privasi",
-    "updated": "Diperbarui: 11 Desember 2026",
+    "page_title": "Kebijakan Privasi | Apa yang Kami Kumpulkan dan Mengapa Itu Penting",
+    "updated": "261211 · Email, pesan, dan detail kunjungan Anda: apa yang kami lakukan, siapa yang membantu, dan pilihan Anda.",
     "collect_head": "APA YANG KAMI KUMPULKAN",
     "collect_body": "Email Anda, pesan Anda, dan detail dasar kunjungan: halaman, waktu, bahasa, negara, kota, peramban, perangkat, dan situs asal Anda.",
     "why_head": "MENGAPA",
-    "why_body": "Untuk mengirim tautan, menjawab Anda, memberi tahu alat baru, dan memperbaiki situs. Kami tidak pernah menjual data Anda.",
+    "why_body": "Untuk mengirim tautan, menjawab Anda, memberi tahu aplikasi baru, dan memperbaiki situs. Kami tidak pernah menjual data Anda.",
     "help_head": "SIAPA YANG MEMBANTU KAMI",
     "help_body": "Cloudflare (hosting), Google (formulir, email, iklan di beberapa halaman), serta Ko-fi, PayPal, atau USDT (donasi). Data Anda bisa keluar dari negara Anda.",
     "brow_head": "DI PERAMBAN ANDA",

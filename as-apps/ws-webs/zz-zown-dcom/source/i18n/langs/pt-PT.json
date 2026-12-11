@@ -21,12 +21,12 @@
     "page_title": "Blogs"
   },
   "privacy": {
-    "page_title": "Política de Privacidade",
-    "updated": "Atualizado: 11 de dezembro de 2026",
+    "page_title": "Política de Privacidade | O que recolhemos e porque é importante",
+    "updated": "261211 · O teu e-mail, mensagem e dados da visita: o que fazemos com eles, quem nos ajuda e as tuas escolhas.",
     "collect_head": "O QUE RECOLHEMOS",
     "collect_body": "O teu e-mail, a tua mensagem e dados básicos da visita: página, hora, idioma, país, cidade, navegador, dispositivo e o site de onde vieste.",
     "why_head": "PORQUÊ",
-    "why_body": "Para te enviar o link, responder, avisar sobre novas ferramentas e melhorar o site. Nunca vendemos os teus dados.",
+    "why_body": "Para te enviar o link, responder, avisar sobre novas aplicações e melhorar o site. Nunca vendemos os teus dados.",
     "help_head": "QUEM NOS AJUDA",
     "help_body": "Cloudflare (alojamento), Google (formulários, e-mail, anúncios em algumas páginas) e Ko-fi, PayPal ou USDT (donativos). Os teus dados podem sair do teu país.",
     "brow_head": "NO TEU NAVEGADOR",

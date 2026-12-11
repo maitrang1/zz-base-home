@@ -21,12 +21,12 @@
     "page_title": "Blog"
   },
   "privacy": {
-    "page_title": "Informativa sulla privacy",
-    "updated": "Aggiornata: 11 dicembre 2026",
+    "page_title": "Informativa sulla privacy | Cosa raccogliamo e perché è importante",
+    "updated": "261211 · La tua email, il messaggio e i dati della visita: cosa ne facciamo, chi ci aiuta e le tue scelte.",
     "collect_head": "COSA RACCOGLIAMO",
     "collect_body": "La tua email, il tuo messaggio e i dati di base della visita: pagina, ora, lingua, paese, città, browser, dispositivo e il sito da cui arrivi.",
     "why_head": "PERCHÉ",
-    "why_body": "Per inviarti il link, risponderti, avvisarti di nuovi strumenti e migliorare il sito. Non vendiamo mai i tuoi dati.",
+    "why_body": "Per inviarti il link, risponderti, avvisarti di nuove app e migliorare il sito. Non vendiamo mai i tuoi dati.",
     "help_head": "CHI CI AIUTA",
     "help_body": "Cloudflare (hosting), Google (moduli, email, annunci su alcune pagine) e Ko-fi, PayPal o USDT (donazioni). I tuoi dati possono uscire dal tuo paese.",
     "brow_head": "NEL TUO BROWSER",

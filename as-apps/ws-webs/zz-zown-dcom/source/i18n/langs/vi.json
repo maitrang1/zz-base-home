@@ -21,12 +21,12 @@
     "page_title": "Blog"
   },
   "privacy": {
-    "page_title": "Chính sách quyền riêng tư",
-    "updated": "Cập nhật: 11/12/2026",
+    "page_title": "Chính sách quyền riêng tư | Chúng tôi thu thập gì và vì sao quan trọng",
+    "updated": "261211 · Email, tin nhắn và thông tin truy cập của bạn: chúng tôi làm gì với chúng, ai hỗ trợ và lựa chọn của bạn.",
     "collect_head": "CHÚNG TÔI THU THẬP GÌ",
     "collect_body": "Email, tin nhắn của bạn và thông tin cơ bản về lượt truy cập: trang, thời gian, ngôn ngữ, quốc gia, thành phố, trình duyệt, thiết bị và trang web bạn đến từ đó.",
     "why_head": "ĐỂ LÀM GÌ",
-    "why_body": "Để gửi liên kết, trả lời bạn, báo về công cụ mới và cải thiện trang web. Chúng tôi không bao giờ bán dữ liệu của bạn.",
+    "why_body": "Để gửi liên kết, trả lời bạn, báo về ứng dụng mới và cải thiện trang web. Chúng tôi không bao giờ bán dữ liệu của bạn.",
     "help_head": "AI HỖ TRỢ CHÚNG TÔI",
     "help_body": "Cloudflare (lưu trữ web), Google (biểu mẫu, email, quảng cáo trên một số trang) và Ko-fi, PayPal hoặc USDT (ủng hộ). Dữ liệu của bạn có thể được chuyển ra nước ngoài.",
     "brow_head": "TRONG TRÌNH DUYỆT CỦA BẠN",

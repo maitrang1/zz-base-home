@@ -21,12 +21,12 @@
     "page_title": "Mga Blog"
   },
   "privacy": {
-    "page_title": "Patakaran sa Privacy",
-    "updated": "Na-update: Disyembre 11, 2026",
+    "page_title": "Patakaran sa Privacy | Ang Kinokolekta Namin at Bakit Ito Mahalaga",
+    "updated": "261211 · Ang iyong email, mensahe, at detalye ng pagbisita: ano ang ginagawa namin, sino ang tumutulong, at ang pagpipilian mo.",
     "collect_head": "ANG KINOKOLEKTA NAMIN",
     "collect_body": "Ang iyong email, mensahe, at mga batayang detalye ng pagbisita: pahina, oras, wika, bansa, lungsod, browser, device, at ang site na pinanggalingan mo.",
     "why_head": "BAKIT",
-    "why_body": "Para ipadala ang link, sagutin ka, ibalita ang bagong tool, at pagandahin ang site. Hindi namin kailanman ibinebenta ang iyong data.",
+    "why_body": "Para ipadala ang link, sagutin ka, ibalita ang bagong app, at pagandahin ang site. Hindi namin kailanman ibinebenta ang iyong data.",
     "help_head": "SINO ANG TUMUTULONG SA AMIN",
     "help_body": "Cloudflare (hosting), Google (mga form, email, ad sa ilang pahina), at Ko-fi, PayPal, o USDT (donasyon). Maaaring lumabas sa bansa mo ang iyong data.",
     "brow_head": "SA IYONG BROWSER",

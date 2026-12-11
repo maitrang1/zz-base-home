@@ -21,12 +21,12 @@
     "page_title": "Bloggar"
   },
   "privacy": {
-    "page_title": "Integritetspolicy",
-    "updated": "Uppdaterad: 11 december 2026",
+    "page_title": "Integritetspolicy | Vad vi samlar in och varför det spelar roll",
+    "updated": "261211 · Din e-post, ditt meddelande och besöksuppgifter: vad vi gör med dem, vem som hjälper oss och dina val.",
     "collect_head": "VAD VI SAMLAR IN",
     "collect_body": "Din e-post, ditt meddelande och grundläggande uppgifter om besöket: sida, tid, språk, land, stad, webbläsare, enhet och webbplatsen du kom från.",
     "why_head": "VARFÖR",
-    "why_body": "För att skicka länken, svara dig, berätta om nya verktyg och förbättra webbplatsen. Vi säljer aldrig dina uppgifter.",
+    "why_body": "För att skicka länken, svara dig, berätta om nya appar och förbättra webbplatsen. Vi säljer aldrig dina uppgifter.",
     "help_head": "VEM HJÄLPER OSS",
     "help_body": "Cloudflare (drift), Google (formulär, e-post, annonser på vissa sidor) och Ko-fi, PayPal eller USDT (donationer). Dina uppgifter kan lämna ditt land.",
     "brow_head": "I DIN WEBBLÄSARE",

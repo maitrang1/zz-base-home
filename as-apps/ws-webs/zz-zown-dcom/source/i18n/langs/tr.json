@@ -21,12 +21,12 @@
     "page_title": "Bloglar"
   },
   "privacy": {
-    "page_title": "Gizlilik Politikası",
-    "updated": "Güncellendi: 11 Aralık 2026",
+    "page_title": "Gizlilik Politikası | Neleri Topluyoruz ve Neden Önemli",
+    "updated": "261211 · E-postanız, mesajınız ve ziyaret bilgileriniz: onlarla ne yaptığımız, kimin yardım ettiği ve seçenekleriniz.",
     "collect_head": "NELERİ TOPLUYORUZ",
     "collect_body": "E-postanız, mesajınız ve temel ziyaret bilgileri: sayfa, saat, dil, ülke, şehir, tarayıcı, cihaz ve geldiğiniz site.",
     "why_head": "NEDEN",
-    "why_body": "Bağlantıyı göndermek, size yanıt vermek, yeni araçları haber vermek ve siteyi geliştirmek için. Verilerinizi asla satmayız.",
+    "why_body": "Bağlantıyı göndermek, size yanıt vermek, yeni uygulamaları haber vermek ve siteyi geliştirmek için. Verilerinizi asla satmayız.",
     "help_head": "BİZE KİMLER YARDIM EDİYOR",
     "help_body": "Cloudflare (barındırma), Google (formlar, e-posta, bazı sayfalarda reklam) ve Ko-fi, PayPal veya USDT (bağış). Verileriniz ülkenizin dışına çıkabilir.",
     "brow_head": "TARAYICINIZDA",

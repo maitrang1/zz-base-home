@@ -21,12 +21,12 @@
     "page_title": "Blogger"
   },
   "privacy": {
-    "page_title": "Personvernerklæring",
-    "updated": "Oppdatert: 11. desember 2026",
+    "page_title": "Personvernerklæring | Hva vi samler inn og hvorfor det betyr noe",
+    "updated": "261211 · E-posten, meldingen og besøksdataene dine: hva vi gjør med dem, hvem som hjelper oss, og valgene dine.",
     "collect_head": "HVA VI SAMLER INN",
     "collect_body": "E-posten din, meldingen din og grunnleggende opplysninger om besøket: side, tidspunkt, språk, land, by, nettleser, enhet og nettstedet du kom fra.",
     "why_head": "HVORFOR",
-    "why_body": "For å sende deg lenken, svare deg, fortelle om nye verktøy og forbedre nettstedet. Vi selger aldri dataene dine.",
+    "why_body": "For å sende deg lenken, svare deg, fortelle om nye apper og forbedre nettstedet. Vi selger aldri dataene dine.",
     "help_head": "HVEM HJELPER OSS",
     "help_body": "Cloudflare (drift), Google (skjemaer, e-post, annonser på noen sider) og Ko-fi, PayPal eller USDT (donasjoner). Dataene dine kan forlate landet ditt.",
     "brow_head": "I NETTLESEREN DIN",

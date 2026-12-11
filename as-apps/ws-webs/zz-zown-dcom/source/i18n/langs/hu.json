@@ -21,12 +21,12 @@
     "page_title": "Blogok"
   },
   "privacy": {
-    "page_title": "Adatvédelmi irányelvek",
-    "updated": "Frissítve: 2026. december 11.",
+    "page_title": "Adatvédelmi irányelvek | Mit gyűjtünk és miért fontos",
+    "updated": "261211 · E-mail-címe, üzenete és a látogatás adatai: mit teszünk velük, ki segít nekünk, és miben dönthet.",
     "collect_head": "MIT GYŰJTÜNK",
     "collect_body": "E-mail-címét, üzenetét és a látogatás alapadatait: oldal, idő, nyelv, ország, város, böngésző, eszköz és a webhely, ahonnan érkezett.",
     "why_head": "MIÉRT",
-    "why_body": "Hogy elküldjük a linket, válaszoljunk, szóljunk az új eszközökről és javítsuk az oldalt. Adatait soha nem adjuk el.",
+    "why_body": "Hogy elküldjük a linket, válaszoljunk, szóljunk az új alkalmazásokról és javítsuk az oldalt. Adatait soha nem adjuk el.",
     "help_head": "KI SEGÍT NEKÜNK",
     "help_body": "Cloudflare (tárhely), Google (űrlapok, e-mail, hirdetések egyes oldalakon), valamint Ko-fi, PayPal vagy USDT (adományok). Adatai elhagyhatják az országát.",
     "brow_head": "AZ ÖN BÖNGÉSZŐJÉBEN",

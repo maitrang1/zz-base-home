@@ -21,12 +21,12 @@
     "page_title": "Blogs"
   },
   "privacy": {
-    "page_title": "Privatlivspolitik",
-    "updated": "Opdateret: 11. december 2026",
+    "page_title": "Privatlivspolitik | Hvad vi indsamler, og hvorfor det betyder noget",
+    "updated": "261211 · Din e-mail, besked og besøgsoplysninger: hvad vi gør med dem, hvem der hjælper os, og dine valg.",
     "collect_head": "HVAD VI INDSAMLER",
     "collect_body": "Din e-mail, din besked og grundlæggende oplysninger om besøget: side, tidspunkt, sprog, land, by, browser, enhed og det websted, du kom fra.",
     "why_head": "HVORFOR",
-    "why_body": "For at sende dig linket, svare dig, fortælle om nye værktøjer og forbedre siden. Vi sælger aldrig dine data.",
+    "why_body": "For at sende dig linket, svare dig, fortælle om nye apps og forbedre siden. Vi sælger aldrig dine data.",
     "help_head": "HVEM HJÆLPER OS",
     "help_body": "Cloudflare (hosting), Google (formularer, e-mail, annoncer på nogle sider) og Ko-fi, PayPal eller USDT (donationer). Dine data kan forlade dit land.",
     "brow_head": "I DIN BROWSER",

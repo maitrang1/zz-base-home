@@ -21,12 +21,12 @@
     "page_title": "Blogs"
   },
   "privacy": {
-    "page_title": "Política de privacitat",
-    "updated": "Actualitzat: 11 de desembre de 2026",
+    "page_title": "Política de privacitat | Què recollim i per què és important",
+    "updated": "261211 · El teu correu, missatge i dades de visita: què en fem, qui ens ajuda i quines opcions tens.",
     "collect_head": "QUÈ RECOLLIM",
     "collect_body": "El teu correu, el teu missatge i dades bàsiques de la visita: pàgina, hora, idioma, país, ciutat, navegador, dispositiu i el lloc d'on vens.",
     "why_head": "PER QUÈ",
-    "why_body": "Per enviar-te l'enllaç, respondre't, avisar-te d'eines noves i millorar el lloc. No venem mai les teves dades.",
+    "why_body": "Per enviar-te l'enllaç, respondre't, avisar-te d'aplicacions noves i millorar el lloc. No venem mai les teves dades.",
     "help_head": "QUI ENS AJUDA",
     "help_body": "Cloudflare (allotjament), Google (formularis, correu, anuncis en algunes pàgines) i Ko-fi, PayPal o USDT (donacions). Les teves dades poden sortir del teu país.",
     "brow_head": "AL TEU NAVEGADOR",

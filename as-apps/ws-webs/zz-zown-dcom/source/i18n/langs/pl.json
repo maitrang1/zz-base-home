@@ -21,12 +21,12 @@
     "page_title": "Blogi"
   },
   "privacy": {
-    "page_title": "Polityka prywatności",
-    "updated": "Aktualizacja: 11 grudnia 2026",
+    "page_title": "Polityka prywatności | Co zbieramy i dlaczego to ważne",
+    "updated": "261211 · Twój e-mail, wiadomość i dane o wizycie: co z nimi robimy, kto nam pomaga i jaki masz wybór.",
     "collect_head": "CO ZBIERAMY",
     "collect_body": "Twój e-mail, wiadomość i podstawowe dane o wizycie: stronę, czas, język, kraj, miasto, przeglądarkę, urządzenie i witrynę, z której przychodzisz.",
     "why_head": "PO CO",
-    "why_body": "Aby wysłać ci link, odpowiedzieć, informować o nowych narzędziach i ulepszać stronę. Nigdy nie sprzedajemy twoich danych.",
+    "why_body": "Aby wysłać ci link, odpowiedzieć, informować o nowych aplikacjach i ulepszać stronę. Nigdy nie sprzedajemy twoich danych.",
     "help_head": "KTO NAM POMAGA",
     "help_body": "Cloudflare (hosting), Google (formularze, e-mail, reklamy na niektórych stronach) oraz Ko-fi, PayPal lub USDT (darowizny). Twoje dane mogą opuścić twój kraj.",
     "brow_head": "W TWOJEJ PRZEGLĄDARCE",

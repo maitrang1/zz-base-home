@@ -21,12 +21,12 @@
     "page_title": "Blogit"
   },
   "privacy": {
-    "page_title": "Tietosuojakäytäntö",
-    "updated": "Päivitetty: 11. joulukuuta 2026",
+    "page_title": "Tietosuojakäytäntö | Mitä keräämme ja miksi sillä on väliä",
+    "updated": "261211 · Sähköpostisi, viestisi ja käyntitietosi: mitä teemme niillä, kuka auttaa meitä ja mitä voit valita.",
     "collect_head": "MITÄ KERÄÄMME",
     "collect_body": "Sähköpostiosoitteesi, viestisi ja käynnin perustiedot: sivu, aika, kieli, maa, kaupunki, selain, laite ja sivusto, jolta tulit.",
     "why_head": "MIKSI",
-    "why_body": "Lähettääksemme linkin, vastataksemme sinulle, kertoaksemme uusista työkaluista ja parantaaksemme sivustoa. Emme koskaan myy tietojasi.",
+    "why_body": "Lähettääksemme linkin, vastataksemme sinulle, kertoaksemme uusista sovelluksista ja parantaaksemme sivustoa. Emme koskaan myy tietojasi.",
     "help_head": "KUKA AUTTAA MEITÄ",
     "help_body": "Cloudflare (palvelin), Google (lomakkeet, sähköposti, mainokset joillakin sivuilla) sekä Ko-fi, PayPal tai USDT (lahjoitukset). Tietosi voivat siirtyä pois maastasi.",
     "brow_head": "SELAIMESSASI",

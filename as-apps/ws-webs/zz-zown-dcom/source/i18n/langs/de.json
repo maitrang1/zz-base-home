@@ -21,12 +21,12 @@
     "page_title": "Blogs"
   },
   "privacy": {
-    "page_title": "Datenschutzerklärung",
-    "updated": "Stand: 11. Dezember 2026",
+    "page_title": "Datenschutzerklärung | Was wir erfassen und warum das wichtig ist",
+    "updated": "261211 · Deine E-Mail, Nachricht und Besuchsdaten: was wir damit tun, wer uns hilft und welche Wahl du hast.",
     "collect_head": "WAS WIR ERFASSEN",
     "collect_body": "Deine E-Mail, deine Nachricht und grundlegende Besuchsdaten: Seite, Zeit, Sprache, Land, Stadt, Browser, Gerät und die Website, von der du kommst.",
     "why_head": "WARUM",
-    "why_body": "Um dir den Link zu senden, dir zu antworten, dich über neue Tools zu informieren und die Website zu verbessern. Wir verkaufen deine Daten nie.",
+    "why_body": "Um dir den Link zu senden, dir zu antworten, dich über neue Apps zu informieren und die Website zu verbessern. Wir verkaufen deine Daten nie.",
     "help_head": "WER UNS HILFT",
     "help_body": "Cloudflare (Hosting), Google (Formulare, E-Mail, Anzeigen auf einigen Seiten) und Ko-fi, PayPal oder USDT (Spenden). Deine Daten können dein Land verlassen.",
     "brow_head": "IN DEINEM BROWSER",
