@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- ===================================================================
 Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-Des: Mockup shell of one UI for every app
+Des: Shell of one UI for every app
 Flo: set theme > link styles > lay out shell > load scripts
-I/O: none (static page, fake data) > DOM for css and js files
+I/O: served by the hub: live; opened as a file: fake data
 Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 =================================================================== -->
 <html lang="en" data-theme="dark">
@@ -14,6 +14,8 @@ Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 <script> (() => { try { const saved = localStorage.getItem('apps_theme') || localStorage.getItem('cmrn_theme'); const h = new Date().getHours(); document.documentElement.dataset.theme = saved || (h >= 6 && h < 18 ? 'light' : 'dark'); } catch {} })(); </script>
 <link rel="icon" href="ic-main-icon.ico" />
 <link rel="stylesheet" href="cs-base-styl.css" />
+<link rel="stylesheet" href="cs-outp-styl.css" />
+<link rel="stylesheet" href="cs-outp-link.css" />
 <link rel="stylesheet" href="cs-apps-vars.css" />
 <link rel="stylesheet" href="cs-apps-shel.css" />
 <link rel="stylesheet" href="cs-apps-page.css" />
@@ -33,7 +35,7 @@ Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 <button type="button" class="apps-icob" data-do="them" title="toggle theme" aria-label="toggle theme"><i data-lucide="sun-moon"></i></button>
 <button type="button" class="apps-icob apps-wide" data-do="fdec" title="smaller font" aria-label="smaller font">A-</button>
 <button type="button" class="apps-icob apps-wide" data-do="finc" title="larger font" aria-label="larger font">A+</button>
-<span class="apps-icob apps-stat apps-slim" title="fake data, nothing runs"><span class="apps-dot"></span><span class="apps-wide">fake</span></span> </div> </header>
+<span class="apps-icob apps-stat" id="appsStat" title="fake data, nothing runs"><span class="apps-dot"></span><span id="appsStatText">fake</span></span> </div> </header>
 <div class="apps-body">
 <nav class="apps-rail" id="appsRail" aria-label="Main"> <button type="button" data-dest="home" aria-label="Home" title="Home"><i data-lucide="house"></i></button> <button type="button" data-side="apps" aria-label="Apps" title="Apps"><i data-lucide="layout-grid"></i></button> <button type="button" data-side="sche" aria-label="schedule" title="schedule"><i data-lucide="calendar-clock"></i></button> <button type="button" data-side="favo" aria-label="favorite" title="favorite"><i data-lucide="star"></i></button> <button type="button" data-side="hist" aria-label="history" title="history"><i data-lucide="history"></i></button> <button type="button" data-dest="term" aria-label="terminal" title="terminal"><i data-lucide="square-terminal"></i></button> <button type="button" data-dest="conf" class="apps-last" aria-label="Settings" title="Settings"><i data-lucide="settings"></i></button> </nav>
 <aside class="apps-side" aria-label="Sidebar"> <div class="apps-sideh apps-bare"> <h2 id="appsSideName">Apps</h2> <button type="button" class="apps-icob" id="appsSideAdd" title="add" aria-label="add"><i data-lucide="plus"></i></button> <button type="button" class="apps-icob" id="appsSideFold" title="collapse all" aria-label="collapse all"><i data-lucide="chevrons-down-up"></i></button> </div> <input class="apps-inpt" id="appsSideFind" type="search" placeholder="search…" aria-label="Filter sidebar" /> <div class="apps-sidl" id="appsSideBody"></div> <div class="apps-sidf"> <button type="button" class="apps-btn" data-do="expo"><i data-lucide="download"></i>export</button> <button type="button" class="apps-btn" data-do="impo"><i data-lucide="upload"></i>import</button> </div> </aside>
@@ -52,6 +54,14 @@ Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 <script src="js-apps-page.js"></script>
 <script src="js-apps-extr.js"></script>
 <script src="js-apps-shel.js"></script>
+<script src="js-stat-colo.js"></script>
+<script src="js-outp-link.js"></script>
+<script src="js-outp-ansi.js"></script>
+<script src="js-labl-auto.js"></script>
+<script src="js-apps-api.js"></script>
+<script src="js-apps-jobs.js"></script>
+<script src="js-apps-runz.js"></script>
+<script src="js-apps-stor.js"></script>
 <script src="js-apps-bind.js"></script>
 </body>
 </html>

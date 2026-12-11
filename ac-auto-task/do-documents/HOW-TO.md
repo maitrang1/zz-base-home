@@ -56,6 +56,13 @@ wrap (wrap long lines) · ansi (colors) · ts (time per line) · A- / A+ (text s
 - try = run again this many times after a failure. out = stop it after this many seconds. Both apply to scheduled runs only.
 - You can also edit aa-auto-task-wi01.json by hand. The change is picked up in about 2 seconds.
 
+## Try the new screen
+1. Start auto-task as usual.
+2. Open `http://127.0.0.1:4000/ht-apps-main.html`.
+3. The badge at the top right says `live` on real screens and `fake` on screens that are not connected yet.
+4. To change a job: schedule icon, `edit`, change it, `Preview`, then `Save`.
+5. Running a command or saving a favorite there pauses the old page in other tabs. Click "use this tab instead" there to get it back.
+
 ## Stop auto-task
 Press Ctrl+C in its console. Any command still running stops with it.
 

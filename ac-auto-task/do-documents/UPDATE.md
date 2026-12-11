@@ -2,6 +2,7 @@
 What changed, newest first.
 
 ## 2026-12-11
+Changed: the new all-apps screen now works for auto-task itself when you open it from the running program (`http://127.0.0.1:4000/ht-apps-main.html`): jobs, logs, history, favorites, a terminal, and adding or editing jobs. Other apps on it still show made-up data. The old page is unchanged. See HOW-TO "Try the new screen".
 Added: a preview of one screen for all apps (`ht-apps-main.html`). It shows made-up data and runs nothing. Open the file with a double-click. The hub page you use today is unchanged.
 
 ## 2026-12-06
