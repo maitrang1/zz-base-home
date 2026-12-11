@@ -6,11 +6,11 @@ I/O: knobs from cs-apps-vars.css > shell layout
 =================================================================== */
 .apps { display: flex; flex-direction: column; height: 100%; min-height: 0; zoom: var(--zoom); font-size: var(--fs); background: var(--cbg); color: var(--ctext); }
 .apps [hidden] { display: none !important; }
-.apps button, .apps input, .apps select, .apps textarea, .apps summary { font: inherit; color: inherit; }
-.apps button, .apps select, .apps summary { min-height: 0; min-width: 0; }
-.apps button, .apps summary { cursor: pointer; background: none; border: 0; }
+.apps button:where(:not(.apps-auto *)), .apps input:where(:not(.apps-auto *)), .apps select:where(:not(.apps-auto *)), .apps textarea:where(:not(.apps-auto *)), .apps summary:where(:not(.apps-auto *)) { font: inherit; color: inherit; }
+.apps button:where(:not(.apps-auto *)), .apps select:where(:not(.apps-auto *)), .apps summary:where(:not(.apps-auto *)) { min-height: 0; min-width: 0; }
+.apps button:where(:not(.apps-auto *)), .apps summary:where(:not(.apps-auto *)) { cursor: pointer; background: none; border: 0; }
 .apps :focus-visible { outline: calc(var(--line) * 2) solid var(--cinfo); outline-offset: calc(var(--line) * -2); }
-.apps svg { width: var(--icon); height: var(--icon); flex-shrink: 0; }
+.apps svg:where(:not(.apps-auto *)) { width: var(--icon); height: var(--icon); flex-shrink: 0; }
 .apps-top, .apps-foot, .apps-panh, .apps-sideh { display: flex; align-items: center; gap: var(--gaps); }
 .apps-top { gap: var(--gap); height: calc(var(--bar) + var(--line)); padding: 0 var(--gaps); border-bottom: var(--line) solid var(--cline); background: var(--cbar); flex-shrink: 0; }
 .apps-name { display: flex; align-items: center; gap: var(--gaps); width: calc(var(--rail) + var(--side) - var(--btn) - var(--gaps) - var(--gap) * 2); flex-shrink: 0; overflow: hidden; font-family: var(--mono); font-weight: 700; color: var(--cmain); white-space: nowrap; }

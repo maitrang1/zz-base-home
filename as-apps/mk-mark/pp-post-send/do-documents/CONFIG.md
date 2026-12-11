@@ -8,7 +8,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | part_iden | (empty) | partner id (`pa_...`); copy it from the pq-prod-queu config |
 | part_fold | (empty) | partner folder `aNNN/bNNN/cNNN`; copy it from the pq-prod-queu config |
 | fbzz_exez_wind / fbzz_exez_unix | fb-face-webs exe in the repo / `fb-face-webs` | the Facebook tool that posts Marketplace listings |
-| qpzz_exez_wind / qpzz_exez_unix | pq-prod-queu exe in the repo / `pq-prod-queu` | the publish queue tool, told each result |
+| pqzz_exez_wind / pqzz_exez_unix | pq-prod-queu exe in the repo / `pq-prod-queu` | the publish queue tool, told each result |
 | pmzz_exez_wind / pmzz_exez_unix | pm-prod-mast exe in the repo / `pm-prod-mast` | the product master tool, told `live` after a product is posted |
 | tool_secs | 900 | longest wait for one tool run, seconds (10-3600) |
 | list_maxz | 50 | rows `list` shows by default, and plan lines `runz` prints (1-1000) |

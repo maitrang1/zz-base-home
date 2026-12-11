@@ -15,18 +15,18 @@ const DOES = { newz: () => goto('term'), them: () => setTheme(document.documentE
 const SAYS = { favo: 'Saved to favorite', expo: 'Session exported', impo: 'Session imported', sess: 'Session saved', copy: 'Output copied' };
 const isDesk = () => viewOf() === 'desk';
 function bind() {
-byId('apps').addEventListener('click', (evnt) => { const btnz = evnt.target.closest('[data-do]'); if (!btnz) return; const todo = btnz.dataset.do; if (live.on && todo === 'favo') favAdd(runzInpt().value); else if (DOES[todo]) DOES[todo](btnz); else emit(nowRoute(), 'okay', SAYS[todo] + ' (fake)', null); });
+byId('apps').addEventListener('click', (evnt) => { const btnz = evnt.target.closest('[data-do]'); if (!btnz) return; const todo = btnz.dataset.do; if (autoPress(todo)) { evnt.stopPropagation(); return; } if (DOES[todo]) DOES[todo](btnz); else emit(nowRoute(), 'okay', SAYS[todo] + ' (fake)', null); });
 document.addEventListener('click', (evnt) => { for (const more of document.querySelectorAll('.apps-more[open]')) if (!more.contains(evnt.target) || evnt.target.closest('.apps-drop')) more.open = false; });
-byId('appsFindBtn').addEventListener('click', openFind); byId('appsFindInpt').addEventListener('input', () => { state.pick = 0; drawFind(); });
+byId('appsFindBtn').addEventListener('click', (evnt) => { if (autoPress('find')) evnt.stopPropagation(); else openFind(); }); byId('appsFindInpt').addEventListener('input', () => { state.pick = 0; drawFind(); });
 byId('appsFindInpt').addEventListener('keydown', (evnt) => { if (evnt.key === 'ArrowDown' || evnt.key === 'ArrowUp') { evnt.preventDefault(); state.pick += evnt.key === 'ArrowDown' ? 1 : -1; drawFind(); } if (evnt.key === 'Enter') { evnt.preventDefault(); const hit = byId('appsFindList').children[state.pick]; if (hit && hit.dataset.dest) hit.click(); } });
 byId('appsFind').addEventListener('click', (evnt) => { if (evnt.target === byId('appsFind')) shutFind(); });
-document.addEventListener('keydown', (evnt) => { if ((evnt.ctrlKey || evnt.metaKey) && evnt.key.toLowerCase() === 'k') { evnt.preventDefault(); openFind(); } if (evnt.key === 'Escape') shutSide(); });
+document.addEventListener('keydown', (evnt) => { if ((evnt.ctrlKey || evnt.metaKey) && evnt.key.toLowerCase() === 'k') { evnt.preventDefault(); if (!autoOn()) openFind(); } if (evnt.key === 'Escape') shutSide(); });
 byId('appsSideBtn').addEventListener('click', () => { byId('apps').classList.toggle(isDesk() ? 'apps-side-shut' : 'apps-side-open'); drawRail(); });
 byId('appsSideVeil').addEventListener('click', shutSide);
-byId('appsRail').addEventListener('click', (evnt) => { const btnz = evnt.target.closest('button'); if (!btnz) return; if (btnz.dataset.dest) { goto(btnz.dataset.dest); return; } const same = state.side === btnz.dataset.side; state.side = btnz.dataset.side; byId('appsSideFind').value = ''; const clas = byId('apps').classList; if (isDesk()) clas.toggle('apps-side-shut', same && !clas.contains('apps-side-shut')); else { clas.remove('apps-side-shut'); clas.toggle('apps-side-open', !(same && clas.contains('apps-side-open'))); } drawSide(); });
+byId('appsRail').addEventListener('click', (evnt) => { const btnz = evnt.target.closest('button'); if (!btnz) return; if (btnz.dataset.dest) { goto(btnz.dataset.dest); return; } const side = btnz.dataset.side; const same = state.side === side; if (autoSide(side) && !autoOn()) goto(side === 'sche' ? 'sche' : 'term'); state.side = side; byId('appsSideFind').value = ''; const clas = byId('apps').classList; if (isDesk()) clas.toggle('apps-side-shut', same && !clas.contains('apps-side-shut')); else { clas.remove('apps-side-shut'); clas.toggle('apps-side-open', !(same && clas.contains('apps-side-open'))); } drawSide(); });
 byId('appsSideFind').addEventListener('input', drawSide);
 byId('appsSideFold').addEventListener('click', () => { state.open.clear(); drawSide(); });
-byId('appsSideAdd').addEventListener('click', () => (live.on && liveSideAdd(state.side)) || emit(nowRoute(), 'okay', 'Add to ' + byId('appsSideName').textContent.toLowerCase() + ' (fake)', null));
+byId('appsSideAdd').addEventListener('click', () => emit(nowRoute(), 'okay', 'Add to ' + byId('appsSideName').textContent.toLowerCase() + ' (fake)', null));
 byId('appsPick').addEventListener('change', (evnt) => goto(evnt.target.value));
 byId('appsPanlTabs').addEventListener('click', (evnt) => { const btnz = evnt.target.closest('button'); if (!btnz) return; state.panl = btnz.dataset.panl; byId('apps').classList.add('apps-panl-open'); drawPanel(nowRoute()); });
 byId('appsPanlBtn').addEventListener('click', () => byId('apps').classList.toggle('apps-panl-open'));

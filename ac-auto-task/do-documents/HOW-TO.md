@@ -60,15 +60,23 @@ wrap (wrap long lines) · ansi (colors) · ts (time per line) · A- / A+ (text s
 1. Start auto-task as usual.
 2. Open `http://127.0.0.1:4000/ht-apps-main.html`.
 3. The badge at the top right says `live` on real screens and `fake` on screens that are not connected yet.
-4. To change a job: schedule icon, `edit`, change it, `Preview`, then `Save`.
-5. Running a command or saving a favorite there pauses the old page in other tabs. Click "use this tab instead" there to get it back.
+4. Schedule, favorites, history and the terminal work as on the old page. They are the same buttons and the same data.
+5. Opening it pauses the old page in other tabs. Click "use this tab instead" there to get it back.
+
+Use it for a week or two. Each time you go back to the old page, note why:
+1. Run, stop and answer a command.
+2. Add, edit, turn off and run a job; read its log.
+3. Chains: run, pause, resume, stop.
+4. Favorites and history: reuse, label, group, import, export.
+5. Tabs, named sessions, folder watch, mini window.
+6. The same on a phone or a narrow window.
 
 ## Partners on the new screen
-1. Open the new screen (steps above), then `Partners`.
+1. Open the new screen (steps above), then `Partners`. Everything is in this one tab: pick a partner to see the diary, edit and details; `new` and `import` open on the same side. `search` looks at name, email and phone.
 2. It needs the `pn-part-dire` command on PATH. The skills installer puts it there (`as-apps/ai-mind/sk-skil-tool/`). It uses the app's built-in settings, not the `aa-conf-main.json` in the app folder.
 3. To save anything: fill it in, `Preview`, then `Save`.
 4. For safety each box takes only plain characters. Names: letters, digits, spaces, `. , ' ( ) & / _ + -`. Notes also `: ; ? = @ # *`. Email: letters, digits, `. _ + -`. Anything else: use the command line.
-5. `Import`: type the full path of a file on the computer that runs auto-task.
+5. `import`: type the full path of a file on the computer that runs auto-task.
 6. Extra fields are shown but cannot be changed here.
 
 ## Stop auto-task

@@ -2,8 +2,9 @@
 What changed, newest first.
 
 ## 2026-12-11
+Changed: `Partners` on the new screen is now one tab: the list with status buttons and a search box on the left, the picked partner (diary, edit, details) on the right. On a phone the panel covers the list; `back` returns. Needs the updated `pn-part-dire`. See HOW-TO "Partners on the new screen".
 Added: the Partners screens on the new all-apps page are now real: list, add, edit, diary and backlog, import. Every save needs a Preview first, then Save. See HOW-TO "Partners on the new screen".
-Changed: the new all-apps screen now works for auto-task itself when you open it from the running program (`http://127.0.0.1:4000/ht-apps-main.html`): jobs, logs, history, favorites, a terminal, and adding or editing jobs. Other apps on it still show made-up data. The old page is unchanged. See HOW-TO "Try the new screen".
+Changed: on the new all-apps page (`http://127.0.0.1:4000/ht-apps-main.html`), schedule, favorites, history and the terminal are now the full ones from the old page, with every button and the same data. Other apps there still show made-up data. The old page is unchanged. See HOW-TO "Try the new screen".
 Added: a preview of one screen for all apps (`ht-apps-main.html`). It shows made-up data and runs nothing. Open the file with a double-click. The hub page you use today is unchanged.
 
 ## 2026-12-06

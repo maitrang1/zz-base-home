@@ -39,7 +39,7 @@ set "DDZ=%R%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
 set "PTZ=%R%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "PMZ=%R%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
 set "DEZ=%R%\as-apps\dc-docs\de-desc-gene\zig-out\bin\de-desc-gene.exe"
-set "QPZ=%R%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
+set "PQZ=%R%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
 set "DRZ=%R%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"
 set "SLZ=%R%\as-apps\ch-chat\sl-tick-time\zig-out\bin\sl-tick-time.exe"
@@ -182,7 +182,7 @@ if not "!RC1!"=="0" exit /b !RC1!
 exit /b !RC2!
 )
 if "%~1"=="desc-cars" call "%CMDS_MISE%" exec -- "%DEZ%" draf --nich cars --live & call exit /b %%errorlevel%%
-if "%~1"=="queu-cars" call "%CMDS_MISE%" exec -- "%QPZ%" runz --nich cars --live & call exit /b %%errorlevel%%
+if "%~1"=="queu-cars" call "%CMDS_MISE%" exec -- "%PQZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="tick-scan" call "%CMDS_MISE%" exec -- "%SLZ%" scan --live & call exit /b %%errorlevel%%

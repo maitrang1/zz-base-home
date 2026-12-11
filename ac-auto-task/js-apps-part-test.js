@@ -1,16 +1,16 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Unit tests for the Partners command building and parsing
+// Des: Unit tests for the Partners commands, parsing and sample answers
 // Flo: load scripts in a fake page > check commands and answers
 // I/O: typed values and server lines > command text, answer object
 // Run: node "E:\zz-base-home\ac-auto-task\js-apps-part-test.js"
 // ===================================================================
 const assert = require('assert'); const fs = require('fs'); const path = require('path'); const vm = require('vm'); const tests = []; const test = (name, func) => tests.push([name, func]);
-function mkPage(conf = '', reply = '') {
+function mkPage(conf = '', reply = '', on = true) {
 const posts = [];
-const ctx = { console, JSON, Date, Math, Map, DRAW: {}, SCRN: {}, location: { origin: 'http://hub' }, window: { addEventListener() {} }, localStorage: { getItem: () => conf } };
+const ctx = { console, JSON, Date, Math, Map, DRAW: {}, SCRN: {}, RegExp, live: { on, subs: new Map() }, location: { origin: 'http://hub' }, window: { addEventListener() {} }, localStorage: { getItem: () => conf } };
 ctx.fetch = async (url, init) => { posts.push([url, JSON.parse(init.body)]); return { ok: reply !== null, status: 500, text: async () => reply }; };
-vm.createContext(ctx); for (const file of ['js-apps-runz.js', 'js-apps-part.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), ctx, { filename: file });
+vm.createContext(ctx); for (const file of ['js-apps-part.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), ctx, { filename: file });
 return { posts, run: (code) => vm.runInContext(code, ctx) }; }
 const plain = (valu) => JSON.parse(JSON.stringify(valu));
 const ID = 'pa_' + '0'.repeat(33); const arg = (valu) => JSON.stringify(valu);
@@ -21,6 +21,7 @@ assert.ok(fits('E:\\data\\new list (2).csv')); assert.ok(fits('/home/a/p.jsonl')
 test('read commands', () => { const page = mkPage();
 assert.strictEqual(page.run('partList("", 0)'), 'pn-part-dire list --limit 50 --skip 0 --json'); assert.strictEqual(page.run('partList("deleted", 50)'), 'pn-part-dire list --limit 50 --skip 50 --stat deleted --json'); assert.strictEqual(page.run('partView("' + ID + '")'), 'pn-part-dire view --json -- ' + ID);
 assert.throws(() => page.run('partList("x", 0)')); assert.throws(() => page.run('partView("a & b")')); });
+test('search goes to the app, quoted; a flag or shell text is refused', () => { const page = mkPage(); assert.strictEqual(page.run('partList("", 0, "ann@x")'), 'pn-part-dire list --limit 50 --skip 0 --find "ann@x" --json'); for (const bad of ['--live', 'a"b', '$(id)', '%PATH%']) assert.throws(() => page.run('partList("", 0, ' + arg(bad) + ')'), /search/, bad); });
 test('add is a dry run until live is asked, phone is cleaned', () => { const page = mkPage(); const vals = arg({ mail: 'a@x.com', name: 'Nguyễn Văn A', phon: '+84 (90) 000-0000' });
 assert.strictEqual(page.run('partFits("name", "A & B / C")'), true);
 const base = 'pn-part-dire anew --mail "a@x.com" --full_name "Nguyễn Văn A" --phon "+84900000000"'; assert.strictEqual(page.run('partAnew(' + vals + ', false)'), base + ' --json'); assert.strictEqual(page.run('partAnew(' + vals + ', true)'), base + ' --live --json'); });
@@ -36,6 +37,7 @@ test('partRun posts the command to /run in the default shell', async () => { con
 test('partRun reports the app message, and a missing app', async () => { const fail = [{ t: 'out', d: '{"ok":false,"msg":"already exists"}\n' }, { t: 'exit', code: 4 }].map((mesg) => JSON.stringify(mesg)).join('\n'); const got = await mkPage('', fail).run('partRun("x")'); assert.deepStrictEqual([got.ok, got.why], [false, 'already exists']);
 const none = [{ t: 'err', d: 'not recognized\n' }, { t: 'exit', code: 1 }].map((mesg) => JSON.stringify(mesg)).join('\n'); assert.strictEqual((await mkPage('', none).run('partRun("x")')).why, 'not recognized'); const rows = [{ t: 'out', d: '{"ok":false,"errors":1}\n' }, { t: 'exit', code: 3 }].map((mesg) => JSON.stringify(mesg)).join('\n'); assert.strictEqual((await mkPage('', rows).run('partRun("x")')).ok, true);
 assert.strictEqual((await mkPage('', null).run('partRun("x")')).why, 'server error 500'); });
+test('opened as a file: sample answers, nothing posted', async () => { const page = mkPage('', '', false); const list = await page.run('partRun(partList("", 0, "two"))'); assert.deepStrictEqual(plain(list.doc.partners.map((part) => part.mail)), ['two@example.com']); assert.strictEqual((await page.run('partRun(partStat())')).doc.partners, 3); assert.strictEqual((await page.run('partRun(partLogs("diar", "' + ID + '", 0))')).doc.total, 1); assert.strictEqual(page.posts.length, 0); });
 (async () => { let fail = 0; for (const [name, func] of tests) { try { await func(); console.log('ok   ' + name); } catch (erro) { fail++; console.log('FAIL ' + name + ': ' + erro.message); } } console.log((tests.length - fail) + '/' + tests.length + ' passed'); process.exit(fail ? 1 : 0); })();
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

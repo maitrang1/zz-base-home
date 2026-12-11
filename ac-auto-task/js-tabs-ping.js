@@ -4,7 +4,7 @@
 // Flo: place term wrap > set status > ping > poll
 // I/O: /ping JSON (browser, server) > status pill (DOM)
 // ===================================================================
-const termWrapElem = document.querySelector('.term-wrap'); const outpSectBody = document.getElementById('outpSectBody'); const termWrapHome = document.createElement('div'); termWrapElem.after(termWrapHome); const mobiMq = window.matchMedia('(max-width: 600px)'); const outpFootElem = document.querySelector('#outpSectBody .sidebar-panel-foot');
+const termWrapElem = document.querySelector('.term-wrap'); const outpSectBody = document.getElementById('outpSectBody'); const termWrapHome = document.createElement('div'); termWrapElem.after(termWrapHome); const mobiMq = window.matchMedia(window.APPS ? 'not all' : '(max-width: 600px)'); const outpFootElem = document.querySelector('#outpSectBody .sidebar-panel-foot');
 function termWrapHomeSync() { if (mobiMq.matches) { if (termWrapElem.parentElement !== outpSectBody) outpSectBody.insertBefore(termWrapElem, outpFootElem); } else { if (termWrapElem.parentElement !== termWrapHome.parentElement) termWrapHome.after(termWrapElem); } }
 mobiMq.addEventListener('change', termWrapHomeSync); termWrapHomeSync();
 function setStatus(stat, labl) { serverOk = stat === 'connected'; statusPill.className = 'status-pill ' + stat; statusDot.classList.toggle('pulse', stat !== 'connected'); statusText.textContent = labl; }

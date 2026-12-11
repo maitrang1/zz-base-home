@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-11 (0.11.2)
+1. A seller's `->` or `=>` no longer leaves a stray mark at the start of a line.
+2. Equipment the seller already names is no longer listed a second time.
+
 ## 2026-12-11 (settings)
 1. Posts may say "cam kết" again: the claim check no longer blocks it.
 

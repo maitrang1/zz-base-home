@@ -5,7 +5,7 @@
 // I/O: User typing and clicks (browser) > palette rows, run commands
 // ===================================================================
 let paltSele = 0;
-function paltOpen() { const butnElem = document.getElementById('paletteBtn'); const butnRect = butnElem.getBoundingClientRect(); paletteBar.style.right = (window.innerWidth - butnRect.right) + 'px'; paletteBar.classList.add('visible'); paletteInput.value = ''; paletteInput.focus(); paltRend(''); }
+function paltOpen() { if (window.APPS && !autoOn()) return; const butnElem = document.getElementById('paletteBtn'); const butnRect = butnElem.getBoundingClientRect(); paletteBar.style.right = butnRect.width ? (window.innerWidth - butnRect.right) + 'px' : '0px'; paletteBar.classList.add('visible'); paletteInput.value = ''; paletteInput.focus(); paltRend(''); }
 function paltClos() { paletteBar.classList.remove('visible'); }
 function paltRend(quer) {
 const scheList = (typeof scheTasks !== 'undefined' ? scheTasks : []).filter(taskItem => taskItem && taskItem.kind === 'shell' && taskItem.run).map(taskItem => ({ type: 'sch', cmdz: taskItem.run, note: taskItem.id }));

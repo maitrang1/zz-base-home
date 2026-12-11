@@ -1,6 +1,6 @@
 # Update
 ## 2026-12-11
-Added: a Privacy Policy page at `/privacy/` in 41 languages. The `lega_list` setting adds more such pages.
+Added: a Privacy Policy page at `/privacy/` in 41 languages. Each such page is one `source/pages/<name>.md` file; translations sit in `source/pages-i18n/<lang>/`. `.html` files there are landing pages.
 Added: a Terms of Service page at `/terms/` in 41 languages.
 Added: 11 more pages in 41 languages: data deletion, account deletion, contact, pricing, refund, cancellation, shipping, payment, complaints, warranty and donation.
 Changed: the menu reads BLOG and PAGE. PAGE shows in every language and links to Trust & Legal and, where there are some, Landing Pages.

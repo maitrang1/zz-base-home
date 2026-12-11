@@ -37,14 +37,19 @@ I/O: knobs from cs-apps-vars.css > screen content styles
 .apps .apps-tone-err, .apps .apps-tone-err svg { color: var(--cerr); }
 .apps .apps-tone-warn, .apps .apps-tone-warn svg { color: var(--cwarn); }
 .apps .apps-tone-info { color: var(--cinfo); }
+.apps-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: var(--gap); }
+.apps .apps-btn[aria-pressed="true"] { color: var(--cmain); border-color: var(--cedge); background: var(--cfill); }
+.apps-chips { display: flex; flex-wrap: wrap; gap: var(--gaps); }
+.apps-tabl tbody tr { cursor: pointer; }
+.apps-tabl tbody tr:hover, .apps-tabl tbody tr.apps-sel { background: var(--chov); }
+.apps .apps-name-btn { text-align: left; padding: 0; }
+.apps-card summary { cursor: pointer; font-size: var(--fss); text-transform: uppercase; color: var(--cmute); }
+.apps .apps-card .apps-card { padding: 0; border: 0; }
 .apps-mono, .apps .apps-mono { font-family: var(--mono); }
 .apps-cmdr { display: flex; gap: var(--gaps); }
 .apps-logz { font-size: var(--fss); min-height: var(--panel); }
 .apps-cmdl { color: var(--cmain); }
 .apps-acts { display: flex; flex-wrap: wrap; gap: var(--gaps); }
-.apps .apps-out { max-height: var(--hits); overflow: auto; }
-.apps .apps-out .line { white-space: pre-wrap; overflow-wrap: anywhere; }
-.apps.apps-nowrap .apps-out .line { white-space: pre; overflow-wrap: normal; }
 .apps .apps-cmdr .apps-btn { flex-shrink: 0; }
 .apps .apps-fiel input[type="checkbox"] { align-self: flex-start; }
 .apps-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: var(--fss); }

@@ -25,7 +25,7 @@ wr-repo-week show 2026-W49
 ```
 
 ## Reading a report
-- `qp <niche> <channel> | week: ... | now: ...`: how many posts moved to each status that week, and how many sit in each status right now.
+- `pq <niche> <channel> | week: ... | now: ...`: how many posts moved to each status that week, and how many sit in each status right now.
 - `fb <account> | listed, sold, live now | actions`: Marketplace listings posted and sold that week, listings live now, and what the account did.
 
 ## Exit codes

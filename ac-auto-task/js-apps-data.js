@@ -9,11 +9,8 @@ const STAT = { red: 1, appr: 2, due: 3, live: 51 };
 const RECE = [['09:12', 'Preview: partner add'], ['08:40', 'Approved: Sample Sedan 2019'], ['08:05', 'Price check: 1 high'], ['07:54', 'bund-cars failed']];
 const SCRN = {
 home: { titl: 'Home', icon: 'house', info: 'all apps', actz: { main: { labl: 'Today', type: 'home', cardz: [['circle-alert', STAT.red, 'red job', 'sche/list', 'err'], ['check', STAT.appr, 'to approve', 'queue/list', 'warn'], ['send', STAT.due, 'posts due', 'queue/due', ''], ['car', STAT.live, 'cars live', 'products/list', '']], needz: [['err', 'bund-cars job failed 2 h ago', 'sche/list'], ['warn', STAT.appr + ' posts wait for your yes', 'queue/list'], ['info', '1 price looks too high', 'products/price']] } } },
-partners: { titl: 'Partners', icon: 'users', info: '128 partners', actz: {
-add: { labl: 'Add', type: 'form', fldz: [['mail', 'Email', 'name@example.com', true, 'email'], ['full_name', 'Name', 'Sample Person', true, 'text'], ['phon', 'Phone', '+84900000000', false, 'tel']], cmdz: 'pn-part-dire anew', okay: '1 new partner', save: 'Partner saved' },
-list: { labl: 'List', type: 'list', cols: ['Name', 'Email', 'Phone', 'Status'], rows: [['Sample One', 'one@example.com', '+84900000001', 'active'], ['Sample Two', 'two@example.com', '+84900000002', 'pending'], ['Sample Three', 'three@example.com', '+84900000003', 'active'], ['Sample Four', 'four@example.com', '+84900000004', 'suspended']], cmdz: 'pn-part-dire list' },
-impo: { labl: 'Import', type: 'impo', cmdz: 'pn-part-dire impo', okay: '40 rows, 38 new, 2 already there', save: '38 partners imported' },
-diary: { labl: 'Diary', type: 'form', fldz: [['iden', 'Partner email', 'name@example.com', true, 'email'], ['note', 'Note', 'What happened', true, 'area']], cmdz: 'pn-part-dire diar add', okay: '1 diary line', save: 'Note added' } } },
+partners: { titl: 'Partners', icon: 'users', info: '3 partners', actz: {
+main: { labl: 'Partners', type: 'partn', solo: true, cmdz: 'pn-part-dire list' } } },
 products: { titl: 'Products', icon: 'car', info: '51 live', actz: {
 list: { labl: 'List', type: 'list', cols: ['Code', 'Car', 'Price', 'Status'], rows: [['cars_AAAA_0001', 'Sample Sedan 2019', '630 M', 'live'], ['cars_AAAA_0002', 'Sample SUV 2021', '845 M', 'redy'], ['cars_AAAA_0003', 'Sample Pickup 2018', '512 M', 'draf'], ['cars_AAAA_0004', 'Sample Hatch 2020', '389 M', 'sold']], cmdz: 'pm-prod-mast list' },
 price: { labl: 'Price check', type: 'list', cols: ['Car', 'Asking', 'Market', 'Verdict'], rows: [['Sample Sedan 2019', '630 M', '610 M', 'fair'], ['Sample SUV 2021', '845 M', '720 M', 'high'], ['Sample Hatch 2020', '389 M', '395 M', 'fair']], cmdz: 'pm-prod-mast quot' },

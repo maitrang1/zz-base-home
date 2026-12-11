@@ -11,7 +11,7 @@ const rece = card('Recent', ...RECE.map(([time, text]) => row(text, time, () => 
 return [quick, stat, rece]; };
 const pageCells = (name, act, scrn, goto, emit) => {
 const actn = scrn.actz[act]; const main = DRAW[actn.type](actn, emit, goto); const cells = main.map(({ node, span }) => make('div', { class: 'apps-cell' + (span ? ' apps-' + span : '') }, node));
-if (actn.live || ['home', 'term', 'conf'].includes(actn.type)) return cells;
+if (actn.live || actn.solo || ['home', 'term', 'conf'].includes(actn.type)) return cells;
 const [quick, stat, rece] = sideCards(name, act, scrn, goto, emit); const used = main.reduce((sum, item) => sum + (item.span === 'two' ? 2 : 1), 0) % 3;
 const extr = used === 2 ? [[quick, stat, rece]] : used === 1 ? [[quick, stat], [rece]] : [[quick], [stat], [rece]];
 return [...cells, ...extr.map((kids) => make('div', { class: 'apps-cell' + (kids.length === 3 ? ' apps-trio' : '') }, ...kids))]; };

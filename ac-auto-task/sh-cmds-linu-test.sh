@@ -40,7 +40,7 @@ FAKE_RC=5 run spec-cars; chk "spec-cars exits with the first failure" test $? -e
 pmx="$tmpz/as-apps/op-oper/pm-prod-mast/zig-out/bin/pm-prod-mast"; run prod-cars; chk "prod-cars runs pm impo cars live" grep -q -x "mise exec -- $pmx impo --nich cars --live" "$logz"; chk "prod-cars then runs pm quot cars live" grep -q -x "mise exec -- $pmx quot --nich cars --live" "$logz"
 FAKE_RC=5 run prod-cars; chk "prod-cars exits with the first failure" test $? -eq 5; chk "prod-cars still runs pm quot after a failure" grep -q -x "mise exec -- $pmx quot --nich cars --live" "$logz"
 scx="$tmpz/as-apps/dc-docs/de-desc-gene/zig-out/bin/de-desc-gene"; run desc-cars; chk "desc-cars runs de draf cars live" grep -q -x "mise exec -- $scx draf --nich cars --live" "$logz"
-qpx="$tmpz/as-apps/mk-mark/pq-prod-queu/zig-out/bin/pq-prod-queu"; run queu-cars; chk "queu-cars runs qp runz cars live" grep -q -x "mise exec -- $qpx runz --nich cars --live" "$logz"
+pqx="$tmpz/as-apps/mk-mark/pq-prod-queu/zig-out/bin/pq-prod-queu"; run queu-cars; chk "queu-cars runs pq runz cars live" grep -q -x "mise exec -- $pqx runz --nich cars --live" "$logz"
 run loca-clou; chk "loca-clou runs da sync live" grep -q -x "mise exec -- $dax sync --live" "$logz"
 drx="$tmpz/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv"; run loca-driv; chk "loca-driv runs driv sync live" grep -q -x "mise exec -- $drx sync --live" "$logz"
 slx="$tmpz/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time"; run tick-scan; chk "tick-scan runs sl scan live" grep -q -x "mise exec -- $slx scan --live" "$logz"

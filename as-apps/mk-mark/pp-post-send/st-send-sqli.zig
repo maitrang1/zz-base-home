@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Send ledger access: open + migrate + profile check, one row per item version (pend before the post, then sent | fail), qp mark flag, run rows; read-only brief and list
+// Des: Send ledger access: open + migrate + profile check, one row per item version (pend before the post, then sent | fail), pq mark flag, run rows; read-only brief and list
 // Flo: open > migr STEP > metz.prof = pp-post-send > rowOf / pendAdd / statSet / markSet / runzAdd
 // I/O: SQLite file (caller path) > rows (arena owned); OutSchema when it is not ours or newer
 // ===================================================================

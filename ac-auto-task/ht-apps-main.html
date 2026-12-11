@@ -20,6 +20,7 @@ Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 <link rel="stylesheet" href="cs-apps-shel.css" />
 <link rel="stylesheet" href="cs-apps-page.css" />
 <link rel="stylesheet" href="cs-apps-mobi.css" />
+<link rel="stylesheet" href="cs-apps-auto.css" />
 </head>
 <body>
 <div class="apps" id="apps">
@@ -42,6 +43,7 @@ Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 <div class="apps-veil" id="appsSideVeil"></div>
 <main class="apps-main">
 <div class="apps-tabs" id="appsTabs" role="tablist"></div>
+<div class="apps-auto" id="appsAuto" hidden></div>
 <div class="apps-view" id="appsView"></div>
 <section class="apps-panl" aria-label="Result and logs"> <div class="apps-panh apps-bare"> <div id="appsPanlTabs" role="tablist"> <button type="button" role="tab" data-panl="outp">Output</button> <button type="button" role="tab" data-panl="cmdz">Command</button> <button type="button" role="tab" data-panl="logz">Logs</button> </div> <span class="apps-peek" id="appsPanlPeek">Result · Logs</span> <button type="button" class="apps-icob" data-do="copy" title="copy output" aria-label="copy output"><i data-lucide="copy"></i></button> <button type="button" class="apps-icob" data-do="wipe" title="clear output" aria-label="clear output"><i data-lucide="trash-2"></i></button> <button type="button" class="apps-icob" id="appsPanlBtn" title="open or close results" aria-label="open or close results"><i data-lucide="chevrons-up-down"></i></button> </div> <div class="apps-panb apps-mono" id="appsPanlBody" aria-live="polite"></div> </section>
 </main>
@@ -54,16 +56,11 @@ Run: E:\zz-base-home\ac-auto-task\ht-apps-main.html
 <script src="js-apps-page.js"></script>
 <script src="js-apps-extr.js"></script>
 <script src="js-apps-shel.js"></script>
-<script src="js-stat-colo.js"></script>
-<script src="js-outp-link.js"></script>
-<script src="js-outp-ansi.js"></script>
-<script src="js-labl-auto.js"></script>
+<script src="js-apps-load.js"></script>
 <script src="js-apps-api.js"></script>
-<script src="js-apps-jobs.js"></script>
-<script src="js-apps-runz.js"></script>
-<script src="js-apps-stor.js"></script>
 <script src="js-apps-part.js"></script>
 <script src="js-apps-pavw.js"></script>
+<script src="js-apps-papn.js"></script>
 <script src="js-apps-bind.js"></script>
 </body>
 </html>
