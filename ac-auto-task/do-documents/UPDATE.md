@@ -1,6 +1,9 @@
 # Updates
 What changed, newest first.
 
+## 2026-12-11
+Added: a preview of one screen for all apps (`ht-apps-main.html`). It shows made-up data and runs nothing. Open the file with a double-click. The hub page you use today is unchanged.
+
 ## 2026-12-06
 Changed: a short plus list lines up from the right (the last one is secs), so ["h","m",[8]] waits 8 seconds; before, it lined up from the left and meant 8 days.
 Changed: kind can be left out (shell is the only kind), and saving from the page no longer writes "kind":"shell".
