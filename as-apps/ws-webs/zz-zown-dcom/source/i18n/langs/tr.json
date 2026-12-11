@@ -15,14 +15,15 @@
     "why_body": "Daha hızlı çalışman için uygulamalar yapıyoruz. Herkese ücretsiz paylaşıyoruz.",
     "how_body": "İhtiyacın olan uygulamayı seç. E-postanı yaz. Zip dosyasının bağlantısını göndeririz. Bağlantı 7 gün sonra geçersiz olur.",
     "tool_body_1": "Her uygulama tek bir iş yapar. Küçük dosya, fazlalık yok.",
-    "tool_body_2": "İnternet yok. Bulut hizmeti yok. Sadece aç ve başla."
+    "tool_body_2": "İnternet yok. Bulut hizmeti yok. Sadece aç ve başla.",
+    "listed": "260402"
   },
   "blogs": {
     "page_title": "Bloglar"
   },
-  "privacy": {
+  "privacy_policy": {
     "page_title": "Gizlilik Politikası | Neleri Topluyoruz ve Neden Önemli",
-    "updated": "261211 · E-postanız, mesajınız ve ziyaret bilgileriniz: onlarla ne yaptığımız, kimin yardım ettiği ve seçenekleriniz.",
+    "updated": "260529 · E-postanız, mesajınız ve ziyaret bilgileriniz: onlarla ne yaptığımız, kimin yardım ettiği ve seçenekleriniz.",
     "collect_head": "NELERİ TOPLUYORUZ",
     "collect_body": "E-postanız, mesajınız ve temel ziyaret bilgileri: sayfa, saat, dil, ülke, şehir, tarayıcı, cihaz ve geldiğiniz site.",
     "why_head": "NEDEN",
@@ -34,112 +35,108 @@
     "choi_head": "SEÇENEKLERİNİZ",
     "choi_body": "Siz silmemizi isteyene kadar verilerinizi saklarız. Görmek, düzeltmek, silmek veya e-postaları durdurmak için: zzown.com@gmail.com. 10 gün içinde yanıtlarız."
   },
-"terms": {
-"page_title": "Hizmet Şartları | Uygulamalarımızı Kullanmanın Basit Kuralları",
-"updated": "261211 · Ücretsiz uygulamalarımızla neler yapabileceğiniz, neye söz vermediğimiz ve bize nasıl ulaşacağınız.",
-"serv_head": "HİZMET",
-"serv_body": "Ücretsiz uygulamalar paylaşıyoruz. Hesap yok. Ödeme yok. İndirme bağlantınız 7 gün sonra kapanır.",
-"use_head": "KULLANIMINIZ",
-"use_body": "Kişisel, ticari olmayan kullanım için ücretsizdir. İş amaçlı kullanım için önce bize sorun.",
-"nota_head": "İZİN VERİLMEYENLER",
-"nota_body": "Uygulamalarımızı satmayın, onlarla yasayı çiğnemeyin, başkalarına veya bu siteye zarar vermeyin.",
-"warr_head": "GARANTİ YOK",
-"warr_body": "Uygulamalar olduğu gibi sunulur. Önce deneyin ve dosyalarınızı yedekleyin.",
-"limi_head": "SORUMLULUK SINIRIMIZ",
-"limi_body": "Yasaların izin verdiği ölçüde, uygulamalarımızın veya sitemizin kullanımından doğan kayıp ya da zarardan sorumlu değiliz.",
-"chan_head": "DEĞİŞİKLİK VE İLETİŞİM",
-"chan_body": "Bir uygulamayı veya bu şartları değiştirebiliriz ve yukarıdaki tarihi güncelleriz. Sorular: zzown.com@gmail.com"
-},
-"legal": {
-"ask_head": "SORULAR",
-"ask_body": "zzown.com@gmail.com adresine yazın. 10 gün içinde yanıtlarız."
-},
-"data_deletion": {
-"page_title": "Veri Silme | Silmemizi Nasıl İsteyeceğiniz",
-"updated": "261211 · E-postanızı ve mesajlarınızı sildirin: nasıl istenir, sonra ne olur.",
-"one_head": "NE GÖNDERMELİ",
-"one_body": "Kullandığınız adresten \"verilerimi silin\" yazarak bize e-posta gönderin.",
-"two_head": "NE OLUR",
-"two_body": "E-postanızı, mesajlarınızı ve sizinle ilişkilendirebildiğimiz ziyaret bilgilerini, yasa saklamayı zorunlu kılmadıkça sileriz."
-},
-"account_deletion": {
-"page_title": "Hesap Silme | Silinecek Hiçbir Hesabımız Yok",
-"updated": "261211 · Burada üyelik yok, bu yüzden kaldırılacak bir hesap da yok.",
-"one_head": "HESAP YOK",
-"one_body": "zzown.com'da hiçbir zaman hesap veya şifre oluşturmazsınız.",
-"two_head": "E-POSTANIZ",
-"two_body": "E-postanızı verdiyseniz isteyin; onu ve mesajlarınızı sileriz."
-},
-"contact": {
-"page_title": "Bize Ulaşın | Her Soru İçin Tek E-posta Adresi",
-"updated": "261211 · Soru, sorun veya fikir: bize yazın, yanıtlayalım.",
-"one_head": "E-POSTA İLE",
-"one_body": "zzown.com@gmail.com. 10 gün içinde yanıtlarız.",
-"two_head": "SİTEDE",
-"two_body": "Ana sayfamızdaki mesaj kutusunu kullanın."
-},
-"pricing": {
-"page_title": "Fiyat Politikası | Uygulamalarımız Kişisel Kullanımda Ücretsizdir",
-"updated": "261211 · Burada ne paralı, ne değil: satılık hiçbir şey yok.",
-"one_head": "ÜCRETSİZ",
-"one_body": "Kişisel, ticari olmayan kullanımda uygulamalarımız ücretsizdir. Kart yok, abonelik yok.",
-"two_head": "İŞ KULLANIMI",
-"two_body": "İş amaçlı kullanım için önce bize sorun. Bağış isteğe bağlıdır ve ek bir şey açmaz."
-},
-"refund": {
-"page_title": "İade Politikası | Hiçbir Şey Satmıyoruz, Bağışlar Hediyedir",
-"updated": "261211 · Uygulamalar için para almıyoruz, bu yüzden iade edilecek alışveriş yok.",
-"one_head": "SATIN ALMALAR",
-"one_body": "Hiçbir şey satmıyoruz, bu yüzden iade veya geri ödeme yok.",
-"two_head": "BAĞIŞLAR",
-"two_body": "Bağışlar hediyedir. Yanlışlıkla mı gönderdiniz? Bize yazın. USDT transferleri geri alınamaz."
-},
-"cancellation": {
-"page_title": "İptal Politikası | İptal Edilecek Sipariş veya Abonelik Yok",
-"updated": "261211 · Bir şey almıyor, plana katılmıyorsunuz; iptal edilecek bir şey yok.",
-"one_head": "SİPARİŞLER",
-"one_body": "Bizden sipariş, plan veya otomatik ücret yoktur. E-postaları durdurmak için bize yazın.",
-"two_head": "DÜZENLİ BAĞIŞLAR",
-"two_body": "Aylık bağış kurduysanız Ko-fi veya PayPal hesabınızdan durdurun."
-},
-"shipping": {
-"page_title": "Teslimat Politikası | Yalnızca Dijital İndirme, Postayla Hiçbir Şey",
-"updated": "261211 · Fiziksel ürün göndermiyoruz; uygulamalar indirme bağlantısı olarak gelir.",
-"one_head": "TESLİMAT",
-"one_body": "E-postanızı yazın, zip dosyasının bağlantısını gönderelim. 7 gün sonra kapanır.",
-"two_head": "BAĞLANTI GELMEDİ Mİ?",
-"two_body": "Spam klasörünü kontrol edin. Hâlâ yoksa bize yazın."
-},
-"payment": {
-"page_title": "Ödeme Yöntemleri | Yalnızca İsteğe Bağlı Bağış, Üç Dış Hizmetle",
-"updated": "261211 · Uygulamalar ücretsiz; yalnızca bağış yapmak isterseniz ödersiniz.",
-"one_head": "NASIL BAĞIŞ YAPILIR",
-"one_body": "Ko-fi, PayPal veya yalnızca TRC20 (Tron) ağında USDT.",
-"two_head": "KARTINIZ",
-"two_body": "Ödemeyi bu hizmetler işler. Kart numaranızı asla görmeyiz."
-},
-"complaints": {
-"page_title": "Şikayet Süreci | Neyin Ters Gittiğini E-postayla Anlatın",
-"updated": "261211 · Bir şey bozulduysa veya sizi üzdüyse: böyle ele alırız.",
-"one_head": "BİZE NE ANLATMALI",
-"one_body": "Hangi sayfa veya uygulama, ne oldu ve bizden ne istiyorsunuz.",
-"two_head": "NE YAPARIZ",
-"two_body": "Okuruz, 10 gün içinde yanıtlar ve elimizden geleni düzeltiriz. Yasal haklarınız saklıdır."
-},
-"warranty": {
-"page_title": "Garanti Politikası | Ücretsiz Uygulamalar Olduğu Gibi Sunulur",
-"updated": "261211 · Uygulamalarımızı kendi riskinizle kullanın ve önce yedek alın.",
-"one_head": "GARANTİ YOK",
-"one_body": "Yasanın izin verdiği ölçüde uygulamalar olduğu gibidir; ihtiyacınıza uyacağı vaat edilmez.",
-"two_head": "BOZULURSA",
-"two_body": "Bize bildirin. Düzeltmeye çalışırız ama zaman veya sonuç sözü vermeyiz."
-},
-"donation": {
-"page_title": "Bağış Politikası | Ücretsiz Uygulamalarımızı Nasıl Desteklersiniz",
-"updated": "261211 · Bağış isteğe bağlıdır; verseniz de vermeseniz de uygulamalar ücretsiz kalır.",
-"one_head": "NASIL",
-"one_body": "Herhangi bir sayfanın altındaki Donate'e dokunun: Ko-fi, PayPal veya USDT.",
-"two_head": "BİLMENİZ GEREKEN",
-"two_body": "Bağış bir hediyedir; bir şey satın almaz ve vergi makbuzu vermez. Ücretsiz uygulama yapmamıza yardım eder."
-}
+  "terms_service": {
+    "page_title": "Hizmet Şartları | Uygulamalarımızı Kullanmanın Basit Kuralları",
+    "updated": "260526 · Ücretsiz uygulamalarımızla neler yapabileceğiniz, neye söz vermediğimiz ve bize nasıl ulaşacağınız.",
+    "serv_head": "HİZMET",
+    "serv_body": "Ücretsiz uygulamalar paylaşıyoruz. Hesap yok. Ödeme yok. İndirme bağlantınız 7 gün sonra kapanır.",
+    "use_head": "KULLANIMINIZ",
+    "use_body": "Kişisel, ticari olmayan kullanım için ücretsizdir. İş amaçlı kullanım için önce bize sorun.",
+    "nota_head": "İZİN VERİLMEYENLER",
+    "nota_body": "Uygulamalarımızı satmayın, onlarla yasayı çiğnemeyin, başkalarına veya bu siteye zarar vermeyin.",
+    "warr_head": "GARANTİ YOK",
+    "warr_body": "Uygulamalar olduğu gibi sunulur. Önce deneyin ve dosyalarınızı yedekleyin.",
+    "limi_head": "SORUMLULUK SINIRIMIZ",
+    "limi_body": "Yasaların izin verdiği ölçüde, uygulamalarımızın veya sitemizin kullanımından doğan kayıp ya da zarardan sorumlu değiliz.",
+    "chan_head": "DEĞİŞİKLİK VE İLETİŞİM",
+    "chan_body": "Bir uygulamayı veya bu şartları değiştirebiliriz ve yukarıdaki tarihi güncelleriz. Sorular: zzown.com@gmail.com"
+  },
+  "legal": {
+    "ask_head": "SORULAR",
+    "ask_body": "zzown.com@gmail.com adresine yazın. 10 gün içinde yanıtlarız."
+  },
+  "data_deletion": {
+    "page_title": "Veri Silme | Silmemizi Nasıl İsteyeceğiniz",
+    "updated": "260521 · E-postanızı ve mesajlarınızı sildirin: nasıl istenir, sonra ne olur.",
+    "one_head": "NE GÖNDERMELİ",
+    "one_body": "Kullandığınız adresten \"verilerimi silin\" yazarak bize e-posta gönderin.",
+    "two_head": "NE OLUR",
+    "two_body": "E-postanızı, mesajlarınızı ve sizinle ilişkilendirebildiğimiz ziyaret bilgilerini, yasa saklamayı zorunlu kılmadıkça sileriz."
+  },
+  "account_deletion": {
+    "page_title": "Hesap Silme | Silinecek Hiçbir Hesabımız Yok",
+    "updated": "260516 · Burada üyelik yok, bu yüzden kaldırılacak bir hesap da yok.",
+    "one_head": "HESAP YOK",
+    "one_body": "zzown.com'da hiçbir zaman hesap veya şifre oluşturmazsınız.",
+    "two_head": "E-POSTANIZ",
+    "two_body": "E-postanızı verdiyseniz isteyin; onu ve mesajlarınızı sileriz."
+  },
+  "contact": {
+    "page_title": "Bize Ulaşın | Her Soru İçin Tek E-posta Adresi",
+    "updated": "260405 · Soru, sorun veya fikir: bize yazın, yanıtlayalım."
+  },
+  "pricing_policy": {
+    "page_title": "Fiyat Politikası | Uygulamalarımız Kişisel Kullanımda Ücretsizdir",
+    "updated": "260511 · Burada ne paralı, ne değil: satılık hiçbir şey yok.",
+    "one_head": "ÜCRETSİZ",
+    "one_body": "Kişisel, ticari olmayan kullanımda uygulamalarımız ücretsizdir. Kart yok, abonelik yok.",
+    "two_head": "İŞ KULLANIMI",
+    "two_body": "İş amaçlı kullanım için önce bize sorun. Bağış isteğe bağlıdır ve ek bir şey açmaz."
+  },
+  "refund_policy": {
+    "page_title": "İade Politikası | Hiçbir Şey Satmıyoruz, Bağışlar Hediyedir",
+    "updated": "260506 · Uygulamalar için para almıyoruz, bu yüzden iade edilecek alışveriş yok.",
+    "one_head": "SATIN ALMALAR",
+    "one_body": "Hiçbir şey satmıyoruz, bu yüzden iade veya geri ödeme yok.",
+    "two_head": "BAĞIŞLAR",
+    "two_body": "Bağışlar hediyedir. Yanlışlıkla mı gönderdiniz? Bize yazın. USDT transferleri geri alınamaz."
+  },
+  "cancellation_policy": {
+    "page_title": "İptal Politikası | Sipariş ve Abonelik Yok",
+    "updated": "260503 · Bir şey almıyor, plana katılmıyorsunuz; iptal edilecek bir şey yok.",
+    "one_head": "SİPARİŞLER",
+    "one_body": "Bizden sipariş, plan veya otomatik ücret yoktur. E-postaları durdurmak için bize yazın.",
+    "two_head": "DÜZENLİ BAĞIŞLAR",
+    "two_body": "Aylık bağış kurduysanız Ko-fi veya PayPal hesabınızdan durdurun."
+  },
+  "shipping_policy": {
+    "page_title": "Teslimat | Yalnız İndirme, Posta Yok",
+    "updated": "260427 · Fiziksel ürün göndermiyoruz; uygulamalar indirme bağlantısı olarak gelir.",
+    "one_head": "TESLİMAT",
+    "one_body": "E-postanızı yazın, zip dosyasının bağlantısını gönderelim. 7 gün sonra kapanır.",
+    "two_head": "BAĞLANTI GELMEDİ Mİ?",
+    "two_body": "Spam klasörünü kontrol edin. Hâlâ yoksa bize yazın."
+  },
+  "payment_methods": {
+    "page_title": "Ödeme Yöntemleri | İsteğe Bağlı Bağış, Üç Servis",
+    "updated": "260422 · Uygulamalar ücretsiz; yalnızca bağış yapmak isterseniz ödersiniz.",
+    "one_head": "NASIL BAĞIŞ YAPILIR",
+    "one_body": "Ko-fi, PayPal veya yalnızca TRC20 (Tron) ağında USDT.",
+    "two_head": "KARTINIZ",
+    "two_body": "Ödemeyi bu hizmetler işler. Kart numaranızı asla görmeyiz."
+  },
+  "complaints_process": {
+    "page_title": "Şikayet Süreci | Neyin Ters Gittiğini E-postayla Anlatın",
+    "updated": "260418 · Bir şey bozulduysa veya sizi üzdüyse: böyle ele alırız.",
+    "one_head": "BİZE NE ANLATMALI",
+    "one_body": "Hangi sayfa veya uygulama, ne oldu ve bizden ne istiyorsunuz.",
+    "two_head": "NE YAPARIZ",
+    "two_body": "Okuruz, 10 gün içinde yanıtlar ve elimizden geleni düzeltiriz. Yasal haklarınız saklıdır."
+  },
+  "warranty_policy": {
+    "page_title": "Garanti Politikası | Ücretsiz Uygulamalar Olduğu Gibi Sunulur",
+    "updated": "260414 · Uygulamalarımızı kendi riskinizle kullanın ve önce yedek alın.",
+    "one_head": "GARANTİ YOK",
+    "one_body": "Yasanın izin verdiği ölçüde uygulamalar olduğu gibidir; ihtiyacınıza uyacağı vaat edilmez.",
+    "two_head": "BOZULURSA",
+    "two_body": "Bize bildirin. Düzeltmeye çalışırız ama zaman veya sonuç sözü vermeyiz."
+  },
+  "donation_policy": {
+    "page_title": "Bağış Politikası | Ücretsiz Uygulamalarımızı Nasıl Desteklersiniz",
+    "updated": "260409 · Bağış isteğe bağlıdır; verseniz de vermeseniz de uygulamalar ücretsiz kalır.",
+    "one_head": "NASIL",
+    "one_body": "Herhangi bir sayfanın altındaki Donate'e dokunun: Ko-fi, PayPal veya USDT.",
+    "two_head": "BİLMENİZ GEREKEN",
+    "two_body": "Bağış bir hediyedir; bir şey satın almaz ve vergi makbuzu vermez. Ücretsiz uygulama yapmamıza yardım eder."
+  }
 }

@@ -15,14 +15,15 @@
     "why_body": "Kami membuat aplikasi agar Anda bekerja lebih cepat. Kami bagikan gratis untuk semua orang.",
     "how_body": "Pilih aplikasi yang Anda butuhkan. Ketik email Anda. Kami kirim tautan file zip. Tautan kedaluwarsa dalam 7 hari.",
     "tool_body_1": "Setiap aplikasi melakukan satu hal. File kecil, tanpa embel-embel.",
-    "tool_body_2": "Tanpa internet. Tanpa layanan cloud. Cukup buka dan mulai."
+    "tool_body_2": "Tanpa internet. Tanpa layanan cloud. Cukup buka dan mulai.",
+    "listed": "260402"
   },
   "blogs": {
     "page_title": "Blog"
   },
-  "privacy": {
+  "privacy_policy": {
     "page_title": "Kebijakan Privasi | Apa yang Kami Kumpulkan dan Mengapa Itu Penting",
-    "updated": "261211 · Email, pesan, dan detail kunjungan Anda: apa yang kami lakukan, siapa yang membantu, dan pilihan Anda.",
+    "updated": "260529 · Email, pesan, dan detail kunjungan Anda: apa yang kami lakukan, siapa yang membantu, dan pilihan Anda.",
     "collect_head": "APA YANG KAMI KUMPULKAN",
     "collect_body": "Email Anda, pesan Anda, dan detail dasar kunjungan: halaman, waktu, bahasa, negara, kota, peramban, perangkat, dan situs asal Anda.",
     "why_head": "MENGAPA",
@@ -34,112 +35,108 @@
     "choi_head": "PILIHAN ANDA",
     "choi_body": "Kami menyimpan data Anda sampai Anda meminta kami menghapusnya. Untuk melihat, memperbaiki, menghapus, atau menghentikan email: zzown.com@gmail.com. Kami membalas dalam 10 hari."
   },
-"terms": {
-"page_title": "Ketentuan Layanan | Aturan Sederhana untuk Memakai Aplikasi Kami",
-"updated": "261211 · Apa yang boleh Anda lakukan dengan aplikasi gratis kami, apa yang tidak kami janjikan, dan cara menghubungi kami.",
-"serv_head": "LAYANAN",
-"serv_body": "Kami berbagi aplikasi gratis. Tanpa akun. Tanpa bayar. Tautan unduhan Anda ditutup dalam 7 hari.",
-"use_head": "PEMAKAIAN ANDA",
-"use_body": "Gratis untuk pemakaian pribadi, bukan komersial. Untuk pemakaian bisnis, tanyakan kami dulu.",
-"nota_head": "TIDAK BOLEH",
-"nota_body": "Jangan menjual aplikasi kami, melanggar hukum dengannya, atau merugikan orang lain atau situs ini.",
-"warr_head": "TANPA JAMINAN",
-"warr_body": "Aplikasi diberikan apa adanya. Coba dulu dan cadangkan file Anda.",
-"limi_head": "BATAS KAMI",
-"limi_body": "Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian atau kerusakan akibat memakai aplikasi atau situs kami.",
-"chan_head": "PERUBAHAN DAN KONTAK",
-"chan_body": "Kami dapat mengubah aplikasi atau ketentuan ini, dan memperbarui tanggal di atas. Pertanyaan: zzown.com@gmail.com"
-},
-"legal": {
-"ask_head": "PERTANYAAN",
-"ask_body": "Tulis ke zzown.com@gmail.com. Kami membalas dalam 10 hari."
-},
-"data_deletion": {
-"page_title": "Penghapusan Data | Cara Meminta Kami Menghapusnya",
-"updated": "261211 · Hapus email dan pesan Anda: cara memintanya dan langkah selanjutnya.",
-"one_head": "YANG DIKIRIM",
-"one_body": "Kirim email dari alamat yang Anda pakai, dengan kata \"hapus data saya\".",
-"two_head": "YANG TERJADI",
-"two_body": "Kami menghapus email, pesan, dan data kunjungan yang terkait Anda, kecuali hukum mewajibkan menyimpannya."
-},
-"account_deletion": {
-"page_title": "Penghapusan Akun | Tidak Ada Akun untuk Dihapus",
-"updated": "261211 · Tidak ada pendaftaran di sini, jadi tidak ada akun.",
-"one_head": "TANPA AKUN",
-"one_body": "Anda tidak pernah membuat akun atau kata sandi di zzown.com.",
-"two_head": "EMAIL ANDA",
-"two_body": "Jika Anda memberi email, mintalah dan kami hapus beserta pesan Anda."
-},
-"contact": {
-"page_title": "Hubungi Kami | Satu Alamat Email untuk Semua Pertanyaan",
-"updated": "261211 · Pertanyaan, masalah, atau ide: tulis dan kami akan menjawab.",
-"one_head": "LEWAT EMAIL",
-"one_body": "zzown.com@gmail.com. Kami membalas dalam 10 hari.",
-"two_head": "DI SITUS",
-"two_body": "Gunakan kotak pesan di halaman utama."
-},
-"pricing": {
-"page_title": "Kebijakan Harga | Aplikasi Kami Gratis untuk Pribadi",
-"updated": "261211 · Apa yang berbayar dan tidak: tidak ada yang dijual.",
-"one_head": "GRATIS",
-"one_body": "Aplikasi kami gratis untuk pemakaian pribadi non-komersial. Tanpa kartu, tanpa langganan.",
-"two_head": "BISNIS",
-"two_body": "Untuk pemakaian bisnis, tanyakan kami dulu. Donasi opsional dan tidak membuka apa pun."
-},
-"refund": {
-"page_title": "Kebijakan Pengembalian | Kami Tidak Menjual, Donasi Adalah Hadiah",
-"updated": "261211 · Aplikasi tidak berbayar, jadi tidak ada pembelian untuk dikembalikan.",
-"one_head": "PEMBELIAN",
-"one_body": "Kami tidak menjual apa pun, jadi tidak ada yang bisa diretur atau dikembalikan.",
-"two_head": "DONASI",
-"two_body": "Donasi adalah hadiah. Terkirim tidak sengaja? Tulis kami. Transfer USDT tidak bisa dibatalkan."
-},
-"cancellation": {
-"page_title": "Kebijakan Pembatalan | Tidak Ada Pesanan atau Langganan",
-"updated": "261211 · Anda tidak membeli atau berlangganan, jadi tak ada yang dibatalkan.",
-"one_head": "PESANAN",
-"one_body": "Tidak ada pesanan, paket, atau tagihan otomatis dari kami. Untuk menghentikan email, tulis kami.",
-"two_head": "DONASI RUTIN",
-"two_body": "Jika Anda membuat donasi bulanan, hentikan di akun Ko-fi atau PayPal Anda."
-},
-"shipping": {
-"page_title": "Kebijakan Pengiriman | Hanya Unduhan Digital, Tanpa Pos",
-"updated": "261211 · Kami tidak mengirim barang; aplikasi datang sebagai tautan unduhan.",
-"one_head": "PENGIRIMAN",
-"one_body": "Ketik email Anda dan kami kirim tautan file zip. Ditutup dalam 7 hari.",
-"two_head": "TIDAK ADA TAUTAN?",
-"two_body": "Cek folder spam. Masih tidak ada? Tulis kami."
-},
-"payment": {
-"page_title": "Metode Pembayaran | Hanya Donasi Sukarela, Lewat Tiga Layanan",
-"updated": "261211 · Aplikasi gratis; Anda membayar hanya jika memilih berdonasi.",
-"one_head": "CARA BERDONASI",
-"one_body": "Ko-fi, PayPal, atau USDT khusus jaringan TRC20 (Tron).",
-"two_head": "KARTU ANDA",
-"two_body": "Layanan itu memproses pembayaran. Kami tidak pernah melihat nomor kartu Anda."
-},
-"complaints": {
-"page_title": "Proses Keluhan | Beri Tahu Kami Masalahnya Lewat Email",
-"updated": "261211 · Ada yang rusak atau mengganggu Anda: begini kami menanganinya.",
-"one_head": "YANG PERLU DISAMPAIKAN",
-"one_body": "Halaman atau aplikasi mana, apa yang terjadi, dan apa yang Anda harapkan.",
-"two_head": "YANG KAMI LAKUKAN",
-"two_body": "Kami baca, jawab dalam 10 hari, dan perbaiki yang bisa. Hak hukum Anda tetap utuh."
-},
-"warranty": {
-"page_title": "Kebijakan Garansi | Aplikasi Gratis Apa Adanya",
-"updated": "261211 · Gunakan aplikasi kami dengan risiko sendiri, cadangkan dulu.",
-"one_head": "TANPA GARANSI",
-"one_body": "Sejauh diizinkan hukum, aplikasi apa adanya, tanpa janji cocok dengan kebutuhan Anda.",
-"two_head": "JIKA RUSAK",
-"two_body": "Beri tahu kami. Kami coba perbaiki, tanpa janji kapan atau apakah bisa."
-},
-"donation": {
-"page_title": "Kebijakan Donasi | Cara Mendukung Aplikasi Gratis Kami",
-"updated": "261211 · Memberi itu opsional; semua aplikasi tetap gratis, memberi atau tidak.",
-"one_head": "CARA",
-"one_body": "Ketuk Donate di bagian bawah halaman: Ko-fi, PayPal, atau USDT.",
-"two_head": "PERLU DIKETAHUI",
-"two_body": "Donasi adalah hadiah, tidak membeli apa pun dan tanpa bukti pajak. Ini membantu kami terus membuat aplikasi gratis."
-}
+  "terms_service": {
+    "page_title": "Ketentuan Layanan | Aturan Sederhana untuk Memakai Aplikasi Kami",
+    "updated": "260526 · Apa yang boleh Anda lakukan dengan aplikasi gratis kami, apa yang tidak kami janjikan, dan cara menghubungi kami.",
+    "serv_head": "LAYANAN",
+    "serv_body": "Kami berbagi aplikasi gratis. Tanpa akun. Tanpa bayar. Tautan unduhan Anda ditutup dalam 7 hari.",
+    "use_head": "PEMAKAIAN ANDA",
+    "use_body": "Gratis untuk pemakaian pribadi, bukan komersial. Untuk pemakaian bisnis, tanyakan kami dulu.",
+    "nota_head": "TIDAK BOLEH",
+    "nota_body": "Jangan menjual aplikasi kami, melanggar hukum dengannya, atau merugikan orang lain atau situs ini.",
+    "warr_head": "TANPA JAMINAN",
+    "warr_body": "Aplikasi diberikan apa adanya. Coba dulu dan cadangkan file Anda.",
+    "limi_head": "BATAS KAMI",
+    "limi_body": "Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian atau kerusakan akibat memakai aplikasi atau situs kami.",
+    "chan_head": "PERUBAHAN DAN KONTAK",
+    "chan_body": "Kami dapat mengubah aplikasi atau ketentuan ini, dan memperbarui tanggal di atas. Pertanyaan: zzown.com@gmail.com"
+  },
+  "legal": {
+    "ask_head": "PERTANYAAN",
+    "ask_body": "Tulis ke zzown.com@gmail.com. Kami membalas dalam 10 hari."
+  },
+  "data_deletion": {
+    "page_title": "Penghapusan Data | Cara Meminta Kami Menghapusnya",
+    "updated": "260521 · Hapus email dan pesan Anda: cara memintanya dan langkah selanjutnya.",
+    "one_head": "YANG DIKIRIM",
+    "one_body": "Kirim email dari alamat yang Anda pakai, dengan kata \"hapus data saya\".",
+    "two_head": "YANG TERJADI",
+    "two_body": "Kami menghapus email, pesan, dan data kunjungan yang terkait Anda, kecuali hukum mewajibkan menyimpannya."
+  },
+  "account_deletion": {
+    "page_title": "Penghapusan Akun | Tidak Ada Akun untuk Dihapus",
+    "updated": "260516 · Tidak ada pendaftaran di sini, jadi tidak ada akun.",
+    "one_head": "TANPA AKUN",
+    "one_body": "Anda tidak pernah membuat akun atau kata sandi di zzown.com.",
+    "two_head": "EMAIL ANDA",
+    "two_body": "Jika Anda memberi email, mintalah dan kami hapus beserta pesan Anda."
+  },
+  "contact": {
+    "page_title": "Hubungi Kami | Satu Alamat Email untuk Semua Pertanyaan",
+    "updated": "260405 · Pertanyaan, masalah, atau ide: tulis dan kami akan menjawab."
+  },
+  "pricing_policy": {
+    "page_title": "Kebijakan Harga | Aplikasi Kami Gratis untuk Pribadi",
+    "updated": "260511 · Apa yang berbayar dan tidak: tidak ada yang dijual.",
+    "one_head": "GRATIS",
+    "one_body": "Aplikasi kami gratis untuk pemakaian pribadi non-komersial. Tanpa kartu, tanpa langganan.",
+    "two_head": "BISNIS",
+    "two_body": "Untuk pemakaian bisnis, tanyakan kami dulu. Donasi opsional dan tidak membuka apa pun."
+  },
+  "refund_policy": {
+    "page_title": "Kebijakan Pengembalian | Kami Tidak Menjual, Donasi Adalah Hadiah",
+    "updated": "260506 · Aplikasi tidak berbayar, jadi tidak ada pembelian untuk dikembalikan.",
+    "one_head": "PEMBELIAN",
+    "one_body": "Kami tidak menjual apa pun, jadi tidak ada yang bisa diretur atau dikembalikan.",
+    "two_head": "DONASI",
+    "two_body": "Donasi adalah hadiah. Terkirim tidak sengaja? Tulis kami. Transfer USDT tidak bisa dibatalkan."
+  },
+  "cancellation_policy": {
+    "page_title": "Pembatalan | Tanpa Pesanan dan Langganan",
+    "updated": "260503 · Anda tidak membeli atau berlangganan, jadi tak ada yang dibatalkan.",
+    "one_head": "PESANAN",
+    "one_body": "Tidak ada pesanan, paket, atau tagihan otomatis dari kami. Untuk menghentikan email, tulis kami.",
+    "two_head": "DONASI RUTIN",
+    "two_body": "Jika Anda membuat donasi bulanan, hentikan di akun Ko-fi atau PayPal Anda."
+  },
+  "shipping_policy": {
+    "page_title": "Pengiriman | Hanya Unduhan, Tanpa Pos",
+    "updated": "260427 · Kami tidak mengirim barang; aplikasi datang sebagai tautan unduhan.",
+    "one_head": "PENGIRIMAN",
+    "one_body": "Ketik email Anda dan kami kirim tautan file zip. Ditutup dalam 7 hari.",
+    "two_head": "TIDAK ADA TAUTAN?",
+    "two_body": "Cek folder spam. Masih tidak ada? Tulis kami."
+  },
+  "payment_methods": {
+    "page_title": "Pembayaran | Donasi Opsional, Tiga Layanan",
+    "updated": "260422 · Aplikasi gratis; Anda membayar hanya jika memilih berdonasi.",
+    "one_head": "CARA BERDONASI",
+    "one_body": "Ko-fi, PayPal, atau USDT khusus jaringan TRC20 (Tron).",
+    "two_head": "KARTU ANDA",
+    "two_body": "Layanan itu memproses pembayaran. Kami tidak pernah melihat nomor kartu Anda."
+  },
+  "complaints_process": {
+    "page_title": "Proses Keluhan | Beri Tahu Kami Masalahnya Lewat Email",
+    "updated": "260418 · Ada yang rusak atau mengganggu Anda: begini kami menanganinya.",
+    "one_head": "YANG PERLU DISAMPAIKAN",
+    "one_body": "Halaman atau aplikasi mana, apa yang terjadi, dan apa yang Anda harapkan.",
+    "two_head": "YANG KAMI LAKUKAN",
+    "two_body": "Kami baca, jawab dalam 10 hari, dan perbaiki yang bisa. Hak hukum Anda tetap utuh."
+  },
+  "warranty_policy": {
+    "page_title": "Kebijakan Garansi | Aplikasi Gratis Apa Adanya",
+    "updated": "260414 · Gunakan aplikasi kami dengan risiko sendiri, cadangkan dulu.",
+    "one_head": "TANPA GARANSI",
+    "one_body": "Sejauh diizinkan hukum, aplikasi apa adanya, tanpa janji cocok dengan kebutuhan Anda.",
+    "two_head": "JIKA RUSAK",
+    "two_body": "Beri tahu kami. Kami coba perbaiki, tanpa janji kapan atau apakah bisa."
+  },
+  "donation_policy": {
+    "page_title": "Kebijakan Donasi | Cara Mendukung Aplikasi Gratis Kami",
+    "updated": "260409 · Memberi itu opsional; semua aplikasi tetap gratis, memberi atau tidak.",
+    "one_head": "CARA",
+    "one_body": "Ketuk Donate di bagian bawah halaman: Ko-fi, PayPal, atau USDT.",
+    "two_head": "PERLU DIKETAHUI",
+    "two_body": "Donasi adalah hadiah, tidak membeli apa pun dan tanpa bukti pajak. Ini membantu kami terus membuat aplikasi gratis."
+  }
 }

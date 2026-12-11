@@ -24,6 +24,6 @@ async function liveLoad() { const [tasks, jobs] = await Promise.all([call('/task
 async function liveStart() {
 if (!location.protocol.startsWith('http')) return; const resp = await call('/ping'); if (!resp.ok || !resp.data || !resp.data.ok) return;
 live.on = true; SCRN.sche.actz = { list: { labl: 'Jobs', type: 'jobs', live: true, rows: [], cmdz: 'GET /tasks' }, edit: { labl: 'Add / edit', type: 'jobf', live: true, cmdz: 'POST /tasks' } }; SCRN.term.info = 'real commands'; SCRN.term.actz = { main: { labl: 'shell', type: 'runz', live: true, cmdz: 'POST /run' } };
-await confRead(); storSide(); state.pagez.clear(); draw(); await liveLoad(); setInterval(() => { if (!document.hidden) liveLoad(); }, CFAL.pollz); }
+await confRead(); storSide(); state.pagez.clear(); await liveLoad(); draw(); setInterval(() => { if (!document.hidden) liveLoad(); }, CFAL.pollz); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

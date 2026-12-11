@@ -15,14 +15,15 @@
     "why_body": "Kami membina aplikasi supaya anda bekerja lebih cepat. Kami berkongsi percuma dengan semua orang.",
     "how_body": "Pilih aplikasi yang anda perlukan. Taip e-mel anda. Kami hantar pautan fail zip. Pautan luput dalam 7 hari.",
     "tool_body_1": "Setiap aplikasi melakukan satu perkara. Fail kecil, tiada tambahan.",
-    "tool_body_2": "Tiada internet. Tiada perkhidmatan awan. Cuma buka dan mula."
+    "tool_body_2": "Tiada internet. Tiada perkhidmatan awan. Cuma buka dan mula.",
+    "listed": "260402"
   },
   "blogs": {
     "page_title": "Blog"
   },
-  "privacy": {
+  "privacy_policy": {
     "page_title": "Dasar Privasi | Apa yang Kami Kumpul dan Mengapa Ia Penting",
-    "updated": "261211 · E-mel, mesej dan butiran lawatan anda: apa yang kami buat, siapa yang membantu dan pilihan anda.",
+    "updated": "260529 · E-mel, mesej dan butiran lawatan anda: apa yang kami buat, siapa yang membantu dan pilihan anda.",
     "collect_head": "APA YANG KAMI KUMPUL",
     "collect_body": "E-mel anda, mesej anda dan butiran asas lawatan: halaman, masa, bahasa, negara, bandar, pelayar, peranti dan laman asal anda.",
     "why_head": "MENGAPA",
@@ -34,112 +35,108 @@
     "choi_head": "PILIHAN ANDA",
     "choi_body": "Kami menyimpan data anda sehingga anda meminta kami memadamnya. Untuk melihat, membetulkan, memadam atau menghentikan e-mel: zzown.com@gmail.com. Kami membalas dalam 10 hari."
   },
-"terms": {
-"page_title": "Terma Perkhidmatan | Peraturan Mudah untuk Menggunakan Aplikasi Kami",
-"updated": "261211 · Apa yang anda boleh buat dengan aplikasi percuma kami, apa yang kami tidak janjikan, dan cara hubungi kami.",
-"serv_head": "PERKHIDMATAN",
-"serv_body": "Kami berkongsi aplikasi percuma. Tiada akaun. Tiada bayaran. Pautan muat turun ditutup dalam 7 hari.",
-"use_head": "PENGGUNAAN ANDA",
-"use_body": "Percuma untuk kegunaan peribadi, bukan komersial. Untuk kegunaan perniagaan, tanya kami dahulu.",
-"nota_head": "TIDAK DIBENARKAN",
-"nota_body": "Jangan jual aplikasi kami, langgar undang-undang dengannya, atau mudaratkan orang lain atau laman ini.",
-"warr_head": "TIADA JAMINAN",
-"warr_body": "Aplikasi diberi seadanya. Uji dahulu dan sandarkan fail anda.",
-"limi_head": "HAD KAMI",
-"limi_body": "Setakat yang dibenarkan undang-undang, kami tidak bertanggungjawab atas kerugian atau kerosakan akibat menggunakan aplikasi atau laman kami.",
-"chan_head": "PERUBAHAN DAN HUBUNGAN",
-"chan_body": "Kami boleh mengubah aplikasi atau terma ini, dan mengemas kini tarikh di atas. Soalan: zzown.com@gmail.com"
-},
-"legal": {
-"ask_head": "SOALAN",
-"ask_body": "Tulis kepada zzown.com@gmail.com. Kami membalas dalam 10 hari."
-},
-"data_deletion": {
-"page_title": "Pemadaman Data | Cara Meminta Kami Memadamnya",
-"updated": "261211 · Buang e-mel dan mesej anda: cara minta dan apa berlaku kemudian.",
-"one_head": "APA DIHANTAR",
-"one_body": "E-mel kami daripada alamat yang anda guna, dengan kata \"padam data saya\".",
-"two_head": "APA BERLAKU",
-"two_body": "Kami memadam e-mel, mesej dan butiran lawatan berkaitan anda, kecuali undang-undang mewajibkan simpanan."
-},
-"account_deletion": {
-"page_title": "Pemadaman Akaun | Tiada Akaun untuk Dipadam",
-"updated": "261211 · Tiada pendaftaran di sini, jadi tiada akaun untuk dibuang.",
-"one_head": "TIADA AKAUN",
-"one_body": "Anda tidak pernah buat akaun atau kata laluan di zzown.com.",
-"two_head": "E-MEL ANDA",
-"two_body": "Jika anda beri e-mel, minta sahaja dan kami padam bersama mesej anda."
-},
-"contact": {
-"page_title": "Hubungi Kami | Satu E-mel untuk Setiap Soalan",
-"updated": "261211 · Soalan, masalah atau idea: tulis dan kami akan jawab.",
-"one_head": "MELALUI E-MEL",
-"one_body": "zzown.com@gmail.com. Kami membalas dalam 10 hari.",
-"two_head": "DI LAMAN",
-"two_body": "Guna kotak mesej di halaman utama."
-},
-"pricing": {
-"page_title": "Dasar Harga | Aplikasi Kami Percuma untuk Kegunaan Peribadi",
-"updated": "261211 · Apa yang berbayar dan tidak: tiada apa untuk dijual.",
-"one_head": "PERCUMA",
-"one_body": "Aplikasi kami percuma untuk kegunaan peribadi bukan komersial. Tiada kad, tiada langganan.",
-"two_head": "PERNIAGAAN",
-"two_body": "Untuk kegunaan perniagaan, tanya kami dahulu. Derma pilihan dan tidak membuka apa-apa tambahan."
-},
-"refund": {
-"page_title": "Dasar Bayaran Balik | Kami Tidak Menjual, Derma Itu Hadiah",
-"updated": "261211 · Kami tidak mengenakan bayaran aplikasi, jadi tiada pembelian untuk dipulangkan.",
-"one_head": "PEMBELIAN",
-"one_body": "Kami tidak menjual apa-apa, jadi tiada apa untuk dipulangkan atau dibayar balik.",
-"two_head": "DERMA",
-"two_body": "Derma ialah hadiah. Tersalah hantar? Tulis kepada kami. Pindahan USDT tidak boleh dibatalkan."
-},
-"cancellation": {
-"page_title": "Dasar Pembatalan | Tiada Pesanan atau Langganan untuk Dibatalkan",
-"updated": "261211 · Anda tidak membeli atau sertai pelan, jadi tiada apa dibatalkan.",
-"one_head": "PESANAN",
-"one_body": "Tiada pesanan, pelan atau caj automatik daripada kami. Untuk henti e-mel, tulis kepada kami.",
-"two_head": "DERMA BERULANG",
-"two_body": "Jika anda tetapkan derma bulanan, hentikan di akaun Ko-fi atau PayPal anda."
-},
-"shipping": {
-"page_title": "Dasar Penghantaran | Muat Turun Digital Sahaja, Tiada Pos",
-"updated": "261211 · Kami tidak menghantar barang; aplikasi tiba sebagai pautan muat turun.",
-"one_head": "PENGHANTARAN",
-"one_body": "Taip e-mel anda dan kami hantar pautan fail zip. Ditutup dalam 7 hari.",
-"two_head": "TIADA PAUTAN?",
-"two_body": "Semak folder spam. Masih tiada? Tulis kepada kami."
-},
-"payment": {
-"page_title": "Kaedah Bayaran | Hanya Derma Pilihan melalui Tiga Perkhidmatan",
-"updated": "261211 · Aplikasi percuma; anda bayar hanya jika memilih untuk menderma.",
-"one_head": "CARA MENDERMA",
-"one_body": "Ko-fi, PayPal, atau USDT pada rangkaian TRC20 (Tron) sahaja.",
-"two_head": "KAD ANDA",
-"two_body": "Perkhidmatan itu mengurus bayaran. Kami tidak pernah melihat nombor kad anda."
-},
-"complaints": {
-"page_title": "Proses Aduan | Beritahu Kami Masalahnya melalui E-mel",
-"updated": "261211 · Ada yang rosak atau mengganggu anda: begini kami uruskan.",
-"one_head": "APA PERLU DIBERITAHU",
-"one_body": "Halaman atau aplikasi mana, apa berlaku, dan apa anda mahu kami buat.",
-"two_head": "APA KAMI BUAT",
-"two_body": "Kami baca, jawab dalam 10 hari dan baiki yang boleh. Hak undang-undang anda kekal."
-},
-"warranty": {
-"page_title": "Dasar Jaminan | Aplikasi Percuma Diberi Seadanya Sahaja",
-"updated": "261211 · Guna aplikasi kami atas risiko sendiri, sandarkan dahulu.",
-"one_head": "TIADA JAMINAN",
-"one_body": "Setakat dibenarkan undang-undang, aplikasi seadanya, tanpa janji sesuai keperluan anda.",
-"two_head": "JIKA ROSAK",
-"two_body": "Beritahu kami. Kami cuba baiki tetapi tidak janji bila atau sama ada."
-},
-"donation": {
-"page_title": "Dasar Derma | Cara Menyokong Aplikasi Percuma Kami",
-"updated": "261211 · Derma adalah pilihan; semua aplikasi kekal percuma walau apa pun.",
-"one_head": "CARA",
-"one_body": "Tekan Donate di bahagian bawah halaman: Ko-fi, PayPal atau USDT.",
-"two_head": "ELOK DIKETAHUI",
-"two_body": "Derma ialah hadiah, tidak membeli apa-apa dan tiada resit cukai. Ia membantu kami terus bina aplikasi percuma."
-}
+  "terms_service": {
+    "page_title": "Terma Perkhidmatan | Peraturan Mudah untuk Menggunakan Aplikasi Kami",
+    "updated": "260526 · Apa yang anda boleh buat dengan aplikasi percuma kami, apa yang kami tidak janjikan, dan cara hubungi kami.",
+    "serv_head": "PERKHIDMATAN",
+    "serv_body": "Kami berkongsi aplikasi percuma. Tiada akaun. Tiada bayaran. Pautan muat turun ditutup dalam 7 hari.",
+    "use_head": "PENGGUNAAN ANDA",
+    "use_body": "Percuma untuk kegunaan peribadi, bukan komersial. Untuk kegunaan perniagaan, tanya kami dahulu.",
+    "nota_head": "TIDAK DIBENARKAN",
+    "nota_body": "Jangan jual aplikasi kami, langgar undang-undang dengannya, atau mudaratkan orang lain atau laman ini.",
+    "warr_head": "TIADA JAMINAN",
+    "warr_body": "Aplikasi diberi seadanya. Uji dahulu dan sandarkan fail anda.",
+    "limi_head": "HAD KAMI",
+    "limi_body": "Setakat yang dibenarkan undang-undang, kami tidak bertanggungjawab atas kerugian atau kerosakan akibat menggunakan aplikasi atau laman kami.",
+    "chan_head": "PERUBAHAN DAN HUBUNGAN",
+    "chan_body": "Kami boleh mengubah aplikasi atau terma ini, dan mengemas kini tarikh di atas. Soalan: zzown.com@gmail.com"
+  },
+  "legal": {
+    "ask_head": "SOALAN",
+    "ask_body": "Tulis kepada zzown.com@gmail.com. Kami membalas dalam 10 hari."
+  },
+  "data_deletion": {
+    "page_title": "Pemadaman Data | Cara Meminta Kami Memadamnya",
+    "updated": "260521 · Buang e-mel dan mesej anda: cara minta dan apa berlaku kemudian.",
+    "one_head": "APA DIHANTAR",
+    "one_body": "E-mel kami daripada alamat yang anda guna, dengan kata \"padam data saya\".",
+    "two_head": "APA BERLAKU",
+    "two_body": "Kami memadam e-mel, mesej dan butiran lawatan berkaitan anda, kecuali undang-undang mewajibkan simpanan."
+  },
+  "account_deletion": {
+    "page_title": "Pemadaman Akaun | Tiada Akaun untuk Dipadam",
+    "updated": "260516 · Tiada pendaftaran di sini, jadi tiada akaun untuk dibuang.",
+    "one_head": "TIADA AKAUN",
+    "one_body": "Anda tidak pernah buat akaun atau kata laluan di zzown.com.",
+    "two_head": "E-MEL ANDA",
+    "two_body": "Jika anda beri e-mel, minta sahaja dan kami padam bersama mesej anda."
+  },
+  "contact": {
+    "page_title": "Hubungi Kami | Satu E-mel untuk Setiap Soalan",
+    "updated": "260405 · Soalan, masalah atau idea: tulis dan kami akan jawab."
+  },
+  "pricing_policy": {
+    "page_title": "Dasar Harga | Aplikasi Kami Percuma untuk Kegunaan Peribadi",
+    "updated": "260511 · Apa yang berbayar dan tidak: tiada apa untuk dijual.",
+    "one_head": "PERCUMA",
+    "one_body": "Aplikasi kami percuma untuk kegunaan peribadi bukan komersial. Tiada kad, tiada langganan.",
+    "two_head": "PERNIAGAAN",
+    "two_body": "Untuk kegunaan perniagaan, tanya kami dahulu. Derma pilihan dan tidak membuka apa-apa tambahan."
+  },
+  "refund_policy": {
+    "page_title": "Dasar Bayaran Balik | Kami Tidak Menjual, Derma Itu Hadiah",
+    "updated": "260506 · Kami tidak mengenakan bayaran aplikasi, jadi tiada pembelian untuk dipulangkan.",
+    "one_head": "PEMBELIAN",
+    "one_body": "Kami tidak menjual apa-apa, jadi tiada apa untuk dipulangkan atau dibayar balik.",
+    "two_head": "DERMA",
+    "two_body": "Derma ialah hadiah. Tersalah hantar? Tulis kepada kami. Pindahan USDT tidak boleh dibatalkan."
+  },
+  "cancellation_policy": {
+    "page_title": "Pembatalan | Tiada Pesanan atau Langganan",
+    "updated": "260503 · Anda tidak membeli atau sertai pelan, jadi tiada apa dibatalkan.",
+    "one_head": "PESANAN",
+    "one_body": "Tiada pesanan, pelan atau caj automatik daripada kami. Untuk henti e-mel, tulis kepada kami.",
+    "two_head": "DERMA BERULANG",
+    "two_body": "Jika anda tetapkan derma bulanan, hentikan di akaun Ko-fi atau PayPal anda."
+  },
+  "shipping_policy": {
+    "page_title": "Penghantaran | Muat Turun Sahaja, Tiada Pos",
+    "updated": "260427 · Kami tidak menghantar barang; aplikasi tiba sebagai pautan muat turun.",
+    "one_head": "PENGHANTARAN",
+    "one_body": "Taip e-mel anda dan kami hantar pautan fail zip. Ditutup dalam 7 hari.",
+    "two_head": "TIADA PAUTAN?",
+    "two_body": "Semak folder spam. Masih tiada? Tulis kepada kami."
+  },
+  "payment_methods": {
+    "page_title": "Pembayaran | Derma Pilihan, Tiga Perkhidmatan",
+    "updated": "260422 · Aplikasi percuma; anda bayar hanya jika memilih untuk menderma.",
+    "one_head": "CARA MENDERMA",
+    "one_body": "Ko-fi, PayPal, atau USDT pada rangkaian TRC20 (Tron) sahaja.",
+    "two_head": "KAD ANDA",
+    "two_body": "Perkhidmatan itu mengurus bayaran. Kami tidak pernah melihat nombor kad anda."
+  },
+  "complaints_process": {
+    "page_title": "Proses Aduan | Beritahu Kami Masalahnya melalui E-mel",
+    "updated": "260418 · Ada yang rosak atau mengganggu anda: begini kami uruskan.",
+    "one_head": "APA PERLU DIBERITAHU",
+    "one_body": "Halaman atau aplikasi mana, apa berlaku, dan apa anda mahu kami buat.",
+    "two_head": "APA KAMI BUAT",
+    "two_body": "Kami baca, jawab dalam 10 hari dan baiki yang boleh. Hak undang-undang anda kekal."
+  },
+  "warranty_policy": {
+    "page_title": "Dasar Jaminan | Aplikasi Percuma Diberi Seadanya Sahaja",
+    "updated": "260414 · Guna aplikasi kami atas risiko sendiri, sandarkan dahulu.",
+    "one_head": "TIADA JAMINAN",
+    "one_body": "Setakat dibenarkan undang-undang, aplikasi seadanya, tanpa janji sesuai keperluan anda.",
+    "two_head": "JIKA ROSAK",
+    "two_body": "Beritahu kami. Kami cuba baiki tetapi tidak janji bila atau sama ada."
+  },
+  "donation_policy": {
+    "page_title": "Dasar Derma | Cara Menyokong Aplikasi Percuma Kami",
+    "updated": "260409 · Derma adalah pilihan; semua aplikasi kekal percuma walau apa pun.",
+    "one_head": "CARA",
+    "one_body": "Tekan Donate di bahagian bawah halaman: Ko-fi, PayPal atau USDT.",
+    "two_head": "ELOK DIKETAHUI",
+    "two_body": "Derma ialah hadiah, tidak membeli apa-apa dan tiada resit cukai. Ia membantu kami terus bina aplikasi percuma."
+  }
 }

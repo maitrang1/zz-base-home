@@ -15,14 +15,15 @@
     "why_body": "Gumagawa kami ng mga app para mas mabilis ka magtrabaho. Ibinabahagi namin nang libre sa lahat.",
     "how_body": "Pumili ng app na kailangan mo. I-type ang iyong email. Ipapadala namin ang link ng zip file. Mawawala ang link sa loob ng 7 araw.",
     "tool_body_1": "Bawat app ay gumagawa ng isang bagay. Maliit na file, walang labis.",
-    "tool_body_2": "Walang internet. Walang cloud services. Buksan mo lang at simulan."
+    "tool_body_2": "Walang internet. Walang cloud services. Buksan mo lang at simulan.",
+    "listed": "260402"
   },
   "blogs": {
     "page_title": "Mga Blog"
   },
-  "privacy": {
+  "privacy_policy": {
     "page_title": "Patakaran sa Privacy | Ang Kinokolekta Namin at Bakit Ito Mahalaga",
-    "updated": "261211 · Ang iyong email, mensahe, at detalye ng pagbisita: ano ang ginagawa namin, sino ang tumutulong, at ang pagpipilian mo.",
+    "updated": "260529 · Ang iyong email, mensahe, at detalye ng pagbisita: ano ang ginagawa namin, sino ang tumutulong, at ang pagpipilian mo.",
     "collect_head": "ANG KINOKOLEKTA NAMIN",
     "collect_body": "Ang iyong email, mensahe, at mga batayang detalye ng pagbisita: pahina, oras, wika, bansa, lungsod, browser, device, at ang site na pinanggalingan mo.",
     "why_head": "BAKIT",
@@ -34,112 +35,108 @@
     "choi_head": "ANG IYONG PAGPIPILIAN",
     "choi_body": "Itinatago namin ang iyong data hanggang ipabura mo ito. Para makita, itama, burahin, o ihinto ang mga email: zzown.com@gmail.com. Sumasagot kami sa loob ng 10 araw."
   },
-"terms": {
-"page_title": "Mga Tuntunin ng Serbisyo | Simpleng Patakaran sa Aming Apps",
-"updated": "261211 · Ano ang magagawa mo sa libreng apps namin, ano ang hindi namin ipinapangako, at paano kami kontakin.",
-"serv_head": "ANG SERBISYO",
-"serv_body": "Namimigay kami ng libreng apps. Walang account. Walang bayad. Nagsasara ang download link sa loob ng 7 araw.",
-"use_head": "ANG PAGGAMIT MO",
-"use_body": "Libre para sa personal at di-komersyal na gamit. Kung pang-negosyo, magtanong muna sa amin.",
-"nota_head": "BAWAL",
-"nota_body": "Huwag ibenta ang apps namin, gamitin sa paglabag sa batas, o manakit ng iba o ng site na ito.",
-"warr_head": "WALANG GARANTIYA",
-"warr_body": "Ibinibigay ang apps nang ganito na. Subukan muna at i-backup ang mga file mo.",
-"limi_head": "HANGGANAN NG PANANAGUTAN",
-"limi_body": "Hanggang pinapayagan ng batas, hindi kami mananagot sa pagkawala o pinsala sa paggamit ng apps o site namin.",
-"chan_head": "PAGBABAGO AT KONTAK",
-"chan_body": "Maaari naming baguhin ang app o mga tuntuning ito, at ia-update ang petsa sa itaas. Tanong: zzown.com@gmail.com"
-},
-"legal": {
-"ask_head": "MGA TANONG",
-"ask_body": "Sumulat sa zzown.com@gmail.com. Sumasagot kami sa loob ng 10 araw."
-},
-"data_deletion": {
-"page_title": "Pagbura ng Data | Paano Hilingin sa Aming Burahin",
-"updated": "261211 · Alisin ang email at mensahe mo: paano humiling at ang susunod.",
-"one_head": "ANO ANG IPAPADALA",
-"one_body": "Mag-email mula sa ginamit mong address, na may salitang \"burahin ang data ko\".",
-"two_head": "ANO ANG MANGYAYARI",
-"two_body": "Buburahin namin ang email, mensahe, at detalye ng pagbisitang konektado sa iyo, maliban kung iniuutos ng batas na itago."
-},
-"account_deletion": {
-"page_title": "Pagbura ng Account | Wala Kaming Account na Buburahin",
-"updated": "261211 · Walang sign-up dito, kaya walang account na aalisin.",
-"one_head": "WALANG ACCOUNT",
-"one_body": "Hindi ka kailanman gumagawa ng account o password sa zzown.com.",
-"two_head": "ANG EMAIL MO",
-"two_body": "Kung nagbigay ka ng email, sabihin lang at buburahin namin ito at ang mga mensahe mo."
-},
-"contact": {
-"page_title": "Makipag-ugnayan | Isang Email para sa Bawat Tanong",
-"updated": "261211 · Tanong, problema, o ideya: sumulat at sasagot kami.",
-"one_head": "SA EMAIL",
-"one_body": "zzown.com@gmail.com. Sumasagot kami sa loob ng 10 araw.",
-"two_head": "SA SITE",
-"two_body": "Gamitin ang kahon ng mensahe sa home page."
-},
-"pricing": {
-"page_title": "Patakaran sa Presyo | Libre ang Apps para sa Personal",
-"updated": "261211 · Ano ang may bayad at wala: walang ibinebenta rito.",
-"one_head": "LIBRE",
-"one_body": "Libre ang apps namin para sa personal at di-komersyal na gamit. Walang card o subscription.",
-"two_head": "NEGOSYO",
-"two_body": "Kung pang-negosyo, magtanong muna sa amin. Opsyonal ang donasyon at walang dagdag na binubuksan."
-},
-"refund": {
-"page_title": "Patakaran sa Refund | Wala Kaming Ibinebenta, Regalo ang Donasyon",
-"updated": "261211 · Walang bayad ang apps, kaya walang binili na ire-refund.",
-"one_head": "PAGBILI",
-"one_body": "Wala kaming ibinebenta, kaya walang ibabalik o ire-refund.",
-"two_head": "DONASYON",
-"two_body": "Regalo ang donasyon. Nagpadala nang mali? Sumulat sa amin. Hindi mababawi ang USDT transfer."
-},
-"cancellation": {
-"page_title": "Patakaran sa Pagkansela | Walang Order o Subscription na Kakanselahin",
-"updated": "261211 · Wala kang binibili o sinasalihang plano, kaya walang kakanselahin.",
-"one_head": "MGA ORDER",
-"one_body": "Wala kaming order, plano, o awtomatikong singil. Para itigil ang email, sumulat sa amin.",
-"two_head": "PAULIT-ULIT NA DONASYON",
-"two_body": "Kung nagtakda ka ng buwanang donasyon, itigil ito sa Ko-fi o PayPal account mo."
-},
-"shipping": {
-"page_title": "Patakaran sa Pagpapadala | Digital Download Lang, Walang Koreo",
-"updated": "261211 · Wala kaming ipinapadalang gamit; download link ang paraan ng apps.",
-"one_head": "PAGHAHATID",
-"one_body": "Ilagay ang email at magpapadala kami ng link ng zip file. Nagsasara sa loob ng 7 araw.",
-"two_head": "WALANG LINK?",
-"two_body": "Tingnan ang spam folder. Wala pa rin? Sumulat sa amin."
-},
-"payment": {
-"page_title": "Paraan ng Bayad | Opsyonal na Donasyon Lang, sa Tatlong Serbisyo",
-"updated": "261211 · Libre ang apps; magbabayad ka lang kung gusto mong magbigay.",
-"one_head": "PAANO MAGBIGAY",
-"one_body": "Ko-fi, PayPal, o USDT sa TRC20 (Tron) network lang.",
-"two_head": "ANG CARD MO",
-"two_body": "Ang mga serbisyong iyon ang nagpoproseso. Hindi namin nakikita ang card number mo."
-},
-"complaints": {
-"page_title": "Proseso ng Reklamo | Sabihin sa Email Kung Ano ang Mali",
-"updated": "261211 · May nasira o ikinainis ka: ganito namin ito hinaharap.",
-"one_head": "ANO ANG SASABIHIN",
-"one_body": "Aling page o app, ano ang nangyari, at ano ang gusto mong gawin namin.",
-"two_head": "ANO ANG GAGAWIN NAMIN",
-"two_body": "Babasahin, sasagot sa loob ng 10 araw, at aayusin ang kaya. Buo ang legal na karapatan mo."
-},
-"warranty": {
-"page_title": "Patakaran sa Garantiya | Libreng Apps na Ganito Na",
-"updated": "261211 · Gamitin ang apps sa sarili mong panganib at mag-backup muna.",
-"one_head": "WALANG GARANTIYA",
-"one_body": "Hanggang pinapayagan ng batas, ganito na ang apps, walang pangakong babagay sa iyo.",
-"two_head": "KUNG MASIRA",
-"two_body": "Sabihin sa amin. Susubukang ayusin, pero walang pangako kung kailan o kung kaya."
-},
-"donation": {
-"page_title": "Patakaran sa Donasyon | Paano Suportahan ang Libreng Apps",
-"updated": "261211 · Opsyonal ang magbigay; libre pa rin ang lahat ng apps.",
-"one_head": "PAANO",
-"one_body": "Pindutin ang Donate sa ibaba ng anumang page: Ko-fi, PayPal, o USDT.",
-"two_head": "DAPAT MALAMAN",
-"two_body": "Regalo ang donasyon, walang binibili at walang resibo sa buwis. Tumutulong itong makagawa pa kami ng libreng apps."
-}
+  "terms_service": {
+    "page_title": "Mga Tuntunin ng Serbisyo | Simpleng Patakaran sa Aming Apps",
+    "updated": "260526 · Ano ang magagawa mo sa libreng apps namin, ano ang hindi namin ipinapangako, at paano kami kontakin.",
+    "serv_head": "ANG SERBISYO",
+    "serv_body": "Namimigay kami ng libreng apps. Walang account. Walang bayad. Nagsasara ang download link sa loob ng 7 araw.",
+    "use_head": "ANG PAGGAMIT MO",
+    "use_body": "Libre para sa personal at di-komersyal na gamit. Kung pang-negosyo, magtanong muna sa amin.",
+    "nota_head": "BAWAL",
+    "nota_body": "Huwag ibenta ang apps namin, gamitin sa paglabag sa batas, o manakit ng iba o ng site na ito.",
+    "warr_head": "WALANG GARANTIYA",
+    "warr_body": "Ibinibigay ang apps nang ganito na. Subukan muna at i-backup ang mga file mo.",
+    "limi_head": "HANGGANAN NG PANANAGUTAN",
+    "limi_body": "Hanggang pinapayagan ng batas, hindi kami mananagot sa pagkawala o pinsala sa paggamit ng apps o site namin.",
+    "chan_head": "PAGBABAGO AT KONTAK",
+    "chan_body": "Maaari naming baguhin ang app o mga tuntuning ito, at ia-update ang petsa sa itaas. Tanong: zzown.com@gmail.com"
+  },
+  "legal": {
+    "ask_head": "MGA TANONG",
+    "ask_body": "Sumulat sa zzown.com@gmail.com. Sumasagot kami sa loob ng 10 araw."
+  },
+  "data_deletion": {
+    "page_title": "Pagbura ng Data | Paano Hilingin sa Aming Burahin",
+    "updated": "260521 · Alisin ang email at mensahe mo: paano humiling at ang susunod.",
+    "one_head": "ANO ANG IPAPADALA",
+    "one_body": "Mag-email mula sa ginamit mong address, na may salitang \"burahin ang data ko\".",
+    "two_head": "ANO ANG MANGYAYARI",
+    "two_body": "Buburahin namin ang email, mensahe, at detalye ng pagbisitang konektado sa iyo, maliban kung iniuutos ng batas na itago."
+  },
+  "account_deletion": {
+    "page_title": "Pagbura ng Account | Wala Kaming Account na Buburahin",
+    "updated": "260516 · Walang sign-up dito, kaya walang account na aalisin.",
+    "one_head": "WALANG ACCOUNT",
+    "one_body": "Hindi ka kailanman gumagawa ng account o password sa zzown.com.",
+    "two_head": "ANG EMAIL MO",
+    "two_body": "Kung nagbigay ka ng email, sabihin lang at buburahin namin ito at ang mga mensahe mo."
+  },
+  "contact": {
+    "page_title": "Makipag-ugnayan | Isang Email para sa Bawat Tanong",
+    "updated": "260405 · Tanong, problema, o ideya: sumulat at sasagot kami."
+  },
+  "pricing_policy": {
+    "page_title": "Patakaran sa Presyo | Libre ang Apps para sa Personal",
+    "updated": "260511 · Ano ang may bayad at wala: walang ibinebenta rito.",
+    "one_head": "LIBRE",
+    "one_body": "Libre ang apps namin para sa personal at di-komersyal na gamit. Walang card o subscription.",
+    "two_head": "NEGOSYO",
+    "two_body": "Kung pang-negosyo, magtanong muna sa amin. Opsyonal ang donasyon at walang dagdag na binubuksan."
+  },
+  "refund_policy": {
+    "page_title": "Patakaran sa Refund | Wala Kaming Ibinebenta, Regalo ang Donasyon",
+    "updated": "260506 · Walang bayad ang apps, kaya walang binili na ire-refund.",
+    "one_head": "PAGBILI",
+    "one_body": "Wala kaming ibinebenta, kaya walang ibabalik o ire-refund.",
+    "two_head": "DONASYON",
+    "two_body": "Regalo ang donasyon. Nagpadala nang mali? Sumulat sa amin. Hindi mababawi ang USDT transfer."
+  },
+  "cancellation_policy": {
+    "page_title": "Pagkansela | Walang Order o Subscription",
+    "updated": "260503 · Wala kang binibili o sinasalihang plano, kaya walang kakanselahin.",
+    "one_head": "MGA ORDER",
+    "one_body": "Wala kaming order, plano, o awtomatikong singil. Para itigil ang email, sumulat sa amin.",
+    "two_head": "PAULIT-ULIT NA DONASYON",
+    "two_body": "Kung nagtakda ka ng buwanang donasyon, itigil ito sa Ko-fi o PayPal account mo."
+  },
+  "shipping_policy": {
+    "page_title": "Pagpapadala | Download Lang, Walang Koreo",
+    "updated": "260427 · Wala kaming ipinapadalang gamit; download link ang paraan ng apps.",
+    "one_head": "PAGHAHATID",
+    "one_body": "Ilagay ang email at magpapadala kami ng link ng zip file. Nagsasara sa loob ng 7 araw.",
+    "two_head": "WALANG LINK?",
+    "two_body": "Tingnan ang spam folder. Wala pa rin? Sumulat sa amin."
+  },
+  "payment_methods": {
+    "page_title": "Pagbabayad | Opsyonal na Donasyon, Tatlong Serbisyo",
+    "updated": "260422 · Libre ang apps; magbabayad ka lang kung gusto mong magbigay.",
+    "one_head": "PAANO MAGBIGAY",
+    "one_body": "Ko-fi, PayPal, o USDT sa TRC20 (Tron) network lang.",
+    "two_head": "ANG CARD MO",
+    "two_body": "Ang mga serbisyong iyon ang nagpoproseso. Hindi namin nakikita ang card number mo."
+  },
+  "complaints_process": {
+    "page_title": "Proseso ng Reklamo | Sabihin sa Email Kung Ano ang Mali",
+    "updated": "260418 · May nasira o ikinainis ka: ganito namin ito hinaharap.",
+    "one_head": "ANO ANG SASABIHIN",
+    "one_body": "Aling page o app, ano ang nangyari, at ano ang gusto mong gawin namin.",
+    "two_head": "ANO ANG GAGAWIN NAMIN",
+    "two_body": "Babasahin, sasagot sa loob ng 10 araw, at aayusin ang kaya. Buo ang legal na karapatan mo."
+  },
+  "warranty_policy": {
+    "page_title": "Patakaran sa Garantiya | Libreng Apps na Ganito Na",
+    "updated": "260414 · Gamitin ang apps sa sarili mong panganib at mag-backup muna.",
+    "one_head": "WALANG GARANTIYA",
+    "one_body": "Hanggang pinapayagan ng batas, ganito na ang apps, walang pangakong babagay sa iyo.",
+    "two_head": "KUNG MASIRA",
+    "two_body": "Sabihin sa amin. Susubukang ayusin, pero walang pangako kung kailan o kung kaya."
+  },
+  "donation_policy": {
+    "page_title": "Patakaran sa Donasyon | Paano Suportahan ang Libreng Apps",
+    "updated": "260409 · Opsyonal ang magbigay; libre pa rin ang lahat ng apps.",
+    "one_head": "PAANO",
+    "one_body": "Pindutin ang Donate sa ibaba ng anumang page: Ko-fi, PayPal, o USDT.",
+    "two_head": "DAPAT MALAMAN",
+    "two_body": "Regalo ang donasyon, walang binibili at walang resibo sa buwis. Tumutulong itong makagawa pa kami ng libreng apps."
+  }
 }

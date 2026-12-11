@@ -15,14 +15,15 @@
     "why_body": "Vi bygger appar så att du jobbar snabbare. Vi delar dem gratis med alla.",
     "how_body": "Välj en app du behöver. Skriv in din e-post. Vi skickar dig zip-länken. Länken slutar gälla efter 7 dagar.",
     "tool_body_1": "Varje app gör en sak. Liten fil, inget extra.",
-    "tool_body_2": "Inget internet. Inga molntjänster. Bara öppna och starta."
+    "tool_body_2": "Inget internet. Inga molntjänster. Bara öppna och starta.",
+    "listed": "260402"
   },
   "blogs": {
     "page_title": "Bloggar"
   },
-  "privacy": {
+  "privacy_policy": {
     "page_title": "Integritetspolicy | Vad vi samlar in och varför det spelar roll",
-    "updated": "261211 · Din e-post, ditt meddelande och besöksuppgifter: vad vi gör med dem, vem som hjälper oss och dina val.",
+    "updated": "260529 · Din e-post, ditt meddelande och besöksuppgifter: vad vi gör med dem, vem som hjälper oss och dina val.",
     "collect_head": "VAD VI SAMLAR IN",
     "collect_body": "Din e-post, ditt meddelande och grundläggande uppgifter om besöket: sida, tid, språk, land, stad, webbläsare, enhet och webbplatsen du kom från.",
     "why_head": "VARFÖR",
@@ -34,112 +35,108 @@
     "choi_head": "DINA VAL",
     "choi_body": "Vi sparar dina uppgifter tills du ber oss radera dem. För att se, rätta, radera eller stoppa e-post: zzown.com@gmail.com. Vi svarar inom 10 dagar."
   },
-"terms": {
-"page_title": "Användarvillkor | Enkla Regler för att Använda Våra Appar",
-"updated": "261211 · Vad du får göra med våra gratisappar, vad vi inte lovar och hur du når oss.",
-"serv_head": "TJÄNSTEN",
-"serv_body": "Vi delar gratisappar. Inget konto. Ingen betalning. Din nedladdningslänk stängs efter 7 dagar.",
-"use_head": "DIN ANVÄNDNING",
-"use_body": "Gratis för privat, icke-kommersiellt bruk. För användning i företag, fråga oss först.",
-"nota_head": "INTE TILLÅTET",
-"nota_body": "Sälj inte våra appar, bryt inte mot lagen med dem och skada inte andra eller den här sajten.",
-"warr_head": "INGEN GARANTI",
-"warr_body": "Apparna levereras som de är. Testa dem och säkerhetskopiera dina filer först.",
-"limi_head": "VÅR GRÄNS",
-"limi_body": "Så långt lagen tillåter ansvarar vi inte för förlust eller skada av våra appar eller sajten.",
-"chan_head": "ÄNDRINGAR OCH KONTAKT",
-"chan_body": "Vi kan ändra en app eller dessa villkor och uppdaterar då datumet ovan. Frågor: zzown.com@gmail.com"
-},
-"legal": {
-"ask_head": "FRÅGOR",
-"ask_body": "Skriv till zzown.com@gmail.com. Vi svarar inom 10 dagar."
-},
-"data_deletion": {
-"page_title": "Radering av Data | Så Ber Du Oss att Radera",
-"updated": "261211 · Ta bort din e-post och dina meddelanden: så frågar du och detta händer.",
-"one_head": "VAD DU SKICKAR",
-"one_body": "Mejla från adressen du använde med orden \"radera mina uppgifter\".",
-"two_head": "VAD SOM HÄNDER",
-"two_body": "Vi raderar e-post, meddelanden och besöksuppgifter som kan kopplas till dig, om inte lagen kräver att vi sparar dem."
-},
-"account_deletion": {
-"page_title": "Radering av Konto | Det Finns Inga Konton Här",
-"updated": "261211 · Det finns ingen registrering här, alltså inget konto att ta bort.",
-"one_head": "INGET KONTO",
-"one_body": "På zzown.com skapar du aldrig konto eller lösenord.",
-"two_head": "DIN E-POST",
-"two_body": "Har du gett oss din e-post, säg till så raderar vi den och dina meddelanden."
-},
-"contact": {
-"page_title": "Kontakta Oss | En E-postadress för Alla Frågor",
-"updated": "261211 · Frågor, problem eller idéer: skriv så svarar vi.",
-"one_head": "VIA E-POST",
-"one_body": "zzown.com@gmail.com. Vi svarar inom 10 dagar.",
-"two_head": "PÅ SAJTEN",
-"two_body": "Använd meddelanderutan på vår startsida."
-},
-"pricing": {
-"page_title": "Prispolicy | Våra Appar Är Gratis för Privat Bruk",
-"updated": "261211 · Vad som kostar pengar här och inte: inget är till salu.",
-"one_head": "GRATIS",
-"one_body": "För privat, icke-kommersiellt bruk kostar apparna inget. Inget kort, ingen prenumeration.",
-"two_head": "FÖRETAG",
-"two_body": "För användning i företag, fråga oss först. Donationer är frivilliga och låser inte upp något."
-},
-"refund": {
-"page_title": "Återbetalning | Vi Säljer Inget, Donationer Är Gåvor",
-"updated": "261211 · Apparna kostar inget, så det finns inget köp att betala tillbaka.",
-"one_head": "KÖP",
-"one_body": "Vi säljer inget, så det finns inget att returnera eller återbetala.",
-"two_head": "DONATIONER",
-"two_body": "Donationer är gåvor. Skickat av misstag? Skriv till oss. USDT-överföringar går inte att ångra."
-},
-"cancellation": {
-"page_title": "Avbokning | Inga Beställningar eller Prenumerationer att Avsluta",
-"updated": "261211 · Du köper inget och går inte med i någon plan, så inget att avsluta.",
-"one_head": "BESTÄLLNINGAR",
-"one_body": "Vi har inga beställningar, planer eller automatiska debiteringar. Skriv för att stoppa mejlen.",
-"two_head": "ÅTERKOMMANDE GÅVOR",
-"two_body": "En månatlig donation stoppar du i ditt Ko-fi- eller PayPal-konto."
-},
-"shipping": {
-"page_title": "Leveranspolicy | Endast Digitala Nedladdningar, Inget per Post",
-"updated": "261211 · Vi skickar inga varor; apparna kommer som nedladdningslänkar.",
-"one_head": "LEVERANS",
-"one_body": "Skriv din e-post så skickar vi en länk till zip-filen. Den stängs efter 7 dagar.",
-"two_head": "INGEN LÄNK?",
-"two_body": "Titta i skräpposten. Saknas den fortfarande? Skriv till oss."
-},
-"payment": {
-"page_title": "Betalningssätt | Endast Frivilliga Donationer via Tre Externa Tjänster",
-"updated": "261211 · Apparna är gratis; du betalar bara om du vill ge.",
-"one_head": "SÅ GER DU",
-"one_body": "Ko-fi, PayPal eller USDT endast på nätverket TRC20 (Tron).",
-"two_head": "DITT KORT",
-"two_body": "De tjänsterna hanterar betalningen. Vi ser aldrig ditt kortnummer."
-},
-"complaints": {
-"page_title": "Klagomål | Berätta via E-post Vad Som Blev Fel",
-"updated": "261211 · Något gick sönder eller störde dig: så här hanterar vi det.",
-"one_head": "VAD DU BERÄTTAR",
-"one_body": "Vilken sida eller app, vad som hände och vad du vill att vi gör.",
-"two_head": "VAD VI GÖR",
-"two_body": "Vi läser, svarar inom 10 dagar och rättar det vi kan. Dina lagliga rättigheter finns kvar."
-},
-"warranty": {
-"page_title": "Garantipolicy | Gratisappar som Levereras som de Är",
-"updated": "261211 · Använd apparna på egen risk och säkerhetskopiera först.",
-"one_head": "INGEN GARANTI",
-"one_body": "Så långt lagen tillåter är apparna som de är, utan löfte om att passa dig.",
-"two_head": "OM NÅGOT GÅR SÖNDER",
-"two_body": "Säg till. Vi försöker laga det men lovar varken när eller om."
-},
-"donation": {
-"page_title": "Donationspolicy | Så Stöttar Du Våra Gratisappar Idag",
-"updated": "261211 · Att ge är frivilligt; alla appar förblir gratis oavsett.",
-"one_head": "SÅ HÄR",
-"one_body": "Tryck på Donate längst ned på en sida: Ko-fi, PayPal eller USDT.",
-"two_head": "BRA ATT VETA",
-"two_body": "En donation är en gåva, köper inget och ger inget skattekvitto. Den hjälper oss göra fler gratisappar."
-}
+  "terms_service": {
+    "page_title": "Användarvillkor | Enkla Regler för att Använda Våra Appar",
+    "updated": "260526 · Vad du får göra med våra gratisappar, vad vi inte lovar och hur du når oss.",
+    "serv_head": "TJÄNSTEN",
+    "serv_body": "Vi delar gratisappar. Inget konto. Ingen betalning. Din nedladdningslänk stängs efter 7 dagar.",
+    "use_head": "DIN ANVÄNDNING",
+    "use_body": "Gratis för privat, icke-kommersiellt bruk. För användning i företag, fråga oss först.",
+    "nota_head": "INTE TILLÅTET",
+    "nota_body": "Sälj inte våra appar, bryt inte mot lagen med dem och skada inte andra eller den här sajten.",
+    "warr_head": "INGEN GARANTI",
+    "warr_body": "Apparna levereras som de är. Testa dem och säkerhetskopiera dina filer först.",
+    "limi_head": "VÅR GRÄNS",
+    "limi_body": "Så långt lagen tillåter ansvarar vi inte för förlust eller skada av våra appar eller sajten.",
+    "chan_head": "ÄNDRINGAR OCH KONTAKT",
+    "chan_body": "Vi kan ändra en app eller dessa villkor och uppdaterar då datumet ovan. Frågor: zzown.com@gmail.com"
+  },
+  "legal": {
+    "ask_head": "FRÅGOR",
+    "ask_body": "Skriv till zzown.com@gmail.com. Vi svarar inom 10 dagar."
+  },
+  "data_deletion": {
+    "page_title": "Radering av Data | Så Ber Du Oss att Radera",
+    "updated": "260521 · Ta bort din e-post och dina meddelanden: så frågar du och detta händer.",
+    "one_head": "VAD DU SKICKAR",
+    "one_body": "Mejla från adressen du använde med orden \"radera mina uppgifter\".",
+    "two_head": "VAD SOM HÄNDER",
+    "two_body": "Vi raderar e-post, meddelanden och besöksuppgifter som kan kopplas till dig, om inte lagen kräver att vi sparar dem."
+  },
+  "account_deletion": {
+    "page_title": "Radering av Konto | Det Finns Inga Konton Här",
+    "updated": "260516 · Det finns ingen registrering här, alltså inget konto att ta bort.",
+    "one_head": "INGET KONTO",
+    "one_body": "På zzown.com skapar du aldrig konto eller lösenord.",
+    "two_head": "DIN E-POST",
+    "two_body": "Har du gett oss din e-post, säg till så raderar vi den och dina meddelanden."
+  },
+  "contact": {
+    "page_title": "Kontakta Oss | En E-postadress för Alla Frågor",
+    "updated": "260405 · Frågor, problem eller idéer: skriv så svarar vi."
+  },
+  "pricing_policy": {
+    "page_title": "Prispolicy | Våra Appar Är Gratis för Privat Bruk",
+    "updated": "260511 · Vad som kostar pengar här och inte: inget är till salu.",
+    "one_head": "GRATIS",
+    "one_body": "För privat, icke-kommersiellt bruk kostar apparna inget. Inget kort, ingen prenumeration.",
+    "two_head": "FÖRETAG",
+    "two_body": "För användning i företag, fråga oss först. Donationer är frivilliga och låser inte upp något."
+  },
+  "refund_policy": {
+    "page_title": "Återbetalning | Vi Säljer Inget, Donationer Är Gåvor",
+    "updated": "260506 · Apparna kostar inget, så det finns inget köp att betala tillbaka.",
+    "one_head": "KÖP",
+    "one_body": "Vi säljer inget, så det finns inget att returnera eller återbetala.",
+    "two_head": "DONATIONER",
+    "two_body": "Donationer är gåvor. Skickat av misstag? Skriv till oss. USDT-överföringar går inte att ångra."
+  },
+  "cancellation_policy": {
+    "page_title": "Avbokning | Inga Beställningar eller Abonnemang",
+    "updated": "260503 · Du köper inget och går inte med i någon plan, så inget att avsluta.",
+    "one_head": "BESTÄLLNINGAR",
+    "one_body": "Vi har inga beställningar, planer eller automatiska debiteringar. Skriv för att stoppa mejlen.",
+    "two_head": "ÅTERKOMMANDE GÅVOR",
+    "two_body": "En månatlig donation stoppar du i ditt Ko-fi- eller PayPal-konto."
+  },
+  "shipping_policy": {
+    "page_title": "Frakt | Bara Nedladdningar, Inget per Post",
+    "updated": "260427 · Vi skickar inga varor; apparna kommer som nedladdningslänkar.",
+    "one_head": "LEVERANS",
+    "one_body": "Skriv din e-post så skickar vi en länk till zip-filen. Den stängs efter 7 dagar.",
+    "two_head": "INGEN LÄNK?",
+    "two_body": "Titta i skräpposten. Saknas den fortfarande? Skriv till oss."
+  },
+  "payment_methods": {
+    "page_title": "Betalsätt | Frivilliga Gåvor, Tre Tjänster",
+    "updated": "260422 · Apparna är gratis; du betalar bara om du vill ge.",
+    "one_head": "SÅ GER DU",
+    "one_body": "Ko-fi, PayPal eller USDT endast på nätverket TRC20 (Tron).",
+    "two_head": "DITT KORT",
+    "two_body": "De tjänsterna hanterar betalningen. Vi ser aldrig ditt kortnummer."
+  },
+  "complaints_process": {
+    "page_title": "Klagomål | Berätta via E-post Vad Som Blev Fel",
+    "updated": "260418 · Något gick sönder eller störde dig: så här hanterar vi det.",
+    "one_head": "VAD DU BERÄTTAR",
+    "one_body": "Vilken sida eller app, vad som hände och vad du vill att vi gör.",
+    "two_head": "VAD VI GÖR",
+    "two_body": "Vi läser, svarar inom 10 dagar och rättar det vi kan. Dina lagliga rättigheter finns kvar."
+  },
+  "warranty_policy": {
+    "page_title": "Garantipolicy | Gratisappar som Levereras som de Är",
+    "updated": "260414 · Använd apparna på egen risk och säkerhetskopiera först.",
+    "one_head": "INGEN GARANTI",
+    "one_body": "Så långt lagen tillåter är apparna som de är, utan löfte om att passa dig.",
+    "two_head": "OM NÅGOT GÅR SÖNDER",
+    "two_body": "Säg till. Vi försöker laga det men lovar varken när eller om."
+  },
+  "donation_policy": {
+    "page_title": "Donationspolicy | Så Stöttar Du Våra Gratisappar Idag",
+    "updated": "260409 · Att ge är frivilligt; alla appar förblir gratis oavsett.",
+    "one_head": "SÅ HÄR",
+    "one_body": "Tryck på Donate längst ned på en sida: Ko-fi, PayPal eller USDT.",
+    "two_head": "BRA ATT VETA",
+    "two_body": "En donation är en gåva, köper inget och ger inget skattekvitto. Den hjälper oss göra fler gratisappar."
+  }
 }

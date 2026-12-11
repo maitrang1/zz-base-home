@@ -15,14 +15,15 @@
     "why_body": "Creem apps perquè treballis més ràpid. Les compartim gratis amb tothom.",
     "how_body": "Tria una app que necessitis. Escriu el teu email. T'enviem l'enllaç del fitxer zip. L'enllaç caduca en 7 dies.",
     "tool_body_1": "Cada app fa una cosa. Fitxer petit, res de més.",
-    "tool_body_2": "Sense internet. Sense serveis al núvol. Obre i comença."
+    "tool_body_2": "Sense internet. Sense serveis al núvol. Obre i comença.",
+    "listed": "260402"
   },
   "blogs": {
     "page_title": "Blogs"
   },
-  "privacy": {
+  "privacy_policy": {
     "page_title": "Política de privacitat | Què recollim i per què és important",
-    "updated": "261211 · El teu correu, missatge i dades de visita: què en fem, qui ens ajuda i quines opcions tens.",
+    "updated": "260529 · El teu correu, missatge i dades de visita: què en fem, qui ens ajuda i quines opcions tens.",
     "collect_head": "QUÈ RECOLLIM",
     "collect_body": "El teu correu, el teu missatge i dades bàsiques de la visita: pàgina, hora, idioma, país, ciutat, navegador, dispositiu i el lloc d'on vens.",
     "why_head": "PER QUÈ",
@@ -34,112 +35,108 @@
     "choi_head": "LES TEVES OPCIONS",
     "choi_body": "Conservem les dades fins que ens demanis esborrar-les. Per veure-les, corregir-les o esborrar-les, o per deixar de rebre correus: zzown.com@gmail.com. Responem en 10 dies."
   },
-"terms": {
-"page_title": "Condicions del Servei | Regles Senzilles per Usar les Nostres Apps",
-"updated": "261211 · Què pots fer amb les nostres apps gratuïtes, què no prometem i com contactar-nos.",
-"serv_head": "EL SERVEI",
-"serv_body": "Compartim apps gratuïtes. Sense compte. Sense pagament. L'enllaç de baixada es tanca en 7 dies.",
-"use_head": "EL TEU ÚS",
-"use_body": "Gratis per a ús personal i no comercial. Per a ús d'empresa, pregunta'ns primer.",
-"nota_head": "NO PERMÈS",
-"nota_body": "No venguis les nostres apps, no infringeixis la llei amb elles ni perjudiquis altres o aquest lloc.",
-"warr_head": "SENSE GARANTIA",
-"warr_body": "Les apps es donen tal com són. Prova-les i fes còpia dels teus fitxers primer.",
-"limi_head": "EL NOSTRE LÍMIT",
-"limi_body": "Fins on la llei ho permet, no responem de pèrdues o danys per l'ús de les nostres apps o del lloc.",
-"chan_head": "CANVIS I CONTACTE",
-"chan_body": "Podem canviar una app o aquestes condicions, i actualitzem la data de dalt. Preguntes: zzown.com@gmail.com"
-},
-"legal": {
-"ask_head": "PREGUNTES",
-"ask_body": "Escriu a zzown.com@gmail.com. Responem en un termini de 10 dies."
-},
-"data_deletion": {
-"page_title": "Eliminació de Dades | Com Demanar-nos que les Esborrem",
-"updated": "261211 · Esborra el teu correu i missatges: com demanar-ho i què passa després.",
-"one_head": "QUÈ ENVIAR",
-"one_body": "Escriu-nos des del correu que vas fer servir, amb les paraules \"esborreu les meves dades\".",
-"two_head": "QUÈ PASSA",
-"two_body": "Esborrem el correu, els missatges i les dades de visita vinculades a tu, tret que una llei obligui a conservar-les."
-},
-"account_deletion": {
-"page_title": "Eliminació del Compte | No Hi Ha Comptes per Esborrar",
-"updated": "261211 · Aquí no hi ha registre, així que no hi ha cap compte.",
-"one_head": "SENSE COMPTE",
-"one_body": "A zzown.com no crees mai un compte ni una contrasenya.",
-"two_head": "EL TEU CORREU",
-"two_body": "Si ens vas donar el correu, demana-ho i l'esborrarem amb els teus missatges."
-},
-"contact": {
-"page_title": "Contacta'ns | Un Sol Correu per a Cada Pregunta",
-"updated": "261211 · Dubtes, problemes o idees: escriu-nos i et respondrem.",
-"one_head": "PER CORREU",
-"one_body": "zzown.com@gmail.com. Responem en un termini de 10 dies.",
-"two_head": "AL LLOC",
-"two_body": "Fes servir el quadre de missatges de la pàgina d'inici."
-},
-"pricing": {
-"page_title": "Política de Preus | Apps Gratuïtes per a Ús Personal",
-"updated": "261211 · Què costa diners aquí i què no: no venem res.",
-"one_head": "GRATIS",
-"one_body": "Les nostres apps no costen res per a ús personal i no comercial. Sense targeta ni subscripció.",
-"two_head": "EMPRESES",
-"two_body": "Per a ús d'empresa, pregunta'ns primer. Donar és opcional i no desbloqueja res més."
-},
-"refund": {
-"page_title": "Reemborsaments | No Venem Res, i Donar és Regalar",
-"updated": "261211 · No cobrem per les apps, així que no hi ha cap compra a reemborsar.",
-"one_head": "COMPRES",
-"one_body": "No venem res, així que no hi ha res per tornar ni reemborsar.",
-"two_head": "DONACIONS",
-"two_body": "Les donacions són regals. L'has enviada per error? Escriu-nos. Les transferències USDT no es poden revertir."
-},
-"cancellation": {
-"page_title": "Cancel·lacions | Sense Comandes ni Subscripcions per Cancel·lar",
-"updated": "261211 · No compres res ni t'apuntes a cap pla, així que no cal cancel·lar.",
-"one_head": "COMANDES",
-"one_body": "No tenim comandes, plans ni cobraments automàtics. Per no rebre més correus, escriu-nos.",
-"two_head": "DONACIONS PERIÒDIQUES",
-"two_body": "Si has creat una donació mensual, atura-la al teu compte de Ko-fi o PayPal."
-},
-"shipping": {
-"page_title": "Enviaments | Només Baixades Digitals, Res per Correu",
-"updated": "261211 · No enviem productes; les apps arriben com a enllaços de baixada.",
-"one_head": "LLIURAMENT",
-"one_body": "Escriu el correu i t'enviem l'enllaç del fitxer zip. Es tanca en 7 dies.",
-"two_head": "NO REPS L'ENLLAÇ?",
-"two_body": "Mira la carpeta de correu brossa. Encara no hi és? Escriu-nos."
-},
-"payment": {
-"page_title": "Mètodes de Pagament | Només Donacions Opcionals, per Tres Serveis Externs",
-"updated": "261211 · Les apps són gratis; només pagues si vols donar.",
-"one_head": "COM DONAR",
-"one_body": "Ko-fi, PayPal o USDT només a la xarxa TRC20 (Tron).",
-"two_head": "LA TEVA TARGETA",
-"two_body": "Aquests serveis gestionen el pagament. No veiem mai el número de la targeta."
-},
-"complaints": {
-"page_title": "Reclamacions | Explica'ns per Correu Què Ha Anat Malament",
-"updated": "261211 · Alguna cosa ha fallat o t'ha molestat: així ho gestionem.",
-"one_head": "QUÈ EXPLICAR-NOS",
-"one_body": "Quina pàgina o app, què ha passat i què vols que fem.",
-"two_head": "QUÈ FEM",
-"two_body": "Ho llegim, responem en 10 dies i arreglem el que podem. Conserves tots els drets legals."
-},
-"warranty": {
-"page_title": "Política de Garantia | Apps Gratuïtes que Es Donen Tal Com Són",
-"updated": "261211 · Fes servir les apps sota el teu risc i fes còpia abans.",
-"one_head": "SENSE GARANTIA",
-"one_body": "Fins on la llei ho permet, les apps són tal com són, sense promesa d'adequació.",
-"two_head": "SI FALLA",
-"two_body": "Avisa'ns. Intentem arreglar-ho, però no prometem quan ni si es podrà."
-},
-"donation": {
-"page_title": "Donacions | Com Donar Suport a les Apps Gratuïtes",
-"updated": "261211 · Donar és opcional; totes les apps continuen gratis igualment.",
-"one_head": "COM",
-"one_body": "Toca Donate al peu de qualsevol pàgina: Ko-fi, PayPal o USDT.",
-"two_head": "BO DE SABER",
-"two_body": "Una donació és un regal, no compra res ni dona rebut fiscal. Ens ajuda a continuar fent apps gratuïtes."
-}
+  "terms_service": {
+    "page_title": "Condicions del Servei | Regles Senzilles per Usar les Nostres Apps",
+    "updated": "260526 · Què pots fer amb les nostres apps gratuïtes, què no prometem i com contactar-nos.",
+    "serv_head": "EL SERVEI",
+    "serv_body": "Compartim apps gratuïtes. Sense compte. Sense pagament. L'enllaç de baixada es tanca en 7 dies.",
+    "use_head": "EL TEU ÚS",
+    "use_body": "Gratis per a ús personal i no comercial. Per a ús d'empresa, pregunta'ns primer.",
+    "nota_head": "NO PERMÈS",
+    "nota_body": "No venguis les nostres apps, no infringeixis la llei amb elles ni perjudiquis altres o aquest lloc.",
+    "warr_head": "SENSE GARANTIA",
+    "warr_body": "Les apps es donen tal com són. Prova-les i fes còpia dels teus fitxers primer.",
+    "limi_head": "EL NOSTRE LÍMIT",
+    "limi_body": "Fins on la llei ho permet, no responem de pèrdues o danys per l'ús de les nostres apps o del lloc.",
+    "chan_head": "CANVIS I CONTACTE",
+    "chan_body": "Podem canviar una app o aquestes condicions, i actualitzem la data de dalt. Preguntes: zzown.com@gmail.com"
+  },
+  "legal": {
+    "ask_head": "PREGUNTES",
+    "ask_body": "Escriu a zzown.com@gmail.com. Responem en un termini de 10 dies."
+  },
+  "data_deletion": {
+    "page_title": "Eliminació de Dades | Com Demanar-nos que les Esborrem",
+    "updated": "260521 · Esborra el teu correu i missatges: com demanar-ho i què passa després.",
+    "one_head": "QUÈ ENVIAR",
+    "one_body": "Escriu-nos des del correu que vas fer servir, amb les paraules \"esborreu les meves dades\".",
+    "two_head": "QUÈ PASSA",
+    "two_body": "Esborrem el correu, els missatges i les dades de visita vinculades a tu, tret que una llei obligui a conservar-les."
+  },
+  "account_deletion": {
+    "page_title": "Eliminació del Compte | No Hi Ha Comptes per Esborrar",
+    "updated": "260516 · Aquí no hi ha registre, així que no hi ha cap compte.",
+    "one_head": "SENSE COMPTE",
+    "one_body": "A zzown.com no crees mai un compte ni una contrasenya.",
+    "two_head": "EL TEU CORREU",
+    "two_body": "Si ens vas donar el correu, demana-ho i l'esborrarem amb els teus missatges."
+  },
+  "contact": {
+    "page_title": "Contacta'ns | Un Sol Correu per a Cada Pregunta",
+    "updated": "260405 · Dubtes, problemes o idees: escriu-nos i et respondrem."
+  },
+  "pricing_policy": {
+    "page_title": "Política de Preus | Apps Gratuïtes per a Ús Personal",
+    "updated": "260511 · Què costa diners aquí i què no: no venem res.",
+    "one_head": "GRATIS",
+    "one_body": "Les nostres apps no costen res per a ús personal i no comercial. Sense targeta ni subscripció.",
+    "two_head": "EMPRESES",
+    "two_body": "Per a ús d'empresa, pregunta'ns primer. Donar és opcional i no desbloqueja res més."
+  },
+  "refund_policy": {
+    "page_title": "Reemborsaments | No Venem Res, i Donar és Regalar",
+    "updated": "260506 · No cobrem per les apps, així que no hi ha cap compra a reemborsar.",
+    "one_head": "COMPRES",
+    "one_body": "No venem res, així que no hi ha res per tornar ni reemborsar.",
+    "two_head": "DONACIONS",
+    "two_body": "Les donacions són regals. L'has enviada per error? Escriu-nos. Les transferències USDT no es poden revertir."
+  },
+  "cancellation_policy": {
+    "page_title": "Cancel·lació | Sense Comandes ni Subscripcions",
+    "updated": "260503 · No compres res ni t'apuntes a cap pla, així que no cal cancel·lar.",
+    "one_head": "COMANDES",
+    "one_body": "No tenim comandes, plans ni cobraments automàtics. Per no rebre més correus, escriu-nos.",
+    "two_head": "DONACIONS PERIÒDIQUES",
+    "two_body": "Si has creat una donació mensual, atura-la al teu compte de Ko-fi o PayPal."
+  },
+  "shipping_policy": {
+    "page_title": "Enviaments | Només Descàrregues, Res per Correu",
+    "updated": "260427 · No enviem productes; les apps arriben com a enllaços de baixada.",
+    "one_head": "LLIURAMENT",
+    "one_body": "Escriu el correu i t'enviem l'enllaç del fitxer zip. Es tanca en 7 dies.",
+    "two_head": "NO REPS L'ENLLAÇ?",
+    "two_body": "Mira la carpeta de correu brossa. Encara no hi és? Escriu-nos."
+  },
+  "payment_methods": {
+    "page_title": "Pagaments | Donacions Opcionals, Tres Serveis",
+    "updated": "260422 · Les apps són gratis; només pagues si vols donar.",
+    "one_head": "COM DONAR",
+    "one_body": "Ko-fi, PayPal o USDT només a la xarxa TRC20 (Tron).",
+    "two_head": "LA TEVA TARGETA",
+    "two_body": "Aquests serveis gestionen el pagament. No veiem mai el número de la targeta."
+  },
+  "complaints_process": {
+    "page_title": "Reclamacions | Explica'ns per Correu Què Ha Anat Malament",
+    "updated": "260418 · Alguna cosa ha fallat o t'ha molestat: així ho gestionem.",
+    "one_head": "QUÈ EXPLICAR-NOS",
+    "one_body": "Quina pàgina o app, què ha passat i què vols que fem.",
+    "two_head": "QUÈ FEM",
+    "two_body": "Ho llegim, responem en 10 dies i arreglem el que podem. Conserves tots els drets legals."
+  },
+  "warranty_policy": {
+    "page_title": "Política de Garantia | Apps Gratuïtes que Es Donen Tal Com Són",
+    "updated": "260414 · Fes servir les apps sota el teu risc i fes còpia abans.",
+    "one_head": "SENSE GARANTIA",
+    "one_body": "Fins on la llei ho permet, les apps són tal com són, sense promesa d'adequació.",
+    "two_head": "SI FALLA",
+    "two_body": "Avisa'ns. Intentem arreglar-ho, però no prometem quan ni si es podrà."
+  },
+  "donation_policy": {
+    "page_title": "Donacions | Com Donar Suport a les Apps Gratuïtes",
+    "updated": "260409 · Donar és opcional; totes les apps continuen gratis igualment.",
+    "one_head": "COM",
+    "one_body": "Toca Donate al peu de qualsevol pàgina: Ko-fi, PayPal o USDT.",
+    "two_head": "BO DE SABER",
+    "two_body": "Una donació és un regal, no compra res ni dona rebut fiscal. Ens ajuda a continuar fent apps gratuïtes."
+  }
 }

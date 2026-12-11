@@ -15,14 +15,15 @@
     "why_body": "Vi bygger apps, så du arbejder hurtigere. Vi deler dem gratis med alle.",
     "how_body": "Vælg en app, du har brug for. Skriv din e-mail. Vi sender dig zip-linket. Linket udløber efter 7 dage.",
     "tool_body_1": "Hver app gør én ting. Lille fil, intet ekstra.",
-    "tool_body_2": "Ingen internet. Ingen cloud-tjenester. Bare åbn og start."
+    "tool_body_2": "Ingen internet. Ingen cloud-tjenester. Bare åbn og start.",
+    "listed": "260402"
   },
   "blogs": {
     "page_title": "Blogs"
   },
-  "privacy": {
+  "privacy_policy": {
     "page_title": "Privatlivspolitik | Hvad vi indsamler, og hvorfor det betyder noget",
-    "updated": "261211 · Din e-mail, besked og besøgsoplysninger: hvad vi gør med dem, hvem der hjælper os, og dine valg.",
+    "updated": "260529 · Din e-mail, besked og besøgsoplysninger: hvad vi gør med dem, hvem der hjælper os, og dine valg.",
     "collect_head": "HVAD VI INDSAMLER",
     "collect_body": "Din e-mail, din besked og grundlæggende oplysninger om besøget: side, tidspunkt, sprog, land, by, browser, enhed og det websted, du kom fra.",
     "why_head": "HVORFOR",
@@ -34,112 +35,108 @@
     "choi_head": "DINE VALG",
     "choi_body": "Vi gemmer dine data, indtil du beder os slette dem. Vil du se, rette eller slette dem, eller stoppe e-mails: zzown.com@gmail.com. Vi svarer inden for 10 dage."
   },
-"terms": {
-"page_title": "Servicevilkår | Enkle Regler for Brug af Vores Apps",
-"updated": "261211 · Hvad du må gøre med vores gratis apps, hvad vi ikke lover, og hvordan du når os.",
-"serv_head": "TJENESTEN",
-"serv_body": "Vi deler gratis apps. Ingen konto. Ingen betaling. Dit downloadlink lukker efter 7 dage.",
-"use_head": "DIN BRUG",
-"use_body": "Gratis til privat, ikke-kommerciel brug. Til erhvervsbrug skal du spørge os først.",
-"nota_head": "IKKE TILLADT",
-"nota_body": "Sælg ikke vores apps, bryd ikke loven med dem, og skad ikke andre eller dette site.",
-"warr_head": "INGEN GARANTI",
-"warr_body": "Apps leveres, som de er. Test dem, og tag først backup af dine filer.",
-"limi_head": "VORES GRÆNSE",
-"limi_body": "Så vidt loven tillader, hæfter vi ikke for tab eller skade ved brug af vores apps eller site.",
-"chan_head": "ÆNDRINGER OG KONTAKT",
-"chan_body": "Vi kan ændre en app eller disse vilkår, og så opdaterer vi datoen ovenfor. Spørgsmål: zzown.com@gmail.com"
-},
-"legal": {
-"ask_head": "SPØRGSMÅL",
-"ask_body": "Skriv til zzown.com@gmail.com. Vi svarer inden for 10 dage."
-},
-"data_deletion": {
-"page_title": "Sletning af Data | Sådan Beder Du Os Slette",
-"updated": "261211 · Få fjernet din e-mail og dine beskeder: sådan gør du.",
-"one_head": "HVAD DU SENDER",
-"one_body": "Skriv fra den adresse, du brugte, med ordene \"slet mine data\".",
-"two_head": "HVAD DER SKER",
-"two_body": "Vi sletter e-mail, beskeder og besøgsdata, der kan knyttes til dig, medmindre loven kræver, vi gemmer dem."
-},
-"account_deletion": {
-"page_title": "Sletning af Konto | Der Er Ingen Konti Her",
-"updated": "261211 · Her er ingen tilmelding, så der er ingen konto at fjerne.",
-"one_head": "INGEN KONTO",
-"one_body": "På zzown.com opretter du aldrig konto eller adgangskode.",
-"two_head": "DIN E-MAIL",
-"two_body": "Har du givet os din e-mail, så bed os, og vi sletter den og dine beskeder."
-},
-"contact": {
-"page_title": "Kontakt Os | Én E-mailadresse til Alle Spørgsmål",
-"updated": "261211 · Spørgsmål, problemer eller idéer: skriv, så svarer vi.",
-"one_head": "VIA E-MAIL",
-"one_body": "zzown.com@gmail.com. Vi svarer inden for 10 dage.",
-"two_head": "PÅ SITET",
-"two_body": "Brug beskedfeltet på forsiden."
-},
-"pricing": {
-"page_title": "Prispolitik | Vores Apps Er Gratis til Privat Brug",
-"updated": "261211 · Hvad der koster penge her og ikke: intet er til salg.",
-"one_head": "GRATIS",
-"one_body": "Til privat, ikke-kommerciel brug koster vores apps intet. Intet kort, intet abonnement.",
-"two_head": "ERHVERV",
-"two_body": "Til erhvervsbrug skal du spørge os først. Donationer er frivillige og låser intet op."
-},
-"refund": {
-"page_title": "Refusion | Vi Sælger Intet, og Donationer Er Gaver",
-"updated": "261211 · Vi tager ikke penge for apps, så der er intet køb at refundere.",
-"one_head": "KØB",
-"one_body": "Vi sælger intet, så der er intet at returnere eller refundere.",
-"two_head": "DONATIONER",
-"two_body": "Donationer er gaver. Sendt ved en fejl? Skriv til os. USDT-overførsler kan ikke fortrydes."
-},
-"cancellation": {
-"page_title": "Annullering | Ingen Ordrer eller Abonnementer at Opsige",
-"updated": "261211 · Du køber intet og tegner ingen plan, så der er intet at opsige.",
-"one_head": "ORDRER",
-"one_body": "Vi har ingen ordrer, planer eller automatiske træk. Skriv til os for at stoppe mails.",
-"two_head": "FASTE DONATIONER",
-"two_body": "En månedlig donation stopper du i din Ko-fi- eller PayPal-konto."
-},
-"shipping": {
-"page_title": "Levering | Kun Digitale Downloads, Intet med Posten",
-"updated": "261211 · Vi sender ingen varer; apps kommer som downloadlinks.",
-"one_head": "UDLEVERING",
-"one_body": "Skriv din e-mail, så sender vi et link til zip-filen. Det lukker efter 7 dage.",
-"two_head": "INTET LINK?",
-"two_body": "Tjek spam-mappen. Stadig intet? Skriv til os."
-},
-"payment": {
-"page_title": "Betalingsmetoder | Kun Frivillige Donationer via Tre Eksterne Tjenester",
-"updated": "261211 · Apps er gratis; du betaler kun, hvis du vil give.",
-"one_head": "SÅDAN GIVER DU",
-"one_body": "Ko-fi, PayPal eller USDT kun på TRC20-netværket (Tron).",
-"two_head": "DIT KORT",
-"two_body": "De tjenester håndterer betalingen. Vi ser aldrig dit kortnummer."
-},
-"complaints": {
-"page_title": "Klager | Fortæl Os på E-mail, Hvad Gik Galt",
-"updated": "261211 · Noget gik i stykker eller generede dig: sådan gør vi.",
-"one_head": "HVAD DU FORTÆLLER",
-"one_body": "Hvilken side eller app, hvad der skete, og hvad du vil have, vi gør.",
-"two_head": "HVAD VI GØR",
-"two_body": "Vi læser det, svarer inden 10 dage og retter, hvad vi kan. Dine juridiske rettigheder består."
-},
-"warranty": {
-"page_title": "Garantipolitik | Gratis Apps Leveret, Som de Er",
-"updated": "261211 · Brug vores apps på eget ansvar, og tag backup først.",
-"one_head": "INGEN GARANTI",
-"one_body": "Så vidt loven tillader, er apps, som de er, uden løfte om egnethed.",
-"two_head": "HVIS NOGET GÅR GALT",
-"two_body": "Sig til. Vi prøver at rette det, men lover hverken hvornår eller om."
-},
-"donation": {
-"page_title": "Donationer | Sådan Støtter Du Vores Gratis Apps",
-"updated": "261211 · Det er frivilligt at give; alle apps forbliver gratis uanset hvad.",
-"one_head": "SÅDAN",
-"one_body": "Tryk på Donate nederst på en side: Ko-fi, PayPal eller USDT.",
-"two_head": "GODT AT VIDE",
-"two_body": "En donation er en gave, køber intet og giver ingen skattekvittering. Den hjælper os med at lave gratis apps."
-}
+  "terms_service": {
+    "page_title": "Servicevilkår | Enkle Regler for Brug af Vores Apps",
+    "updated": "260526 · Hvad du må gøre med vores gratis apps, hvad vi ikke lover, og hvordan du når os.",
+    "serv_head": "TJENESTEN",
+    "serv_body": "Vi deler gratis apps. Ingen konto. Ingen betaling. Dit downloadlink lukker efter 7 dage.",
+    "use_head": "DIN BRUG",
+    "use_body": "Gratis til privat, ikke-kommerciel brug. Til erhvervsbrug skal du spørge os først.",
+    "nota_head": "IKKE TILLADT",
+    "nota_body": "Sælg ikke vores apps, bryd ikke loven med dem, og skad ikke andre eller dette site.",
+    "warr_head": "INGEN GARANTI",
+    "warr_body": "Apps leveres, som de er. Test dem, og tag først backup af dine filer.",
+    "limi_head": "VORES GRÆNSE",
+    "limi_body": "Så vidt loven tillader, hæfter vi ikke for tab eller skade ved brug af vores apps eller site.",
+    "chan_head": "ÆNDRINGER OG KONTAKT",
+    "chan_body": "Vi kan ændre en app eller disse vilkår, og så opdaterer vi datoen ovenfor. Spørgsmål: zzown.com@gmail.com"
+  },
+  "legal": {
+    "ask_head": "SPØRGSMÅL",
+    "ask_body": "Skriv til zzown.com@gmail.com. Vi svarer inden for 10 dage."
+  },
+  "data_deletion": {
+    "page_title": "Sletning af Data | Sådan Beder Du Os Slette",
+    "updated": "260521 · Få fjernet din e-mail og dine beskeder: sådan gør du.",
+    "one_head": "HVAD DU SENDER",
+    "one_body": "Skriv fra den adresse, du brugte, med ordene \"slet mine data\".",
+    "two_head": "HVAD DER SKER",
+    "two_body": "Vi sletter e-mail, beskeder og besøgsdata, der kan knyttes til dig, medmindre loven kræver, vi gemmer dem."
+  },
+  "account_deletion": {
+    "page_title": "Sletning af Konto | Der Er Ingen Konti Her",
+    "updated": "260516 · Her er ingen tilmelding, så der er ingen konto at fjerne.",
+    "one_head": "INGEN KONTO",
+    "one_body": "På zzown.com opretter du aldrig konto eller adgangskode.",
+    "two_head": "DIN E-MAIL",
+    "two_body": "Har du givet os din e-mail, så bed os, og vi sletter den og dine beskeder."
+  },
+  "contact": {
+    "page_title": "Kontakt Os | Én E-mailadresse til Alle Spørgsmål",
+    "updated": "260405 · Spørgsmål, problemer eller idéer: skriv, så svarer vi."
+  },
+  "pricing_policy": {
+    "page_title": "Prispolitik | Vores Apps Er Gratis til Privat Brug",
+    "updated": "260511 · Hvad der koster penge her og ikke: intet er til salg.",
+    "one_head": "GRATIS",
+    "one_body": "Til privat, ikke-kommerciel brug koster vores apps intet. Intet kort, intet abonnement.",
+    "two_head": "ERHVERV",
+    "two_body": "Til erhvervsbrug skal du spørge os først. Donationer er frivillige og låser intet op."
+  },
+  "refund_policy": {
+    "page_title": "Refusion | Vi Sælger Intet, og Donationer Er Gaver",
+    "updated": "260506 · Vi tager ikke penge for apps, så der er intet køb at refundere.",
+    "one_head": "KØB",
+    "one_body": "Vi sælger intet, så der er intet at returnere eller refundere.",
+    "two_head": "DONATIONER",
+    "two_body": "Donationer er gaver. Sendt ved en fejl? Skriv til os. USDT-overførsler kan ikke fortrydes."
+  },
+  "cancellation_policy": {
+    "page_title": "Afbestilling | Ingen Ordrer eller Abonnementer",
+    "updated": "260503 · Du køber intet og tegner ingen plan, så der er intet at opsige.",
+    "one_head": "ORDRER",
+    "one_body": "Vi har ingen ordrer, planer eller automatiske træk. Skriv til os for at stoppe mails.",
+    "two_head": "FASTE DONATIONER",
+    "two_body": "En månedlig donation stopper du i din Ko-fi- eller PayPal-konto."
+  },
+  "shipping_policy": {
+    "page_title": "Levering | Kun Downloads, Intet med Post",
+    "updated": "260427 · Vi sender ingen varer; apps kommer som downloadlinks.",
+    "one_head": "UDLEVERING",
+    "one_body": "Skriv din e-mail, så sender vi et link til zip-filen. Det lukker efter 7 dage.",
+    "two_head": "INTET LINK?",
+    "two_body": "Tjek spam-mappen. Stadig intet? Skriv til os."
+  },
+  "payment_methods": {
+    "page_title": "Betaling | Frivillige Gaver, Tre Tjenester",
+    "updated": "260422 · Apps er gratis; du betaler kun, hvis du vil give.",
+    "one_head": "SÅDAN GIVER DU",
+    "one_body": "Ko-fi, PayPal eller USDT kun på TRC20-netværket (Tron).",
+    "two_head": "DIT KORT",
+    "two_body": "De tjenester håndterer betalingen. Vi ser aldrig dit kortnummer."
+  },
+  "complaints_process": {
+    "page_title": "Klager | Fortæl Os på E-mail, Hvad Gik Galt",
+    "updated": "260418 · Noget gik i stykker eller generede dig: sådan gør vi.",
+    "one_head": "HVAD DU FORTÆLLER",
+    "one_body": "Hvilken side eller app, hvad der skete, og hvad du vil have, vi gør.",
+    "two_head": "HVAD VI GØR",
+    "two_body": "Vi læser det, svarer inden 10 dage og retter, hvad vi kan. Dine juridiske rettigheder består."
+  },
+  "warranty_policy": {
+    "page_title": "Garantipolitik | Gratis Apps Leveret, Som de Er",
+    "updated": "260414 · Brug vores apps på eget ansvar, og tag backup først.",
+    "one_head": "INGEN GARANTI",
+    "one_body": "Så vidt loven tillader, er apps, som de er, uden løfte om egnethed.",
+    "two_head": "HVIS NOGET GÅR GALT",
+    "two_body": "Sig til. Vi prøver at rette det, men lover hverken hvornår eller om."
+  },
+  "donation_policy": {
+    "page_title": "Donationer | Sådan Støtter Du Vores Gratis Apps",
+    "updated": "260409 · Det er frivilligt at give; alle apps forbliver gratis uanset hvad.",
+    "one_head": "SÅDAN",
+    "one_body": "Tryk på Donate nederst på en side: Ko-fi, PayPal eller USDT.",
+    "two_head": "GODT AT VIDE",
+    "two_body": "En donation er en gave, køber intet og giver ingen skattekvittering. Den hjælper os med at lave gratis apps."
+  }
 }
