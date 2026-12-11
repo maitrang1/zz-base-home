@@ -10,7 +10,7 @@ File `aa-conf-main.json` beside the program (or `--conf <file>`). Run `zz-zown-d
 | secr_file_name | Secrets file name | config.secrets.json | text |
 | site_urlz | Site address in links and the sitemap | https://zzown.com | https, no trailing slash |
 | site_wwwz | www address | https://www.zzown.com | https |
-| cach_asst / cach_html | Browser cache seconds for assets / pages | 86400 / 3600 | 0 to 31536000 |
+| cach_asst / cach_html | Browser cache seconds for assets / pages (0 = always recheck, so a deploy shows at once) | 0 / 3600 | 0 to 31536000 |
 | base_jsxx | Scripts on every page | main.js, lang-switcher.js | list of paths |
 | modu_jsxx | Module scripts on every page | contact-form.js | list of paths |
 | lang_list | Languages to build (empty = all in langs.json) | 41 codes | list of codes |
