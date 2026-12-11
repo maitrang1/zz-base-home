@@ -19,5 +19,19 @@
 "how_body": "Pick a tool you need. Type your email. We send the zip file link. Access closes in 7 days.",
 "tool_body_1": "Each tool does one job. Small file, nothing extra.",
 "tool_body_2": "No internet. No cloud services. Just open and start."
+},
+"privacy": {
+"page_title": "Privacy Policy",
+"updated": "Updated: December 11, 2026",
+"collect_head": "WHAT WE COLLECT",
+"collect_body": "Your email, your message, and basic visit details: page, time, language, country, city, browser, device, and the site you came from.",
+"why_head": "WHY",
+"why_body": "To send your link, answer you, tell you about new tools, and improve the site. We never sell your data.",
+"help_head": "WHO HELPS US",
+"help_body": "Cloudflare (hosting), Google (forms, email, ads on some pages), and Ko-fi, PayPal, or USDT (donations). Your data may leave your country.",
+"brow_head": "IN YOUR BROWSER",
+"brow_body": "We save your language, location, and form emails. Clear them in your browser settings.",
+"choi_head": "YOUR CHOICES",
+"choi_body": "We keep your data until you ask us to delete it. Ask to see, fix, or delete it, or to stop emails: zzown.com@gmail.com. We reply within 10 days."
 }
 }
