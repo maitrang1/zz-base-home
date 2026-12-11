@@ -17,7 +17,8 @@ File `aa-conf-main.json` beside the program (or `--conf <file>`). Run `zz-zown-d
 | rbld_alwy / rbld_igno | Steps to always run / skip: assets inject deploy sitemap 404 home about blogs | all always | list |
 | blog_buil | Posts to build when `--core` is used | none | list of post names |
 | blog_orde | Posts pinned to the top of the blog list | 2 posts | list of post names |
-| page_orde | Pages pinned first in the Vietnamese pages menu | 4 pages | list of page names |
+| page_orde | Landing pages pinned first in the PAGE menu. Landing pages sit in `source/pages/landing-pages/<lang>/` and show only in that language | 4 pages | list of page names |
+| redi_list | Moved addresses: each line is `/old /new`, sent as a 301 redirect | 8 lines | two paths starting with `/` |
 | lega_list | Plain text pages such as privacy. Each name needs `source/templates/<name>.html` and an `en.json` section (`-` written as `_`) | privacy | small letters, digits, `-` |
 | orgz_name / orgz_logo / orgz_slog | Organization name, logo address, slogan in the page data | zzOwn, logo url, slogan | text |
 | pags_time_mill | Wait limit per Cloudflare call (ms) | 120000 | 1000 to 600000 |
