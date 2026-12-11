@@ -8,7 +8,8 @@
     "h1_line2": "Lucrează Mai Repede",
     "sub": "Fără cont. Fără contract. Fără plată.",
     "loop_lead": "Creăm des aplicații noi.",
-    "loop_body": "Când o aplicație e gata, îți trimitem un singur e-mail. Fără spam. Dezabonează-te oricând."
+    "loop_body": "Când o aplicație e gata, îți trimitem un singur e-mail. Fără spam. Dezabonează-te oricând.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "Despre Noi | Ai Repede. Lucrează Mai Repede. Gratuit.",
@@ -31,7 +32,7 @@
     "help_head": "CINE NE AJUTĂ",
     "help_body": "Cloudflare (găzduire), Google (formulare, e-mail, reclame pe unele pagini) și Ko-fi, PayPal sau USDT (donații). Datele tale pot ieși din țara ta.",
     "brow_head": "ÎN BROWSERUL TĂU",
-    "brow_body": "Salvăm limba, locația și e-mailurile scrise în formulare. Le poți șterge din setările browserului.",
+    "brow_body": "Salvăm limba, locația și e-mailurile scrise în formulare. Le poți șterge din setările browserului. Reclamele Google de pe unele pagini pot seta și ele cookie-uri.",
     "choi_head": "OPȚIUNILE TALE",
     "choi_body": "Păstrăm datele până ceri să le ștergem. Ca să le vezi, corectezi, ștergi sau să oprești e-mailurile: zzown.com@gmail.com. Răspundem în 10 zile."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Contact | O Singură Adresă pentru Orice Întrebare",
     "updated": "260405 · Întrebări, probleme sau idei: scrie-ne și răspundem.",
-    "cta_one": "Vrei o aplicație care să-ți facă treaba plictisitoare? Descrie-o într-un rând. Ideea ta poate deveni următoarea aplicație gratuită.",
-    "cta_two": "Vrei următoarea noastră aplicație gratuită primul? Lasă-ți e-mailul. Scriem doar când ceva e gata și poți renunța oricând."
+    "idea_lead": "Vrei o aplicație care să-ți facă treaba plictisitoare?",
+    "idea_body": "Descrie-o într-un rând. Ideea ta poate deveni următoarea aplicație gratuită."
   },
   "pricing_policy": {
     "page_title": "Prețuri | Aplicații Gratuite pentru Uz Personal",

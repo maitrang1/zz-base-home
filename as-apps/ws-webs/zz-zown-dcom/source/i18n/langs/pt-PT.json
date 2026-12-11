@@ -8,7 +8,8 @@
     "h1_line2": "Trabalha Mais Rápido",
     "sub": "Sem conta. Sem contrato. Sem pagamento.",
     "loop_lead": "Criamos apps novas com frequência.",
-    "loop_body": "Quando uma app fica pronta, enviamos-te um único e-mail. Nada de spam. Cancela a subscrição quando quiseres."
+    "loop_body": "Quando uma app fica pronta, enviamos-te um único e-mail. Nada de spam. Cancela a subscrição quando quiseres.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "Sobre Nós | Tenha Depressa. Trabalhe Mais Rápido. Grátis.",
@@ -31,7 +32,7 @@
     "help_head": "QUEM NOS AJUDA",
     "help_body": "Cloudflare (alojamento), Google (formulários, e-mail, anúncios em algumas páginas) e Ko-fi, PayPal ou USDT (donativos). Os teus dados podem sair do teu país.",
     "brow_head": "NO TEU NAVEGADOR",
-    "brow_body": "Guardamos o teu idioma, a localização e os e-mails escritos nos formulários. Podes apagá-los nas definições do navegador.",
+    "brow_body": "Guardamos o teu idioma, a localização e os e-mails escritos nos formulários. Podes apagá-los nas definições do navegador. Os anúncios da Google em algumas páginas também podem definir cookies.",
     "choi_head": "AS TUAS ESCOLHAS",
     "choi_body": "Guardamos os teus dados até pedires para os apagar. Para os ver, corrigir, apagar ou parar os e-mails: zzown.com@gmail.com. Respondemos no prazo de 10 dias."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Contacte-nos | Um Só E-mail para Cada Pergunta",
     "updated": "260405 · Dúvidas, problemas ou ideias: escreva e nós respondemos.",
-    "cta_one": "Queria uma app para a sua tarefa aborrecida? Descreva-a numa linha. A sua ideia pode ser a nossa próxima app grátis.",
-    "cta_two": "Quer a nossa próxima app grátis em primeiro lugar? Deixe o seu e-mail. Só escrevemos quando algo está pronto, e pode sair quando quiser."
+    "idea_lead": "Queria uma app para a sua tarefa aborrecida?",
+    "idea_body": "Descreva-a numa linha. A sua ideia pode ser a nossa próxima app grátis."
   },
   "pricing_policy": {
     "page_title": "Preços | Apps Grátis para Uso Pessoal",

@@ -22,6 +22,7 @@ test('read commands', () => { const page = mkPage();
 assert.strictEqual(page.run('partList("", 0)'), 'pn-part-dire list --limit 50 --skip 0 --json'); assert.strictEqual(page.run('partList("deleted", 50)'), 'pn-part-dire list --limit 50 --skip 50 --stat deleted --json'); assert.strictEqual(page.run('partView("' + ID + '")'), 'pn-part-dire view --json -- ' + ID);
 assert.throws(() => page.run('partList("x", 0)')); assert.throws(() => page.run('partView("a & b")')); });
 test('add is a dry run until live is asked, phone is cleaned', () => { const page = mkPage(); const vals = arg({ mail: 'a@x.com', name: 'Nguyễn Văn A', phon: '+84 (90) 000-0000' });
+assert.strictEqual(page.run('partFits("name", "A & B / C")'), true);
 const base = 'pn-part-dire anew --mail "a@x.com" --full_name "Nguyễn Văn A" --phon "+84900000000"'; assert.strictEqual(page.run('partAnew(' + vals + ', false)'), base + ' --json'); assert.strictEqual(page.run('partAnew(' + vals + ', true)'), base + ' --live --json'); });
 test('edit sends only changes, by id, with the version', () => { const page = mkPage();
 assert.strictEqual(page.run('partEdit("' + ID + '", 3, { name: "", stat: "suspended" }, false)'), 'pn-part-dire edit ' + ID + ' --ver 3 --full_name "" --stat suspended --json');
@@ -31,6 +32,7 @@ test('import and the test config', () => { assert.strictEqual(mkPage().run('part
 assert.strictEqual(mkPage('C:\\t\\conf.json').run('partStat()'), 'pn-part-dire stat --json --conf "C:\\t\\conf.json"'); assert.throws(() => mkPage('x" & calc & ".json').run('partStat()'), /bad config path/); });
 test('partRead joins split lines and reads the exit code', () => { const page = mkPage(); const lines = [{ t: 'out', d: '{"ok":true,"cou' }, { t: 'out', d: 'nt":0}\n' }, { t: 'err', d: 'note\n' }, { t: 'exit', code: 0 }].map((mesg) => JSON.stringify(mesg)).join('\n');
 assert.deepStrictEqual(plain(page.run('partRead(' + arg(lines) + ')')), { code: 0, doc: { ok: true, count: 0 }, errz: 'note' }); });
+test('partRun posts the command to /run in the default shell', async () => { const page = mkPage('', JSON.stringify({ t: 'exit', code: 0 })); await page.run('partRun("x y")'); const [url, body] = page.posts[0]; assert.deepStrictEqual([url, body.cmd, body.shell, body.tabId], ['http://hub/run', 'x y', 'default', 'apps-part']); });
 test('partRun reports the app message, and a missing app', async () => { const fail = [{ t: 'out', d: '{"ok":false,"msg":"already exists"}\n' }, { t: 'exit', code: 4 }].map((mesg) => JSON.stringify(mesg)).join('\n'); const got = await mkPage('', fail).run('partRun("x")'); assert.deepStrictEqual([got.ok, got.why], [false, 'already exists']);
 const none = [{ t: 'err', d: 'not recognized\n' }, { t: 'exit', code: 1 }].map((mesg) => JSON.stringify(mesg)).join('\n'); assert.strictEqual((await mkPage('', none).run('partRun("x")')).why, 'not recognized'); const rows = [{ t: 'out', d: '{"ok":false,"errors":1}\n' }, { t: 'exit', code: 3 }].map((mesg) => JSON.stringify(mesg)).join('\n'); assert.strictEqual((await mkPage('', rows).run('partRun("x")')).ok, true);
 assert.strictEqual((await mkPage('', null).run('partRun("x")')).why, 'server error 500'); });

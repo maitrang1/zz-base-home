@@ -8,7 +8,8 @@
     "h1_line2": "Pracuj Rychleji",
     "sub": "Žádný účet. Žádná smlouva. Žádná platba.",
     "loop_lead": "Často vytváříme nové aplikace.",
-    "loop_body": "Až bude aplikace hotová, pošleme ti jeden e-mail. Žádný spam. Kdykoliv se odhlásíš."
+    "loop_body": "Až bude aplikace hotová, pošleme ti jeden e-mail. Žádný spam. Kdykoliv se odhlásíš.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "O Nás | Mějte Rychle. Pracujte Rychleji. Zdarma.",
@@ -31,7 +32,7 @@
     "help_head": "KDO NÁM POMÁHÁ",
     "help_body": "Cloudflare (hosting), Google (formuláře, e-mail, reklamy na některých stránkách) a Ko-fi, PayPal nebo USDT (dary). Vaše údaje mohou opustit vaši zemi.",
     "brow_head": "VE VAŠEM PROHLÍŽEČI",
-    "brow_body": "Ukládáme váš jazyk, polohu a e-maily zadané do formulářů. Smazat je můžete v nastavení prohlížeče.",
+    "brow_body": "Ukládáme váš jazyk, polohu a e-maily zadané do formulářů. Smazat je můžete v nastavení prohlížeče. Reklamy Google na některých stránkách mohou také ukládat cookies.",
     "choi_head": "VAŠE MOŽNOSTI",
     "choi_body": "Údaje uchováváme, dokud nepožádáte o jejich smazání. Chcete-li je vidět, opravit, smazat nebo zastavit e-maily, pište na zzown.com@gmail.com. Odpovíme do 10 dnů."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Kontakt | Jedna E-mailová Adresa pro Každou Otázku",
     "updated": "260405 · Otázky, potíže nebo nápady: napište a odpovíme.",
-    "cta_one": "Chtěli byste aplikaci na nudný úkol? Popište ho jednou větou. Váš nápad se může stát naší další bezplatnou aplikací.",
-    "cta_two": "Chcete naši další bezplatnou aplikaci jako první? Nechte nám e-mail. Píšeme, jen když je něco hotové, a odhlásit se můžete kdykoli."
+    "idea_lead": "Chtěli byste aplikaci na nudný úkol?",
+    "idea_body": "Popište ho jednou větou. Váš nápad se může stát naší další bezplatnou aplikací."
   },
   "pricing_policy": {
     "page_title": "Ceník | Aplikace Zdarma pro Osobní Použití",

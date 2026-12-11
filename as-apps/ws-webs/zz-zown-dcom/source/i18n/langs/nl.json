@@ -8,7 +8,8 @@
     "h1_line2": "Sneller Werken",
     "sub": "Geen account. Geen contract. Geen betaling.",
     "loop_lead": "We maken vaak nieuwe apps.",
-    "loop_body": "Als een app klaar is, sturen we je één e-mail. Geen spam. Schrijf je uit wanneer je wilt."
+    "loop_body": "Als een app klaar is, sturen we je één e-mail. Geen spam. Schrijf je uit wanneer je wilt.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "Over Ons | Snel Hebben. Sneller Werken. Met Gratis Apps.",
@@ -31,7 +32,7 @@
     "help_head": "WIE ONS HELPT",
     "help_body": "Cloudflare (hosting), Google (formulieren, e-mail, advertenties op sommige pagina's) en Ko-fi, PayPal of USDT (donaties). Je gegevens kunnen je land verlaten.",
     "brow_head": "IN JE BROWSER",
-    "brow_body": "We bewaren je taal, locatie en de e-mailadressen uit de formulieren. Je kunt ze wissen in de browserinstellingen.",
+    "brow_body": "We bewaren je taal, locatie en de e-mailadressen uit de formulieren. Je kunt ze wissen in de browserinstellingen. Google-advertenties op sommige pagina’s kunnen ook cookies plaatsen.",
     "choi_head": "JOUW KEUZES",
     "choi_body": "We bewaren je gegevens tot je vraagt ze te wissen. Inzien, verbeteren, wissen of e-mails stoppen: zzown.com@gmail.com. We antwoorden binnen 10 dagen."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Contact | Eén E-mailadres voor Elke Vraag",
     "updated": "260405 · Vragen, problemen of ideeën: mail ons en we antwoorden.",
-    "cta_one": "Wil je een app voor je saaie klus? Beschrijf die in één regel. Jouw idee wordt misschien onze volgende gratis app.",
-    "cta_two": "Wil je onze volgende gratis app als eerste? Laat je e-mail achter. We mailen alleen als er iets klaar is, en je kunt altijd stoppen."
+    "idea_lead": "Wil je een app voor je saaie klus?",
+    "idea_body": "Beschrijf die in één regel. Jouw idee wordt misschien onze volgende gratis app."
   },
   "pricing_policy": {
     "page_title": "Prijzen | Onze Apps Zijn Gratis voor Privégebruik",

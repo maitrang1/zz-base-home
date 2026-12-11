@@ -8,6 +8,7 @@ Added: list pages at `/trust-legal/` and `/landing-pages/` with date, title and 
 Changed: landing pages now work like posts, at `/vi/pages/<name>/` with shorter names. Old addresses redirect (`redi_list`).
 Changed: legal pages have two-word addresses, for example `/privacy-policy/` (no redirects from the short ones). `/contact/` is its own page with the message form and two lines under it; the footer Contact link points there (the home page keeps `/#contact`). The About page is listed on `/trust-legal/`. Site text says "app", not "tool".
 Changed: the Privacy Policy says Google ads may set cookies.
+Changed: the header and footer menus open on mouse hover; phones still tap.
 Fixed: running the tests can no longer publish a test site to the live website.
 ## 2026-12-03
 Changed: `serve` now opens on port 4100 by default, because the scheduler holds 4000. Use `--port` to pick another.

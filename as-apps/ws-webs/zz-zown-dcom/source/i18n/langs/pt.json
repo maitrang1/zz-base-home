@@ -8,7 +8,8 @@
     "h1_line2": "Trabalhe Mais Rápido",
     "sub": "Sem conta. Sem contrato. Sem pagamento.",
     "loop_lead": "Criamos apps novas com frequência.",
-    "loop_body": "Quando um app fica pronto, enviamos um único e-mail. Nada de spam. Saia quando quiser."
+    "loop_body": "Quando um app fica pronto, enviamos um único e-mail. Nada de spam. Saia quando quiser.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "Sobre Nós | Tenha Rápido. Trabalhe Mais Rápido. Apps Grátis.",
@@ -31,7 +32,7 @@
     "help_head": "QUEM NOS AJUDA",
     "help_body": "Cloudflare (hospedagem), Google (formulários, e-mail, anúncios em algumas páginas) e Ko-fi, PayPal ou USDT (doações). Seus dados podem sair do seu país.",
     "brow_head": "NO SEU NAVEGADOR",
-    "brow_body": "Salvamos seu idioma, sua localização e os e-mails digitados nos formulários. Você pode apagá-los nas configurações do navegador.",
+    "brow_body": "Salvamos seu idioma, sua localização e os e-mails digitados nos formulários. Você pode apagá-los nas configurações do navegador. Anúncios do Google em algumas páginas também podem gravar cookies.",
     "choi_head": "SUAS ESCOLHAS",
     "choi_body": "Guardamos seus dados até você pedir a exclusão. Para ver, corrigir, excluir ou parar os e-mails: zzown.com@gmail.com. Respondemos em até 10 dias."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Fale Conosco | Um Só E-mail para Toda Pergunta",
     "updated": "260405 · Dúvidas, problemas ou ideias: escreva e nós respondemos.",
-    "cta_one": "Queria um app para sua tarefa chata? Descreva em uma linha. Sua ideia pode virar nosso próximo app grátis.",
-    "cta_two": "Quer nosso próximo app grátis primeiro? Deixe seu e-mail. Só escrevemos quando algo fica pronto, e você sai quando quiser."
+    "idea_lead": "Queria um app para sua tarefa chata?",
+    "idea_body": "Descreva em uma linha. Sua ideia pode virar nosso próximo app grátis."
   },
   "pricing_policy": {
     "page_title": "Preços | Apps Grátis para Uso Pessoal",

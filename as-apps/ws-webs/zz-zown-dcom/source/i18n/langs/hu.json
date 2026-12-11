@@ -8,7 +8,8 @@
     "h1_line2": "Dolgozz Gyorsabban",
     "sub": "Nincs fiók. Nincs szerződés. Nincs fizetés.",
     "loop_lead": "Gyakran készítünk új alkalmazásokat.",
-    "loop_body": "Amint elkészül egy alkalmazás, küldünk neked egyetlen e-mailt. Semmi spam. Bármikor leiratkozhatsz."
+    "loop_body": "Amint elkészül egy alkalmazás, küldünk neked egyetlen e-mailt. Semmi spam. Bármikor leiratkozhatsz.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "Rólunk | Gyorsan Meglesz. Gyorsabb Munka. Ingyen.",
@@ -31,7 +32,7 @@
     "help_head": "KI SEGÍT NEKÜNK",
     "help_body": "Cloudflare (tárhely), Google (űrlapok, e-mail, hirdetések egyes oldalakon), valamint Ko-fi, PayPal vagy USDT (adományok). Adatai elhagyhatják az országát.",
     "brow_head": "AZ ÖN BÖNGÉSZŐJÉBEN",
-    "brow_body": "Elmentjük a nyelvet, a helyet és az űrlapokba írt e-mail-címeket. A böngésző beállításaiban törölheti őket.",
+    "brow_body": "Elmentjük a nyelvet, a helyet és az űrlapokba írt e-mail-címeket. A böngésző beállításaiban törölheti őket. Egyes oldalakon a Google-hirdetések is elhelyezhetnek sütiket.",
     "choi_head": "VÁLASZTÁSI LEHETŐSÉGEK",
     "choi_body": "Addig őrizzük adatait, amíg törlést nem kér. Megtekintés, javítás, törlés vagy az e-mailek leállítása: zzown.com@gmail.com. 10 napon belül válaszolunk."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Kapcsolat | Egyetlen E-mail Cím Minden Kérdéshez",
     "updated": "260405 · Kérdés, gond vagy ötlet: írjon, és válaszolunk.",
-    "cta_one": "Jó lenne egy alkalmazás az unalmas feladatra? Írja le egy sorban. Az ötletéből lehet a következő ingyenes alkalmazásunk.",
-    "cta_two": "Elsőként kérné a következő ingyenes alkalmazásunkat? Hagyja meg e-mail-címét. Csak akkor írunk, ha valami elkészült, és bármikor leiratkozhat."
+    "idea_lead": "Jó lenne egy alkalmazás az unalmas feladatra?",
+    "idea_body": "Írja le egy sorban. Az ötletéből lehet a következő ingyenes alkalmazásunk."
   },
   "pricing_policy": {
     "page_title": "Árak | Alkalmazásaink Magáncélra Ingyenesek",

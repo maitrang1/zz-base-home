@@ -8,7 +8,8 @@
     "h1_line2": "Työskentele Nopeammin",
     "sub": "Ei tiliä. Ei sopimusta. Ei maksuja.",
     "loop_lead": "Teemme usein uusia sovelluksia.",
-    "loop_body": "Kun sovellus on valmis, lähetämme sinulle yhden sähköpostin. Ei roskapostia. Peru tilaus milloin vain."
+    "loop_body": "Kun sovellus on valmis, lähetämme sinulle yhden sähköpostin. Ei roskapostia. Peru tilaus milloin vain.",
+    "mail_label": "Sähköposti:"
   },
   "about": {
     "page_title": "Meistä | Saa Nopeasti. Työskentele Nopeammin. Ilmaiseksi.",
@@ -31,7 +32,7 @@
     "help_head": "KUKA AUTTAA MEITÄ",
     "help_body": "Cloudflare (palvelin), Google (lomakkeet, sähköposti, mainokset joillakin sivuilla) sekä Ko-fi, PayPal tai USDT (lahjoitukset). Tietosi voivat siirtyä pois maastasi.",
     "brow_head": "SELAIMESSASI",
-    "brow_body": "Tallennamme kielesi, sijaintisi ja lomakkeisiin kirjoitetut sähköpostiosoitteet. Voit poistaa ne selaimen asetuksista.",
+    "brow_body": "Tallennamme kielesi, sijaintisi ja lomakkeisiin kirjoitetut sähköpostiosoitteet. Voit poistaa ne selaimen asetuksista. Joidenkin sivujen Google-mainokset voivat myös asettaa evästeitä.",
     "choi_head": "VALINTASI",
     "choi_body": "Säilytämme tietosi, kunnes pyydät poistamaan ne. Jos haluat nähdä, korjata tai poistaa ne tai lopettaa viestit: zzown.com@gmail.com. Vastaamme 10 päivän kuluessa."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Ota Yhteyttä | Yksi Sähköpostiosoite Kaikkiin Kysymyksiin",
     "updated": "260405 · Kysymys, ongelma tai idea: kirjoita, niin vastaamme.",
-    "cta_one": "Haluatko sovelluksen tylsään tehtävään? Kuvaile se yhdellä rivillä. Ideastasi voi tulla seuraava ilmainen sovelluksemme.",
-    "cta_two": "Haluatko seuraavan ilmaisen sovelluksemme ensimmäisenä? Jätä sähköpostisi. Kirjoitamme vain, kun jotain on valmista, ja voit lopettaa milloin vain."
+    "idea_lead": "Haluatko sovelluksen tylsään tehtävään?",
+    "idea_body": "Kuvaile se yhdellä rivillä. Ideastasi voi tulla seuraava ilmainen sovelluksemme."
   },
   "pricing_policy": {
     "page_title": "Hinnat | Sovellukset Ilmaisia Omaan Käyttöön",

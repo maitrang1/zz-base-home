@@ -8,7 +8,8 @@
     "h1_line2": "Radi Brže",
     "sub": "Bez računa. Bez ugovora. Bez plaćanja.",
     "loop_lead": "Često pravimo nove aplikacije.",
-    "loop_body": "Kada je aplikacija spremna, pošaljemo ti jedan e-mail. Bez spama. Odjavi se kad god želiš."
+    "loop_body": "Kada je aplikacija spremna, pošaljemo ti jedan e-mail. Bez spama. Odjavi se kad god želiš.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "O Nama | Imajte Brzo. Radite Brže. Besplatne Aplikacije.",
@@ -31,7 +32,7 @@
     "help_head": "TKO NAM POMAŽE",
     "help_body": "Cloudflare (hosting), Google (obrasci, e-mail, oglasi na nekim stranicama) te Ko-fi, PayPal ili USDT (donacije). Vaši podaci mogu izaći iz vaše države.",
     "brow_head": "U VAŠEM PREGLEDNIKU",
-    "brow_body": "Spremamo vaš jezik, lokaciju i e-mail adrese upisane u obrasce. Možete ih obrisati u postavkama preglednika.",
+    "brow_body": "Spremamo vaš jezik, lokaciju i e-mail adrese upisane u obrasce. Možete ih obrisati u postavkama preglednika. Google oglasi na nekim stranicama također mogu postaviti kolačiće.",
     "choi_head": "VAŠI IZBORI",
     "choi_body": "Čuvamo vaše podatke dok ne zatražite brisanje. Za uvid, ispravak, brisanje ili prestanak e-mailova: zzown.com@gmail.com. Odgovaramo u roku od 10 dana."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Kontakt | Jedna E-adresa za Svako Pitanje",
     "updated": "260405 · Pitanja, problemi ili ideje: pišite i odgovorit ćemo.",
-    "cta_one": "Želite aplikaciju za dosadan zadatak? Opišite ga u jednom retku. Vaša ideja može postati naša sljedeća besplatna aplikacija.",
-    "cta_two": "Želite prvi dobiti našu sljedeću besplatnu aplikaciju? Ostavite e-mail. Pišemo samo kad je nešto spremno, a odjaviti se možete bilo kada."
+    "idea_lead": "Želite aplikaciju za dosadan zadatak?",
+    "idea_body": "Opišite ga u jednom retku. Vaša ideja može postati naša sljedeća besplatna aplikacija."
   },
   "pricing_policy": {
     "page_title": "Cijene | Aplikacije Besplatne za Osobnu Upotrebu",

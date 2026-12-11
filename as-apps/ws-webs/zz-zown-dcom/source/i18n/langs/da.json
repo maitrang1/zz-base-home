@@ -8,7 +8,8 @@
     "h1_line2": "Arbejd Hurtigere",
     "sub": "Ingen konto. Ingen kontrakt. Ingen betaling.",
     "loop_lead": "Vi laver ofte nye apps.",
-    "loop_body": "Når en app er klar, sender vi dig én e-mail. Ingen spam. Afmeld når som helst."
+    "loop_body": "Når en app er klar, sender vi dig én e-mail. Ingen spam. Afmeld når som helst.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "Om Os | Få Hurtigt. Arbejd Hurtigere. Med Gratis Apps.",
@@ -31,7 +32,7 @@
     "help_head": "HVEM HJÆLPER OS",
     "help_body": "Cloudflare (hosting), Google (formularer, e-mail, annoncer på nogle sider) og Ko-fi, PayPal eller USDT (donationer). Dine data kan forlade dit land.",
     "brow_head": "I DIN BROWSER",
-    "brow_body": "Vi gemmer dit sprog, din placering og e-mails skrevet i formularerne. Du kan slette dem i browserens indstillinger.",
+    "brow_body": "Vi gemmer dit sprog, din placering og e-mails skrevet i formularerne. Du kan slette dem i browserens indstillinger. Google-annoncer på nogle sider kan også sætte cookies.",
     "choi_head": "DINE VALG",
     "choi_body": "Vi gemmer dine data, indtil du beder os slette dem. Vil du se, rette eller slette dem, eller stoppe e-mails: zzown.com@gmail.com. Vi svarer inden for 10 dage."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Kontakt Os | Én E-mailadresse til Alle Spørgsmål",
     "updated": "260405 · Spørgsmål, problemer eller idéer: skriv, så svarer vi.",
-    "cta_one": "Ønsker du en app til din kedelige opgave? Beskriv den på én linje. Din idé kan blive vores næste gratis app.",
-    "cta_two": "Vil du have vores næste gratis app først? Efterlad din e-mail. Vi skriver kun, når noget er klar, og du kan melde fra når som helst."
+    "idea_lead": "Ønsker du en app til din kedelige opgave?",
+    "idea_body": "Beskriv den på én linje. Din idé kan blive vores næste gratis app."
   },
   "pricing_policy": {
     "page_title": "Priser | Vores Apps Er Gratis til Privat Brug",

@@ -19,7 +19,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:va
 #main{flex:1;}
 a{color:inherit;text-decoration:none;}
 :where(p,li,blockquote,td) a{color:var(--acc2);transition:color .2s,border-color .2s;}
-:where(p,li,blockquote,td) a:hover{color:var(--acce);}
+:where(p,li,blockquote,td) a:hover{color:var(--acc3);}
 .text-bold{font-weight:700;color:var(--text);}
 p{font-size:var(--p16);color:var(--text);line-height:var(--lh-para);margin-bottom:var(--p20);}
 
@@ -124,6 +124,13 @@ footer{margin-bottom:var(--p05);}
 .donate-heart{color:#e87eb0;font-size:var(--p15);line-height:1;}
 .donate-list{display:none;position:absolute;inset-inline-start:0;bottom:calc(100% + var(--p15) - 1px);background:var(--bg);border:var(--bdr);list-style:none;padding:var(--p10) 0;margin:0;z-index:100;}
 .donate-nav.open .donate-list{display:block;}.donate-list li{padding:5px 12px;font-size:var(--p14);white-space:nowrap;line-height:var(--lh-list);text-align:center;}.donate-list li a{color:var(--tex2);text-decoration:none;}.donate-list li a:hover{color:var(--cfff);}
+/* header + footer dropdowns open on hover with a mouse (touch keeps tap); the invisible bridge covers the gap to the list */
+@media (hover:hover){
+.lang-sel:hover .lang-list,.pages-nav:hover .pages-list,.donate-nav:hover .donate-list{display:block;}
+.lang-sel:hover::after,.pages-nav:hover::after,.donate-nav:hover::after{content:"";position:absolute;width:100%;min-width:150px;height:calc(var(--p15) + 2px);}
+.lang-sel:hover::after,.pages-nav:hover::after{top:100%;inset-inline-end:0;}
+.donate-nav:hover::after{bottom:100%;inset-inline-start:0;}
+}
 /* USDT donate modal */
 .usdt-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);padding:var(--p20);}
 .usdt-modal[hidden]{display:none;}

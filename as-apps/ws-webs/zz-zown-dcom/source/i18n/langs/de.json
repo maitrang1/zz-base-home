@@ -8,7 +8,8 @@
     "h1_line2": "Schneller arbeiten",
     "sub": "Kein Konto. Kein Vertrag. Keine Zahlung.",
     "loop_lead": "Wir bauen oft neue Apps.",
-    "loop_body": "Ist eine App fertig, schicken wir dir eine einzige E-Mail. Kein Spam. Du kannst jederzeit aussteigen."
+    "loop_body": "Ist eine App fertig, schicken wir dir eine einzige E-Mail. Kein Spam. Du kannst jederzeit aussteigen.",
+    "mail_label": "E-Mail:"
   },
   "about": {
     "page_title": "Über Uns | Schnell Haben. Schneller Arbeiten. Mit Gratis-Apps.",
@@ -31,7 +32,7 @@
     "help_head": "WER UNS HILFT",
     "help_body": "Cloudflare (Hosting), Google (Formulare, E-Mail, Anzeigen auf einigen Seiten) und Ko-fi, PayPal oder USDT (Spenden). Deine Daten können dein Land verlassen.",
     "brow_head": "IN DEINEM BROWSER",
-    "brow_body": "Wir speichern deine Sprache, deinen Standort und in Formulare eingegebene E-Mail-Adressen. Du kannst sie in den Browser-Einstellungen löschen.",
+    "brow_body": "Wir speichern deine Sprache, deinen Standort und in Formulare eingegebene E-Mail-Adressen. Du kannst sie in den Browser-Einstellungen löschen. Google-Anzeigen auf manchen Seiten können auch Cookies setzen.",
     "choi_head": "DEINE WAHL",
     "choi_body": "Wir behalten deine Daten, bis du um Löschung bittest. Zum Einsehen, Berichtigen oder Löschen oder um E-Mails zu stoppen: zzown.com@gmail.com. Wir antworten innerhalb von 10 Tagen."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Kontakt | Eine E-Mail-Adresse für Jede Frage",
     "updated": "260405 · Fragen, Probleme oder Ideen: Schreib uns und wir antworten.",
-    "cta_one": "Soll eine App deine lästige Aufgabe erledigen? Beschreib sie in einer Zeile. Deine Idee wird vielleicht unsere nächste Gratis-App.",
-    "cta_two": "Willst du unsere nächste Gratis-App zuerst? Hinterlass deine E-Mail. Wir schreiben nur, wenn etwas fertig ist, und du kannst jederzeit gehen."
+    "idea_lead": "Soll eine App deine lästige Aufgabe erledigen?",
+    "idea_body": "Beschreib sie in einer Zeile. Deine Idee wird vielleicht unsere nächste Gratis-App."
   },
   "pricing_policy": {
     "page_title": "Preise | Unsere Apps Sind Privat Kostenlos",

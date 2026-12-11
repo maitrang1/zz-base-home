@@ -8,7 +8,8 @@
     "h1_line2": "Travaillez Plus Vite",
     "sub": "Pas de compte. Pas de contrat. Pas de paiement.",
     "loop_lead": "Nous créons souvent de nouvelles applis.",
-    "loop_body": "Quand une appli est prête, nous vous envoyons un seul e-mail. Pas de spam. Partez quand vous voulez."
+    "loop_body": "Quand une appli est prête, nous vous envoyons un seul e-mail. Pas de spam. Partez quand vous voulez.",
+    "mail_label": "E-mail :"
   },
   "about": {
     "page_title": "À Propos | Obtenez Vite. Travaillez Mieux. Applis Gratuites.",
@@ -31,7 +32,7 @@
     "help_head": "QUI NOUS AIDE",
     "help_body": "Cloudflare (hébergement), Google (formulaires, e-mails, publicités sur certaines pages) et Ko-fi, PayPal ou USDT (dons). Vos données peuvent quitter votre pays.",
     "brow_head": "DANS VOTRE NAVIGATEUR",
-    "brow_body": "Nous enregistrons votre langue, votre lieu et les e-mails saisis dans les formulaires. Vous pouvez les effacer dans les réglages du navigateur.",
+    "brow_body": "Nous enregistrons votre langue, votre lieu et les e-mails saisis dans les formulaires. Vous pouvez les effacer dans les réglages du navigateur. Les annonces Google sur certaines pages peuvent aussi déposer des cookies.",
     "choi_head": "VOS CHOIX",
     "choi_body": "Nous gardons vos données jusqu'à ce que vous demandiez leur suppression. Pour les consulter, les corriger, les supprimer ou arrêter les e-mails : zzown.com@gmail.com. Nous répondons sous 10 jours."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Contactez-Nous | Une Seule Adresse pour Toute Question",
     "updated": "260405 · Question, problème ou idée : écrivez-nous et nous répondrons.",
-    "cta_one": "Envie d'une appli pour votre corvée ? Décrivez-la en une ligne. Votre idée pourrait devenir notre prochaine appli gratuite.",
-    "cta_two": "Envie d'avoir notre prochaine appli gratuite en premier ? Laissez votre e-mail. Nous écrivons seulement quand c'est prêt, et vous partez quand vous voulez."
+    "idea_lead": "Envie d'une appli pour votre corvée ?",
+    "idea_body": "Décrivez-la en une ligne. Votre idée pourrait devenir notre prochaine appli gratuite."
   },
   "pricing_policy": {
     "page_title": "Tarifs | Applis Gratuites pour un Usage Personnel",

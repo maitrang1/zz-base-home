@@ -8,7 +8,8 @@
     "h1_line2": "Trabaja Más Rápido",
     "sub": "Sin cuenta. Sin contrato. Sin pago.",
     "loop_lead": "Creamos apps nuevas a menudo.",
-    "loop_body": "Cuando una app está lista, te enviamos un solo correo. Nada de spam. Te vas cuando quieras."
+    "loop_body": "Cuando una app está lista, te enviamos un solo correo. Nada de spam. Te vas cuando quieras.",
+    "mail_label": "Correo:"
   },
   "about": {
     "page_title": "Sobre Nosotros | Ten Rápido. Trabaja Más Rápido. Con Apps Gratis.",
@@ -31,7 +32,7 @@
     "help_head": "QUIÉN NOS AYUDA",
     "help_body": "Cloudflare (alojamiento), Google (formularios, correo, anuncios en algunas páginas) y Ko-fi, PayPal o USDT (donaciones). Tus datos pueden salir de tu país.",
     "brow_head": "EN TU NAVEGADOR",
-    "brow_body": "Guardamos tu idioma, tu ubicación y los correos escritos en los formularios. Puedes borrarlos en los ajustes del navegador.",
+    "brow_body": "Guardamos tu idioma, tu ubicación y los correos escritos en los formularios. Puedes borrarlos en los ajustes del navegador. Los anuncios de Google en algunas páginas también pueden usar cookies.",
     "choi_head": "TUS OPCIONES",
     "choi_body": "Conservamos tus datos hasta que nos pidas borrarlos. Para verlos, corregirlos o borrarlos, o dejar de recibir correos: zzown.com@gmail.com. Respondemos en 10 días."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Contáctanos | Un Solo Correo para Cada Pregunta",
     "updated": "260405 · Dudas, problemas o ideas: escríbenos y te responderemos.",
-    "cta_one": "¿Quieres una app que haga tu tarea aburrida? Descríbela en una línea. Tu idea puede ser nuestra próxima app gratis.",
-    "cta_two": "¿Quieres nuestra próxima app gratis antes que nadie? Deja tu correo. Solo escribimos cuando hay algo listo, y puedes salir cuando quieras."
+    "idea_lead": "¿Quieres una app que haga tu tarea aburrida?",
+    "idea_body": "Descríbela en una línea. Tu idea puede ser nuestra próxima app gratis."
   },
   "pricing_policy": {
     "page_title": "Precios | Apps Gratis para Uso Personal",

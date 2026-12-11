@@ -8,7 +8,8 @@
     "h1_line2": "Magtrabaho Nang Mas Mabilis",
     "sub": "Walang account. Walang kontrata. Walang bayad.",
     "loop_lead": "Madalas kaming gumagawa ng mga bagong app.",
-    "loop_body": "Kapag handa na ang isang app, isang beses ka naming e-email. Walang spam. Mag-unsubscribe anumang oras."
+    "loop_body": "Kapag handa na ang isang app, isang beses ka naming e-email. Walang spam. Mag-unsubscribe anumang oras.",
+    "mail_label": "Email:"
   },
   "about": {
     "page_title": "Tungkol sa Amin | Kunin Agad. Magtrabaho Nang Mabilis. Libre.",
@@ -31,7 +32,7 @@
     "help_head": "SINO ANG TUMUTULONG SA AMIN",
     "help_body": "Cloudflare (hosting), Google (mga form, email, ad sa ilang pahina), at Ko-fi, PayPal, o USDT (donasyon). Maaaring lumabas sa bansa mo ang iyong data.",
     "brow_head": "SA IYONG BROWSER",
-    "brow_body": "Sine-save namin ang wika, lokasyon, at mga email na inilagay sa form. Mabubura mo ang mga ito sa settings ng browser.",
+    "brow_body": "Sine-save namin ang wika, lokasyon, at mga email na inilagay sa form. Mabubura mo ang mga ito sa settings ng browser. Maaari ring maglagay ng cookies ang mga ad ng Google sa ilang page.",
     "choi_head": "ANG IYONG PAGPIPILIAN",
     "choi_body": "Itinatago namin ang iyong data hanggang ipabura mo ito. Para makita, itama, burahin, o ihinto ang mga email: zzown.com@gmail.com. Sumasagot kami sa loob ng 10 araw."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Makipag-ugnayan | Isang Email para sa Bawat Tanong",
     "updated": "260405 · Tanong, problema, o ideya: sumulat at sasagot kami.",
-    "cta_one": "Gusto mo ng app para sa nakakabagot mong gawain? Ilarawan ito sa isang linya. Baka ang ideya mo ang susunod naming libreng app.",
-    "cta_two": "Gusto mo bang mauna sa susunod naming libreng app? Iwan ang email mo. Sumusulat lang kami kapag may handa na, at puwede kang umalis anumang oras."
+    "idea_lead": "Gusto mo ng app para sa nakakabagot mong gawain?",
+    "idea_body": "Ilarawan ito sa isang linya. Baka ang ideya mo ang susunod naming libreng app."
   },
   "pricing_policy": {
     "page_title": "Presyo | Libreng Apps para sa Personal na Gamit",

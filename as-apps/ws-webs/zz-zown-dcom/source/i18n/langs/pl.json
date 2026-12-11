@@ -8,7 +8,8 @@
     "h1_line2": "Pracuj Szybciej",
     "sub": "Bez konta. Bez umowy. Bez opłat.",
     "loop_lead": "Często tworzymy nowe aplikacje.",
-    "loop_body": "Gdy aplikacja jest gotowa, wysyłamy ci jeden e-mail. Bez spamu. Wypisz się, kiedy chcesz."
+    "loop_body": "Gdy aplikacja jest gotowa, wysyłamy ci jeden e-mail. Bez spamu. Wypisz się, kiedy chcesz.",
+    "mail_label": "E-mail:"
   },
   "about": {
     "page_title": "O Nas | Miej Szybko. Pracuj Szybciej. Darmowe Aplikacje.",
@@ -31,7 +32,7 @@
     "help_head": "KTO NAM POMAGA",
     "help_body": "Cloudflare (hosting), Google (formularze, e-mail, reklamy na niektórych stronach) oraz Ko-fi, PayPal lub USDT (darowizny). Twoje dane mogą opuścić twój kraj.",
     "brow_head": "W TWOJEJ PRZEGLĄDARCE",
-    "brow_body": "Zapisujemy język, lokalizację i e-maile wpisane w formularzach. Możesz je usunąć w ustawieniach przeglądarki.",
+    "brow_body": "Zapisujemy język, lokalizację i e-maile wpisane w formularzach. Możesz je usunąć w ustawieniach przeglądarki. Reklamy Google na niektórych stronach też mogą zapisywać pliki cookie.",
     "choi_head": "TWOJE WYBORY",
     "choi_body": "Przechowujemy dane, dopóki nie poprosisz o ich usunięcie. Aby je zobaczyć, poprawić, usunąć lub zatrzymać e-maile: zzown.com@gmail.com. Odpowiadamy w ciągu 10 dni."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Kontakt | Jeden Adres E-mail na Każde Pytanie",
     "updated": "260405 · Pytania, problemy lub pomysły: napisz, a odpowiemy.",
-    "cta_one": "Chcesz aplikacji do nudnego zadania? Opisz je w jednym zdaniu. Twój pomysł może stać się naszą kolejną darmową aplikacją.",
-    "cta_two": "Chcesz dostać naszą kolejną darmową aplikację jako pierwszy? Zostaw e-mail. Piszemy tylko, gdy coś jest gotowe, a wypisać się możesz zawsze."
+    "idea_lead": "Chcesz aplikacji do nudnego zadania?",
+    "idea_body": "Opisz je w jednym zdaniu. Twój pomysł może stać się naszą kolejną darmową aplikacją."
   },
   "pricing_policy": {
     "page_title": "Cennik | Aplikacje Darmowe do Użytku Osobistego",

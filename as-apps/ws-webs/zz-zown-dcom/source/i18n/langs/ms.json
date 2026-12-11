@@ -8,7 +8,8 @@
     "h1_line2": "Bekerja Lebih Cepat",
     "sub": "Tiada akaun. Tiada kontrak. Tiada bayaran.",
     "loop_lead": "Kami kerap membina aplikasi baru.",
-    "loop_body": "Apabila sesuatu aplikasi siap, kami hantar satu e-mel kepada anda. Tiada spam. Berhenti langgan bila-bila masa."
+    "loop_body": "Apabila sesuatu aplikasi siap, kami hantar satu e-mel kepada anda. Tiada spam. Berhenti langgan bila-bila masa.",
+    "mail_label": "E-mel:"
   },
   "about": {
     "page_title": "Tentang Kami | Milik Cepat. Kerja Lebih Cepat. Percuma.",
@@ -31,7 +32,7 @@
     "help_head": "SIAPA YANG MEMBANTU KAMI",
     "help_body": "Cloudflare (pengehosan), Google (borang, e-mel, iklan pada sesetengah halaman), serta Ko-fi, PayPal atau USDT (derma). Data anda mungkin keluar dari negara anda.",
     "brow_head": "DALAM PELAYAR ANDA",
-    "brow_body": "Kami menyimpan bahasa, lokasi dan e-mel yang diisi dalam borang. Anda boleh memadamnya dalam tetapan pelayar.",
+    "brow_body": "Kami menyimpan bahasa, lokasi dan e-mel yang diisi dalam borang. Anda boleh memadamnya dalam tetapan pelayar. Iklan Google pada sesetengah halaman juga boleh menetapkan kuki.",
     "choi_head": "PILIHAN ANDA",
     "choi_body": "Kami menyimpan data anda sehingga anda meminta kami memadamnya. Untuk melihat, membetulkan, memadam atau menghentikan e-mel: zzown.com@gmail.com. Kami membalas dalam 10 hari."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Hubungi Kami | Satu E-mel untuk Setiap Soalan",
     "updated": "260405 · Soalan, masalah atau idea: tulis dan kami akan jawab.",
-    "cta_one": "Mahu aplikasi buat tugas membosankan anda? Terangkan dalam satu baris. Idea anda mungkin jadi aplikasi percuma kami seterusnya.",
-    "cta_two": "Mahu aplikasi percuma kami seterusnya dahulu? Tinggalkan e-mel anda. Kami tulis hanya bila sesuatu siap, dan anda boleh berhenti bila-bila masa."
+    "idea_lead": "Mahu aplikasi buat tugas membosankan anda?",
+    "idea_body": "Terangkan dalam satu baris. Idea anda mungkin jadi aplikasi percuma kami seterusnya."
   },
   "pricing_policy": {
     "page_title": "Harga | Aplikasi Percuma untuk Kegunaan Peribadi",

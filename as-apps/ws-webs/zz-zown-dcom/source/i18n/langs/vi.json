@@ -8,7 +8,8 @@
     "h1_line2": "Làm Việc Nhanh Hơn",
     "sub": "Không tài khoản. Không hợp đồng. Không thanh toán.",
     "loop_lead": "Chúng tôi thường tạo ứng dụng mới.",
-    "loop_body": "Khi một ứng dụng sẵn sàng, chúng tôi gửi cho bạn một email duy nhất. Không spam. Hủy bất cứ lúc nào."
+    "loop_body": "Khi một ứng dụng sẵn sàng, chúng tôi gửi cho bạn một email duy nhất. Không spam. Hủy bất cứ lúc nào.",
+    "mail_label": "Email:"
   },
   "about": {
     "page_title": "Về Chúng Tôi | Sở Hữu Nhanh. Làm Nhanh Hơn. Miễn Phí.",
@@ -31,7 +32,7 @@
     "help_head": "AI HỖ TRỢ CHÚNG TÔI",
     "help_body": "Cloudflare (lưu trữ web), Google (biểu mẫu, email, quảng cáo trên một số trang) và Ko-fi, PayPal hoặc USDT (ủng hộ). Dữ liệu của bạn có thể được chuyển ra nước ngoài.",
     "brow_head": "TRONG TRÌNH DUYỆT CỦA BẠN",
-    "brow_body": "Chúng tôi lưu ngôn ngữ, vị trí và email đã nhập trong biểu mẫu. Bạn có thể xóa trong cài đặt trình duyệt.",
+    "brow_body": "Chúng tôi lưu ngôn ngữ, vị trí và email đã nhập trong biểu mẫu. Bạn có thể xóa trong cài đặt trình duyệt. Quảng cáo Google trên một số trang cũng có thể đặt cookie.",
     "choi_head": "LỰA CHỌN CỦA BẠN",
     "choi_body": "Chúng tôi giữ dữ liệu đến khi bạn yêu cầu xóa. Để xem, sửa, xóa hoặc ngừng nhận email: zzown.com@gmail.com. Chúng tôi trả lời trong 10 ngày."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Liên Hệ | Một Email Cho Mọi Câu Hỏi",
     "updated": "260405 · Câu hỏi, sự cố hay ý tưởng: hãy viết, chúng tôi sẽ trả lời.",
-    "cta_one": "Muốn có ứng dụng làm thay việc nhàm chán? Mô tả trong một dòng. Ý tưởng của bạn có thể là ứng dụng miễn phí tiếp theo.",
-    "cta_two": "Muốn nhận ứng dụng miễn phí tiếp theo sớm nhất? Để lại email. Chúng tôi chỉ viết khi có sản phẩm, và bạn hủy lúc nào cũng được."
+    "idea_lead": "Muốn có ứng dụng làm thay việc nhàm chán?",
+    "idea_body": "Mô tả trong một dòng. Ý tưởng của bạn có thể là ứng dụng miễn phí tiếp theo."
   },
   "pricing_policy": {
     "page_title": "Chính Sách Giá | Ứng Dụng Miễn Phí Cho Cá Nhân",

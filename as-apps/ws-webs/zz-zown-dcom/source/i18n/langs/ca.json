@@ -8,7 +8,8 @@
     "h1_line2": "Treballa Més Ràpid",
     "sub": "Sense compte. Sense contracte. Sense pagament.",
     "loop_lead": "Sovint fem apps noves.",
-    "loop_body": "Quan una app està a punt, t'enviem un sol correu. Gens d'spam. Dona't de baixa quan vulguis."
+    "loop_body": "Quan una app està a punt, t'enviem un sol correu. Gens d'spam. Dona't de baixa quan vulguis.",
+    "mail_label": "Correu:"
   },
   "about": {
     "page_title": "Sobre Nosaltres | Tingues Ràpid. Treballa Més Ràpid. Gratis.",
@@ -31,7 +32,7 @@
     "help_head": "QUI ENS AJUDA",
     "help_body": "Cloudflare (allotjament), Google (formularis, correu, anuncis en algunes pàgines) i Ko-fi, PayPal o USDT (donacions). Les teves dades poden sortir del teu país.",
     "brow_head": "AL TEU NAVEGADOR",
-    "brow_body": "Desem el teu idioma, la ubicació i els correus escrits als formularis. Pots esborrar-los a la configuració del navegador.",
+    "brow_body": "Desem el teu idioma, la ubicació i els correus escrits als formularis. Pots esborrar-los a la configuració del navegador. Els anuncis de Google en algunes pàgines també poden desar galetes.",
     "choi_head": "LES TEVES OPCIONS",
     "choi_body": "Conservem les dades fins que ens demanis esborrar-les. Per veure-les, corregir-les o esborrar-les, o per deixar de rebre correus: zzown.com@gmail.com. Responem en 10 dies."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Contacta'ns | Un Sol Correu per a Cada Pregunta",
     "updated": "260405 · Dubtes, problemes o idees: escriu-nos i et respondrem.",
-    "cta_one": "Voldries una app per a la tasca avorrida? Descriu-la en una línia. La teva idea pot ser la nostra pròxima app gratuïta.",
-    "cta_two": "Vols la nostra pròxima app gratuïta abans que ningú? Deixa el teu email. Només escrivim quan hi ha alguna cosa a punt, i pots marxar quan vulguis."
+    "idea_lead": "Voldries una app per a la tasca avorrida?",
+    "idea_body": "Descriu-la en una línia. La teva idea pot ser la nostra pròxima app gratuïta."
   },
   "pricing_policy": {
     "page_title": "Preus | Apps Gratuïtes per a Ús Personal",

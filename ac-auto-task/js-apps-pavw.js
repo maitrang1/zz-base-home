@@ -25,9 +25,9 @@ const note = make('p', { class: 'apps-line' }); const warn = pavwWarn(); const b
 const fill = () => { const text = find.value.toLowerCase(); const seen = rows.filter((part) => (part.full_name + ' ' + part.mail + ' ' + part.phon).toLowerCase().includes(text)); none.hidden = seen.length > 0;
 body.replaceChildren(...seen.map((part) => make('tr', {}, ...[['Name', part.full_name || '-'], ['Email', part.mail], ['Phone', part.phon || '-']].map(([labl, val]) => make('td', { 'data-labl': labl }, make('span', { text: val }))), make('td', { 'data-labl': 'Status' }, badge(part.stat)), make('td', { 'data-labl': 'Actions' }, make('div', { class: 'apps-acts' }, butn('open', () => partOpen(part.pubi, 'edit'), '', 'pencil'), butn('diary', () => partOpen(part.pubi, 'diary'), '', 'notebook-pen')))))); paintIcons(); };
 const back = butn('newer', () => { skip = Math.max(0, skip - PART.rows); load(); }, '', 'chevron-left'); const more = butn('older', () => { skip += PART.rows; load(); }, '', 'chevron-right');
-async function load() { const mine = ++turn; let cmdz = ''; try { cmdz = partList(stat.value, skip); } catch (erro) { warn.textContent = erro.message; return; } const [got, sums] = await Promise.all([partRun(cmdz), partRun(partStat())]); if (mine !== turn) return;
+async function load() { const mine = ++turn; let cmdz = ''; try { cmdz = partList(stat.value, skip); } catch (erro) { warn.textContent = erro.message; return; } const [got, sums] = await Promise.all([partRun(cmdz), partInfo()]); if (mine !== turn) return;
 warn.textContent = got.why; rows = got.ok ? got.doc.partners : []; back.disabled = skip === 0; more.disabled = rows.length < PART.rows;
-note.textContent = sums.ok ? sums.doc.partners + ' partners · ' + PART.stat.map((word) => sums.doc[word] + ' ' + word).join(' · ') + ' · data ' + sums.doc.data_path : ''; fill(); }
+note.textContent = sums && sums.ok ? sums.doc.partners + ' partners · ' + PART.stat.map((word) => sums.doc[word] + ' ' + word).join(' · ') + ' · data ' + sums.doc.data_path : ''; fill(); if (!got.ok) none.hidden = true; }
 find.addEventListener('input', fill); stat.addEventListener('change', () => { skip = 0; load(); });
 const table = make('table', { class: 'apps-tabl' }, make('thead', {}, make('tr', {}, ...['Name', 'Email', 'Phone', 'Status', 'Actions'].map((text) => make('th', { text })))), body);
 const card_ = make('div', { class: 'apps-card' }, make('div', { class: 'apps-cmdr' }, find, stat, butn('refresh', load, '', 'rotate-cw')), note, warn, table, none, make('div', { class: 'apps-btns' }, back, more));
@@ -43,7 +43,7 @@ const inpt = pavwInpt({ placeholder: 'email or partner id', 'aria-label': 'Partn
 return make('div', { class: 'apps-card' }, make('div', { class: 'apps-cmdr' }, inpt, butn('open', go, 'apps-prim', 'search'))); }
 function pavwEdit(actn, emit) {
 const box = make('div', { class: 'apps-cell' }); let turn = 0;
-const show = (part) => { const meta = Object.keys(part.meta || {}).length ? JSON.stringify(part.meta, null, 2) : 'none';
+const show = (part) => { PART.pick = part.pubi; const meta = Object.keys(part.meta || {}).length ? JSON.stringify(part.meta, null, 2) : 'none';
 const info = card('stored', ...[['id', part.pubi], ['folder', part.fold], ['status', part.stat], ['version', String(part.ver)], ['created', pavwWhen(part.created_ms)], ['changed', pavwWhen(part.updated_ms)]].map(([labl, val]) => make('p', { class: 'apps-line', text: labl + ': ' + val })), make('p', { class: 'apps-line', text: 'extra fields (read only):' }), make('pre', { class: 'apps-pre', text: meta }));
 const name = pavwInpt(); name.value = part.full_name; const phon = pavwInpt({ type: 'tel' }); phon.value = part.phon; const mail = pavwInpt({ type: 'email' }); mail.value = part.mail; const stat = pavwPick([['', 'keep ' + part.stat], ...PART.stat.slice(1).filter((word) => word !== part.stat).map((word) => [word, word])]);
 const changes = () => { const list = {}; if (name.value.trim() !== part.full_name) list.name = name.value.trim(); if (partPhon(phon.value.trim()) !== part.phon) list.phon = phon.value.trim(); if (mail.value.trim() !== part.mail) list.mail = mail.value.trim(); if (stat.value) list.stat = stat.value; return list; };
@@ -67,7 +67,7 @@ load(); return [{ node: box, span: 'two' }]; }
 function pavwImpo(actn, emit) {
 const path = pavwInpt({ placeholder: 'full path of a .csv or .jsonl file' }); const errs = make('pre', { class: 'apps-pre' });
 const say = (doc) => { errs.textContent = [...(doc.sample || []), doc.errors_file ? 'all errors: ' + doc.errors_file : ''].filter(Boolean).join('\n'); return doc.already_done ? 'already imported, nothing to do' : doc.rows + ' rows · ' + doc.created + ' new · ' + doc.updated + ' updated · ' + doc.same + ' same · ' + doc.errors + ' errors'; };
-const form = pavwForm({ titl: 'import', nodes: [pavwFiel('File on the computer that runs the hub', path), errs], build: (real) => partImpo(path.value.trim(), real), say: (doc) => say(doc), emit });
+const form = pavwForm({ titl: 'import', nodes: [pavwFiel('File on the computer that runs the hub', path), errs], build: (real) => { errs.textContent = ''; return partImpo(path.value.trim(), real); }, say, emit });
 return [{ node: form, span: 'two' }]; }
 DRAW.partl = pavwList; DRAW.parta = pavwAdd; DRAW.parte = pavwEdit; DRAW.partd = pavwDiary; DRAW.parti = pavwImpo;
 // =======================___THIS_IS_THE_END___=======================

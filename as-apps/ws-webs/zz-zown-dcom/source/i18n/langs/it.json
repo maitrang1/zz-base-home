@@ -8,7 +8,8 @@
     "h1_line2": "Lavorare Più Veloce",
     "sub": "Nessun account. Nessun contratto. Nessun pagamento.",
     "loop_lead": "Creiamo spesso nuove app.",
-    "loop_body": "Quando un'app è pronta, ti mandiamo una sola mail. Niente spam. Te ne vai quando vuoi."
+    "loop_body": "Quando un'app è pronta, ti mandiamo una sola mail. Niente spam. Te ne vai quando vuoi.",
+    "mail_label": "Email:"
   },
   "about": {
     "page_title": "Chi Siamo | Ottieni Subito. Lavora Più Veloce. App Gratis.",
@@ -31,7 +32,7 @@
     "help_head": "CHI CI AIUTA",
     "help_body": "Cloudflare (hosting), Google (moduli, email, annunci su alcune pagine) e Ko-fi, PayPal o USDT (donazioni). I tuoi dati possono uscire dal tuo paese.",
     "brow_head": "NEL TUO BROWSER",
-    "brow_body": "Salviamo la lingua, la posizione e le email scritte nei moduli. Puoi cancellarle nelle impostazioni del browser.",
+    "brow_body": "Salviamo la lingua, la posizione e le email scritte nei moduli. Puoi cancellarle nelle impostazioni del browser. Anche gli annunci Google su alcune pagine possono impostare cookie.",
     "choi_head": "LE TUE SCELTE",
     "choi_body": "Conserviamo i tuoi dati finché non ci chiedi di eliminarli. Per vederli, correggerli, eliminarli o fermare le email: zzown.com@gmail.com. Rispondiamo entro 10 giorni."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Contattaci | Un Solo Indirizzo per Ogni Domanda",
     "updated": "260405 · Domande, problemi o idee: scrivici e ti risponderemo.",
-    "cta_one": "Vorresti un'app per il tuo compito noioso? Descrivilo in una riga. La tua idea può diventare la nostra prossima app gratis.",
-    "cta_two": "Vuoi la nostra prossima app gratis per primo? Lascia la tua email. Scriviamo solo quando qualcosa è pronto, e puoi andartene quando vuoi."
+    "idea_lead": "Vorresti un'app per il tuo compito noioso?",
+    "idea_body": "Descrivilo in una riga. La tua idea può diventare la nostra prossima app gratis."
   },
   "pricing_policy": {
     "page_title": "Prezzi | App Gratis per Uso Personale",

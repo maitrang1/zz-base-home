@@ -8,7 +8,8 @@
     "h1_line2": "Daha Hızlı Çalış",
     "sub": "Hesap yok. Sözleşme yok. Ödeme yok.",
     "loop_lead": "Sık sık yeni uygulamalar yapıyoruz.",
-    "loop_body": "Bir uygulama hazır olunca, sana bir kez e-posta atarız. Spam yok. İstediğin zaman ayrıl."
+    "loop_body": "Bir uygulama hazır olunca, sana bir kez e-posta atarız. Spam yok. İstediğin zaman ayrıl.",
+    "mail_label": "E-posta:"
   },
   "about": {
     "page_title": "Hakkımızda | Hızlı Edin. Hızlı Çalış. Ücretsiz Uygulamalarla.",
@@ -31,7 +32,7 @@
     "help_head": "BİZE KİMLER YARDIM EDİYOR",
     "help_body": "Cloudflare (barındırma), Google (formlar, e-posta, bazı sayfalarda reklam) ve Ko-fi, PayPal veya USDT (bağış). Verileriniz ülkenizin dışına çıkabilir.",
     "brow_head": "TARAYICINIZDA",
-    "brow_body": "Dilinizi, konumunuzu ve formlara yazdığınız e-postaları kaydederiz. Tarayıcı ayarlarından silebilirsiniz.",
+    "brow_body": "Dilinizi, konumunuzu ve formlara yazdığınız e-postaları kaydederiz. Tarayıcı ayarlarından silebilirsiniz. Bazı sayfalardaki Google reklamları da çerez yerleştirebilir.",
     "choi_head": "SEÇENEKLERİNİZ",
     "choi_body": "Siz silmemizi isteyene kadar verilerinizi saklarız. Görmek, düzeltmek, silmek veya e-postaları durdurmak için: zzown.com@gmail.com. 10 gün içinde yanıtlarız."
   },
@@ -74,8 +75,8 @@
   "contact": {
     "page_title": "Bize Ulaşın | Her Soru İçin Tek E-posta Adresi",
     "updated": "260405 · Soru, sorun veya fikir: bize yazın, yanıtlayalım.",
-    "cta_one": "Sıkıcı işinizi yapacak bir uygulama mı istiyorsunuz? Tek satırda anlatın. Fikriniz sıradaki ücretsiz uygulamamız olabilir.",
-    "cta_two": "Sıradaki ücretsiz uygulamamızı ilk siz almak ister misiniz? E-postanızı bırakın. Yalnızca bir şey hazır olunca yazarız, istediğiniz an ayrılabilirsiniz."
+    "idea_lead": "Sıkıcı işinizi yapacak bir uygulama mı istiyorsunuz?",
+    "idea_body": "Tek satırda anlatın. Fikriniz sıradaki ücretsiz uygulamamız olabilir."
   },
   "pricing_policy": {
     "page_title": "Fiyatlandırma | Kişisel Kullanıma Ücretsiz Uygulamalar",

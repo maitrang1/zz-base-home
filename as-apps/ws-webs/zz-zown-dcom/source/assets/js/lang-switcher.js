@@ -93,6 +93,9 @@
       window.location.reload();
     });
 
+// Hover opens the list through CSS, so size the pinned rows then too
+wrap.addEventListener('mouseenter', setPinnedOffsets);
+
     // Toggle open/close
     btn.addEventListener('click', () => {
       const isOpen = wrap.classList.toggle('open');

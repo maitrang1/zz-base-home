@@ -8,7 +8,7 @@ const PART = { appz: 'pn-part-dire', conf: 'apps_part_conf', tab: 'apps-part', r
 // Every typed value goes inside double quotes. No rule may let through " $ ` % ! ^ or a new line, and only paths may hold a backslash.
 const PRUL = {
 mail: [/^[A-Za-z0-9._+-]{1,64}@[A-Za-z0-9-]{1,63}(\.[A-Za-z0-9-]{1,63})+$/, 'email: letters, digits and . _ + - only'],
-name: [/^[\p{L}\p{M}\p{N} .,'()-]{0,200}$/u, "name: letters, digits, spaces and . , ' ( ) - only"],
+name: [/^[\p{L}\p{M}\p{N} .,'()&/_+-]{0,200}$/u, "name: letters, digits, spaces and . , ' ( ) & / _ + - only"],
 phon: [/^(\+[0-9]{8,15})?$/, 'phone: + then 8 to 15 digits, or empty'],
 iden: [/^pa_[0-9a-hjkmnp-tv-z]{33}$/, 'not a partner id'],
 text: [/^[\p{L}\p{M}\p{N} .,:;?'()+=@#/_&*-]{1,4000}$/u, "note: one line; letters, digits, spaces and . , : ; ? ' ( ) + = @ # / _ & * - only"],
@@ -43,11 +43,11 @@ const got = partRead(await resp.text()); const okay = (got.code === 0 || got.cod
 const why = okay ? '' : (got.doc && got.doc.msg) || got.errz.split('\n').slice(-2).join(' ') || (got.code === null ? 'no exit code' : 'exit ' + got.code + ': no answer from ' + PART.appz);
 return { ok: okay, code: got.code, doc: got.doc, why }; } catch (erro) { return { ok: false, code: null, doc: null, why: String(erro.message || erro) }; } }
 const partOpen = (sel, act) => { PART.pick = sel; state.pagez.delete('partners/edit'); state.pagez.delete('partners/diary'); goto('partners/' + act); };
-async function partInfo() { let cmdz = ''; try { cmdz = partStat(); } catch { return; } const got = await partRun(cmdz); SCRN.partners.info = got.ok ? got.doc.partners + ' partners' : 'partners: no answer'; if (nowRoute().startsWith('partners/')) drawFoot(SCRN.partners); }
+async function partInfo() { let cmdz = ''; try { cmdz = partStat(); } catch { return null; } const got = await partRun(cmdz); SCRN.partners.info = got.ok ? got.doc.partners + ' partners' : 'partners: no answer'; if (nowRoute().startsWith('partners/')) drawFoot(SCRN.partners); return got; }
 function partLive() {
-const make_ = (labl, type, cmdz) => ({ labl, type, live: true, cmdz: PART.appz + ' ' + cmdz });
-SCRN.partners = { titl: 'Partners', icon: 'users', info: 'partners', actz: { list: make_('List', 'partl', 'list'), add: make_('Add', 'parta', 'anew'), diary: make_('Diary', 'partd', 'diar list'), impo: make_('Import', 'parti', 'impo'), edit: make_('Edit', 'parte', 'edit') } };
-live.subs.set('part-info', () => { if (!document.hidden && nowRoute().startsWith('partners/')) partInfo(); });
+const actn = (labl, type, cmdz) => ({ labl, type, live: true, cmdz: PART.appz + ' ' + cmdz });
+SCRN.partners = { titl: 'Partners', icon: 'users', info: 'partners', actz: { list: actn('List', 'partl', 'list'), add: actn('Add', 'parta', 'anew'), diary: actn('Diary', 'partd', 'diar list'), impo: actn('Import', 'parti', 'impo'), edit: actn('Edit', 'parte', 'edit') } };
+live.subs.set('part-info', () => { const route = nowRoute(); if (!document.hidden && route.startsWith('partners/') && route !== 'partners/list') partInfo(); });
 window.addEventListener('hashchange', () => { if (nowRoute().startsWith('partners/')) partInfo(); });
 if (nowRoute().startsWith('partners/')) partInfo(); }
 // =======================___THIS_IS_THE_END___=======================
