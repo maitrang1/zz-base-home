@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Hubungi Kami | Satu E-mel untuk Setiap Soalan",
-    "updated": "260405 · Soalan, masalah atau idea: tulis dan kami akan jawab."
+    "updated": "260405 · Soalan, masalah atau idea: tulis dan kami akan jawab.",
+    "cta_one": "Mahu aplikasi buat tugas membosankan anda? Terangkan dalam satu baris. Idea anda mungkin jadi aplikasi percuma kami seterusnya.",
+    "cta_two": "Mahu aplikasi percuma kami seterusnya dahulu? Tinggalkan e-mel anda. Kami tulis hanya bila sesuatu siap, dan anda boleh berhenti bila-bila masa."
   },
   "pricing_policy": {
     "page_title": "Harga | Aplikasi Percuma untuk Kegunaan Peribadi",

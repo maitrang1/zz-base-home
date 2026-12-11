@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Contactez-Nous | Une Seule Adresse pour Toute Question",
-    "updated": "260405 · Question, problème ou idée : écrivez-nous et nous répondrons."
+    "updated": "260405 · Question, problème ou idée : écrivez-nous et nous répondrons.",
+    "cta_one": "Envie d'une appli pour votre corvée ? Décrivez-la en une ligne. Votre idée pourrait devenir notre prochaine appli gratuite.",
+    "cta_two": "Envie d'avoir notre prochaine appli gratuite en premier ? Laissez votre e-mail. Nous écrivons seulement quand c'est prêt, et vous partez quand vous voulez."
   },
   "pricing_policy": {
     "page_title": "Tarifs | Applis Gratuites pour un Usage Personnel",

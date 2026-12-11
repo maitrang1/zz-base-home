@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Kontakt | Eine E-Mail-Adresse für Jede Frage",
-    "updated": "260405 · Fragen, Probleme oder Ideen: Schreib uns und wir antworten."
+    "updated": "260405 · Fragen, Probleme oder Ideen: Schreib uns und wir antworten.",
+    "cta_one": "Soll eine App deine lästige Aufgabe erledigen? Beschreib sie in einer Zeile. Deine Idee wird vielleicht unsere nächste Gratis-App.",
+    "cta_two": "Willst du unsere nächste Gratis-App zuerst? Hinterlass deine E-Mail. Wir schreiben nur, wenn etwas fertig ist, und du kannst jederzeit gehen."
   },
   "pricing_policy": {
     "page_title": "Preise | Unsere Apps Sind Privat Kostenlos",

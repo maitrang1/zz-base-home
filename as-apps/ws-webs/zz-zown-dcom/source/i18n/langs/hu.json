@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Kapcsolat | Egyetlen E-mail Cím Minden Kérdéshez",
-    "updated": "260405 · Kérdés, gond vagy ötlet: írjon, és válaszolunk."
+    "updated": "260405 · Kérdés, gond vagy ötlet: írjon, és válaszolunk.",
+    "cta_one": "Jó lenne egy alkalmazás az unalmas feladatra? Írja le egy sorban. Az ötletéből lehet a következő ingyenes alkalmazásunk.",
+    "cta_two": "Elsőként kérné a következő ingyenes alkalmazásunkat? Hagyja meg e-mail-címét. Csak akkor írunk, ha valami elkészült, és bármikor leiratkozhat."
   },
   "pricing_policy": {
     "page_title": "Árak | Alkalmazásaink Magáncélra Ingyenesek",

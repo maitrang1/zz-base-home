@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Contattaci | Un Solo Indirizzo per Ogni Domanda",
-    "updated": "260405 · Domande, problemi o idee: scrivici e ti risponderemo."
+    "updated": "260405 · Domande, problemi o idee: scrivici e ti risponderemo.",
+    "cta_one": "Vorresti un'app per il tuo compito noioso? Descrivilo in una riga. La tua idea può diventare la nostra prossima app gratis.",
+    "cta_two": "Vuoi la nostra prossima app gratis per primo? Lascia la tua email. Scriviamo solo quando qualcosa è pronto, e puoi andartene quando vuoi."
   },
   "pricing_policy": {
     "page_title": "Prezzi | App Gratis per Uso Personale",

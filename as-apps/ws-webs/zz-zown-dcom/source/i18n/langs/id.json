@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Hubungi Kami | Satu Alamat Email untuk Semua Pertanyaan",
-    "updated": "260405 · Pertanyaan, masalah, atau ide: tulis dan kami akan menjawab."
+    "updated": "260405 · Pertanyaan, masalah, atau ide: tulis dan kami akan menjawab.",
+    "cta_one": "Ingin aplikasi yang mengerjakan tugas membosankan Anda? Jelaskan dalam satu baris. Ide Anda bisa jadi aplikasi gratis kami berikutnya.",
+    "cta_two": "Ingin aplikasi gratis kami berikutnya lebih dulu? Tinggalkan email Anda. Kami menulis hanya saat ada yang siap, dan Anda bisa berhenti kapan saja."
   },
   "pricing_policy": {
     "page_title": "Harga | Aplikasi Gratis untuk Pemakaian Pribadi",

@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Bize Ulaşın | Her Soru İçin Tek E-posta Adresi",
-    "updated": "260405 · Soru, sorun veya fikir: bize yazın, yanıtlayalım."
+    "updated": "260405 · Soru, sorun veya fikir: bize yazın, yanıtlayalım.",
+    "cta_one": "Sıkıcı işinizi yapacak bir uygulama mı istiyorsunuz? Tek satırda anlatın. Fikriniz sıradaki ücretsiz uygulamamız olabilir.",
+    "cta_two": "Sıradaki ücretsiz uygulamamızı ilk siz almak ister misiniz? E-postanızı bırakın. Yalnızca bir şey hazır olunca yazarız, istediğiniz an ayrılabilirsiniz."
   },
   "pricing_policy": {
     "page_title": "Fiyatlandırma | Kişisel Kullanıma Ücretsiz Uygulamalar",

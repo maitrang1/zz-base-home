@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Contact | O Singură Adresă pentru Orice Întrebare",
-    "updated": "260405 · Întrebări, probleme sau idei: scrie-ne și răspundem."
+    "updated": "260405 · Întrebări, probleme sau idei: scrie-ne și răspundem.",
+    "cta_one": "Vrei o aplicație care să-ți facă treaba plictisitoare? Descrie-o într-un rând. Ideea ta poate deveni următoarea aplicație gratuită.",
+    "cta_two": "Vrei următoarea noastră aplicație gratuită primul? Lasă-ți e-mailul. Scriem doar când ceva e gata și poți renunța oricând."
   },
   "pricing_policy": {
     "page_title": "Prețuri | Aplicații Gratuite pentru Uz Personal",

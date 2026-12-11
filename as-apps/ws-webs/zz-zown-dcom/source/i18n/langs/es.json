@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Contáctanos | Un Solo Correo para Cada Pregunta",
-    "updated": "260405 · Dudas, problemas o ideas: escríbenos y te responderemos."
+    "updated": "260405 · Dudas, problemas o ideas: escríbenos y te responderemos.",
+    "cta_one": "¿Quieres una app que haga tu tarea aburrida? Descríbela en una línea. Tu idea puede ser nuestra próxima app gratis.",
+    "cta_two": "¿Quieres nuestra próxima app gratis antes que nadie? Deja tu correo. Solo escribimos cuando hay algo listo, y puedes salir cuando quieras."
   },
   "pricing_policy": {
     "page_title": "Precios | Apps Gratis para Uso Personal",

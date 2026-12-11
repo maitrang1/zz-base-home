@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Liên Hệ | Một Email Cho Mọi Câu Hỏi",
-    "updated": "260405 · Câu hỏi, sự cố hay ý tưởng: hãy viết, chúng tôi sẽ trả lời."
+    "updated": "260405 · Câu hỏi, sự cố hay ý tưởng: hãy viết, chúng tôi sẽ trả lời.",
+    "cta_one": "Muốn có ứng dụng làm thay việc nhàm chán? Mô tả trong một dòng. Ý tưởng của bạn có thể là ứng dụng miễn phí tiếp theo.",
+    "cta_two": "Muốn nhận ứng dụng miễn phí tiếp theo sớm nhất? Để lại email. Chúng tôi chỉ viết khi có sản phẩm, và bạn hủy lúc nào cũng được."
   },
   "pricing_policy": {
     "page_title": "Chính Sách Giá | Ứng Dụng Miễn Phí Cho Cá Nhân",

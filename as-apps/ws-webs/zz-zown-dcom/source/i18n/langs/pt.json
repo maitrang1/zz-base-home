@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Fale Conosco | Um Só E-mail para Toda Pergunta",
-    "updated": "260405 · Dúvidas, problemas ou ideias: escreva e nós respondemos."
+    "updated": "260405 · Dúvidas, problemas ou ideias: escreva e nós respondemos.",
+    "cta_one": "Queria um app para sua tarefa chata? Descreva em uma linha. Sua ideia pode virar nosso próximo app grátis.",
+    "cta_two": "Quer nosso próximo app grátis primeiro? Deixe seu e-mail. Só escrevemos quando algo fica pronto, e você sai quando quiser."
   },
   "pricing_policy": {
     "page_title": "Preços | Apps Grátis para Uso Pessoal",

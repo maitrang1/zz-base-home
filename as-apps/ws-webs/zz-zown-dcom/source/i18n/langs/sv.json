@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Kontakta Oss | En E-postadress för Alla Frågor",
-    "updated": "260405 · Frågor, problem eller idéer: skriv så svarar vi."
+    "updated": "260405 · Frågor, problem eller idéer: skriv så svarar vi.",
+    "cta_one": "Önskar du en app för din tråkiga uppgift? Beskriv den på en rad. Din idé kan bli vår nästa gratisapp.",
+    "cta_two": "Vill du få vår nästa gratisapp först? Lämna din e-post. Vi skriver bara när något är klart, och du kan sluta när du vill."
   },
   "pricing_policy": {
     "page_title": "Priser | Våra Appar Är Gratis för Privat Bruk",

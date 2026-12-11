@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Ota Yhteyttä | Yksi Sähköpostiosoite Kaikkiin Kysymyksiin",
-    "updated": "260405 · Kysymys, ongelma tai idea: kirjoita, niin vastaamme."
+    "updated": "260405 · Kysymys, ongelma tai idea: kirjoita, niin vastaamme.",
+    "cta_one": "Haluatko sovelluksen tylsään tehtävään? Kuvaile se yhdellä rivillä. Ideastasi voi tulla seuraava ilmainen sovelluksemme.",
+    "cta_two": "Haluatko seuraavan ilmaisen sovelluksemme ensimmäisenä? Jätä sähköpostisi. Kirjoitamme vain, kun jotain on valmista, ja voit lopettaa milloin vain."
   },
   "pricing_policy": {
     "page_title": "Hinnat | Sovellukset Ilmaisia Omaan Käyttöön",

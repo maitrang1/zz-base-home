@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Kontakt Os | Én E-mailadresse til Alle Spørgsmål",
-    "updated": "260405 · Spørgsmål, problemer eller idéer: skriv, så svarer vi."
+    "updated": "260405 · Spørgsmål, problemer eller idéer: skriv, så svarer vi.",
+    "cta_one": "Ønsker du en app til din kedelige opgave? Beskriv den på én linje. Din idé kan blive vores næste gratis app.",
+    "cta_two": "Vil du have vores næste gratis app først? Efterlad din e-mail. Vi skriver kun, når noget er klar, og du kan melde fra når som helst."
   },
   "pricing_policy": {
     "page_title": "Priser | Vores Apps Er Gratis til Privat Brug",

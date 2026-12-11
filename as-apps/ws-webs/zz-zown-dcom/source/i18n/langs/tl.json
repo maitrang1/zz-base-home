@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Makipag-ugnayan | Isang Email para sa Bawat Tanong",
-    "updated": "260405 · Tanong, problema, o ideya: sumulat at sasagot kami."
+    "updated": "260405 · Tanong, problema, o ideya: sumulat at sasagot kami.",
+    "cta_one": "Gusto mo ng app para sa nakakabagot mong gawain? Ilarawan ito sa isang linya. Baka ang ideya mo ang susunod naming libreng app.",
+    "cta_two": "Gusto mo bang mauna sa susunod naming libreng app? Iwan ang email mo. Sumusulat lang kami kapag may handa na, at puwede kang umalis anumang oras."
   },
   "pricing_policy": {
     "page_title": "Presyo | Libreng Apps para sa Personal na Gamit",

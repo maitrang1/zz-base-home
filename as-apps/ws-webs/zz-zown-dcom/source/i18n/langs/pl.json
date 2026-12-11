@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Kontakt | Jeden Adres E-mail na Każde Pytanie",
-    "updated": "260405 · Pytania, problemy lub pomysły: napisz, a odpowiemy."
+    "updated": "260405 · Pytania, problemy lub pomysły: napisz, a odpowiemy.",
+    "cta_one": "Chcesz aplikacji do nudnego zadania? Opisz je w jednym zdaniu. Twój pomysł może stać się naszą kolejną darmową aplikacją.",
+    "cta_two": "Chcesz dostać naszą kolejną darmową aplikację jako pierwszy? Zostaw e-mail. Piszemy tylko, gdy coś jest gotowe, a wypisać się możesz zawsze."
   },
   "pricing_policy": {
     "page_title": "Cennik | Aplikacje Darmowe do Użytku Osobistego",

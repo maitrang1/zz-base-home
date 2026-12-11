@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Kontakt | Jedna E-mailová Adresa na Každú Otázku",
-    "updated": "260405 · Otázky, problémy či nápady: napíšte a odpovieme."
+    "updated": "260405 · Otázky, problémy či nápady: napíšte a odpovieme.",
+    "cta_one": "Chceli by ste aplikáciu na nudnú úlohu? Opíšte ju jednou vetou. Váš nápad sa môže stať našou ďalšou bezplatnou aplikáciou.",
+    "cta_two": "Chcete našu ďalšiu bezplatnú aplikáciu ako prví? Nechajte nám e-mail. Píšeme, len keď je niečo hotové, a odhlásiť sa môžete kedykoľvek."
   },
   "pricing_policy": {
     "page_title": "Cenník | Aplikácie Zadarmo na Osobné Použitie",

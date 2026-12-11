@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Contact | Eén E-mailadres voor Elke Vraag",
-    "updated": "260405 · Vragen, problemen of ideeën: mail ons en we antwoorden."
+    "updated": "260405 · Vragen, problemen of ideeën: mail ons en we antwoorden.",
+    "cta_one": "Wil je een app voor je saaie klus? Beschrijf die in één regel. Jouw idee wordt misschien onze volgende gratis app.",
+    "cta_two": "Wil je onze volgende gratis app als eerste? Laat je e-mail achter. We mailen alleen als er iets klaar is, en je kunt altijd stoppen."
   },
   "pricing_policy": {
     "page_title": "Prijzen | Onze Apps Zijn Gratis voor Privégebruik",

@@ -73,7 +73,9 @@
   },
   "contact": {
     "page_title": "Kontakt | Jedna E-adresa za Svako Pitanje",
-    "updated": "260405 · Pitanja, problemi ili ideje: pišite i odgovorit ćemo."
+    "updated": "260405 · Pitanja, problemi ili ideje: pišite i odgovorit ćemo.",
+    "cta_one": "Želite aplikaciju za dosadan zadatak? Opišite ga u jednom retku. Vaša ideja može postati naša sljedeća besplatna aplikacija.",
+    "cta_two": "Želite prvi dobiti našu sljedeću besplatnu aplikaciju? Ostavite e-mail. Pišemo samo kad je nešto spremno, a odjaviti se možete bilo kada."
   },
   "pricing_policy": {
     "page_title": "Cijene | Aplikacije Besplatne za Osobnu Upotrebu",
