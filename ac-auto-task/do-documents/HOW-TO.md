@@ -60,7 +60,7 @@ wrap (wrap long lines) · ansi (colors) · ts (time per line) · A- / A+ (text s
 1. Start auto-task as usual.
 2. Open `http://127.0.0.1:4000/ht-apps-main.html`.
 3. The badge at the top right says `live` on real screens and `fake` on screens that are not connected yet.
-4. Left bar: Terminal (with favorites and history) and Schedule are the same buttons and data as on the old page. On a phone: More, then pick one. Open any single app with search (Ctrl+K).
+4. Left bar: Terminal (with favorites and history) and Schedule are the same buttons and data as on the old page. On a phone: More, then pick one. The sidebar on Home lists every app: Recent, Favorite (click the star to pin) and Basehome (all, by repo folder). On a phone, open More.
 5. Opening it pauses the old page in other tabs. Click "use this tab instead" there to get it back.
 
 Use it for a week or two. Each time you go back to the old page, note why:

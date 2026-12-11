@@ -48,6 +48,12 @@ I/O: knobs from cs-apps-vars.css > shell layout
 .apps .apps-link:hover, .apps .apps-fold:hover { background: var(--chov); }
 .apps .apps-link.apps-on { background: var(--cpick); color: var(--cmain); }
 .apps .apps-dayz { font-weight: 700; }
+.apps .apps-sect { font-weight: 700; text-transform: uppercase; }
+.apps-rowa { display: flex; align-items: center; }
+.apps .apps-rowa .apps-link { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: calc(var(--icon) + var(--gap)); }
+.apps .apps-star { display: flex; align-items: center; padding: var(--gaps); color: var(--cmute); opacity: var(--fade); flex-shrink: 0; }
+.apps .apps-star:hover, .apps .apps-star[aria-pressed="true"] { opacity: 1; color: var(--cwarn); }
+.apps-none { padding: var(--gaps) var(--gap); color: var(--cmute); }
 .apps.apps-side-shut .apps-side { display: none; }
 .apps-veil { display: none; }
 .apps-main { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }

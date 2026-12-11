@@ -6,7 +6,7 @@
 // ===================================================================
 const CFAP = { homez: 'home/main', slotz: { desk: 4, tab: 3, mobi: 1 }, themz: 'apps_theme', zoomz: [-2, 4], zstep: 0.1, hitz: 12, tick: 15000 };
 const byId = (iden) => document.getElementById(iden);
-const state = { tabz: [], pagez: new Map(), logz: [], side: 'apps', zoom: 0, panl: 'outp', outp: new Map(), cmdz: new Map(), pick: 0, view: '', wrap: true, lock: false };
+const state = { tabz: [], pagez: new Map(), logz: [], side: 'apps', flip: new Set(), zoom: 0, panl: 'outp', outp: new Map(), cmdz: new Map(), pick: 0, view: '', wrap: true, lock: false };
 const viewOf = () => getComputedStyle(document.documentElement).getPropertyValue('--view').trim() || 'desk';
 const scrnOf = (name) => Object.hasOwn(SCRN, name) ? SCRN[name] : KIND.some((kind) => kind.appz.includes(name)) ? GENR(name) : null;
 const routeOf = (text) => { const [name, act] = String(text || '').split('/'); const scrn = scrnOf(name); if (!scrn) return CFAP.homez; return name + '/' + (Object.hasOwn(scrn.actz, act || '') ? act : Object.keys(scrn.actz)[0]); };
@@ -50,13 +50,14 @@ function drawSide() {
 drawRail();
 const body = byId('appsSideBody'); const find = byId('appsSideFind').value.toLowerCase(); const route = nowRoute(); const here = route.split('/')[0];
 byId('apps').dataset.sidz = HUBS.includes(state.side) ? 'hub' : 'apps';
-const grp = !HUBS.includes(state.side) && Object.hasOwn(RAIL, state.side) ? RAIL[state.side] : null; byId('appsSideName').textContent = grp ? SCRN[grp.scrn].titl : state.side === 'apps' ? 'Menu' : SIDE[state.side][0];
+const grp = !HUBS.includes(state.side) && Object.hasOwn(RAIL, state.side) ? RAIL[state.side] : null; byId('appsSideName').textContent = grp ? SCRN[grp.scrn].titl : state.side === 'apps' ? 'Apps' : SIDE[state.side][0];
 const link = (text, dest, clas = '', pick = null) => make('button', { type: 'button', class: 'apps-link ' + clas + (!pick && dest === route ? ' apps-on' : ''), text, on: { click: () => (pick ? pick(text) : goto(dest)) } });
 const screen = (name) => [make('button', { type: 'button', class: 'apps-link apps-dayz' + (here === name ? ' apps-on' : ''), on: { click: () => goto(name) } }, icon(SCRN[name].icon), make('span', { text: SCRN[name].titl })), ...(here === name && Object.keys(SCRN[name].actz).length > 1 ? Object.entries(SCRN[name].actz).map(([key, actn]) => link(actn.labl, name + '/' + key, 'apps-kidz')) : [])];
 const list = (rows) => { body.replaceChildren(...(rows.length ? rows : [emptyBox('No match')])); paintIcons(); };
 if (grp) { list(screen(grp.scrn)); return; }
 if (state.side !== 'apps') { const [, items, dest, pick] = SIDE[state.side]; const hits = items.filter((text) => text.toLowerCase().includes(find)); body.replaceChildren(...(hits.length ? hits.map((text) => link(text, dest, '', pick)) : [emptyBox('No match')])); paintIcons(); return; }
-list(['home', ...Object.values(RAIL).map((item) => item.scrn), 'conf'].filter((name) => SCRN[name].titl.toLowerCase().includes(find)).flatMap(screen)); }
+const menus = state.view === 'mobi' ? ['home', ...Object.values(RAIL).map((item) => item.scrn), 'conf'].filter((name) => SCRN[name].titl.toLowerCase().includes(find)).flatMap(screen) : [];
+list([...appRows(find, route), ...menus]); }
 function drawFoot(scrn) {
 const item = (icoz, text, dest, tone = '') => make('button', { type: 'button', class: 'apps-fit apps-tone-' + tone, on: { click: () => goto(dest) } }, icon(icoz), make('span', { text }));
 const data = live.data || {}; const real = () => [item('circle-alert', STAT.red + ' red', 'sche', 'err'), item('play', runnOf().length + ' running', 'term'), item('calendar-clock', (data.armed ?? 0) + '/' + (data.total ?? 0) + ' armed', 'sche')];
@@ -68,7 +69,7 @@ function draw() {
 state.view = viewOf(); const route = nowRoute(); const [name, act] = route.split('/'); const scrn = scrnOf(name);
 if (!state.tabz.includes(route)) state.tabz.push(route);
 if (!state.outp.has(route)) byId('apps').classList.remove('apps-panl-open');
-drawPage(route); const entered = state.route !== route; state.route = route; if (!autoShow(route, entered) && entered) state.side = sideOf(route); drawHead(route, name, act, scrn); drawTabs(route); drawSide(); drawPanel(route); drawFoot(scrn); drawBubl();
+drawPage(route); const entered = state.route !== route; state.route = route; if (entered) noteApp(route); if (!autoShow(route, entered) && entered) state.side = sideOf(route); drawHead(route, name, act, scrn); drawTabs(route); drawSide(); drawPanel(route); drawFoot(scrn); drawBubl();
 paintIcons(); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
