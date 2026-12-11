@@ -25,6 +25,12 @@ E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe list -
 ```
 Newest post first. `--stat` = draf, redy, live, sold, gone or hide.
 
+## Another partner's products
+Add both: `--part` (the partner id) and `--fold` (its folder), from `pn-part-dire view`.
+```
+E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe list --nich cars --part pa_PASTE_ID --fold a000/b000/c000
+```
+
 ## Look at one product
 ```
 E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe show cars_K3M9_QXH7 --nich cars

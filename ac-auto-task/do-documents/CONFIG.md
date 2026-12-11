@@ -20,6 +20,8 @@ File: aa-conf-main.json, next to aa-auto-task.json. Every key is optional. A mis
 | time_limi_seco | default time limit of a job, in seconds | 86400 | 1 to 86400 |
 | apps_data_loca_wind | data folder on Windows | E:\.zz-base-part\ac-auto-task | absolute path, `~/name`, or a name under your user folder (max 260, no ..) |
 | apps_data_loca_unix | data folder on Linux/macOS | ~/.zz-base-part/ac-auto-task | same |
+| media_dirz_wind | photo folder the new screen may show, on Windows (`GET /media`, read-only, only .jpg .jpeg .png .webp, up to 10 MB each, this computer only) | none (off) | absolute path, `~/name`, or a name under your user folder (no ..) |
+| media_dirz_unix | the same on Linux/macOS | none (off) | same |
 | envi_mode | the environment (PATH and other variables) that commands run with. fresh: Windows picks up changes made after the program started (an install, setx, System Properties); other systems keep the launch environment. login: fresh, and on Linux/macOS the default shell runs as a login shell (-lc) so it reads your profile files. inherit: the launch environment, exactly as before | fresh | fresh, login, inherit |
 
 ## Your data

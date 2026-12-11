@@ -5,7 +5,7 @@
 // I/O: none (static) > RAIL, extra SCRN entries
 // ===================================================================
 // key = data-side of the icon in ht-apps-main.html, scrn = the screen it opens
-const RAIL = Object.fromEntries([['inbox'], ['queue'], ['favo', 'term'], ['sche'], ['actv'], ['hlth'], ['logz'], ['data'], ['file'], ['ship'], ['sync'], ['bkup'], ['secr'], ['rept']].map(([key, scrn = key]) => [key, { scrn }]));
+const RAIL = Object.fromEntries([['sche'], ['inbox'], ['queue'], ['favo', 'term'], ['actv'], ['hlth'], ['logz'], ['data'], ['file'], ['ship'], ['sync'], ['bkup'], ['secr'], ['rept']].map(([key, scrn = key]) => [key, { scrn }]));
 const sample = (titl, icoz, cmdz, cols, rows) => ({ titl, icon: icoz, info: 'sample data', actz: { main: { labl: titl, type: 'list', cols, rows, cmdz } } });
 Object.assign(SCRN.queue, { titl: 'Approve', icon: 'square-check' });
 Object.assign(SCRN, {

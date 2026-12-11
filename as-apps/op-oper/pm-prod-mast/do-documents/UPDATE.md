@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-11
+- Added: `--part pa_.. --fold aNNN/bNNN/cNNN` (always both) to work on another partner than the one in the settings. Not for `impo` or `quot`.
+- Added: `list` shows each product's market price and its first photo (`pric_mark`, `phot` in `--json`).
+
 ## 2026-12-10 (config)
 - Innova Cross versions HEV, V and G are recognized (setting only).
 

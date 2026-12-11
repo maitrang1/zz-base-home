@@ -60,7 +60,7 @@ wrap (wrap long lines) · ansi (colors) · ts (time per line) · A- / A+ (text s
 1. Start auto-task as usual.
 2. Open `http://127.0.0.1:4000/ht-apps-main.html`.
 3. The badge at the top right says `live` on real screens and `fake` on screens that are not connected yet.
-4. Click the Auto icon (left bar) for schedule, favorites, history and the terminal. They are the same buttons and data as on the old page. On a phone: More, then Schedule.
+4. Left bar: Terminal (with favorites and history) and Schedule are the same buttons and data as on the old page. On a phone: More, then pick one. Open any single app with search (Ctrl+K).
 5. Opening it pauses the old page in other tabs. Click "use this tab instead" there to get it back.
 
 Use it for a week or two. Each time you go back to the old page, note why:
@@ -78,6 +78,14 @@ Use it for a week or two. Each time you go back to the old page, note why:
 4. For safety each box takes only plain characters. Names: letters, digits, spaces, `. , ' ( ) & / _ + -`. Notes also `: ; ? = @ # *`. Email: letters, digits, `. _ + -`. Anything else: use the command line.
 5. `import`: type the full path of a file on the computer that runs auto-task.
 6. Extra fields are shown but cannot be changed here.
+
+## Products on the new screen
+1. Open the new screen (steps above), then `Products`. Pick the partner at the top, or press `products` on a partner in `Partners`.
+2. Status buttons and `search` narrow the list. Press a car to see its photos, price against the market, details, posts and price history.
+3. To change a status: pick it, `Preview`, then `Save`.
+4. `check data` looks for gaps. It changes nothing.
+5. It needs the updated `pm-prod-mast` and `pn-part-dire` commands on PATH (the skills installer puts them there).
+6. Photos need `media_dirz_wind` / `media_dirz_unix` in aa-conf-main.json (see CONFIG.md; this repo points it at the partner data folder). Restart auto-task once after updating it. No setting = no photos, the rest works.
 
 ## Stop auto-task
 Press Ctrl+C in its console. Any command still running stops with it.
