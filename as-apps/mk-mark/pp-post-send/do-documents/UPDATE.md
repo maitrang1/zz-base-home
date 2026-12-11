@@ -4,6 +4,7 @@
 1. The queue no longer has time slots: every ready post is taken, oldest first. Hours and daily caps are fb-face-webs settings.
 2. A listing gets up to 10 photos (was 1). Needs fb-face-webs built 2026-12-11 or later.
 3. `runz` prints at most `list_maxz` lines; `--json` lists all.
+4. After the channel tool says blocked, it is left alone for `rest_mins` (60), so its browser does not open every run.
 
 ## 2026-12-10 (0.2.0)
 1. The Marketplace price is now pm-prod-mast's public price (`pric_publ`, pm 0.4.0+).

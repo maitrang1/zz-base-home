@@ -16,10 +16,11 @@ I/O: knobs from cs-apps-vars.css > shell layout
 .apps-dot { width: var(--gap); height: var(--gap); border-radius: 50%; background: var(--cmain); flex-shrink: 0; }
 .apps-slot, .apps-glob { display: flex; align-items: center; gap: var(--gaps); min-width: 0; }
 .apps-slot { flex: 1; }
+.apps .apps-pick { display: none; }
 .apps .apps-btn, .apps .apps-icob { display: inline-flex; align-items: center; justify-content: center; gap: var(--gaps); height: calc(var(--tap) - var(--gaps)); min-width: calc(var(--tap) - var(--gaps)); padding: 0 var(--gaps); border: var(--line) solid var(--cline); border-radius: var(--rad); font-family: var(--mono); font-size: var(--fss); color: var(--cmute); white-space: nowrap; list-style: none; }
 .apps .apps-btn { padding: 0 var(--gap); }
 .apps .apps-btn:hover, .apps .apps-icob:hover { color: var(--ctext); border-color: var(--cmute); }
-.apps .apps-on.apps-btn, .apps .apps-icob[aria-pressed="true"] { color: var(--cmain); border-color: var(--cedge); background: var(--cpick); }
+.apps .apps-on.apps-btn, .apps .apps-btn[aria-pressed="true"], .apps .apps-icob[aria-pressed="true"] { color: var(--cmain); border-color: var(--cedge); background: var(--cpick); }
 .apps .apps-bare .apps-icob, .apps .apps-icob.apps-bare { border-color: transparent; }
 .apps .apps-stat { color: var(--cwarn); }
 .apps-more { position: relative; }
@@ -71,7 +72,7 @@ I/O: knobs from cs-apps-vars.css > shell layout
 .apps-find-box { width: min(var(--find), 100% - var(--gap) * 2); margin: calc(var(--bar) * 2) auto auto; padding: 0; background: var(--cbar); color: var(--ctext); border: var(--line) solid var(--cline); border-radius: var(--rad); box-shadow: var(--cshad); }
 .apps-find-box::backdrop { background: var(--cveil); }
 .apps-find-in { display: flex; flex-direction: column; gap: var(--gaps); padding: var(--gap); }
-.apps-hits { display: flex; flex-direction: column; max-height: 60vh; overflow: auto; }
+.apps-hits { display: flex; flex-direction: column; max-height: var(--hits); overflow: auto; }
 .apps .apps-hitz { display: flex; align-items: center; gap: var(--gap); padding: var(--gaps) var(--gap); text-align: left; border-radius: var(--rad); flex-shrink: 0; }
 .apps .apps-hitz.apps-on, .apps .apps-hitz:hover { background: var(--cpick); color: var(--cmain); }
 /* =======================___THIS_IS_THE_END___=======================

@@ -1,4 +1,7 @@
 # Update
+## 2026-12-11
+Added: a Privacy Policy page at `/privacy/` in 41 languages. The `lega_list` setting adds more such pages.
+Fixed: running the tests can no longer publish a test site to the live website.
 ## 2026-12-03
 Changed: `serve` now opens on port 4100 by default, because the scheduler holds 4000. Use `--port` to pick another.
 Added: `serve` shows the built site on your computer. `post new` starts a post. `post rm` moves a post, its translations and its built pages aside.

@@ -5,7 +5,7 @@ Flo: set sizes > alias hub colors > expose vars
 I/O: hub theme vars from cs-base-styl.css > --apps knobs
 =================================================================== */
 :root { --view:desk; --cols:3; --tilz:4; --zoom:1; }
-:root { --bar:32px; --foot:22px; --rail:40px; --side:210px; --panel:150px; --tap:28px; --find:560px; }
+:root { --bar:32px; --foot:22px; --rail:40px; --side:210px; --panel:150px; --tap:28px; --find:560px; --hits:60vh; --fade:.4; }
 :root { --gap:8px; --gaps:4px; --rad:6px; --line:1px; --icon:15px; --fs:13px; --fss:11px; --fsl:26px; }
 :root, [data-theme="light"] { --cbg:var(--bg); --cbar:var(--surface); --chov:var(--surface2); --cline:var(--border); --ctext:var(--text); --cmute:var(--muted); --cmain:var(--accent); --cfill:var(--acce-bg); --cedge:var(--acce-bord); --cpick:var(--acce-surf2); --cwarn:var(--warn); --cerr:var(--err); --cinfo:var(--info); --cveil:var(--over-bg); --cshad:var(--shad-md); }
 /* =======================___THIS_IS_THE_END___=======================

@@ -12,6 +12,7 @@
 "pmzz_exez_unix": "pm-prod-mast",
 "tool_secs": 900,
 "run_maxz": 1,
+"rest_mins": 60,
 "utcz_mins": 420,
 "list_maxz": 50,
 "phot_chan": "fbmp"

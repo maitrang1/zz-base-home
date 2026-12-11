@@ -6,13 +6,12 @@
 // ===================================================================
 const CFAP = { homez: 'home/main', slotz: { desk: 4, tab: 3, mobi: 1 }, themz: 'apps_theme', zoomz: [-2, 4], zstep: 0.1, hitz: 12, tick: 15000 };
 const byId = (iden) => document.getElementById(iden);
-const state = { tabz: [], pagez: new Map(), logz: [], side: 'apps', open: new Set(), zoom: 0, panl: 'outp', outp: new Map(), cmdz: new Map(), pick: 0, view: '', lock: false };
+const state = { tabz: [], pagez: new Map(), logz: [], side: 'apps', open: new Set(), zoom: 0, panl: 'outp', outp: new Map(), cmdz: new Map(), pick: 0, view: '', wrap: true, lock: false };
 const viewOf = () => getComputedStyle(document.documentElement).getPropertyValue('--view').trim() || 'desk';
 const scrnOf = (name) => Object.hasOwn(SCRN, name) ? SCRN[name] : KIND.some((kind) => kind.appz.includes(name)) ? GENR(name) : null;
 const routeOf = (text) => { const [name, act] = String(text || '').split('/'); const scrn = scrnOf(name); if (!scrn) return CFAP.homez; return name + '/' + (Object.hasOwn(scrn.actz, act || '') ? act : Object.keys(scrn.actz)[0]); };
 const nowRoute = () => routeOf(location.hash.slice(1));
 const goto = (dest) => { const next = routeOf(dest); byId('apps').classList.remove('apps-side-open'); if ('#' + next === location.hash) draw(); else location.hash = next; };
-const readSet = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const writeSet = (key, val) => { try { localStorage.setItem(key, val); } catch { return; } };
 function setTheme(name) { document.documentElement.dataset.theme = name; writeSet(CFAP.themz, name); }
 function setZoom(step) { state.zoom = Math.max(CFAP.zoomz[0], Math.min(CFAP.zoomz[1], state.zoom + step)); document.documentElement.style.setProperty('--zoom', 1 + state.zoom * CFAP.zstep); }
@@ -24,24 +23,29 @@ const body = byId('appsPanlBody'); const rows = panelRows(route);
 for (const tabz of byId('appsPanlTabs').children) tabz.setAttribute('aria-selected', String(tabz.dataset.panl === state.panl));
 body.replaceChildren(...(rows.length ? rows.map(([kind, text]) => make('p', { class: 'apps-line apps-line-' + kind, text })) : [make('p', { class: 'apps-line', text: 'Nothing yet' })])); if (!state.lock) body.scrollTop = body.scrollHeight;
 const last = (state.outp.get(route) || []).slice(-1)[0]; byId('appsPanlPeek').textContent = last ? last[1] : 'Result · Logs'; }
-const MORE = [['favo', 'save to favorite', 'star'], ['expo', 'export session', 'download'], ['sess', 'named session', 'layout-dashboard'], ['fdec', 'smaller font', 'a-arrow-down'], ['finc', 'larger font', 'a-arrow-up']];
+const MORE = [['wrap', 'word wrap', 'wrap-text'], ['lock', 'lock scroll', 'lock'], ['favo', 'save to favorite', 'star'], ['expo', 'export session', 'download'], ['sess', 'named session', 'layout-dashboard'], ['fdec', 'smaller font', 'a-arrow-down'], ['finc', 'larger font', 'a-arrow-up']];
 const moreBtn = ([todo, labl, icoz]) => { const btnz = butn(labl, null, '', icoz); btnz.dataset.do = todo; return btnz; };
 const menu = (kids) => make('details', { class: 'apps-more' }, make('summary', { class: 'apps-icob', title: 'more', 'aria-label': 'more' }, icon('more-horizontal')), make('div', { class: 'apps-drop' }, ...kids));
+function drawFlags() { for (const btnz of byId('apps').querySelectorAll('[data-do="wrap"], [data-do="lock"]')) btnz.setAttribute('aria-pressed', String(state[btnz.dataset.do])); byId('apps').classList.toggle('apps-nowrap', !state.wrap); byId('appsLockBtn').replaceChildren(icon(state.lock ? 'lock' : 'lock-open')); }
 function drawHead(route, name, act, scrn) {
 byId('appsTitl').textContent = scrn.titl; document.title = scrn.titl + ' · zz-base mockup';
 const mobi = state.view === 'mobi'; const acts = Object.keys(scrn.actz).length > 1 ? Object.entries(scrn.actz) : []; const room = CFAP.slotz[state.view]; const shown = acts.slice(0, room); if (acts.length > room && !shown.some(([key]) => key === act)) shown[shown.length - 1] = acts.find(([key]) => key === act);
 const mkAct = ([key, actn]) => butn(actn.labl, () => goto(name + '/' + key), key === act ? 'apps-on' : '');
 const rest = acts.filter((item) => !shown.includes(item)).map(mkAct); if (mobi) rest.push(butn('new terminal', () => goto('term'), '', 'square-terminal'), butn('close screen', () => shut(route), '', 'x'), butn('hard reload', () => location.reload(), '', 'rotate-cw'));
-if (state.view !== 'desk') rest.push(...MORE.map(moreBtn));
-byId('appsSlot').replaceChildren(...shown.map(mkAct), ...(rest.length ? [menu(rest)] : [])); }
+if (state.view !== 'desk') rest.push(...MORE.filter(([todo]) => mobi || todo !== 'wrap').map(moreBtn));
+byId('appsSlot').replaceChildren(...shown.map(mkAct), ...(rest.length ? [menu(rest)] : [])); drawFlags(); }
 function drawTabs(route) {
 const label = (item) => { const [name, act] = item.split('/'); const scrn = scrnOf(name); return scrn.titl + (Object.keys(scrn.actz).length > 1 ? ' · ' + scrn.actz[act].labl : ''); };
 byId('appsTabs').replaceChildren(...state.tabz.map((item) => make('div', { class: 'apps-tabx' + (item === route ? ' apps-on' : '') }, make('button', { type: 'button', class: 'apps-tabn', role: 'tab', 'aria-selected': String(item === route), on: { click: () => goto(item) } }, icon(scrnOf(item.split('/')[0]).icon), make('span', { text: label(item) })), make('button', { type: 'button', class: 'apps-tabc', title: 'close', 'aria-label': 'Close ' + label(item), on: { click: () => shut(item) } }, icon('x')))), make('button', { type: 'button', class: 'apps-tabc', title: 'new tab', 'aria-label': 'new tab', on: { click: () => goto('term') } }, icon('plus')));
 byId('appsPick').replaceChildren(...state.tabz.map((item) => { const opt = make('option', { value: item, text: label(item) }); opt.selected = item === route; return opt; })); }
-function shut(item) { const indx = state.tabz.indexOf(item); state.tabz.splice(indx, 1); state.pagez.delete(item); state.outp.delete(item); const next = state.tabz[Math.max(0, indx - 1)] || CFAP.homez; if (item === nowRoute()) goto(next); else drawTabs(nowRoute()); paintIcons(); }
+function shut(item) { const indx = state.tabz.indexOf(item); state.tabz.splice(indx, 1); state.pagez.delete(item); state.outp.delete(item); state.cmdz.delete(item); const next = state.tabz[Math.max(0, indx - 1)] || CFAP.homez; if (item === nowRoute()) goto(next); else drawTabs(nowRoute()); paintIcons(); }
+function drawRail() {
+const here = nowRoute().split('/')[0]; const small = state.view !== 'desk'; const open = small && byId('apps').classList.contains('apps-side-open'); const plain = ['home', 'conf', 'term'].includes(here); const lit = open ? state.side : small ? (here === 'sche' ? 'sche' : plain ? '' : 'apps') : plain ? '' : state.side;
+for (const btnz of byId('appsRail').querySelectorAll('[data-side]')) btnz.setAttribute('aria-pressed', String(btnz.dataset.side === lit));
+for (const btnz of byId('appsRail').querySelectorAll('[data-dest]')) btnz.setAttribute('aria-current', String(!open && btnz.dataset.dest === here)); }
 function drawSide() {
+drawRail();
 const body = byId('appsSideBody'); const find = byId('appsSideFind').value.toLowerCase(); const route = nowRoute(); const here = route.split('/')[0];
-for (const btnz of byId('appsRail').querySelectorAll('[data-side]')) btnz.setAttribute('aria-pressed', String(btnz.dataset.side === state.side && !['home', 'conf', 'term'].includes(here)));
 byId('appsSideName').textContent = state.side === 'apps' ? 'Apps' : SIDE[state.side][0];
 const link = (text, dest, clas = '') => make('button', { type: 'button', class: 'apps-link ' + clas + (dest === route ? ' apps-on' : ''), text, on: { click: () => goto(dest) } });
 if (state.side !== 'apps') { const [, items, dest] = SIDE[state.side]; const hits = items.filter((text) => text.toLowerCase().includes(find)); body.replaceChildren(...(hits.length ? hits.map((text) => link(text, dest)) : [emptyBox('No match')])); paintIcons(); return; }
@@ -58,7 +62,6 @@ if (!state.tabz.includes(route)) state.tabz.push(route);
 if (!state.pagez.has(route)) state.pagez.set(route, make('div', { class: 'apps-page' }, ...pageCells(name, act, scrn, goto, (kind, text, cmdz) => emit(route, kind, text, cmdz))));
 if (!state.outp.has(route)) byId('apps').classList.remove('apps-panl-open');
 byId('appsView').replaceChildren(state.pagez.get(route)); drawHead(route, name, act, scrn); drawTabs(route); drawSide(); drawPanel(route); drawFoot(scrn); drawBubl();
-for (const btnz of byId('appsRail').querySelectorAll('[data-dest]')) btnz.setAttribute('aria-current', String(btnz.dataset.dest === name));
 paintIcons(); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

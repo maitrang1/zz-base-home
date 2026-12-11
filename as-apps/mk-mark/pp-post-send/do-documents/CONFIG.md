@@ -19,6 +19,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 |---|---|---|
 | nich_list | `["cars"]` | niches it posts for (lowercase letters and digits) |
 | run_maxz | 1 | posts per live run (1-20) |
+| rest_mins | 60 | after the channel tool says blocked (quiet hours, daily cap, login), it is not called again for this long (0-1440; 0 = every run) |
 | utcz_mins | 420 | local time in minutes from UTC (times shown) |
 
 ## Files

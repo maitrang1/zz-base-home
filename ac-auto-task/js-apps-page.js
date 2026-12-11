@@ -31,7 +31,7 @@ return make('div', { class: 'apps-card' }, make('label', { class: 'apps-fiel' },
 function drawList(actn) {
 if (!actn.rows.length) return [{ node: card('List', emptyBox('Nothing here yet')), span: 'two' }];
 const body = make('tbody'); const none = emptyBox('No match'); none.hidden = true;
-for (const row of actn.rows) body.append(make('tr', {}, ...row.map((cell, indx) => make('td', { 'data-labl': actn.cols[indx] }, TONES.test(cell) ? badge(cell) : make('span', { text: cell })))));
+for (const cells of actn.rows) body.append(make('tr', {}, ...cells.map((cell, indx) => make('td', { 'data-labl': actn.cols[indx] }, TONES.test(cell) ? badge(cell) : make('span', { text: cell })))));
 const find = make('input', { class: 'apps-inpt', type: 'search', placeholder: 'search…', 'aria-label': 'Filter rows' }); find.addEventListener('input', () => { let seen = 0; for (const line of body.children) { line.hidden = !line.textContent.toLowerCase().includes(find.value.toLowerCase()); if (!line.hidden) seen++; } none.hidden = seen > 0; });
 return [{ node: card('', find, make('table', { class: 'apps-tabl' }, make('thead', {}, make('tr', {}, ...actn.cols.map((text) => make('th', { text })))), body), none), span: 'two' }]; }
 function drawAppr(actn, emit) {
@@ -44,8 +44,8 @@ function drawTerm(actn, emit, goto) {
 const inpt = make('input', { class: 'apps-inpt apps-mono', placeholder: 'enter command…', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Command' }); const logz = make('div', { class: 'apps-card apps-mono apps-logz' }, make('p', { text: 'Type a command and press run. Nothing really runs.' }));
 const runz = () => { const cmdz = inpt.value.trim(); if (!cmdz) return; logz.append(make('p', { class: 'apps-cmdl', text: '› ' + cmdz }), make('p', { text: 'exit 0 · fake output' })); emit('okay', 'Ran: ' + cmdz + ' (fake)', cmdz); inpt.value = ''; };
 inpt.addEventListener('keydown', (evnt) => { if (evnt.key === 'Enter') runz(); });
-const used = [['favorite', SIDE.favo[1]], ['history', SIDE.hist[1]]].map(([titl, list]) => card(titl, ...list.map((text) => row(text, '›', () => { inpt.value = text; inpt.focus(); }))));
-return [{ node: make('div', { class: 'apps-cell' }, make('div', { class: 'apps-cmdr' }, inpt, butn('run', runz, 'apps-prim', 'play'), butn('abort', () => emit('err', 'Nothing is running', null), '', 'square')), logz), span: 'two' }, { node: make('div', { class: 'apps-cell' }, ...used), span: '' }]; }
+const lists = [['favorite', SIDE.favo[1]], ['history', SIDE.hist[1]]].map(([titl, list]) => card(titl, ...list.map((text) => row(text, '›', () => { inpt.value = text; inpt.focus(); }))));
+return [{ node: make('div', { class: 'apps-cell' }, make('div', { class: 'apps-cmdr' }, inpt, butn('run', runz, 'apps-prim', 'play'), butn('abort', () => emit('err', 'Nothing is running', null), '', 'square')), logz), span: 'two' }, { node: make('div', { class: 'apps-cell' }, ...lists), span: '' }]; }
 function drawConf() {
 const look = card('Theme', make('div', { class: 'apps-btns' }, butn('Light', () => setTheme('light'), '', 'sun'), butn('Dark', () => setTheme('dark'), '', 'moon')));
 const font = card('Text size', make('div', { class: 'apps-btns' }, butn('A-', () => setZoom(-1)), butn('A+', () => setZoom(1))));

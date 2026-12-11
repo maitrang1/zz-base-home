@@ -18,6 +18,7 @@ File `aa-conf-main.json` beside the program (or `--conf <file>`). Run `zz-zown-d
 | blog_buil | Posts to build when `--core` is used | none | list of post names |
 | blog_orde | Posts pinned to the top of the blog list | 2 posts | list of post names |
 | page_orde | Pages pinned first in the Vietnamese pages menu | 4 pages | list of page names |
+| lega_list | Plain text pages such as privacy. Each name needs `source/templates/<name>.html` and an `en.json` section (`-` written as `_`) | privacy | small letters, digits, `-` |
 | orgz_name / orgz_logo / orgz_slog | Organization name, logo address, slogan in the page data | zzOwn, logo url, slogan | text |
 | pags_time_mill | Wait limit per Cloudflare call (ms) | 120000 | 1000 to 600000 |
 | pags_api_urlz | Cloudflare API address | https://api.cloudflare.com/client/v4 | https, no trailing slash |

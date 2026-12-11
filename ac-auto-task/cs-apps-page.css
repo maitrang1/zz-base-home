@@ -18,7 +18,7 @@ I/O: knobs from cs-apps-vars.css > screen content styles
 .apps .apps-btns .apps-btn, .apps .apps-cmdr .apps-btn { height: var(--tap); }
 .apps .apps-btn.apps-prim { color: var(--cmain); border-color: var(--cedge); background: var(--cfill); }
 .apps .apps-btn.apps-dang { color: var(--cerr); border-color: var(--cerr); }
-.apps .apps-btn:disabled { opacity: .4; cursor: not-allowed; }
+.apps .apps-btn:disabled { opacity: var(--fade); cursor: not-allowed; }
 .apps-warn { color: var(--cerr); font-size: var(--fss); }
 .apps-warn:empty { display: none; }
 .apps-tabl { width: 100%; border-collapse: collapse; }
