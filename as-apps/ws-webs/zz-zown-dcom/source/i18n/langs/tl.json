@@ -11,7 +11,7 @@
     "loop_body": "Kapag handa na ang isang app, isang beses ka naming e-email. Walang spam. Mag-unsubscribe anumang oras."
   },
   "about": {
-    "page_title": "Tungkol sa amin — Mabilis makuha, magtrabaho nang mas mabilis",
+    "page_title": "Tungkol sa Amin | Kunin Agad. Magtrabaho Nang Mabilis. Libre.",
     "why_body": "Gumagawa kami ng mga app para mas mabilis ka magtrabaho. Ibinabahagi namin nang libre sa lahat.",
     "how_body": "Pumili ng app na kailangan mo. I-type ang iyong email. Ipapadala namin ang link ng zip file. Mawawala ang link sa loob ng 7 araw.",
     "tool_body_1": "Bawat app ay gumagawa ng isang bagay. Maliit na file, walang labis.",
@@ -56,7 +56,7 @@
     "ask_body": "Sumulat sa zzown.com@gmail.com. Sumasagot kami sa loob ng 10 araw."
   },
   "data_deletion": {
-    "page_title": "Pagbura ng Data | Paano Hilingin sa Aming Burahin",
+    "page_title": "Pagbura ng Data | Paano Hilinging Burahin Ito",
     "updated": "260521 · Alisin ang email at mensahe mo: paano humiling at ang susunod.",
     "one_head": "ANO ANG IPAPADALA",
     "one_body": "Mag-email mula sa ginamit mong address, na may salitang \"burahin ang data ko\".",
@@ -64,7 +64,7 @@
     "two_body": "Buburahin namin ang email, mensahe, at detalye ng pagbisitang konektado sa iyo, maliban kung iniuutos ng batas na itago."
   },
   "account_deletion": {
-    "page_title": "Pagbura ng Account | Wala Kaming Account na Buburahin",
+    "page_title": "Pagbura ng Account | Walang User Account na Buburahin",
     "updated": "260516 · Walang sign-up dito, kaya walang account na aalisin.",
     "one_head": "WALANG ACCOUNT",
     "one_body": "Hindi ka kailanman gumagawa ng account o password sa zzown.com.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Tanong, problema, o ideya: sumulat at sasagot kami."
   },
   "pricing_policy": {
-    "page_title": "Patakaran sa Presyo | Libre ang Apps para sa Personal",
+    "page_title": "Presyo | Libreng Apps para sa Personal na Gamit",
     "updated": "260511 · Ano ang may bayad at wala: walang ibinebenta rito.",
     "one_head": "LIBRE",
     "one_body": "Libre ang apps namin para sa personal at di-komersyal na gamit. Walang card o subscription.",
@@ -84,7 +84,7 @@
     "two_body": "Kung pang-negosyo, magtanong muna sa amin. Opsyonal ang donasyon at walang dagdag na binubuksan."
   },
   "refund_policy": {
-    "page_title": "Patakaran sa Refund | Wala Kaming Ibinebenta, Regalo ang Donasyon",
+    "page_title": "Refund | Wala Kaming Binebenta, Regalo ang Donasyon",
     "updated": "260506 · Walang bayad ang apps, kaya walang binili na ire-refund.",
     "one_head": "PAGBILI",
     "one_body": "Wala kaming ibinebenta, kaya walang ibabalik o ire-refund.",
@@ -92,7 +92,7 @@
     "two_body": "Regalo ang donasyon. Nagpadala nang mali? Sumulat sa amin. Hindi mababawi ang USDT transfer."
   },
   "cancellation_policy": {
-    "page_title": "Pagkansela | Walang Order o Subscription",
+    "page_title": "Pagkansela | Walang Order at Walang Subscription",
     "updated": "260503 · Wala kang binibili o sinasalihang plano, kaya walang kakanselahin.",
     "one_head": "MGA ORDER",
     "one_body": "Wala kaming order, plano, o awtomatikong singil. Para itigil ang email, sumulat sa amin.",
@@ -108,7 +108,7 @@
     "two_body": "Tingnan ang spam folder. Wala pa rin? Sumulat sa amin."
   },
   "payment_methods": {
-    "page_title": "Pagbabayad | Opsyonal na Donasyon, Tatlong Serbisyo",
+    "page_title": "Pagbabayad | Opsyonal na Donasyon, Ilang Serbisyo",
     "updated": "260422 · Libre ang apps; magbabayad ka lang kung gusto mong magbigay.",
     "one_head": "PAANO MAGBIGAY",
     "one_body": "Ko-fi, PayPal, o USDT sa TRC20 (Tron) network lang.",
@@ -116,7 +116,7 @@
     "two_body": "Ang mga serbisyong iyon ang nagpoproseso. Hindi namin nakikita ang card number mo."
   },
   "complaints_process": {
-    "page_title": "Proseso ng Reklamo | Sabihin sa Email Kung Ano ang Mali",
+    "page_title": "Reklamo | I-email Kung Ano ang Nagkaproblema",
     "updated": "260418 · May nasira o ikinainis ka: ganito namin ito hinaharap.",
     "one_head": "ANO ANG SASABIHIN",
     "one_body": "Aling page o app, ano ang nangyari, at ano ang gusto mong gawin namin.",

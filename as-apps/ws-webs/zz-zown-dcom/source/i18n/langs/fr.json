@@ -11,7 +11,7 @@
     "loop_body": "Quand une appli est prête, nous vous envoyons un seul e-mail. Pas de spam. Partez quand vous voulez."
   },
   "about": {
-    "page_title": "À propos — Ayez-les vite, travaillez plus vite",
+    "page_title": "À Propos | Obtenez Vite. Travaillez Mieux. Applis Gratuites.",
     "why_body": "Nous créons des applis pour travailler plus vite. Nous les partageons gratuitement avec tous.",
     "how_body": "Choisissez une appli dont vous avez besoin. Saisissez votre e-mail. Nous vous envoyons le lien du fichier zip. Le lien expire dans 7 jours.",
     "tool_body_1": "Chaque appli fait une seule chose. Petit fichier, rien de plus.",
@@ -56,7 +56,7 @@
     "ask_body": "Écrivez à zzown.com@gmail.com. Nous répondons sous 10 jours."
   },
   "data_deletion": {
-    "page_title": "Suppression des Données | Comment Nous Demander de les Effacer",
+    "page_title": "Suppression des Données | Comment Nous le Demander",
     "updated": "260521 · Supprimer votre e-mail et vos messages : la demande et la suite.",
     "one_head": "QUOI ENVOYER",
     "one_body": "Écrivez-nous depuis l'adresse utilisée, avec les mots « supprimez mes données ».",
@@ -64,7 +64,7 @@
     "two_body": "Nous supprimons votre e-mail, vos messages et les données de visite liées à vous, sauf si la loi impose de les garder."
   },
   "account_deletion": {
-    "page_title": "Suppression de Compte | Aucun Compte à Supprimer Ici",
+    "page_title": "Suppression de Compte | Aucun Compte à Supprimer",
     "updated": "260516 · Il n'y a pas d'inscription, donc aucun compte à retirer.",
     "one_head": "AUCUN COMPTE",
     "one_body": "Vous ne créez jamais de compte ni de mot de passe sur zzown.com.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Question, problème ou idée : écrivez-nous et nous répondrons."
   },
   "pricing_policy": {
-    "page_title": "Politique Tarifaire | Applis Gratuites pour un Usage Personnel",
+    "page_title": "Tarifs | Applis Gratuites pour un Usage Personnel",
     "updated": "260511 · Ce qui est payant ici ou non : rien n'est à vendre.",
     "one_head": "GRATUIT",
     "one_body": "Nos applis ne coûtent rien pour un usage personnel et non commercial. Sans carte ni abonnement.",
@@ -84,7 +84,7 @@
     "two_body": "Pour un usage professionnel, demandez-nous d'abord. Les dons sont facultatifs et ne débloquent rien."
   },
   "refund_policy": {
-    "page_title": "Politique de Remboursement | Rien à Vendre, les Dons Sont Libres",
+    "page_title": "Remboursement | Rien à Vendre, les Dons Sont Offerts",
     "updated": "260506 · Les applis sont gratuites, il n'y a donc aucun achat à rembourser.",
     "one_head": "ACHATS",
     "one_body": "Nous ne vendons rien, il n'y a donc rien à retourner ou rembourser.",
@@ -92,7 +92,7 @@
     "two_body": "Les dons sont des cadeaux. Envoyé par erreur ? Écrivez-nous. Les transferts USDT sont irréversibles."
   },
   "cancellation_policy": {
-    "page_title": "Annulation | Ni Commandes ni Abonnements",
+    "page_title": "Annulation | Aucune Commande, Aucun Abonnement",
     "updated": "260503 · Vous n'achetez rien et ne souscrivez à rien : rien à annuler.",
     "one_head": "COMMANDES",
     "one_body": "Aucune commande, formule ou prélèvement de notre part. Pour ne plus recevoir nos e-mails, écrivez-nous.",
@@ -108,7 +108,7 @@
     "two_body": "Vérifiez vos spams. Toujours rien ? Écrivez-nous."
   },
   "payment_methods": {
-    "page_title": "Paiement | Dons Facultatifs, Trois Services",
+    "page_title": "Paiement | Dons Facultatifs, Quelques Services",
     "updated": "260422 · Les applis sont gratuites ; vous ne payez que si vous donnez.",
     "one_head": "COMMENT DONNER",
     "one_body": "Ko-fi, PayPal ou USDT sur le réseau TRC20 (Tron) uniquement.",
@@ -116,7 +116,7 @@
     "two_body": "Ces services gèrent le paiement. Nous ne voyons jamais votre numéro de carte."
   },
   "complaints_process": {
-    "page_title": "Réclamations | Dites-Nous par E-mail Ce Qui Cloche",
+    "page_title": "Réclamations | Signalez le Problème par E-mail",
     "updated": "260418 · Quelque chose a cassé ou vous a déplu : voici la marche.",
     "one_head": "QUOI NOUS DIRE",
     "one_body": "Quelle page ou appli, ce qui s'est passé et ce que vous attendez de nous.",

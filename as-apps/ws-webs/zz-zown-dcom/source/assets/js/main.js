@@ -44,7 +44,7 @@
   // === FOCUS MESSAGE BOX WHEN ARRIVING AT #contact =========
   // Fires on load AND on same-page hash clicks (footer email while already on home).
   function focusContact() {
-    if (window.location.hash !== '#contact') return;
+    if (window.location.hash !== '#contact' && !window.location.pathname.endsWith('/contact/')) return;
     const msg = document.querySelector('.cont-msg');
     if (msg) {
       msg.scrollIntoView({ behavior: 'smooth', block: 'center' });

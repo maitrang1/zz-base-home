@@ -11,7 +11,7 @@
     "loop_body": "Keď je aplikácia hotová, pošleme ti jeden e-mail. Žiadny spam. Kedykoľvek sa odhlás."
   },
   "about": {
-    "page_title": "O nás — Maj rýchlo, pracuj rýchlejšie",
+    "page_title": "O Nás | Majte Rýchlo. Pracujte Rýchlejšie. Zadarmo.",
     "why_body": "Tvoríme aplikácie, aby si pracoval rýchlejšie. Zdieľame ich zadarmo so všetkými.",
     "how_body": "Vyber si aplikáciu, ktorú potrebuješ. Napíš svoj e-mail. Pošleme ti odkaz na zip súbor. Odkaz vyprší o 7 dní.",
     "tool_body_1": "Každá aplikácia robí jednu vec. Malý súbor, nič navyše.",
@@ -56,7 +56,7 @@
     "ask_body": "Píšte na zzown.com@gmail.com. Odpovedáme do 10 dní."
   },
   "data_deletion": {
-    "page_title": "Vymazanie Údajov | Ako Nás Požiadať o Ich Odstránenie",
+    "page_title": "Mazanie Údajov | Ako Nás Požiadať o Ich Zmazanie",
     "updated": "260521 · Odstránenie vášho e-mailu a správ: ako požiadať a čo ďalej.",
     "one_head": "ČO POSLAŤ",
     "one_body": "Napíšte z adresy, ktorú ste použili, so slovami „vymažte moje údaje“.",
@@ -64,7 +64,7 @@
     "two_body": "Vymažeme e-mail, správy a údaje o návštevách spojené s vami, ak zákon nevyžaduje ich uchovanie."
   },
   "account_deletion": {
-    "page_title": "Vymazanie Účtu | Nemáme Žiadne Účty na Zmazanie",
+    "page_title": "Zmazanie Účtu | Žiadne Používateľské Účty na Zmazanie",
     "updated": "260516 · Nie je tu registrácia, takže ani účet na odstránenie.",
     "one_head": "BEZ ÚČTU",
     "one_body": "Na zzown.com si nikdy nevytvárate účet ani heslo.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Otázky, problémy či nápady: napíšte a odpovieme."
   },
   "pricing_policy": {
-    "page_title": "Cenník | Naše Aplikácie Sú na Osobné Použitie Zadarmo",
+    "page_title": "Cenník | Aplikácie Zadarmo na Osobné Použitie",
     "updated": "260511 · Čo tu stojí peniaze a čo nie: nič nepredávame.",
     "one_head": "ZADARMO",
     "one_body": "Na osobné, nekomerčné použitie aplikácie nič nestoja. Bez karty a predplatného.",
@@ -84,7 +84,7 @@
     "two_body": "Na firemné použitie sa nás najprv opýtajte. Dary sú dobrovoľné a nič navyše neodomykajú."
   },
   "refund_policy": {
-    "page_title": "Vrátenie Peňazí | Nič Nepredávame a Dary Sú Darčeky",
+    "page_title": "Vrátenie Peňazí | Nič Nepredávame, Dary Sú Darčeky",
     "updated": "260506 · Za aplikácie nič neúčtujeme, takže niet čo vracať.",
     "one_head": "NÁKUPY",
     "one_body": "Nič nepredávame, takže niet čo vracať ani refundovať.",
@@ -92,7 +92,7 @@
     "two_body": "Dary sú darčeky. Poslali ste omylom? Napíšte nám. Prevody USDT sa nedajú vrátiť."
   },
   "cancellation_policy": {
-    "page_title": "Storno | Žiadne Objednávky ani Predplatné",
+    "page_title": "Storno | Žiadne Objednávky a Žiadne Predplatné",
     "updated": "260503 · Nič nekupujete a nemáte žiadny plán, takže niet čo rušiť.",
     "one_head": "OBJEDNÁVKY",
     "one_body": "Nemáme objednávky, plány ani automatické platby. Ak chcete zastaviť e-maily, napíšte.",
@@ -108,7 +108,7 @@
     "two_body": "Skontrolujte spam. Stále nič? Napíšte nám."
   },
   "payment_methods": {
-    "page_title": "Platby | Dobrovoľné Dary, Tri Služby",
+    "page_title": "Platby | Dobrovoľné Dary, Niekoľko Služieb",
     "updated": "260422 · Aplikácie sú zadarmo; platíte, len ak chcete prispieť.",
     "one_head": "AKO PRISPIEŤ",
     "one_body": "Ko-fi, PayPal alebo USDT iba v sieti TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Platbu spracujú tieto služby. Číslo vašej karty nikdy nevidíme."
   },
   "complaints_process": {
-    "page_title": "Sťažnosti | Napíšte Nám E-mailom, Čo Sa Pokazilo",
+    "page_title": "Sťažnosti | Napíšte E-mailom, Čo Sa Pokazilo",
     "updated": "260418 · Niečo sa pokazilo alebo vás nahnevalo: takto to riešime.",
     "one_head": "ČO NÁM NAPÍSAŤ",
     "one_body": "Ktorá stránka alebo aplikácia, čo sa stalo a čo od nás chcete.",

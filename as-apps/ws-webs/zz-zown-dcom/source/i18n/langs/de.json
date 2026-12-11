@@ -11,7 +11,7 @@
     "loop_body": "Ist eine App fertig, schicken wir dir eine einzige E-Mail. Kein Spam. Du kannst jederzeit aussteigen."
   },
   "about": {
-    "page_title": "Über uns — Schnell holen, schneller arbeiten",
+    "page_title": "Über Uns | Schnell Haben. Schneller Arbeiten. Mit Gratis-Apps.",
     "why_body": "Wir bauen Apps, mit denen du schneller arbeitest. Wir teilen sie kostenlos mit allen.",
     "how_body": "Wähl eine App, die du brauchst. Gib deine E-Mail ein. Wir schicken dir den Zip-Link. Der Link läuft nach 7 Tagen ab.",
     "tool_body_1": "Jede App macht eine Sache. Kleine Datei, nichts Überflüssiges.",
@@ -56,7 +56,7 @@
     "ask_body": "Schreib an zzown.com@gmail.com. Wir antworten innerhalb von 10 Tagen."
   },
   "data_deletion": {
-    "page_title": "Datenlöschung | So Bittest Du Uns ums Löschen",
+    "page_title": "Datenlöschung | So Bittest Du Uns, Daten zu Löschen",
     "updated": "260521 · E-Mail und Nachrichten löschen: so fragst du an, und das passiert dann.",
     "one_head": "WAS DU SENDEST",
     "one_body": "Schreib uns von der genutzten Adresse mit den Worten \"Meine Daten löschen\".",
@@ -64,7 +64,7 @@
     "two_body": "Wir löschen E-Mail, Nachrichten und zuordenbare Besuchsdaten, außer ein Gesetz verlangt die Aufbewahrung."
   },
   "account_deletion": {
-    "page_title": "Kontolöschung | Es Gibt Keine Konten zum Löschen",
+    "page_title": "Kontolöschung | Keine Nutzerkonten zu Löschen",
     "updated": "260516 · Hier gibt es keine Anmeldung, also auch kein Konto zu entfernen.",
     "one_head": "KEIN KONTO",
     "one_body": "Auf zzown.com legst du nie ein Konto oder Passwort an.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Fragen, Probleme oder Ideen: Schreib uns und wir antworten."
   },
   "pricing_policy": {
-    "page_title": "Preise | Unsere Apps Sind für Private Nutzung Kostenlos",
+    "page_title": "Preise | Unsere Apps Sind Privat Kostenlos",
     "updated": "260511 · Was hier Geld kostet und was nicht: Nichts wird verkauft.",
     "one_head": "KOSTENLOS",
     "one_body": "Für private, nicht gewerbliche Nutzung kosten unsere Apps nichts. Keine Karte, kein Abo.",
@@ -84,7 +84,7 @@
     "two_body": "Für geschäftliche Nutzung frag uns zuerst. Spenden sind freiwillig und schalten nichts frei."
   },
   "refund_policy": {
-    "page_title": "Rückerstattung | Wir Verkaufen Nichts, Spenden Sind Geschenke",
+    "page_title": "Erstattung | Wir Verkaufen Nichts, Spenden Sind Geschenke",
     "updated": "260506 · Die Apps kosten nichts, also gibt es keinen Kauf zu erstatten.",
     "one_head": "KÄUFE",
     "one_body": "Wir verkaufen nichts, also gibt es nichts zurückzugeben oder zu erstatten.",
@@ -92,7 +92,7 @@
     "two_body": "Spenden sind Geschenke. Aus Versehen gesendet? Schreib uns. USDT-Überweisungen sind unumkehrbar."
   },
   "cancellation_policy": {
-    "page_title": "Stornierung | Keine Bestellungen, Keine Abos",
+    "page_title": "Stornierung | Keine Bestellungen und Keine Abos",
     "updated": "260503 · Du kaufst nichts und schließt keinen Tarif ab, also gibt es nichts zu kündigen.",
     "one_head": "BESTELLUNGEN",
     "one_body": "Bei uns gibt es keine Bestellungen, Tarife oder Abbuchungen. Schreib uns, um E-Mails zu stoppen.",
@@ -108,7 +108,7 @@
     "two_body": "Sieh im Spam-Ordner nach. Immer noch nichts? Schreib uns."
   },
   "payment_methods": {
-    "page_title": "Zahlungsarten | Freiwillige Spenden, Drei Dienste",
+    "page_title": "Zahlungsarten | Freiwillige Spenden, Einige Dienste",
     "updated": "260422 · Die Apps sind gratis; du zahlst nur, wenn du spenden willst.",
     "one_head": "SO SPENDEST DU",
     "one_body": "Ko-fi, PayPal oder USDT ausschließlich im TRC20-Netzwerk (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Diese Dienste wickeln die Zahlung ab. Deine Kartennummer sehen wir nie."
   },
   "complaints_process": {
-    "page_title": "Beschwerden | Sag Uns per E-Mail, Was Schiefging",
+    "page_title": "Beschwerden | Sag per E-Mail, Was Schiefging",
     "updated": "260418 · Etwas ist kaputt oder ärgert dich: So gehen wir damit um.",
     "one_head": "WAS WIR WISSEN MÜSSEN",
     "one_body": "Welche Seite oder App, was passiert ist und was du von uns erwartest.",

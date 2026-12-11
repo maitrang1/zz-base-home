@@ -11,7 +11,7 @@
     "loop_body": "Bir uygulama hazır olunca, sana bir kez e-posta atarız. Spam yok. İstediğin zaman ayrıl."
   },
   "about": {
-    "page_title": "Hakkımızda — Hızlı edin, daha hızlı çalış",
+    "page_title": "Hakkımızda | Hızlı Edin. Hızlı Çalış. Ücretsiz Uygulamalarla.",
     "why_body": "Daha hızlı çalışman için uygulamalar yapıyoruz. Herkese ücretsiz paylaşıyoruz.",
     "how_body": "İhtiyacın olan uygulamayı seç. E-postanı yaz. Zip dosyasının bağlantısını göndeririz. Bağlantı 7 gün sonra geçersiz olur.",
     "tool_body_1": "Her uygulama tek bir iş yapar. Küçük dosya, fazlalık yok.",
@@ -56,7 +56,7 @@
     "ask_body": "zzown.com@gmail.com adresine yazın. 10 gün içinde yanıtlarız."
   },
   "data_deletion": {
-    "page_title": "Veri Silme | Silmemizi Nasıl İsteyeceğiniz",
+    "page_title": "Veri Silme | Verilerinizi Silmemizi Nasıl İstersiniz",
     "updated": "260521 · E-postanızı ve mesajlarınızı sildirin: nasıl istenir, sonra ne olur.",
     "one_head": "NE GÖNDERMELİ",
     "one_body": "Kullandığınız adresten \"verilerimi silin\" yazarak bize e-posta gönderin.",
@@ -64,7 +64,7 @@
     "two_body": "E-postanızı, mesajlarınızı ve sizinle ilişkilendirebildiğimiz ziyaret bilgilerini, yasa saklamayı zorunlu kılmadıkça sileriz."
   },
   "account_deletion": {
-    "page_title": "Hesap Silme | Silinecek Hiçbir Hesabımız Yok",
+    "page_title": "Hesap Silme | Silinecek Kullanıcı Hesabı Yok",
     "updated": "260516 · Burada üyelik yok, bu yüzden kaldırılacak bir hesap da yok.",
     "one_head": "HESAP YOK",
     "one_body": "zzown.com'da hiçbir zaman hesap veya şifre oluşturmazsınız.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Soru, sorun veya fikir: bize yazın, yanıtlayalım."
   },
   "pricing_policy": {
-    "page_title": "Fiyat Politikası | Uygulamalarımız Kişisel Kullanımda Ücretsizdir",
+    "page_title": "Fiyatlandırma | Kişisel Kullanıma Ücretsiz Uygulamalar",
     "updated": "260511 · Burada ne paralı, ne değil: satılık hiçbir şey yok.",
     "one_head": "ÜCRETSİZ",
     "one_body": "Kişisel, ticari olmayan kullanımda uygulamalarımız ücretsizdir. Kart yok, abonelik yok.",
@@ -84,7 +84,7 @@
     "two_body": "İş amaçlı kullanım için önce bize sorun. Bağış isteğe bağlıdır ve ek bir şey açmaz."
   },
   "refund_policy": {
-    "page_title": "İade Politikası | Hiçbir Şey Satmıyoruz, Bağışlar Hediyedir",
+    "page_title": "İade Politikası | Satış Yok, Bağışlar Hediyedir",
     "updated": "260506 · Uygulamalar için para almıyoruz, bu yüzden iade edilecek alışveriş yok.",
     "one_head": "SATIN ALMALAR",
     "one_body": "Hiçbir şey satmıyoruz, bu yüzden iade veya geri ödeme yok.",
@@ -92,7 +92,7 @@
     "two_body": "Bağışlar hediyedir. Yanlışlıkla mı gönderdiniz? Bize yazın. USDT transferleri geri alınamaz."
   },
   "cancellation_policy": {
-    "page_title": "İptal Politikası | Sipariş ve Abonelik Yok",
+    "page_title": "İptal Politikası | Sipariş Yok, Abonelik Yok",
     "updated": "260503 · Bir şey almıyor, plana katılmıyorsunuz; iptal edilecek bir şey yok.",
     "one_head": "SİPARİŞLER",
     "one_body": "Bizden sipariş, plan veya otomatik ücret yoktur. E-postaları durdurmak için bize yazın.",
@@ -108,7 +108,7 @@
     "two_body": "Spam klasörünü kontrol edin. Hâlâ yoksa bize yazın."
   },
   "payment_methods": {
-    "page_title": "Ödeme Yöntemleri | İsteğe Bağlı Bağış, Üç Servis",
+    "page_title": "Ödeme Yöntemleri | İsteğe Bağlı Bağış, Bazı Servisler",
     "updated": "260422 · Uygulamalar ücretsiz; yalnızca bağış yapmak isterseniz ödersiniz.",
     "one_head": "NASIL BAĞIŞ YAPILIR",
     "one_body": "Ko-fi, PayPal veya yalnızca TRC20 (Tron) ağında USDT.",
@@ -116,7 +116,7 @@
     "two_body": "Ödemeyi bu hizmetler işler. Kart numaranızı asla görmeyiz."
   },
   "complaints_process": {
-    "page_title": "Şikayet Süreci | Neyin Ters Gittiğini E-postayla Anlatın",
+    "page_title": "Şikayet Süreci | Sorunu E-postayla Anlatın",
     "updated": "260418 · Bir şey bozulduysa veya sizi üzdüyse: böyle ele alırız.",
     "one_head": "BİZE NE ANLATMALI",
     "one_body": "Hangi sayfa veya uygulama, ne oldu ve bizden ne istiyorsunuz.",

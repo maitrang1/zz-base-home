@@ -14,7 +14,7 @@
 "page_title": "Blogs"
 },
 "about": {
-"page_title": "About us — Own Fast, Work Faster",
+"page_title": "About Us | Own Fast. Work Faster. With Our Free Apps.",
 "why_body": "We built apps to work faster. We share them free for everyone.",
 "how_body": "Pick an app you need. Type your email. We send the zip file link. Access closes in 7 days.",
 "tool_body_1": "Each app does one job. Small file, nothing extra.",
@@ -56,7 +56,7 @@
 "ask_body": "Write to zzown.com@gmail.com. We reply within 10 days."
 },
 "data_deletion": {
-"page_title": "Data Deletion | How to Ask Us to Erase It",
+"page_title": "Data Deletion | How to Ask Us to Delete Your Data",
 "updated": "260521 · Remove your email and messages: how to ask, and what happens next.",
 "one_head": "WHAT TO SEND",
 "one_body": "Email us from the address you used, with the words \"delete my data\".",
@@ -64,7 +64,7 @@
 "two_body": "We delete your email, messages, and visit details we can link to you, unless a law requires us to keep them."
 },
 "account_deletion": {
-"page_title": "Account Deletion | We Have No User Accounts to Delete",
+"page_title": "Account Deletion | Have No User Accounts to Delete",
 "updated": "260516 · There is no sign-up here, so there is no account to remove.",
 "one_head": "NO ACCOUNT",
 "one_body": "You never create an account or a password on zzown.com.",
@@ -76,7 +76,7 @@
 "updated": "260405 · Questions, problems, or ideas: write to us and we will answer."
 },
 "pricing_policy": {
-"page_title": "Pricing Policy | Our Apps Are Free for Personal Use",
+"page_title": "Pricing Policy | Our Apps Are Free for Personal Usage",
 "updated": "260511 · What costs money here and what does not: nothing is for sale.",
 "one_head": "FREE",
 "one_body": "Our apps cost nothing for personal, non-commercial use. No card, no subscription.",
@@ -84,7 +84,7 @@
 "two_body": "For business use, ask us first. Donations are optional and unlock nothing extra."
 },
 "refund_policy": {
-"page_title": "Refund Policy | We Sell Nothing, and Donations Are Gifts",
+"page_title": "Refund Policy | We Sell Nothing, Donations Are Gifts",
 "updated": "260506 · We take no money for apps, so there is no purchase to refund.",
 "one_head": "PURCHASES",
 "one_body": "We sell nothing, so there is nothing to return or refund.",
@@ -92,7 +92,7 @@
 "two_body": "Donations are gifts. Sent one by mistake? Write to us. USDT transfers cannot be reversed."
 },
 "cancellation_policy": {
-"page_title": "Cancellation Policy | No Orders, No Subscriptions",
+"page_title": "Cancellation Policy | No Orders and No Subscriptions",
 "updated": "260503 · You buy nothing and join no plan, so nothing to cancel.",
 "one_head": "ORDERS",
 "one_body": "There are no orders, plans, or automatic charges from us. To stop our emails, write to us.",
@@ -108,7 +108,7 @@
 "two_body": "Check your spam folder. Still missing? Write to us."
 },
 "payment_methods": {
-"page_title": "Payment Methods | Optional Donations, Three Services",
+"page_title": "Payment Methods | Optional Donations, Some Services",
 "updated": "260422 · Apps are free; you only pay if you choose to give.",
 "one_head": "HOW TO GIVE",
 "one_body": "Ko-fi, PayPal, or USDT on the TRC20 (Tron) network only.",
@@ -116,7 +116,7 @@
 "two_body": "Those services handle the payment. We never see your card number."
 },
 "complaints_process": {
-"page_title": "Complaints Process | Tell Us What Went Wrong by Email",
+"page_title": "Complaints Process | Tell What Went Wrong by Email",
 "updated": "260418 · Something broke or upset you: here is how we handle it.",
 "one_head": "WHAT TO TELL US",
 "one_body": "Which page or app, what happened, and what you want us to do.",

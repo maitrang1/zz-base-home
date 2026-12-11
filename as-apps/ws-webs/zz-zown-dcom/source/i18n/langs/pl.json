@@ -11,7 +11,7 @@
     "loop_body": "Gdy aplikacja jest gotowa, wysyłamy ci jeden e-mail. Bez spamu. Wypisz się, kiedy chcesz."
   },
   "about": {
-    "page_title": "O nas — Miej szybko, pracuj szybciej",
+    "page_title": "O Nas | Miej Szybko. Pracuj Szybciej. Darmowe Aplikacje.",
     "why_body": "Tworzymy aplikacje, byś pracował szybciej. Dzielimy się nimi za darmo z każdym.",
     "how_body": "Wybierz aplikację, której potrzebujesz. Wpisz e-mail. Wyślemy link do pliku zip. Link wygasa po 7 dniach.",
     "tool_body_1": "Każda aplikacja robi jedną rzecz. Mały plik, nic zbędnego.",
@@ -56,7 +56,7 @@
     "ask_body": "Napisz na zzown.com@gmail.com. Odpowiadamy w ciągu 10 dni."
   },
   "data_deletion": {
-    "page_title": "Usuwanie Danych | Jak Poprosić Nas o Ich Skasowanie",
+    "page_title": "Usuwanie Danych | Jak Poprosić Nas o Ich Usunięcie",
     "updated": "260521 · Usuń swój e-mail i wiadomości: jak poprosić i co dalej.",
     "one_head": "CO WYSŁAĆ",
     "one_body": "Napisz z adresu, którego używałeś, ze słowami „usuńcie moje dane”.",
@@ -64,7 +64,7 @@
     "two_body": "Usuwamy e-mail, wiadomości i powiązane z Tobą dane o wizytach, chyba że prawo każe je zachować."
   },
   "account_deletion": {
-    "page_title": "Usuwanie Konta | Nie Mamy Kont do Usunięcia",
+    "page_title": "Usuwanie Konta | Brak Kont Użytkowników do Usunięcia",
     "updated": "260516 · Nie ma tu rejestracji, więc nie ma konta do usunięcia.",
     "one_head": "BRAK KONTA",
     "one_body": "Na zzown.com nigdy nie zakładasz konta ani hasła.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Pytania, problemy lub pomysły: napisz, a odpowiemy."
   },
   "pricing_policy": {
-    "page_title": "Cennik | Nasze Aplikacje Są Darmowe do Użytku Osobistego",
+    "page_title": "Cennik | Aplikacje Darmowe do Użytku Osobistego",
     "updated": "260511 · Co tu kosztuje, a co nie: niczego nie sprzedajemy.",
     "one_head": "ZA DARMO",
     "one_body": "Do użytku osobistego, niekomercyjnego aplikacje nic nie kosztują. Bez karty i subskrypcji.",
@@ -84,7 +84,7 @@
     "two_body": "Do użytku w firmie najpierw nas zapytaj. Darowizny są dobrowolne i niczego nie odblokowują."
   },
   "refund_policy": {
-    "page_title": "Zwroty | Niczego Nie Sprzedajemy, a Darowizny to Prezenty",
+    "page_title": "Zwroty | Niczego Nie Sprzedajemy, Datki to Prezenty",
     "updated": "260506 · Za aplikacje nie pobieramy pieniędzy, więc nie ma czego zwracać.",
     "one_head": "ZAKUPY",
     "one_body": "Niczego nie sprzedajemy, więc nie ma czego zwracać ani refundować.",
@@ -92,7 +92,7 @@
     "two_body": "Darowizny to prezenty. Wysłana przez pomyłkę? Napisz. Przelewów USDT nie da się cofnąć."
   },
   "cancellation_policy": {
-    "page_title": "Anulowanie | Bez Zamówień i Subskrypcji",
+    "page_title": "Anulowanie | Brak Zamówień i Brak Subskrypcji",
     "updated": "260503 · Niczego nie kupujesz i nie wybierasz planu, więc nie ma czego anulować.",
     "one_head": "ZAMÓWIENIA",
     "one_body": "Nie ma u nas zamówień, planów ani automatycznych opłat. Aby nie dostawać e-maili, napisz.",
@@ -108,7 +108,7 @@
     "two_body": "Sprawdź folder spam. Nadal nic? Napisz do nas."
   },
   "payment_methods": {
-    "page_title": "Płatności | Dobrowolne Datki, Trzy Serwisy",
+    "page_title": "Płatności | Dobrowolne Datki, Kilka Serwisów",
     "updated": "260422 · Aplikacje są darmowe; płacisz tylko, jeśli chcesz wesprzeć.",
     "one_head": "JAK WESPRZEĆ",
     "one_body": "Ko-fi, PayPal lub USDT wyłącznie w sieci TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Płatność obsługują te serwisy. Nigdy nie widzimy numeru twojej karty."
   },
   "complaints_process": {
-    "page_title": "Reklamacje | Napisz E-mailem, Co Poszło Nie Tak",
+    "page_title": "Skargi | Napisz E-mailem, Co Poszło Źle",
     "updated": "260418 · Coś się zepsuło lub Cię zdenerwowało: tak to załatwiamy.",
     "one_head": "CO NAM NAPISAĆ",
     "one_body": "Która strona lub aplikacja, co się stało i czego od nas oczekujesz.",

@@ -11,7 +11,7 @@
     "loop_body": "Quando uma app fica pronta, enviamos-te um único e-mail. Nada de spam. Cancela a subscrição quando quiseres."
   },
   "about": {
-    "page_title": "Sobre nós — Tem rápido, trabalha mais rápido",
+    "page_title": "Sobre Nós | Tenha Depressa. Trabalhe Mais Rápido. Grátis.",
     "why_body": "Criamos apps para trabalhares mais rápido. Partilhamo-las gratuitamente com todos.",
     "how_body": "Escolhe uma app de que precises. Escreve o teu e-mail. Enviamos-te o link do ficheiro zip. O link expira daqui a 7 dias.",
     "tool_body_1": "Cada app faz uma coisa. Ficheiro pequeno, nada a mais.",
@@ -64,7 +64,7 @@
     "two_body": "Apagamos o e-mail, mensagens e dados de visita ligados a si, salvo se a lei exigir a sua conservação."
   },
   "account_deletion": {
-    "page_title": "Eliminação de Conta | Não Há Contas para Eliminar",
+    "page_title": "Eliminação de Conta | Não Há Contas a Eliminar",
     "updated": "260516 · Aqui não há registo, por isso não há conta a remover.",
     "one_head": "SEM CONTA",
     "one_body": "Nunca cria conta nem palavra-passe no zzown.com.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Dúvidas, problemas ou ideias: escreva e nós respondemos."
   },
   "pricing_policy": {
-    "page_title": "Política de Preços | Apps Grátis para Uso Pessoal",
+    "page_title": "Preços | Apps Grátis para Uso Pessoal",
     "updated": "260511 · O que custa dinheiro aqui e o que não: nada está à venda.",
     "one_head": "GRÁTIS",
     "one_body": "As nossas apps não custam nada para uso pessoal e não comercial. Sem cartão nem subscrição.",
@@ -84,7 +84,7 @@
     "two_body": "Para uso em empresas, pergunte-nos primeiro. Doar é opcional e não desbloqueia nada."
   },
   "refund_policy": {
-    "page_title": "Política de Reembolso | Não Vendemos Nada, Doar é Oferecer",
+    "page_title": "Reembolso | Não Vendemos Nada, Donativos São Ofertas",
     "updated": "260506 · Não cobramos pelas apps, por isso não há compra a reembolsar.",
     "one_head": "COMPRAS",
     "one_body": "Não vendemos nada, por isso não há o que devolver ou reembolsar.",
@@ -92,7 +92,7 @@
     "two_body": "Os donativos são ofertas. Enviou por engano? Escreva-nos. Transferências em USDT não se revertem."
   },
   "cancellation_policy": {
-    "page_title": "Cancelamento | Sem Encomendas nem Subscrições",
+    "page_title": "Cancelamento | Sem Encomendas e Sem Subscrições",
     "updated": "260503 · Não compra nada nem adere a planos, por isso nada há a cancelar.",
     "one_head": "ENCOMENDAS",
     "one_body": "Não há encomendas, planos nem cobranças automáticas. Para parar os e-mails, escreva-nos.",
@@ -108,7 +108,7 @@
     "two_body": "Veja a pasta de spam. Continua sem aparecer? Escreva-nos."
   },
   "payment_methods": {
-    "page_title": "Pagamentos | Donativos Opcionais, Três Serviços",
+    "page_title": "Pagamentos | Donativos Opcionais, Alguns Serviços",
     "updated": "260422 · As apps são grátis; só paga se quiser doar.",
     "one_head": "COMO DOAR",
     "one_body": "Ko-fi, PayPal ou USDT apenas na rede TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Esses serviços processam o pagamento. Nunca vemos o número do seu cartão."
   },
   "complaints_process": {
-    "page_title": "Reclamações | Conte-nos por E-mail o que Correu Mal",
+    "page_title": "Reclamações | Conte por E-mail o Que Correu Mal",
     "updated": "260418 · Algo avariou ou incomodou-o: eis como tratamos.",
     "one_head": "O QUE NOS DIZER",
     "one_body": "Qual página ou app, o que aconteceu e o que quer que façamos.",

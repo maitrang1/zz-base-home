@@ -11,7 +11,7 @@
     "loop_body": "Als een app klaar is, sturen we je één e-mail. Geen spam. Schrijf je uit wanneer je wilt."
   },
   "about": {
-    "page_title": "Over ons — Snel hebben, sneller werken",
+    "page_title": "Over Ons | Snel Hebben. Sneller Werken. Met Gratis Apps.",
     "why_body": "We maken apps om sneller te werken. We delen ze gratis met iedereen.",
     "how_body": "Kies een app die je nodig hebt. Typ je e-mail. We sturen je de zip-link. De link verloopt na 7 dagen.",
     "tool_body_1": "Elke app doet één ding. Klein bestand, niets extra's.",
@@ -56,7 +56,7 @@
     "ask_body": "Mail naar zzown.com@gmail.com. We antwoorden binnen 10 dagen."
   },
   "data_deletion": {
-    "page_title": "Gegevens Verwijderen | Zo Vraag Je Ons Alles te Wissen",
+    "page_title": "Gegevens Wissen | Zo Vraag Je Ons Ze te Wissen",
     "updated": "260521 · Je e-mail en berichten wissen: zo vraag je het en dit gebeurt dan.",
     "one_head": "WAT JE STUURT",
     "one_body": "Mail ons vanaf het gebruikte adres met de woorden \"verwijder mijn gegevens\".",
@@ -64,7 +64,7 @@
     "two_body": "We wissen je e-mail, berichten en bezoekgegevens die aan jou te koppelen zijn, tenzij de wet bewaren verplicht."
   },
   "account_deletion": {
-    "page_title": "Account Verwijderen | Er Zijn Geen Accounts te Wissen",
+    "page_title": "Account Wissen | Geen Gebruikersaccounts te Wissen",
     "updated": "260516 · Je kunt je hier niet aanmelden, dus er is geen account.",
     "one_head": "GEEN ACCOUNT",
     "one_body": "Op zzown.com maak je nooit een account of wachtwoord aan.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Vragen, problemen of ideeën: mail ons en we antwoorden."
   },
   "pricing_policy": {
-    "page_title": "Prijsbeleid | Onze Apps Zijn Gratis voor Privégebruik",
+    "page_title": "Prijzen | Onze Apps Zijn Gratis voor Privégebruik",
     "updated": "260511 · Wat hier geld kost en wat niet: niets is te koop.",
     "one_head": "GRATIS",
     "one_body": "Voor persoonlijk, niet-commercieel gebruik kosten onze apps niets. Geen kaart, geen abonnement.",
@@ -84,7 +84,7 @@
     "two_body": "Voor zakelijk gebruik vraag je het ons eerst. Doneren is vrijwillig en ontgrendelt niets extra."
   },
   "refund_policy": {
-    "page_title": "Terugbetaling | We Verkopen Niets, Donaties Zijn Giften",
+    "page_title": "Terugbetaling | We Verkopen Niets, Giften Zijn Cadeaus",
     "updated": "260506 · Apps kosten niets, dus er is geen aankoop om terug te betalen.",
     "one_head": "AANKOPEN",
     "one_body": "We verkopen niets, dus er valt niets te retourneren of terug te betalen.",
@@ -92,7 +92,7 @@
     "two_body": "Donaties zijn giften. Per ongeluk gestuurd? Mail ons. USDT-overboekingen zijn niet terug te draaien."
   },
   "cancellation_policy": {
-    "page_title": "Annuleren | Geen Bestellingen of Abonnementen",
+    "page_title": "Annuleren | Geen Bestellingen en Geen Abonnementen",
     "updated": "260503 · Je koopt niets en neemt geen abonnement, dus er valt niets op te zeggen.",
     "one_head": "BESTELLINGEN",
     "one_body": "Wij hebben geen bestellingen, abonnementen of automatische kosten. Mail ons om e-mails te stoppen.",
@@ -108,7 +108,7 @@
     "two_body": "Kijk in je spammap. Nog niets? Mail ons."
   },
   "payment_methods": {
-    "page_title": "Betaalwijzen | Vrijwillige Giften, Drie Diensten",
+    "page_title": "Betaalwijzen | Vrijwillige Giften, Enkele Diensten",
     "updated": "260422 · De apps zijn gratis; je betaalt alleen als je wilt geven.",
     "one_head": "ZO GEEF JE",
     "one_body": "Ko-fi, PayPal of USDT alleen op het TRC20-netwerk (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Die diensten verwerken de betaling. Je kaartnummer zien wij nooit."
   },
   "complaints_process": {
-    "page_title": "Klachten | Vertel Ons per E-mail Wat Misging",
+    "page_title": "Klachten | Mail Ons Wat Er Misging",
     "updated": "260418 · Iets is stuk of zit je dwars: zo pakken we het aan.",
     "one_head": "WAT JE ONS VERTELT",
     "one_body": "Welke pagina of app, wat er gebeurde en wat je van ons wilt.",

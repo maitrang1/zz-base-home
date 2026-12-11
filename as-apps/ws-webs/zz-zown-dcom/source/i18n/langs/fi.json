@@ -11,7 +11,7 @@
     "loop_body": "Kun sovellus on valmis, lähetämme sinulle yhden sähköpostin. Ei roskapostia. Peru tilaus milloin vain."
   },
   "about": {
-    "page_title": "Tietoa meistä — Hanki nopeasti, työskentele nopeammin",
+    "page_title": "Meistä | Saa Nopeasti. Työskentele Nopeammin. Ilmaiseksi.",
     "why_body": "Teemme sovelluksia, jotta työskentelet nopeammin. Jaamme ne ilmaiseksi kaikille.",
     "how_body": "Valitse tarvitsemasi sovellus. Kirjoita sähköpostisi. Lähetämme zip-tiedoston linkin. Linkki vanhenee 7 päivässä.",
     "tool_body_1": "Jokainen sovellus tekee yhden asian. Pieni tiedosto, ei mitään ylimääräistä.",
@@ -56,7 +56,7 @@
     "ask_body": "Kirjoita osoitteeseen zzown.com@gmail.com. Vastaamme 10 päivän kuluessa."
   },
   "data_deletion": {
-    "page_title": "Tietojen Poisto | Näin Pyydät Meitä Poistamaan Ne",
+    "page_title": "Tietojen Poisto | Näin Pyydät Meitä Poistamaan",
     "updated": "260521 · Sähköpostin ja viestien poisto: näin pyydät ja näin etenemme.",
     "one_head": "MITÄ LÄHETTÄÄ",
     "one_body": "Lähetä viesti käyttämästäsi osoitteesta sanoilla \"poistakaa tietoni\".",
@@ -64,7 +64,7 @@
     "two_body": "Poistamme sähköpostin, viestit ja sinuun liitettävät käyntitiedot, ellei laki vaadi säilyttämään niitä."
   },
   "account_deletion": {
-    "page_title": "Tilin Poisto | Meillä Ei Ole Poistettavia Tilejä",
+    "page_title": "Tilin Poisto | Ei Poistettavia Käyttäjätilejä",
     "updated": "260516 · Täällä ei rekisteröidytä, joten poistettavaa tiliä ei ole.",
     "one_head": "EI TILIÄ",
     "one_body": "zzown.comissa et koskaan luo tiliä tai salasanaa.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Kysymys, ongelma tai idea: kirjoita, niin vastaamme."
   },
   "pricing_policy": {
-    "page_title": "Hinnoittelu | Sovelluksemme Ovat Ilmaisia Henkilökohtaiseen Käyttöön",
+    "page_title": "Hinnat | Sovellukset Ilmaisia Omaan Käyttöön",
     "updated": "260511 · Mikä täällä maksaa ja mikä ei: mitään ei myydä.",
     "one_head": "ILMAINEN",
     "one_body": "Henkilökohtaisessa, ei-kaupallisessa käytössä sovellukset eivät maksa. Ei korttia eikä tilausta.",
@@ -84,7 +84,7 @@
     "two_body": "Yrityskäytöstä kysy meiltä ensin. Lahjoitukset ovat vapaaehtoisia eivätkä avaa mitään lisää."
   },
   "refund_policy": {
-    "page_title": "Hyvitykset | Emme Myy Mitään, ja Lahjoitukset Ovat Lahjoja",
+    "page_title": "Hyvitykset | Emme Myy Mitään, Lahjoitus On Lahja",
     "updated": "260506 · Sovellukset eivät maksa, joten hyvitettävää ostosta ei ole.",
     "one_head": "OSTOT",
     "one_body": "Emme myy mitään, joten palautettavaa tai hyvitettävää ei ole.",
@@ -108,7 +108,7 @@
     "two_body": "Tarkista roskaposti. Eikö vieläkään? Kirjoita meille."
   },
   "payment_methods": {
-    "page_title": "Maksutavat | Vapaaehtoiset Lahjat, Kolme Palvelua",
+    "page_title": "Maksutavat | Vapaaehtoiset Lahjat, Muutama Palvelu",
     "updated": "260422 · Sovellukset ovat ilmaisia; maksat vain, jos haluat lahjoittaa.",
     "one_head": "NÄIN LAHJOITAT",
     "one_body": "Ko-fi, PayPal tai USDT vain TRC20 (Tron) -verkossa.",
@@ -116,7 +116,7 @@
     "two_body": "Nuo palvelut hoitavat maksun. Emme koskaan näe korttinumeroasi."
   },
   "complaints_process": {
-    "page_title": "Valitukset | Kerro Sähköpostilla, Mikä Meni Pieleen",
+    "page_title": "Valitukset | Kerro Sähköpostilla, Mikä Meni Vikaan",
     "updated": "260418 · Jokin hajosi tai harmitti: näin käsittelemme sen.",
     "one_head": "MITÄ KERTOA",
     "one_body": "Mikä sivu tai sovellus, mitä tapahtui ja mitä toivot meidän tekevän.",

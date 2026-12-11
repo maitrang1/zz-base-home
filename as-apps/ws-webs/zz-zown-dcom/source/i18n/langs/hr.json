@@ -11,7 +11,7 @@
     "loop_body": "Kada je aplikacija spremna, pošaljemo ti jedan e-mail. Bez spama. Odjavi se kad god želiš."
   },
   "about": {
-    "page_title": "O nama — Imaj brzo, radi brže",
+    "page_title": "O Nama | Imajte Brzo. Radite Brže. Besplatne Aplikacije.",
     "why_body": "Stvaramo aplikacije da radiš brže. Dijelimo ih besplatno sa svima.",
     "how_body": "Izaberi aplikaciju koja ti treba. Upiši svoj e-mail. Poslat ćemo ti poveznicu na zip datoteku. Poveznica istječe za 7 dana.",
     "tool_body_1": "Svaka aplikacija radi jednu stvar. Mala datoteka, ništa ekstra.",
@@ -56,7 +56,7 @@
     "ask_body": "Pišite na zzown.com@gmail.com. Odgovaramo u roku od 10 dana."
   },
   "data_deletion": {
-    "page_title": "Brisanje Podataka | Kako Zatražiti da Ih Izbrišemo",
+    "page_title": "Brisanje Podataka | Kako Zatražiti da Ih Obrišemo",
     "updated": "260521 · Uklonite svoj e-mail i poruke: kako zatražiti i što slijedi.",
     "one_head": "ŠTO POSLATI",
     "one_body": "Pišite s adrese koju ste koristili, uz riječi „izbrišite moje podatke”.",
@@ -64,7 +64,7 @@
     "two_body": "Brišemo e-mail, poruke i podatke o posjetima povezane s vama, osim ako zakon traži da ih čuvamo."
   },
   "account_deletion": {
-    "page_title": "Brisanje Računa | Nemamo Račune koje Treba Brisati",
+    "page_title": "Brisanje Računa | Nema Korisničkih Računa za Brisanje",
     "updated": "260516 · Ovdje nema prijave, pa nema ni računa za uklanjanje.",
     "one_head": "BEZ RAČUNA",
     "one_body": "Na zzown.com nikad ne stvarate račun ni lozinku.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Pitanja, problemi ili ideje: pišite i odgovorit ćemo."
   },
   "pricing_policy": {
-    "page_title": "Cjenik | Naše su Aplikacije Besplatne za Osobnu Upotrebu",
+    "page_title": "Cijene | Aplikacije Besplatne za Osobnu Upotrebu",
     "updated": "260511 · Što ovdje košta, a što ne: ništa se ne prodaje.",
     "one_head": "BESPLATNO",
     "one_body": "Za osobnu, nekomercijalnu upotrebu aplikacije ne koštaju ništa. Bez kartice i pretplate.",
@@ -84,7 +84,7 @@
     "two_body": "Za poslovnu upotrebu prvo nas pitajte. Donacije su dobrovoljne i ne otključavaju ništa."
   },
   "refund_policy": {
-    "page_title": "Povrat Novca | Ništa Ne Prodajemo, a Donacije su Darovi",
+    "page_title": "Povrat | Ništa Ne Prodajemo, Donacije su Darovi",
     "updated": "260506 · Aplikacije ne naplaćujemo, pa nema kupnje za povrat.",
     "one_head": "KUPNJE",
     "one_body": "Ništa ne prodajemo, pa nema ničega za vraćanje ili povrat novca.",
@@ -92,7 +92,7 @@
     "two_body": "Donacije su darovi. Poslali ste greškom? Pišite nam. USDT prijenosi ne mogu se poništiti."
   },
   "cancellation_policy": {
-    "page_title": "Otkazivanje | Bez Narudžbi i Pretplata",
+    "page_title": "Otkazivanje | Bez Narudžbi i Bez Pretplata",
     "updated": "260503 · Ništa ne kupujete i nemate plan, pa nema što otkazati.",
     "one_head": "NARUDŽBE",
     "one_body": "Nemamo narudžbe, planove ni automatske naplate. Za prestanak e-pošte pišite nam.",
@@ -108,7 +108,7 @@
     "two_body": "Provjerite neželjenu poštu. Još je nema? Pišite nam."
   },
   "payment_methods": {
-    "page_title": "Plaćanje | Dobrovoljne Donacije, Tri Usluge",
+    "page_title": "Plaćanje | Dobrovoljne Donacije, Nekoliko Usluga",
     "updated": "260422 · Aplikacije su besplatne; plaćate samo ako želite donirati.",
     "one_head": "KAKO DONIRATI",
     "one_body": "Ko-fi, PayPal ili USDT samo na mreži TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Plaćanje obrađuju te usluge. Broj vaše kartice nikad ne vidimo."
   },
   "complaints_process": {
-    "page_title": "Pritužbe | Javite Nam E-poštom Što je Pošlo Krivo",
+    "page_title": "Pritužbe | Javite E-poštom Što je Pošlo Krivo",
     "updated": "260418 · Nešto se pokvarilo ili vas zasmetalo: ovako postupamo.",
     "one_head": "ŠTO NAM JAVITI",
     "one_body": "Koja stranica ili aplikacija, što se dogodilo i što želite da učinimo.",

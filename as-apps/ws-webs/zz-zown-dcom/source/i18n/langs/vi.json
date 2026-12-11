@@ -11,7 +11,7 @@
     "loop_body": "Khi một ứng dụng sẵn sàng, chúng tôi gửi cho bạn một email duy nhất. Không spam. Hủy bất cứ lúc nào."
   },
   "about": {
-    "page_title": "Về chúng tôi — Sở hữu nhanh, làm việc nhanh hơn",
+    "page_title": "Về Chúng Tôi | Sở Hữu Nhanh. Làm Nhanh Hơn. Miễn Phí.",
     "why_body": "Chúng tôi tạo ứng dụng giúp bạn làm việc nhanh hơn. Chúng tôi chia sẻ miễn phí cho mọi người.",
     "how_body": "Chọn một ứng dụng bạn cần. Nhập email của bạn. Chúng tôi gửi liên kết tệp zip. Liên kết hết hạn sau 7 ngày.",
     "tool_body_1": "Mỗi ứng dụng chỉ làm một việc. Tệp nhỏ, không thừa thãi.",
@@ -56,7 +56,7 @@
     "ask_body": "Gửi thư đến zzown.com@gmail.com. Chúng tôi trả lời trong 10 ngày."
   },
   "data_deletion": {
-    "page_title": "Xóa Dữ Liệu | Cách Yêu Cầu Chúng Tôi Xóa",
+    "page_title": "Xóa Dữ Liệu | Cách Yêu Cầu Xóa Dữ Liệu Của Bạn",
     "updated": "260521 · Xóa email và tin nhắn của bạn: cách yêu cầu và bước tiếp theo.",
     "one_head": "GỬI GÌ",
     "one_body": "Gửi email từ địa chỉ bạn đã dùng, ghi \"xóa dữ liệu của tôi\".",
@@ -64,7 +64,7 @@
     "two_body": "Chúng tôi xóa email, tin nhắn và thông tin truy cập gắn với bạn, trừ khi luật yêu cầu lưu giữ."
   },
   "account_deletion": {
-    "page_title": "Xóa Tài Khoản | Không Có Tài Khoản Để Xóa",
+    "page_title": "Xóa Tài Khoản | Không Có Tài Khoản Nào Để Xóa",
     "updated": "260516 · Ở đây không đăng ký, nên không có tài khoản nào.",
     "one_head": "KHÔNG TÀI KHOẢN",
     "one_body": "Bạn không bao giờ tạo tài khoản hay mật khẩu trên zzown.com.",
@@ -108,7 +108,7 @@
     "two_body": "Kiểm tra thư rác. Vẫn không có? Hãy viết cho chúng tôi."
   },
   "payment_methods": {
-    "page_title": "Thanh Toán | Quyên Góp Tùy Chọn, Ba Dịch Vụ",
+    "page_title": "Thanh Toán | Quyên Góp Tùy Chọn, Vài Dịch Vụ",
     "updated": "260422 · Ứng dụng miễn phí; bạn chỉ trả khi muốn ủng hộ.",
     "one_head": "CÁCH ỦNG HỘ",
     "one_body": "Ko-fi, PayPal, hoặc USDT chỉ trên mạng TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Các dịch vụ đó xử lý thanh toán. Chúng tôi không bao giờ thấy số thẻ."
   },
   "complaints_process": {
-    "page_title": "Khiếu Nại | Cho Chúng Tôi Biết Qua Email",
+    "page_title": "Khiếu Nại | Báo Lỗi Qua Email",
     "updated": "260418 · Có gì hỏng hoặc làm bạn phiền lòng: đây là cách xử lý.",
     "one_head": "CẦN CHO BIẾT",
     "one_body": "Trang hoặc ứng dụng nào, chuyện gì xảy ra và bạn muốn chúng tôi làm gì.",

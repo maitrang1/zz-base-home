@@ -11,7 +11,7 @@
     "loop_body": "Quando um app fica pronto, enviamos um único e-mail. Nada de spam. Saia quando quiser."
   },
   "about": {
-    "page_title": "Sobre nós — Tenha rápido, trabalhe mais rápido",
+    "page_title": "Sobre Nós | Tenha Rápido. Trabalhe Mais Rápido. Apps Grátis.",
     "why_body": "Criamos apps para você trabalhar mais rápido. Compartilhamos de graça com todos.",
     "how_body": "Escolha um app que precisa. Digite seu e-mail. Enviamos o link do arquivo zip. O link expira em 7 dias.",
     "tool_body_1": "Cada app faz uma coisa só. Arquivo pequeno, nada a mais.",
@@ -56,7 +56,7 @@
     "ask_body": "Escreva para zzown.com@gmail.com. Respondemos em até 10 dias."
   },
   "data_deletion": {
-    "page_title": "Exclusão de Dados | Como Pedir que Apaguemos Tudo",
+    "page_title": "Exclusão de Dados | Como Pedir que Apaguemos",
     "updated": "260521 · Apague seu e-mail e mensagens: como pedir e o que acontece depois.",
     "one_head": "O QUE ENVIAR",
     "one_body": "Escreva do e-mail que você usou, com as palavras \"apaguem meus dados\".",
@@ -64,7 +64,7 @@
     "two_body": "Apagamos seu e-mail, mensagens e dados de visita ligados a você, a menos que a lei exija guardá-los."
   },
   "account_deletion": {
-    "page_title": "Exclusão de Conta | Não Há Contas para Apagar",
+    "page_title": "Exclusão de Conta | Sem Contas de Usuário a Excluir",
     "updated": "260516 · Aqui não há cadastro, então não há conta para remover.",
     "one_head": "SEM CONTA",
     "one_body": "Você nunca cria conta nem senha no zzown.com.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Dúvidas, problemas ou ideias: escreva e nós respondemos."
   },
   "pricing_policy": {
-    "page_title": "Política de Preços | Apps Grátis para Uso Pessoal",
+    "page_title": "Preços | Apps Grátis para Uso Pessoal",
     "updated": "260511 · O que custa dinheiro aqui e o que não: nada está à venda.",
     "one_head": "GRÁTIS",
     "one_body": "Nossos apps não custam nada para uso pessoal e não comercial. Sem cartão, sem assinatura.",
@@ -84,7 +84,7 @@
     "two_body": "Para uso em empresas, fale com a gente antes. Doar é opcional e não libera nada extra."
   },
   "refund_policy": {
-    "page_title": "Política de Reembolso | Não Vendemos Nada, Doar é Presentear",
+    "page_title": "Reembolso | Não Vendemos Nada, Doações São Presentes",
     "updated": "260506 · Não cobramos pelos apps, então não há compra para reembolsar.",
     "one_head": "COMPRAS",
     "one_body": "Não vendemos nada, então não há o que devolver ou reembolsar.",
@@ -92,7 +92,7 @@
     "two_body": "Doações são presentes. Enviou por engano? Escreva para nós. Envios em USDT não podem ser revertidos."
   },
   "cancellation_policy": {
-    "page_title": "Cancelamento | Sem Pedidos nem Assinaturas",
+    "page_title": "Cancelamento | Sem Pedidos e Sem Assinaturas",
     "updated": "260503 · Você não compra nada nem assina plano, então não há o que cancelar.",
     "one_head": "PEDIDOS",
     "one_body": "Não há pedidos, planos nem cobranças automáticas nossas. Para parar os e-mails, escreva para nós.",
@@ -108,7 +108,7 @@
     "two_body": "Veja a caixa de spam. Ainda não está? Escreva para nós."
   },
   "payment_methods": {
-    "page_title": "Pagamentos | Doações Opcionais, Três Serviços",
+    "page_title": "Pagamentos | Doações Opcionais, Alguns Serviços",
     "updated": "260422 · Os apps são grátis; você só paga se quiser doar.",
     "one_head": "COMO DOAR",
     "one_body": "Ko-fi, PayPal ou USDT somente na rede TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Esses serviços processam o pagamento. Nunca vemos o número do seu cartão."
   },
   "complaints_process": {
-    "page_title": "Reclamações | Conte por E-mail o que Deu Errado",
+    "page_title": "Reclamações | Conte por E-mail o Que Deu Errado",
     "updated": "260418 · Algo quebrou ou incomodou você: veja como tratamos.",
     "one_head": "O QUE NOS CONTAR",
     "one_body": "Qual página ou app, o que aconteceu e o que você quer que façamos.",

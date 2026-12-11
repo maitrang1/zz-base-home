@@ -11,7 +11,7 @@
     "loop_body": "Apabila sesuatu aplikasi siap, kami hantar satu e-mel kepada anda. Tiada spam. Berhenti langgan bila-bila masa."
   },
   "about": {
-    "page_title": "Tentang kami — Milik cepat, bekerja lebih cepat",
+    "page_title": "Tentang Kami | Milik Cepat. Kerja Lebih Cepat. Percuma.",
     "why_body": "Kami membina aplikasi supaya anda bekerja lebih cepat. Kami berkongsi percuma dengan semua orang.",
     "how_body": "Pilih aplikasi yang anda perlukan. Taip e-mel anda. Kami hantar pautan fail zip. Pautan luput dalam 7 hari.",
     "tool_body_1": "Setiap aplikasi melakukan satu perkara. Fail kecil, tiada tambahan.",
@@ -56,7 +56,7 @@
     "ask_body": "Tulis kepada zzown.com@gmail.com. Kami membalas dalam 10 hari."
   },
   "data_deletion": {
-    "page_title": "Pemadaman Data | Cara Meminta Kami Memadamnya",
+    "page_title": "Padam Data | Cara Minta Kami Padam Data Anda",
     "updated": "260521 · Buang e-mel dan mesej anda: cara minta dan apa berlaku kemudian.",
     "one_head": "APA DIHANTAR",
     "one_body": "E-mel kami daripada alamat yang anda guna, dengan kata \"padam data saya\".",
@@ -64,7 +64,7 @@
     "two_body": "Kami memadam e-mel, mesej dan butiran lawatan berkaitan anda, kecuali undang-undang mewajibkan simpanan."
   },
   "account_deletion": {
-    "page_title": "Pemadaman Akaun | Tiada Akaun untuk Dipadam",
+    "page_title": "Padam Akaun | Tiada Akaun Pengguna untuk Dipadam",
     "updated": "260516 · Tiada pendaftaran di sini, jadi tiada akaun untuk dibuang.",
     "one_head": "TIADA AKAUN",
     "one_body": "Anda tidak pernah buat akaun atau kata laluan di zzown.com.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Soalan, masalah atau idea: tulis dan kami akan jawab."
   },
   "pricing_policy": {
-    "page_title": "Dasar Harga | Aplikasi Kami Percuma untuk Kegunaan Peribadi",
+    "page_title": "Harga | Aplikasi Percuma untuk Kegunaan Peribadi",
     "updated": "260511 · Apa yang berbayar dan tidak: tiada apa untuk dijual.",
     "one_head": "PERCUMA",
     "one_body": "Aplikasi kami percuma untuk kegunaan peribadi bukan komersial. Tiada kad, tiada langganan.",
@@ -84,7 +84,7 @@
     "two_body": "Untuk kegunaan perniagaan, tanya kami dahulu. Derma pilihan dan tidak membuka apa-apa tambahan."
   },
   "refund_policy": {
-    "page_title": "Dasar Bayaran Balik | Kami Tidak Menjual, Derma Itu Hadiah",
+    "page_title": "Bayaran Balik | Tiada Jualan, Derma Ialah Hadiah",
     "updated": "260506 · Kami tidak mengenakan bayaran aplikasi, jadi tiada pembelian untuk dipulangkan.",
     "one_head": "PEMBELIAN",
     "one_body": "Kami tidak menjual apa-apa, jadi tiada apa untuk dipulangkan atau dibayar balik.",
@@ -92,7 +92,7 @@
     "two_body": "Derma ialah hadiah. Tersalah hantar? Tulis kepada kami. Pindahan USDT tidak boleh dibatalkan."
   },
   "cancellation_policy": {
-    "page_title": "Pembatalan | Tiada Pesanan atau Langganan",
+    "page_title": "Pembatalan | Tiada Pesanan dan Tiada Langganan",
     "updated": "260503 · Anda tidak membeli atau sertai pelan, jadi tiada apa dibatalkan.",
     "one_head": "PESANAN",
     "one_body": "Tiada pesanan, pelan atau caj automatik daripada kami. Untuk henti e-mel, tulis kepada kami.",
@@ -108,7 +108,7 @@
     "two_body": "Semak folder spam. Masih tiada? Tulis kepada kami."
   },
   "payment_methods": {
-    "page_title": "Pembayaran | Derma Pilihan, Tiga Perkhidmatan",
+    "page_title": "Pembayaran | Derma Pilihan, Beberapa Perkhidmatan",
     "updated": "260422 · Aplikasi percuma; anda bayar hanya jika memilih untuk menderma.",
     "one_head": "CARA MENDERMA",
     "one_body": "Ko-fi, PayPal, atau USDT pada rangkaian TRC20 (Tron) sahaja.",
@@ -116,7 +116,7 @@
     "two_body": "Perkhidmatan itu mengurus bayaran. Kami tidak pernah melihat nombor kad anda."
   },
   "complaints_process": {
-    "page_title": "Proses Aduan | Beritahu Kami Masalahnya melalui E-mel",
+    "page_title": "Aduan | Beritahu Masalah Melalui E-mel",
     "updated": "260418 · Ada yang rosak atau mengganggu anda: begini kami uruskan.",
     "one_head": "APA PERLU DIBERITAHU",
     "one_body": "Halaman atau aplikasi mana, apa berlaku, dan apa anda mahu kami buat.",

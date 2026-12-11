@@ -11,7 +11,7 @@
     "loop_body": "Cuando una app está lista, te enviamos un solo correo. Nada de spam. Te vas cuando quieras."
   },
   "about": {
-    "page_title": "Sobre nosotros — Tenlas rápido, trabaja más rápido",
+    "page_title": "Sobre Nosotros | Ten Rápido. Trabaja Más Rápido. Con Apps Gratis.",
     "why_body": "Creamos apps para trabajar más rápido. Las compartimos gratis para todos.",
     "how_body": "Elige una app que necesites. Escribe tu correo. Te enviamos el enlace del archivo zip. El acceso se cierra en 7 días.",
     "tool_body_1": "Cada app hace una sola cosa. Archivo pequeño, nada de más.",
@@ -56,7 +56,7 @@
     "ask_body": "Escribe a zzown.com@gmail.com. Respondemos en un plazo de 10 días."
   },
   "data_deletion": {
-    "page_title": "Eliminación de Datos | Cómo Pedirnos que los Borremos",
+    "page_title": "Borrado de Datos | Cómo Pedirnos Borrar Tus Datos",
     "updated": "260521 · Borra tu correo y tus mensajes: cómo pedirlo y qué pasa después.",
     "one_head": "QUÉ ENVIAR",
     "one_body": "Escríbenos desde el correo que usaste, con las palabras \"borrar mis datos\".",
@@ -64,7 +64,7 @@
     "two_body": "Borramos tu correo, tus mensajes y los datos de visita que podamos vincular contigo, salvo que una ley obligue a conservarlos."
   },
   "account_deletion": {
-    "page_title": "Eliminación de Cuenta | No Hay Cuentas que Borrar",
+    "page_title": "Borrado de Cuenta | Sin Cuentas de Usuario que Borrar",
     "updated": "260516 · Aquí no hay registro, así que no hay cuenta que eliminar.",
     "one_head": "SIN CUENTA",
     "one_body": "En zzown.com nunca creas una cuenta ni una contraseña.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Dudas, problemas o ideas: escríbenos y te responderemos."
   },
   "pricing_policy": {
-    "page_title": "Política de Precios | Apps Gratis para Uso Personal",
+    "page_title": "Precios | Apps Gratis para Uso Personal",
     "updated": "260511 · Qué cuesta dinero aquí y qué no: no vendemos nada.",
     "one_head": "GRATIS",
     "one_body": "Nuestras apps no cuestan nada para uso personal y no comercial. Sin tarjeta ni suscripción.",
@@ -84,7 +84,7 @@
     "two_body": "Para uso en negocios, pregúntanos primero. Donar es opcional y no desbloquea nada extra."
   },
   "refund_policy": {
-    "page_title": "Política de Reembolso | No Vendemos Nada, Donar es Regalar",
+    "page_title": "Reembolsos | No Vendemos Nada, Donar Es Regalar",
     "updated": "260506 · No cobramos por las apps, así que no hay compra que reembolsar.",
     "one_head": "COMPRAS",
     "one_body": "No vendemos nada, así que no hay nada que devolver ni reembolsar.",
@@ -92,7 +92,7 @@
     "two_body": "Las donaciones son regalos. ¿Enviaste una por error? Escríbenos. Los envíos en USDT no se pueden revertir."
   },
   "cancellation_policy": {
-    "page_title": "Cancelaciones | Sin Pedidos ni Suscripciones",
+    "page_title": "Cancelaciones | Sin Pedidos y Sin Suscripciones",
     "updated": "260503 · No compras nada ni te unes a un plan, así que no hay qué cancelar.",
     "one_head": "PEDIDOS",
     "one_body": "No hay pedidos, planes ni cobros automáticos nuestros. Para dejar de recibir correos, escríbenos.",
@@ -108,7 +108,7 @@
     "two_body": "Revisa tu carpeta de spam. ¿Aún no está? Escríbenos."
   },
   "payment_methods": {
-    "page_title": "Pagos | Donaciones Opcionales, Tres Servicios",
+    "page_title": "Pagos | Donaciones Opcionales, Algunos Servicios",
     "updated": "260422 · Las apps son gratis; solo pagas si decides donar.",
     "one_head": "CÓMO DONAR",
     "one_body": "Ko-fi, PayPal o USDT únicamente en la red TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Esos servicios procesan el pago. Nunca vemos el número de tu tarjeta."
   },
   "complaints_process": {
-    "page_title": "Proceso de Reclamos | Cuéntanos por Correo qué Salió Mal",
+    "page_title": "Reclamaciones | Cuenta por Correo Qué Salió Mal",
     "updated": "260418 · Algo falló o te molestó: así lo gestionamos.",
     "one_head": "QUÉ CONTARNOS",
     "one_body": "Qué página o app, qué pasó y qué quieres que hagamos.",

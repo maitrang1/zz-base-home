@@ -11,7 +11,7 @@
     "loop_body": "Saat sebuah aplikasi siap, kami mengirim satu email. Tanpa spam. Berhenti kapan saja."
   },
   "about": {
-    "page_title": "Tentang kami — Punya cepat, bekerja lebih cepat",
+    "page_title": "Tentang Kami | Punya Cepat. Kerja Lebih Cepat. Aplikasi Gratis.",
     "why_body": "Kami membuat aplikasi agar Anda bekerja lebih cepat. Kami bagikan gratis untuk semua orang.",
     "how_body": "Pilih aplikasi yang Anda butuhkan. Ketik email Anda. Kami kirim tautan file zip. Tautan kedaluwarsa dalam 7 hari.",
     "tool_body_1": "Setiap aplikasi melakukan satu hal. File kecil, tanpa embel-embel.",
@@ -56,7 +56,7 @@
     "ask_body": "Tulis ke zzown.com@gmail.com. Kami membalas dalam 10 hari."
   },
   "data_deletion": {
-    "page_title": "Penghapusan Data | Cara Meminta Kami Menghapusnya",
+    "page_title": "Hapus Data | Cara Meminta Kami Menghapus Data Anda",
     "updated": "260521 · Hapus email dan pesan Anda: cara memintanya dan langkah selanjutnya.",
     "one_head": "YANG DIKIRIM",
     "one_body": "Kirim email dari alamat yang Anda pakai, dengan kata \"hapus data saya\".",
@@ -64,7 +64,7 @@
     "two_body": "Kami menghapus email, pesan, dan data kunjungan yang terkait Anda, kecuali hukum mewajibkan menyimpannya."
   },
   "account_deletion": {
-    "page_title": "Penghapusan Akun | Tidak Ada Akun untuk Dihapus",
+    "page_title": "Hapus Akun | Tidak Ada Akun Pengguna untuk Dihapus",
     "updated": "260516 · Tidak ada pendaftaran di sini, jadi tidak ada akun.",
     "one_head": "TANPA AKUN",
     "one_body": "Anda tidak pernah membuat akun atau kata sandi di zzown.com.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Pertanyaan, masalah, atau ide: tulis dan kami akan menjawab."
   },
   "pricing_policy": {
-    "page_title": "Kebijakan Harga | Aplikasi Kami Gratis untuk Pribadi",
+    "page_title": "Harga | Aplikasi Gratis untuk Pemakaian Pribadi",
     "updated": "260511 · Apa yang berbayar dan tidak: tidak ada yang dijual.",
     "one_head": "GRATIS",
     "one_body": "Aplikasi kami gratis untuk pemakaian pribadi non-komersial. Tanpa kartu, tanpa langganan.",
@@ -84,7 +84,7 @@
     "two_body": "Untuk pemakaian bisnis, tanyakan kami dulu. Donasi opsional dan tidak membuka apa pun."
   },
   "refund_policy": {
-    "page_title": "Kebijakan Pengembalian | Kami Tidak Menjual, Donasi Adalah Hadiah",
+    "page_title": "Pengembalian Dana | Tak Menjual, Donasi Itu Hadiah",
     "updated": "260506 · Aplikasi tidak berbayar, jadi tidak ada pembelian untuk dikembalikan.",
     "one_head": "PEMBELIAN",
     "one_body": "Kami tidak menjual apa pun, jadi tidak ada yang bisa diretur atau dikembalikan.",
@@ -92,7 +92,7 @@
     "two_body": "Donasi adalah hadiah. Terkirim tidak sengaja? Tulis kami. Transfer USDT tidak bisa dibatalkan."
   },
   "cancellation_policy": {
-    "page_title": "Pembatalan | Tanpa Pesanan dan Langganan",
+    "page_title": "Pembatalan | Tanpa Pesanan dan Tanpa Langganan",
     "updated": "260503 · Anda tidak membeli atau berlangganan, jadi tak ada yang dibatalkan.",
     "one_head": "PESANAN",
     "one_body": "Tidak ada pesanan, paket, atau tagihan otomatis dari kami. Untuk menghentikan email, tulis kami.",
@@ -108,7 +108,7 @@
     "two_body": "Cek folder spam. Masih tidak ada? Tulis kami."
   },
   "payment_methods": {
-    "page_title": "Pembayaran | Donasi Opsional, Tiga Layanan",
+    "page_title": "Pembayaran | Donasi Opsional, Beberapa Layanan",
     "updated": "260422 · Aplikasi gratis; Anda membayar hanya jika memilih berdonasi.",
     "one_head": "CARA BERDONASI",
     "one_body": "Ko-fi, PayPal, atau USDT khusus jaringan TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Layanan itu memproses pembayaran. Kami tidak pernah melihat nomor kartu Anda."
   },
   "complaints_process": {
-    "page_title": "Proses Keluhan | Beri Tahu Kami Masalahnya Lewat Email",
+    "page_title": "Keluhan | Ceritakan Masalahnya lewat Email",
     "updated": "260418 · Ada yang rusak atau mengganggu Anda: begini kami menanganinya.",
     "one_head": "YANG PERLU DISAMPAIKAN",
     "one_body": "Halaman atau aplikasi mana, apa yang terjadi, dan apa yang Anda harapkan.",

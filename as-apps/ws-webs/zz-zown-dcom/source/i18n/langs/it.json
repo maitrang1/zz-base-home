@@ -11,7 +11,7 @@
     "loop_body": "Quando un'app è pronta, ti mandiamo una sola mail. Niente spam. Te ne vai quando vuoi."
   },
   "about": {
-    "page_title": "Chi siamo — Averli veloce, lavorare più veloce",
+    "page_title": "Chi Siamo | Ottieni Subito. Lavora Più Veloce. App Gratis.",
     "why_body": "Creiamo app per lavorare più veloce. Le condividiamo gratis con tutti.",
     "how_body": "Scegli un'app che ti serve. Scrivi la tua email. Ti mandiamo il link del file zip. Il link scade tra 7 giorni.",
     "tool_body_1": "Ogni app fa una sola cosa. File piccolo, niente di più.",
@@ -56,7 +56,7 @@
     "ask_body": "Scrivi a zzown.com@gmail.com. Rispondiamo entro 10 giorni."
   },
   "data_deletion": {
-    "page_title": "Cancellazione dei Dati | Come Chiederci di Eliminarli",
+    "page_title": "Cancellazione Dati | Come Chiederci di Eliminarli",
     "updated": "260521 · Rimuovi email e messaggi: come chiederlo e cosa succede dopo.",
     "one_head": "COSA INVIARE",
     "one_body": "Scrivici dall'indirizzo che hai usato, con le parole \"cancellate i miei dati\".",
@@ -64,7 +64,7 @@
     "two_body": "Cancelliamo email, messaggi e dati di visita collegabili a te, salvo obblighi di legge di conservarli."
   },
   "account_deletion": {
-    "page_title": "Cancellazione Account | Non Ci Sono Account da Eliminare",
+    "page_title": "Cancellazione Account | Nessun Account da Eliminare",
     "updated": "260516 · Qui non ci si registra, quindi non c'è un account da rimuovere.",
     "one_head": "NESSUN ACCOUNT",
     "one_body": "Su zzown.com non crei mai un account né una password.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Domande, problemi o idee: scrivici e ti risponderemo."
   },
   "pricing_policy": {
-    "page_title": "Politica dei Prezzi | App Gratis per Uso Personale",
+    "page_title": "Prezzi | App Gratis per Uso Personale",
     "updated": "260511 · Cosa costa e cosa no: qui non si vende nulla.",
     "one_head": "GRATIS",
     "one_body": "Le nostre app non costano nulla per uso personale e non commerciale. Niente carta né abbonamento.",
@@ -84,7 +84,7 @@
     "two_body": "Per uso aziendale, chiedici prima. Le donazioni sono facoltative e non sbloccano nulla."
   },
   "refund_policy": {
-    "page_title": "Politica di Rimborso | Non Vendiamo Nulla, Donare è Regalare",
+    "page_title": "Rimborsi | Non Vendiamo Nulla, Donare È un Regalo",
     "updated": "260506 · Non facciamo pagare le app, quindi non ci sono acquisti da rimborsare.",
     "one_head": "ACQUISTI",
     "one_body": "Non vendiamo nulla, quindi non c'è nulla da restituire o rimborsare.",
@@ -92,7 +92,7 @@
     "two_body": "Le donazioni sono regali. Inviata per errore? Scrivici. I trasferimenti USDT non si possono annullare."
   },
   "cancellation_policy": {
-    "page_title": "Annullamento | Niente Ordini né Abbonamenti",
+    "page_title": "Annullamento | Nessun Ordine e Nessun Abbonamento",
     "updated": "260503 · Non compri nulla e non aderisci a piani: nulla da annullare.",
     "one_head": "ORDINI",
     "one_body": "Non ci sono ordini, piani o addebiti automatici. Per non ricevere più email, scrivici.",
@@ -108,7 +108,7 @@
     "two_body": "Controlla lo spam. Ancora niente? Scrivici."
   },
   "payment_methods": {
-    "page_title": "Pagamenti | Donazioni Facoltative, Tre Servizi",
+    "page_title": "Pagamenti | Donazioni Facoltative, Alcuni Servizi",
     "updated": "260422 · Le app sono gratis; paghi solo se scegli di donare.",
     "one_head": "COME DONARE",
     "one_body": "Ko-fi, PayPal o USDT solo sulla rete TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Il pagamento è gestito da quei servizi. Non vediamo mai il numero della carta."
   },
   "complaints_process": {
-    "page_title": "Reclami | Raccontaci via Email Cosa è Andato Storto",
+    "page_title": "Reclami | Racconta il Problema via Email",
     "updated": "260418 · Qualcosa si è rotto o ti ha deluso: ecco come procediamo.",
     "one_head": "COSA DIRCI",
     "one_body": "Quale pagina o app, cosa è successo e cosa vuoi che facciamo.",

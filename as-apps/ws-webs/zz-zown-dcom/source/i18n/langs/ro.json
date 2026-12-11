@@ -11,7 +11,7 @@
     "loop_body": "Când o aplicație e gata, îți trimitem un singur e-mail. Fără spam. Dezabonează-te oricând."
   },
   "about": {
-    "page_title": "Despre noi — Ai-le repede, lucrează mai repede",
+    "page_title": "Despre Noi | Ai Repede. Lucrează Mai Repede. Gratuit.",
     "why_body": "Creăm aplicații ca să lucrezi mai repede. Le împărtășim gratuit cu toată lumea.",
     "how_body": "Alege o aplicație de care ai nevoie. Scrie-ți e-mailul. Îți trimitem linkul fişierului zip. Linkul expiră în 7 zile.",
     "tool_body_1": "Fiecare aplicație face un singur lucru. Fişier mic, nimic în plus.",
@@ -56,7 +56,7 @@
     "ask_body": "Scrie la zzown.com@gmail.com. Răspundem în 10 zile."
   },
   "data_deletion": {
-    "page_title": "Ștergerea Datelor | Cum Ne Ceri să le Ștergem",
+    "page_title": "Ștergerea Datelor | Cum Ne Ceri Să le Ștergem",
     "updated": "260521 · Elimină e-mailul și mesajele tale: cum ceri și ce urmează.",
     "one_head": "CE TRIMIȚI",
     "one_body": "Scrie-ne de pe adresa folosită, cu textul „ștergeți-mi datele”.",
@@ -64,7 +64,7 @@
     "two_body": "Ștergem e-mailul, mesajele și datele de vizită legate de tine, dacă legea nu ne obligă să le păstrăm."
   },
   "account_deletion": {
-    "page_title": "Ștergerea Contului | Nu Avem Conturi de Șters",
+    "page_title": "Ștergerea Contului | Nu Există Conturi de Șters",
     "updated": "260516 · Aici nu există înregistrare, deci nu există cont de eliminat.",
     "one_head": "FĂRĂ CONT",
     "one_body": "Pe zzown.com nu creezi niciodată cont sau parolă.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Întrebări, probleme sau idei: scrie-ne și răspundem."
   },
   "pricing_policy": {
-    "page_title": "Politica de Prețuri | Aplicații Gratuite pentru Uz Personal",
+    "page_title": "Prețuri | Aplicații Gratuite pentru Uz Personal",
     "updated": "260511 · Ce costă aici și ce nu: nimic nu este de vânzare.",
     "one_head": "GRATUIT",
     "one_body": "Pentru uz personal, necomercial, aplicațiile nu costă nimic. Fără card, fără abonament.",
@@ -84,7 +84,7 @@
     "two_body": "Pentru uz în afaceri, întreabă-ne mai întâi. Donațiile sunt opționale și nu deblochează nimic."
   },
   "refund_policy": {
-    "page_title": "Rambursări | Nu Vindem Nimic, iar Donațiile Sunt Daruri",
+    "page_title": "Rambursare | Nu Vindem Nimic, Donațiile Sunt Daruri",
     "updated": "260506 · Aplicațiile sunt gratuite, deci nu există achiziții de rambursat.",
     "one_head": "ACHIZIȚII",
     "one_body": "Nu vindem nimic, deci nu există nimic de returnat sau rambursat.",
@@ -92,7 +92,7 @@
     "two_body": "Donațiile sunt daruri. Ai trimis din greșeală? Scrie-ne. Transferurile USDT nu pot fi anulate."
   },
   "cancellation_policy": {
-    "page_title": "Anulare | Fără Comenzi și Abonamente",
+    "page_title": "Anulare | Fără Comenzi și Fără Abonamente",
     "updated": "260503 · Nu cumperi nimic și nu alegi vreun plan, deci nu ai ce anula.",
     "one_head": "COMENZI",
     "one_body": "Nu avem comenzi, planuri sau taxe automate. Ca să oprești e-mailurile, scrie-ne.",
@@ -108,7 +108,7 @@
     "two_body": "Verifică dosarul spam. Tot nu apare? Scrie-ne."
   },
   "payment_methods": {
-    "page_title": "Plăți | Donații Opționale, Trei Servicii",
+    "page_title": "Plăți | Donații Opționale, Câteva Servicii",
     "updated": "260422 · Aplicațiile sunt gratuite; plătești doar dacă alegi să donezi.",
     "one_head": "CUM DONEZI",
     "one_body": "Ko-fi, PayPal sau USDT numai în rețeaua TRC20 (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Plata e procesată de acele servicii. Nu vedem niciodată numărul cardului."
   },
   "complaints_process": {
-    "page_title": "Reclamații | Spune-ne prin E-mail Ce Nu a Mers",
+    "page_title": "Reclamații | Spune prin E-mail Ce N-a Mers",
     "updated": "260418 · Ceva s-a stricat sau te-a supărat: iată cum procedăm.",
     "one_head": "CE SĂ NE SPUI",
     "one_body": "Ce pagină sau aplicație, ce s-a întâmplat și ce vrei să facem.",

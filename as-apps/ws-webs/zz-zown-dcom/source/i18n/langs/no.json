@@ -11,7 +11,7 @@
     "loop_body": "Når en app er klar, sender vi deg én e-post. Ingen spam. Meld deg av når som helst."
   },
   "about": {
-    "page_title": "Om oss — Få raskt, arbeid raskere",
+    "page_title": "Om Oss | Få Raskt. Jobb Raskere. Med Gratisapper.",
     "why_body": "Vi lager apper så du jobber raskere. Vi deler dem gratis med alle.",
     "how_body": "Velg en app du trenger. Skriv inn e-posten din. Vi sender deg zip-lenken. Lenken utløper etter 7 dager.",
     "tool_body_1": "Hver app gjør én ting. Liten fil, ingenting ekstra.",
@@ -56,7 +56,7 @@
     "ask_body": "Skriv til zzown.com@gmail.com. Vi svarer innen 10 dager."
   },
   "data_deletion": {
-    "page_title": "Sletting av Data | Slik Ber Du Oss Slette",
+    "page_title": "Sletting av Data | Slik Ber Du Oss Slette Dem",
     "updated": "260521 · Fjern e-posten og meldingene dine: slik spør du, og dette skjer.",
     "one_head": "HVA DU SENDER",
     "one_body": "Skriv fra adressen du brukte, med ordene \"slett dataene mine\".",
@@ -64,7 +64,7 @@
     "two_body": "Vi sletter e-post, meldinger og besøksdata knyttet til deg, med mindre loven krever at vi beholder dem."
   },
   "account_deletion": {
-    "page_title": "Sletting av Konto | Vi Har Ingen Kontoer Her",
+    "page_title": "Sletting av Konto | Ingen Brukerkontoer å Slette",
     "updated": "260516 · Her er ingen registrering, så det finnes ingen konto å fjerne.",
     "one_head": "INGEN KONTO",
     "one_body": "På zzown.com oppretter du aldri konto eller passord.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Spørsmål, problemer eller ideer: skriv, så svarer vi."
   },
   "pricing_policy": {
-    "page_title": "Prisregler | Appene Våre Er Gratis til Privat Bruk",
+    "page_title": "Priser | Appene Er Gratis til Privat Bruk",
     "updated": "260511 · Hva som koster penger her og ikke: ingenting er til salgs.",
     "one_head": "GRATIS",
     "one_body": "Til privat, ikke-kommersiell bruk koster appene ingenting. Ikke kort, ikke abonnement.",
@@ -84,7 +84,7 @@
     "two_body": "Til bruk i bedrift, spør oss først. Donasjoner er frivillige og låser ikke opp noe."
   },
   "refund_policy": {
-    "page_title": "Refusjon | Vi Selger Ingenting, og Donasjoner Er Gaver",
+    "page_title": "Refusjon | Vi Selger Ingenting, Gaver Er Gaver",
     "updated": "260506 · Appene koster ingenting, så det finnes ikke noe kjøp å refundere.",
     "one_head": "KJØP",
     "one_body": "Vi selger ingenting, så det er ingenting å returnere eller refundere.",
@@ -92,7 +92,7 @@
     "two_body": "Donasjoner er gaver. Sendt ved en feil? Skriv til oss. USDT-overføringer kan ikke angres."
   },
   "cancellation_policy": {
-    "page_title": "Avbestilling | Ingen Bestillinger eller Abonnement",
+    "page_title": "Avbestilling | Ingen Bestillinger og Ingen Abonnement",
     "updated": "260503 · Du kjøper ingenting og har ingen plan, så ingenting å avslutte.",
     "one_head": "BESTILLINGER",
     "one_body": "Vi har ingen bestillinger, planer eller automatiske trekk. Skriv for å stoppe e-postene.",
@@ -108,7 +108,7 @@
     "two_body": "Sjekk søppelpost. Fortsatt ingenting? Skriv til oss."
   },
   "payment_methods": {
-    "page_title": "Betaling | Frivillige Gaver, Tre Tjenester",
+    "page_title": "Betaling | Frivillige Gaver, Noen Tjenester",
     "updated": "260422 · Appene er gratis; du betaler bare om du vil gi.",
     "one_head": "SLIK GIR DU",
     "one_body": "Ko-fi, PayPal eller USDT kun på TRC20-nettverket (Tron).",
@@ -116,7 +116,7 @@
     "two_body": "Disse tjenestene håndterer betalingen. Vi ser aldri kortnummeret ditt."
   },
   "complaints_process": {
-    "page_title": "Klager | Fortell Oss på E-post Hva Som Gikk Galt",
+    "page_title": "Klager | Si Fra på E-post Hva Som Gikk Galt",
     "updated": "260418 · Noe gikk i stykker eller plaget deg: slik håndterer vi det.",
     "one_head": "HVA DU FORTELLER",
     "one_body": "Hvilken side eller app, hva som skjedde, og hva du vil vi skal gjøre.",

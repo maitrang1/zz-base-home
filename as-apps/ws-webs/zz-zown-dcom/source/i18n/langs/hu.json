@@ -11,7 +11,7 @@
     "loop_body": "Amint elkészül egy alkalmazás, küldünk neked egyetlen e-mailt. Semmi spam. Bármikor leiratkozhatsz."
   },
   "about": {
-    "page_title": "Rólunk — Szerezd meg gyorsan, dolgozz gyorsabban",
+    "page_title": "Rólunk | Gyorsan Meglesz. Gyorsabb Munka. Ingyen.",
     "why_body": "Alkalmazásokat készítünk, hogy gyorsabban dolgozz. Ingyen megosztjuk mindenkivel.",
     "how_body": "Válassz egy alkalmazást, amire szükséged van. Írd be az e-mailed. Elküldjük a zip fájl linkjét. A link 7 nap múlva lejár.",
     "tool_body_1": "Minden alkalmazás egy dolgot csinál. Kicsi fájl, semmi felesleges.",
@@ -56,7 +56,7 @@
     "ask_body": "Írjon a(z) zzown.com@gmail.com címre. 10 napon belül válaszolunk."
   },
   "data_deletion": {
-    "page_title": "Adattörlés | Így Kérheti Tőlünk az Adatai Törlését",
+    "page_title": "Adattörlés | Hogyan Kérheti Adatai Törlését",
     "updated": "260521 · E-mail címe és üzenetei törlése: hogyan kérje, és mi történik.",
     "one_head": "MIT KÜLDJÖN",
     "one_body": "Írjon a használt címről ezekkel a szavakkal: „töröljék az adataimat”.",
@@ -64,7 +64,7 @@
     "two_body": "Töröljük e-mail címét, üzeneteit és az Önhöz köthető látogatási adatokat, hacsak törvény nem írja elő megőrzésüket."
   },
   "account_deletion": {
-    "page_title": "Fióktörlés | Nincsenek Fiókok, Amiket Törölni Kellene",
+    "page_title": "Fióktörlés | Nincs Törölhető Felhasználói Fiók",
     "updated": "260516 · Itt nincs regisztráció, így törlendő fiók sincs.",
     "one_head": "NINCS FIÓK",
     "one_body": "A zzown.com oldalon soha nem hoz létre fiókot vagy jelszót.",
@@ -76,7 +76,7 @@
     "updated": "260405 · Kérdés, gond vagy ötlet: írjon, és válaszolunk."
   },
   "pricing_policy": {
-    "page_title": "Árazás | Alkalmazásaink Személyes Használatra Ingyenesek",
+    "page_title": "Árak | Alkalmazásaink Magáncélra Ingyenesek",
     "updated": "260511 · Mi kerül itt pénzbe és mi nem: semmi sem eladó.",
     "one_head": "INGYENES",
     "one_body": "Személyes, nem kereskedelmi célra az alkalmazások ingyenesek. Nincs kártya, nincs előfizetés.",
@@ -92,7 +92,7 @@
     "two_body": "Az adomány ajándék. Tévedésből küldte? Írjon nekünk. Az USDT átutalás nem vonható vissza."
   },
   "cancellation_policy": {
-    "page_title": "Lemondás | Nincs Rendelés és Előfizetés",
+    "page_title": "Lemondás | Nincs Rendelés és Nincs Előfizetés",
     "updated": "260503 · Semmit sem vásárol és nincs csomagja, így nincs mit lemondani.",
     "one_head": "RENDELÉSEK",
     "one_body": "Nálunk nincs rendelés, csomag vagy automatikus díj. Az e-mailek leállításához írjon.",
@@ -108,7 +108,7 @@
     "two_body": "Nézze meg a spam mappát. Még mindig nincs? Írjon nekünk."
   },
   "payment_methods": {
-    "page_title": "Fizetés | Önkéntes Adomány, Három Szolgáltatás",
+    "page_title": "Fizetés | Önkéntes Adomány, Néhány Szolgáltatás",
     "updated": "260422 · Az alkalmazások ingyenesek; csak akkor fizet, ha adakozni szeretne.",
     "one_head": "HOGYAN ADHAT",
     "one_body": "Ko-fi, PayPal vagy USDT kizárólag a TRC20 (Tron) hálózaton.",
@@ -116,7 +116,7 @@
     "two_body": "A fizetést ezek a szolgáltatások kezelik. Kártyaszámát sosem látjuk."
   },
   "complaints_process": {
-    "page_title": "Panaszkezelés | Írja Meg E-mailben, Mi Ment Félre",
+    "page_title": "Panaszkezelés | Írja Meg E-mailben, Mi Romlott El",
     "updated": "260418 · Valami elromlott vagy bosszantotta: így kezeljük.",
     "one_head": "MIT ÍRJON MEG",
     "one_body": "Melyik oldal vagy alkalmazás, mi történt, és mit vár tőlünk.",
