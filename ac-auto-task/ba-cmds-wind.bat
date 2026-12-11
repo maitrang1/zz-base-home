@@ -54,7 +54,7 @@ set "PPZ=%R%\as-apps\mk-mark\pp-post-send\zig-out\bin\pp-post-send.exe"
 set "RFZ=%R%\as-apps\mk-mark\rf-prom-rank\zig-out\bin\rf-prom-rank.exe"
 set "YTZ=%R%\as-apps\mk-mark\yt-vide-seoz\zig-out\bin\yt-vide-seoz.exe"
 set "PXZ=%R%\as-apps\de-desi\px-imag-batc\zig-out\bin\px-imag-batc.exe"
-set "SEED=%R%\..\.zz-base-part\as-apps\ws-webs\sc-scra\seeds.txt"
+set "SEED=%R%\..\.zz-base-part\as-apps\ws-webs\sc-scra-webs\seeds.txt"
 rem no labels in this file: an LF-only copy makes cmd lose them (garbled lines, "unknown task id")
 if exist "%~dp0aa-conf-main.env" for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%~dp0aa-conf-main.env") do (
 if /i "%%a"=="CMDS_MISE" if not defined CMDS_MISE set "CMDS_MISE=%%b"

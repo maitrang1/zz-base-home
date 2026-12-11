@@ -18,7 +18,7 @@ printf 'echo "guar $*" >> "%s"\n' "$logz" > "$tmpz/as-apps/os-syst/ss-star-shut/
 run() { : > "$logz"; env -u WO_DEVI_NAME -u CMDS_MISE CMDS_MISE="$tmpz/mise" bash "$tmpz/ac-auto-task/sh-cmds-linu.sh" "$@"; }
 echo "-- cmds-linu"
 for pair in "wipz-sync|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps"; do id=${pair%%|*}; args=${pair#*|}; run "$id"; chk "$id runs wo $args" grep -q -x "mise exec -- $wo $args" "$logz"; done
-scr="$tmpz/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs"; run scra-raws; chk "scra-raws runs scra run" grep -q -x "mise exec -- $scr run --seed-file $HOME/.zz-base-part/as-apps/ws-webs/sc-scra/seeds.txt --follow 800 --live" "$logz"
+scr="$tmpz/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs"; run scra-raws; chk "scra-raws runs scra run" grep -q -x "mise exec -- $scr run --seed-file $HOME/.zz-base-part/as-apps/ws-webs/sc-scra-webs/seeds.txt --follow 800 --live" "$logz"
 run scra-cars; chk "scra-cars runs scra cars" grep -q -x "mise exec -- $scr cars --live" "$logz"
 run scra-inge; chk "scra-inge runs scra ingest" grep -q -x "mise exec -- $scr ingest --live" "$logz"
 run scra-cont; chk "scra-cont runs scra cont" grep -q -x "mise exec -- $scr cont --live" "$logz"
