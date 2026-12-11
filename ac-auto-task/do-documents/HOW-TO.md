@@ -60,7 +60,7 @@ wrap (wrap long lines) · ansi (colors) · ts (time per line) · A- / A+ (text s
 1. Start auto-task as usual.
 2. Open `http://127.0.0.1:4000/ht-apps-main.html`.
 3. The badge at the top right says `live` on real screens and `fake` on screens that are not connected yet.
-4. Schedule, favorites, history and the terminal work as on the old page. They are the same buttons and the same data.
+4. Click the Auto icon (left bar) for schedule, favorites, history and the terminal. They are the same buttons and data as on the old page. On a phone: More, then Schedule.
 5. Opening it pauses the old page in other tabs. Click "use this tab instead" there to get it back.
 
 Use it for a week or two. Each time you go back to the old page, note why:

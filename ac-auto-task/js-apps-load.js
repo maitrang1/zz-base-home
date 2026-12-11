@@ -12,11 +12,11 @@ function autoSync() { state.wrap = byId('wrapBtn').classList.contains('active');
 function autoPress(todo) { if (!autoOn() && todo !== 'them') return false; const node = byId(CFAD.send[todo]); if (!node) return false; node.click(); if (todo === 'them') writeSet(CFAP.themz, document.documentElement.dataset.theme); autoSync(); drawFlags(); paintIcons(); return true; }
 function autoSide(side) { if (!autoReady || !CFAD.tabz[side]) return false; byId(CFAD.tabz[side]).click(); return true; }
 // route is on screen already: choose between the mounted page and the new one, and keep the sidebar in step.
-function autoShow(route) {
-if (!autoReady) return; const [name, act] = route.split('/'); const here = scrnOf(name).actz[act].type === 'auto'; const clas = byId('apps').classList; const entered = here && state.route !== route; state.route = route;
-clas.toggle('apps-isauto', here); byId('appsAuto').hidden = !here; if (!here) { state.side = 'apps'; return; }
-if (entered && name === 'sche') { state.side = 'sche'; autoSide('sche'); } else if (entered && state.side === 'apps') state.side = autoTab();
-autoSync(); }
+function autoShow(route, entered) {
+if (!autoReady) return false; const [name, act] = route.split('/'); const here = scrnOf(name).actz[act].type === 'auto'; const clas = byId('apps').classList;
+clas.toggle('apps-isauto', here); byId('appsAuto').hidden = !here; if (!here) return false;
+if (entered && name === 'sche') { state.side = 'sche'; autoSide('sche'); } else if (entered) state.side = autoTab();
+autoSync(); return true; }
 const autoNode = (tagz, attr) => Object.assign(document.createElement(tagz), attr);
 const autoLoad = (src) => new Promise((done, fail) => { document.body.append(autoNode('script', { src, async: false, onload: done, onerror: () => fail(new Error('cannot load ' + src)) })); });
 async function autoMount() {

@@ -17,9 +17,9 @@ test('taskWord names each state', () => { const page = mkPage(); const word = (i
 test('Home counts failed and running jobs', () => { const page = mkPage(); page.run('live.jobs = [{ done: false }, { done: true }]; live.data = { armed: 2 }; liveHome([{ id: "a", on: true, lastCode: 1 }, { id: "b", on: true, lastCode: 0 }])');
 assert.deepStrictEqual(plain(page.run('SCRN.home.actz.main.cardz.map((card) => card[1])')), [1, 1, 2, 2]); assert.strictEqual(page.run('SCRN.home.actz.main.needz[0][1].startsWith("a failed")'), true); });
 test('autoShow does nothing before the hub page is mounted', () => { const page = mkPage(); page.run('autoShow("sche/list")'); assert.strictEqual(page.nodeOf('apps').classList.contains('apps-isauto'), false); });
-test('autoShow swaps screens and picks the schedule tab', () => { const page = mkPage(); page.run('autoReady = true; autoSync = () => {}; autoShow("sche/list")');
+test('autoShow swaps screens and picks the schedule tab', () => { const page = mkPage(); page.run('autoReady = true; autoSync = () => {}; autoShow("sche/list", true)');
 assert.deepStrictEqual([page.nodeOf('apps').classList.contains('apps-isauto'), page.nodeOf('appsAuto').hidden, page.run('state.side'), page.nodeOf('scheSectTab').clicks], [true, false, 'sche', 1]);
-page.run('autoShow("partners/list")'); assert.deepStrictEqual([page.nodeOf('apps').classList.contains('apps-isauto'), page.nodeOf('appsAuto').hidden, page.run('state.side')], [false, true, 'apps']); });
+assert.strictEqual(page.run('autoShow("partners/list", true)'), false); assert.deepStrictEqual([page.nodeOf('apps').classList.contains('apps-isauto'), page.nodeOf('appsAuto').hidden], [false, true]); });
 test('autoPress leaves other screens to the shell', () => { const page = mkPage(); page.run('autoReady = true'); assert.strictEqual(page.run('autoPress("wrap")'), false); assert.strictEqual(page.nodeOf('wrapBtn').clicks, 0); });
 (async () => { let fail = 0; for (const [name, func] of tests) { try { await func(); console.log('ok   ' + name); } catch (erro) { fail++; console.log('FAIL ' + name + ': ' + erro.message); } } console.log((tests.length - fail) + '/' + tests.length + ' passed'); process.exit(fail ? 1 : 0); })();
 // =======================___THIS_IS_THE_END___=======================

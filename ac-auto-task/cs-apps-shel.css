@@ -29,8 +29,9 @@ I/O: knobs from cs-apps-vars.css > shell layout
 .apps-more summary::-webkit-details-marker { display: none; }
 .apps-drop { position: absolute; z-index: 5; top: 100%; right: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--gaps); padding: var(--gaps); background: var(--cbar); border: var(--line) solid var(--cline); border-radius: var(--rad); box-shadow: var(--cshad); }
 .apps-body { display: flex; flex: 1; min-height: 0; position: relative; }
-.apps-rail { display: flex; flex-direction: column; width: var(--rail); background: var(--cbar); border-right: var(--line) solid var(--cline); flex-shrink: 0; }
-.apps .apps-rail button { position: relative; height: var(--rail); display: flex; align-items: center; justify-content: center; color: var(--cmute); border-left: calc(var(--line) * 2) solid transparent; }
+.apps-rail { display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; width: var(--rail); background: var(--cbar); border-right: var(--line) solid var(--cline); flex-shrink: 0; }
+.apps .apps-rail .apps-dots { display: none; }
+.apps .apps-rail button { position: relative; flex-shrink: 0; height: var(--rail); display: flex; align-items: center; justify-content: center; color: var(--cmute); border-left: calc(var(--line) * 2) solid transparent; }
 .apps .apps-rail button[aria-pressed="true"], .apps .apps-rail button[aria-current="true"] { color: var(--ctext); border-left-color: var(--cmain); }
 .apps .apps-rail svg { width: calc(var(--icon) + var(--gaps)); height: calc(var(--icon) + var(--gaps)); }
 .apps .apps-rail .apps-last { margin-top: auto; }

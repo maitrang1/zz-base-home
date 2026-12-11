@@ -12,7 +12,7 @@ body > .topbar, body > .statusbar { display: none; }
 .apps-auto { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
 .apps-auto .main { flex: 1; min-height: 0; }
 .apps.apps-isauto .apps-view, .apps.apps-isauto .apps-panl { display: none; }
-.apps.apps-isauto:not([data-sidz="apps"]) .apps-side { display: none; }
+.apps.apps-isauto[data-sidz="hub"] .apps-side { display: none; }
 .apps[data-sidz="apps"] .apps-auto .sidebar { display: none; }
 .apps-auto .sidebar { width: var(--hubside); }
 .apps-auto .sidebar.collapsed { width: var(--hubside) !important; min-width: var(--hubside) !important; }
@@ -27,7 +27,7 @@ body > .topbar, body > .statusbar { display: none; }
 .apps-auto .toolbar-right { gap: var(--gaps); }
 .apps-auto .cmd-row button, .apps-auto .cmd-row input, .apps-auto .toolbar-row button, .apps-auto .toolbar-row input, .apps-auto .toolbar-row select, .apps-auto .sidebar-panel-head button, .apps-auto .sidebar-panel-head input, .apps-auto .sidebar-panel-foot button { height: var(--btn); min-height: 0; box-sizing: border-box; padding-top: 0; padding-bottom: 0; border-radius: var(--rad); }
 .apps-auto .term-body { padding: 0 var(--gap); }
-@media (max-width: 899.98px) { .apps-auto .btn-label, .apps-auto .sidebar-resize { display: none; } .apps-auto .main { position: static; } .apps-auto .sidebar, .apps-auto .sidebar.collapsed { display: none; position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--rail); width: var(--hubside) !important; max-width: none; box-shadow: var(--cshad); } .apps.apps-side-open:not([data-sidz="apps"]) .apps-auto .sidebar { display: flex; } }
+@media (max-width: 899.98px) { .apps-auto .btn-label, .apps-auto .sidebar-resize { display: none; } .apps-auto .main { position: static; } .apps-auto .sidebar, .apps-auto .sidebar.collapsed { display: none; position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--rail); width: var(--hubside) !important; max-width: none; box-shadow: var(--cshad); } .apps.apps-side-open[data-sidz="hub"] .apps-auto .sidebar { display: flex; } }
 @media (max-width: 599.98px) { .apps-auto .sidebar, .apps-auto .sidebar.collapsed { left: 0; bottom: var(--rail); width: 100% !important; min-width: 0 !important; } .apps-auto #runBtnLabel, .apps-auto .btn-fav { display: none; } .apps-auto .sidebar-tab { min-height: var(--tap); } .apps-auto .cmd-row button, .apps-auto .cmd-row input { height: var(--tap); } .apps-auto .block-ts { display: none; } .corner-btns { display: none; } }
 @media (pointer: coarse) { .apps-auto .tab-close, .apps-auto .tab-pin, .apps-auto .fav-del, .apps-auto .fav-edit { opacity: 1; } }
 /* =======================___THIS_IS_THE_END___=======================

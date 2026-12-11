@@ -6,5 +6,7 @@
 "time_limi_seco": 86400,
 "apps_data_loca_wind": "E:\\.zz-base-part\\ac-auto-task",
 "apps_data_loca_unix": "~/.zz-base-part/ac-auto-task",
-"envi_mode": "fresh"
+"envi_mode": "fresh",
+"media_dirz_wind": "E:\\.zz-base-part\\pn-part-data",
+"media_dirz_unix": "~/.zz-base-part/pn-part-data"
 }
