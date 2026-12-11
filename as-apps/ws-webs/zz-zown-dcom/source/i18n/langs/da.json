@@ -16,5 +16,22 @@
     "how_body": "Vælg et værktøj, du har brug for. Skriv din e-mail. Vi sender dig zip-linket. Linket udløber efter 7 dage.",
     "tool_body_1": "Hvert værktøj gør én ting. Lille fil, intet ekstra.",
     "tool_body_2": "Ingen internet. Ingen cloud-tjenester. Bare åbn og start."
+  },
+  "blogs": {
+    "page_title": "Blogs"
+  },
+  "privacy": {
+    "page_title": "Privatlivspolitik",
+    "updated": "Opdateret: 11. december 2026",
+    "collect_head": "HVAD VI INDSAMLER",
+    "collect_body": "Din e-mail, din besked og grundlæggende oplysninger om besøget: side, tidspunkt, sprog, land, by, browser, enhed og det websted, du kom fra.",
+    "why_head": "HVORFOR",
+    "why_body": "For at sende dig linket, svare dig, fortælle om nye værktøjer og forbedre siden. Vi sælger aldrig dine data.",
+    "help_head": "HVEM HJÆLPER OS",
+    "help_body": "Cloudflare (hosting), Google (formularer, e-mail, annoncer på nogle sider) og Ko-fi, PayPal eller USDT (donationer). Dine data kan forlade dit land.",
+    "brow_head": "I DIN BROWSER",
+    "brow_body": "Vi gemmer dit sprog, din placering og e-mails skrevet i formularerne. Du kan slette dem i browserens indstillinger.",
+    "choi_head": "DINE VALG",
+    "choi_body": "Vi gemmer dine data, indtil du beder os slette dem. Vil du se, rette eller slette dem, eller stoppe e-mails: zzown.com@gmail.com. Vi svarer inden for 10 dage."
   }
 }

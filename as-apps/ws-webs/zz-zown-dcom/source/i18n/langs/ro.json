@@ -16,5 +16,22 @@
     "how_body": "Alege o unealtă de care ai nevoie. Scrie-ți e-mailul. Îți trimitem linkul fişierului zip. Linkul expiră în 7 zile.",
     "tool_body_1": "Fiecare unealtă face un singur lucru. Fişier mic, nimic în plus.",
     "tool_body_2": "Fără internet. Fără servicii cloud. Deschide şi pornește."
+  },
+  "blogs": {
+    "page_title": "Bloguri"
+  },
+  "privacy": {
+    "page_title": "Politica de confidențialitate",
+    "updated": "Actualizat: 11 decembrie 2026",
+    "collect_head": "CE COLECTĂM",
+    "collect_body": "E-mailul tău, mesajul tău și detalii de bază despre vizită: pagina, ora, limba, țara, orașul, browserul, dispozitivul și site-ul de unde ai venit.",
+    "why_head": "DE CE",
+    "why_body": "Ca să îți trimitem linkul, să îți răspundem, să te anunțăm despre unelte noi și să îmbunătățim site-ul. Nu îți vindem niciodată datele.",
+    "help_head": "CINE NE AJUTĂ",
+    "help_body": "Cloudflare (găzduire), Google (formulare, e-mail, reclame pe unele pagini) și Ko-fi, PayPal sau USDT (donații). Datele tale pot ieși din țara ta.",
+    "brow_head": "ÎN BROWSERUL TĂU",
+    "brow_body": "Salvăm limba, locația și e-mailurile scrise în formulare. Le poți șterge din setările browserului.",
+    "choi_head": "OPȚIUNILE TALE",
+    "choi_body": "Păstrăm datele până ceri să le ștergem. Ca să le vezi, corectezi, ștergi sau să oprești e-mailurile: zzown.com@gmail.com. Răspundem în 10 zile."
   }
 }

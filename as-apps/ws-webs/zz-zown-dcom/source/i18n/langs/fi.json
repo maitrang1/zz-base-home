@@ -16,5 +16,22 @@
     "how_body": "Valitse tarvitsemasi työkalu. Kirjoita sähköpostisi. Lähetämme zip-tiedoston linkin. Linkki vanhenee 7 päivässä.",
     "tool_body_1": "Jokainen työkalu tekee yhden asian. Pieni tiedosto, ei mitään ylimääräistä.",
     "tool_body_2": "Ei nettiä. Ei pilvipalveluita. Avaa ja käynnistä."
+  },
+  "blogs": {
+    "page_title": "Blogit"
+  },
+  "privacy": {
+    "page_title": "Tietosuojakäytäntö",
+    "updated": "Päivitetty: 11. joulukuuta 2026",
+    "collect_head": "MITÄ KERÄÄMME",
+    "collect_body": "Sähköpostiosoitteesi, viestisi ja käynnin perustiedot: sivu, aika, kieli, maa, kaupunki, selain, laite ja sivusto, jolta tulit.",
+    "why_head": "MIKSI",
+    "why_body": "Lähettääksemme linkin, vastataksemme sinulle, kertoaksemme uusista työkaluista ja parantaaksemme sivustoa. Emme koskaan myy tietojasi.",
+    "help_head": "KUKA AUTTAA MEITÄ",
+    "help_body": "Cloudflare (palvelin), Google (lomakkeet, sähköposti, mainokset joillakin sivuilla) sekä Ko-fi, PayPal tai USDT (lahjoitukset). Tietosi voivat siirtyä pois maastasi.",
+    "brow_head": "SELAIMESSASI",
+    "brow_body": "Tallennamme kielesi, sijaintisi ja lomakkeisiin kirjoitetut sähköpostiosoitteet. Voit poistaa ne selaimen asetuksista.",
+    "choi_head": "VALINTASI",
+    "choi_body": "Säilytämme tietosi, kunnes pyydät poistamaan ne. Jos haluat nähdä, korjata tai poistaa ne tai lopettaa viestit: zzown.com@gmail.com. Vastaamme 10 päivän kuluessa."
   }
 }

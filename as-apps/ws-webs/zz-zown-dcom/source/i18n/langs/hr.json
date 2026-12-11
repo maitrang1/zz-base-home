@@ -16,5 +16,22 @@
     "how_body": "Izaberi alat koji ti treba. Upiši svoj e-mail. Poslat ćemo ti poveznicu na zip datoteku. Poveznica istječe za 7 dana.",
     "tool_body_1": "Svaki alat radi jednu stvar. Mala datoteka, ništa ekstra.",
     "tool_body_2": "Bez interneta. Bez usluga u oblaku. Samo otvori i počni."
+  },
+  "blogs": {
+    "page_title": "Blogovi"
+  },
+  "privacy": {
+    "page_title": "Pravila o privatnosti",
+    "updated": "Ažurirano: 11. prosinca 2026.",
+    "collect_head": "ŠTO PRIKUPLJAMO",
+    "collect_body": "Vaš e-mail, vašu poruku i osnovne podatke o posjetu: stranicu, vrijeme, jezik, državu, grad, preglednik, uređaj i web mjesto s kojeg ste došli.",
+    "why_head": "ZAŠTO",
+    "why_body": "Da vam pošaljemo poveznicu, odgovorimo, javimo za nove alate i poboljšamo stranicu. Nikada ne prodajemo vaše podatke.",
+    "help_head": "TKO NAM POMAŽE",
+    "help_body": "Cloudflare (hosting), Google (obrasci, e-mail, oglasi na nekim stranicama) te Ko-fi, PayPal ili USDT (donacije). Vaši podaci mogu izaći iz vaše države.",
+    "brow_head": "U VAŠEM PREGLEDNIKU",
+    "brow_body": "Spremamo vaš jezik, lokaciju i e-mail adrese upisane u obrasce. Možete ih obrisati u postavkama preglednika.",
+    "choi_head": "VAŠI IZBORI",
+    "choi_body": "Čuvamo vaše podatke dok ne zatražite brisanje. Za uvid, ispravak, brisanje ili prestanak e-mailova: zzown.com@gmail.com. Odgovaramo u roku od 10 dana."
   }
 }

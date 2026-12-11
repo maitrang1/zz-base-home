@@ -16,5 +16,22 @@
     "how_body": "Escolha uma ferramenta que precisa. Digite seu e-mail. Enviamos o link do arquivo zip. O link expira em 7 dias.",
     "tool_body_1": "Cada ferramenta faz uma coisa só. Arquivo pequeno, nada a mais.",
     "tool_body_2": "Sem Internet. Sem serviços na nuvem. Abra e comece."
+  },
+  "blogs": {
+    "page_title": "Blogs"
+  },
+  "privacy": {
+    "page_title": "Política de Privacidade",
+    "updated": "Atualizado: 11 de dezembro de 2026",
+    "collect_head": "O QUE COLETAMOS",
+    "collect_body": "Seu e-mail, sua mensagem e dados básicos da visita: página, horário, idioma, país, cidade, navegador, dispositivo e o site de onde você veio.",
+    "why_head": "POR QUÊ",
+    "why_body": "Para enviar o link, responder você, avisar sobre novas ferramentas e melhorar o site. Nunca vendemos seus dados.",
+    "help_head": "QUEM NOS AJUDA",
+    "help_body": "Cloudflare (hospedagem), Google (formulários, e-mail, anúncios em algumas páginas) e Ko-fi, PayPal ou USDT (doações). Seus dados podem sair do seu país.",
+    "brow_head": "NO SEU NAVEGADOR",
+    "brow_body": "Salvamos seu idioma, sua localização e os e-mails digitados nos formulários. Você pode apagá-los nas configurações do navegador.",
+    "choi_head": "SUAS ESCOLHAS",
+    "choi_body": "Guardamos seus dados até você pedir a exclusão. Para ver, corrigir, excluir ou parar os e-mails: zzown.com@gmail.com. Respondemos em até 10 dias."
   }
 }

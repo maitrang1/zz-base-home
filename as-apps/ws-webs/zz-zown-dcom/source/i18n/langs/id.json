@@ -16,5 +16,22 @@
     "how_body": "Pilih alat yang Anda butuhkan. Ketik email Anda. Kami kirim tautan file zip. Tautan kedaluwarsa dalam 7 hari.",
     "tool_body_1": "Setiap alat melakukan satu hal. File kecil, tanpa embel-embel.",
     "tool_body_2": "Tanpa internet. Tanpa layanan cloud. Cukup buka dan mulai."
+  },
+  "blogs": {
+    "page_title": "Blog"
+  },
+  "privacy": {
+    "page_title": "Kebijakan Privasi",
+    "updated": "Diperbarui: 11 Desember 2026",
+    "collect_head": "APA YANG KAMI KUMPULKAN",
+    "collect_body": "Email Anda, pesan Anda, dan detail dasar kunjungan: halaman, waktu, bahasa, negara, kota, peramban, perangkat, dan situs asal Anda.",
+    "why_head": "MENGAPA",
+    "why_body": "Untuk mengirim tautan, menjawab Anda, memberi tahu alat baru, dan memperbaiki situs. Kami tidak pernah menjual data Anda.",
+    "help_head": "SIAPA YANG MEMBANTU KAMI",
+    "help_body": "Cloudflare (hosting), Google (formulir, email, iklan di beberapa halaman), serta Ko-fi, PayPal, atau USDT (donasi). Data Anda bisa keluar dari negara Anda.",
+    "brow_head": "DI PERAMBAN ANDA",
+    "brow_body": "Kami menyimpan bahasa, lokasi, dan email yang Anda isi di formulir. Anda bisa menghapusnya di pengaturan peramban.",
+    "choi_head": "PILIHAN ANDA",
+    "choi_body": "Kami menyimpan data Anda sampai Anda meminta kami menghapusnya. Untuk melihat, memperbaiki, menghapus, atau menghentikan email: zzown.com@gmail.com. Kami membalas dalam 10 hari."
   }
 }

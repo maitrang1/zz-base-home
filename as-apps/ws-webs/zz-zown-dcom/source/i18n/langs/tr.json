@@ -16,5 +16,22 @@
     "how_body": "İhtiyacın olan aracı seç. E-postanı yaz. Zip dosyasının bağlantısını göndeririz. Bağlantı 7 gün sonra geçersiz olur.",
     "tool_body_1": "Her araç tek bir iş yapar. Küçük dosya, fazlalık yok.",
     "tool_body_2": "İnternet yok. Bulut hizmeti yok. Sadece aç ve başla."
+  },
+  "blogs": {
+    "page_title": "Bloglar"
+  },
+  "privacy": {
+    "page_title": "Gizlilik Politikası",
+    "updated": "Güncellendi: 11 Aralık 2026",
+    "collect_head": "NELERİ TOPLUYORUZ",
+    "collect_body": "E-postanız, mesajınız ve temel ziyaret bilgileri: sayfa, saat, dil, ülke, şehir, tarayıcı, cihaz ve geldiğiniz site.",
+    "why_head": "NEDEN",
+    "why_body": "Bağlantıyı göndermek, size yanıt vermek, yeni araçları haber vermek ve siteyi geliştirmek için. Verilerinizi asla satmayız.",
+    "help_head": "BİZE KİMLER YARDIM EDİYOR",
+    "help_body": "Cloudflare (barındırma), Google (formlar, e-posta, bazı sayfalarda reklam) ve Ko-fi, PayPal veya USDT (bağış). Verileriniz ülkenizin dışına çıkabilir.",
+    "brow_head": "TARAYICINIZDA",
+    "brow_body": "Dilinizi, konumunuzu ve formlara yazdığınız e-postaları kaydederiz. Tarayıcı ayarlarından silebilirsiniz.",
+    "choi_head": "SEÇENEKLERİNİZ",
+    "choi_body": "Siz silmemizi isteyene kadar verilerinizi saklarız. Görmek, düzeltmek, silmek veya e-postaları durdurmak için: zzown.com@gmail.com. 10 gün içinde yanıtlarız."
   }
 }

@@ -16,5 +16,22 @@
     "how_body": "Tria una eina que necessitis. Escriu el teu email. T'enviem l'enllaç del fitxer zip. L'enllaç caduca en 7 dies.",
     "tool_body_1": "Cada eina fa una cosa. Fitxer petit, res de més.",
     "tool_body_2": "Sense internet. Sense serveis al núvol. Obre i comença."
+  },
+  "blogs": {
+    "page_title": "Blogs"
+  },
+  "privacy": {
+    "page_title": "Política de privacitat",
+    "updated": "Actualitzat: 11 de desembre de 2026",
+    "collect_head": "QUÈ RECOLLIM",
+    "collect_body": "El teu correu, el teu missatge i dades bàsiques de la visita: pàgina, hora, idioma, país, ciutat, navegador, dispositiu i el lloc d'on vens.",
+    "why_head": "PER QUÈ",
+    "why_body": "Per enviar-te l'enllaç, respondre't, avisar-te d'eines noves i millorar el lloc. No venem mai les teves dades.",
+    "help_head": "QUI ENS AJUDA",
+    "help_body": "Cloudflare (allotjament), Google (formularis, correu, anuncis en algunes pàgines) i Ko-fi, PayPal o USDT (donacions). Les teves dades poden sortir del teu país.",
+    "brow_head": "AL TEU NAVEGADOR",
+    "brow_body": "Desem el teu idioma, la ubicació i els correus escrits als formularis. Pots esborrar-los a la configuració del navegador.",
+    "choi_head": "LES TEVES OPCIONS",
+    "choi_body": "Conservem les dades fins que ens demanis esborrar-les. Per veure-les, corregir-les o esborrar-les, o per deixar de rebre correus: zzown.com@gmail.com. Responem en 10 dies."
   }
 }

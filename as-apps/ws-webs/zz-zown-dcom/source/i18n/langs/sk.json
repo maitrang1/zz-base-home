@@ -16,5 +16,22 @@
     "how_body": "Vyber si nástroj, ktorý potrebuješ. Napíš svoj e-mail. Pošleme ti odkaz na zip súbor. Odkaz vyprší o 7 dní.",
     "tool_body_1": "Každý nástroj robí jednu vec. Malý súbor, nič navyše.",
     "tool_body_2": "Žiadny internet. Žiadne cloudové služby. Otvor a spusti."
+  },
+  "blogs": {
+    "page_title": "Blogy"
+  },
+  "privacy": {
+    "page_title": "Zásady ochrany osobných údajov",
+    "updated": "Aktualizované: 11. decembra 2026",
+    "collect_head": "ČO ZBIERAME",
+    "collect_body": "Váš e-mail, vašu správu a základné údaje o návšteve: stránku, čas, jazyk, krajinu, mesto, prehliadač, zariadenie a web, z ktorého ste prišli.",
+    "why_head": "PREČO",
+    "why_body": "Aby sme vám poslali odkaz, odpovedali, dali vedieť o nových nástrojoch a zlepšili web. Vaše údaje nikdy nepredávame.",
+    "help_head": "KTO NÁM POMÁHA",
+    "help_body": "Cloudflare (hosting), Google (formuláre, e-mail, reklamy na niektorých stránkach) a Ko-fi, PayPal alebo USDT (dary). Vaše údaje môžu opustiť vašu krajinu.",
+    "brow_head": "VO VAŠOM PREHLIADAČI",
+    "brow_body": "Ukladáme váš jazyk, polohu a e-maily zadané do formulárov. Vymazať ich môžete v nastaveniach prehliadača.",
+    "choi_head": "VAŠE MOŽNOSTI",
+    "choi_body": "Údaje uchovávame, kým nepožiadate o ich vymazanie. Ak ich chcete vidieť, opraviť, vymazať alebo zastaviť e-maily: zzown.com@gmail.com. Odpovieme do 10 dní."
   }
 }
