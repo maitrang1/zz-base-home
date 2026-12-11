@@ -11,12 +11,12 @@ const pavwWarn = () => make('div', { class: 'apps-warn', role: 'alert' });
 const pavwWhen = (msec) => new Date(msec).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 const pavwLine = (part) => (part.full_name || '-') + ' · ' + part.mail + ' · ' + part.stat + ' · v' + part.ver;
 // build(live) returns the command or throws a plain reason. Save runs exactly what Preview checked, plus --live.
-function pavwForm({ nodes, build, say, emit, done }) {
+function pavwForm({ nodes, build, say, emit, done, run = partRun, after = partInfo }) {
 const warn = pavwWarn(); let next = ''; let turn = 0;
 const stop = () => { turn++; next = ''; save.disabled = true; };
-const save = butn('Save', async () => { const cmdz = next; if (!cmdz) return; stop(); const got = await partRun(cmdz); warn.textContent = got.why; emit(got.ok ? 'okay' : 'err', got.ok ? 'Saved: ' + say(got.doc) : got.why, cmdz); if (got.ok && done) done(got.doc); partInfo(); }, 'apps-prim', 'save'); save.disabled = true;
+const save = butn('Save', async () => { const cmdz = next; if (!cmdz) return; stop(); const got = await run(cmdz); warn.textContent = got.why; emit(got.ok ? 'okay' : 'err', got.ok ? 'Saved: ' + say(got.doc) : got.why, cmdz); if (got.ok && done) done(got.doc); after(); }, 'apps-prim', 'save'); save.disabled = true;
 const prev = butn('Preview', async (evnt) => { evnt.preventDefault(); stop(); const mine = turn; warn.textContent = ''; let dry = ''; let real = ''; try { dry = build(false); real = build(true); } catch (erro) { warn.textContent = erro.message; emit('err', erro.message, null); return; }
-const got = await partRun(dry); if (mine !== turn) return; warn.textContent = got.why; emit(got.ok ? 'okay' : 'err', got.ok ? 'Preview: ' + say(got.doc) + '. Nothing saved yet.' : got.why, dry); if (got.ok) { next = real; save.disabled = false; } }, '', 'eye');
+const got = await run(dry); if (mine !== turn) return; warn.textContent = got.why; emit(got.ok ? 'okay' : 'err', got.ok ? 'Preview: ' + say(got.doc) + '. Nothing saved yet.' : got.why, dry); if (got.ok) { next = real; save.disabled = false; } }, '', 'eye');
 const form = make('form', { class: 'apps-card', novalidate: '' }, ...nodes, warn, make('div', { class: 'apps-btns' }, prev, save)); form.addEventListener('input', () => { stop(); warn.textContent = ''; }); form.addEventListener('submit', (evnt) => { evnt.preventDefault(); prev.click(); }); form.stop = stop; return form; }
 function pavwList(pick) {
 let skip = 0; let stat = ''; let turn = 0; let wait = 0; let rows = []; let sums = null;

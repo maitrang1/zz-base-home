@@ -45,6 +45,9 @@ I/O: knobs from cs-apps-vars.css > screen content styles
 .apps .apps-name-btn { text-align: left; padding: 0; }
 .apps-card summary { cursor: pointer; font-size: var(--fss); text-transform: uppercase; color: var(--cmute); }
 .apps .apps-card .apps-card { padding: 0; border: 0; }
+.apps-thumb { display: block; width: calc(var(--tap) * 2); height: var(--tap); object-fit: cover; border-radius: var(--rad); }
+.apps-gall { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--tap) * 3), 1fr)); gap: var(--gaps); }
+.apps-gall img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--rad); }
 .apps-mono, .apps .apps-mono { font-family: var(--mono); }
 .apps-cmdr { display: flex; gap: var(--gaps); }
 .apps-logz { font-size: var(--fss); min-height: var(--panel); }

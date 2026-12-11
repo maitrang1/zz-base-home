@@ -40,7 +40,7 @@ async function papnPart(side, tool) {
 const sele = PART.pick; const warn = pavwWarn(); side.replaceChildren(papnHead(tool, make('strong', { text: 'Loading…' })), warn); paintIcons();
 let cmdz = ''; try { cmdz = partView(sele); } catch (erro) { warn.textContent = erro.message; return; } const got = await partRun(cmdz); if (sele !== PART.pick || PART.mode) return; warn.textContent = got.why; if (!got.ok) return;
 const part = got.doc; const logs = papnLogs(tool, part); const done = () => { tool.reload(); if (PART.pick !== part.pubi) return; PART.draft = logs.note.value; papnPart(side, tool); };
-side.replaceChildren(papnHead(tool, badge(part.stat), make('strong', { text: part.full_name || '-' }), make('p', { class: 'apps-line', text: part.mail + ' · ' + (part.phon || 'no phone') })), logs.node, papnEdit(tool, part, done), papnInfo(part)); paintIcons(); }
+side.replaceChildren(papnHead(tool, badge(part.stat), make('strong', { text: part.full_name || '-' }), make('p', { class: 'apps-line', text: part.mail + ' · ' + (part.phon || 'no phone') }), make('div', { class: 'apps-btns' }, butn('products', () => prodOpen(part.pubi), '', 'car'))), logs.node, papnEdit(tool, part, done), papnInfo(part)); paintIcons(); }
 function papnShow(side, tool) {
 if (PART.pick) { papnPart(side, tool); return; }
 side.replaceChildren(...(PART.mode === 'new' ? papnAnew(tool) : PART.mode === 'impo' ? papnImpo(tool) : [make('div', { class: 'apps-card' }, emptyBox('Pick a partner, or add a new one'))])); paintIcons(); }

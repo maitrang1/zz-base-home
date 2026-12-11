@@ -6,7 +6,7 @@
 // ===================================================================
 const CFAP = { homez: 'home/main', slotz: { desk: 4, tab: 3, mobi: 1 }, themz: 'apps_theme', zoomz: [-2, 4], zstep: 0.1, hitz: 12, tick: 15000 };
 const byId = (iden) => document.getElementById(iden);
-const state = { tabz: [], pagez: new Map(), logz: [], side: 'apps', open: new Set(), zoom: 0, panl: 'outp', outp: new Map(), cmdz: new Map(), pick: 0, view: '', wrap: true, lock: false };
+const state = { tabz: [], pagez: new Map(), logz: [], side: 'apps', zoom: 0, panl: 'outp', outp: new Map(), cmdz: new Map(), pick: 0, view: '', wrap: true, lock: false };
 const viewOf = () => getComputedStyle(document.documentElement).getPropertyValue('--view').trim() || 'desk';
 const scrnOf = (name) => Object.hasOwn(SCRN, name) ? SCRN[name] : KIND.some((kind) => kind.appz.includes(name)) ? GENR(name) : null;
 const routeOf = (text) => { const [name, act] = String(text || '').split('/'); const scrn = scrnOf(name); if (!scrn) return CFAP.homez; return name + '/' + (Object.hasOwn(scrn.actz, act || '') ? act : Object.keys(scrn.actz)[0]); };
@@ -41,23 +41,22 @@ byId('appsTabs').replaceChildren(...state.tabz.map((item) => make('div', { class
 byId('appsPick').replaceChildren(...state.tabz.map((item) => { const opt = make('option', { value: item, text: label(item) }); opt.selected = item === route; return opt; })); }
 function shut(item) { const indx = state.tabz.indexOf(item); state.tabz.splice(indx, 1); state.pagez.delete(item); state.outp.delete(item); state.cmdz.delete(item); const next = state.tabz[Math.max(0, indx - 1)] || CFAP.homez; if (item === nowRoute()) goto(next); else drawTabs(nowRoute()); paintIcons(); }
 const HUBS = ['sche', 'favo', 'hist'];
-const sideOf = (route) => { const name = route.split('/')[0]; if (Object.hasOwn(RAIL, name)) return name; const kind = KIND.find((item) => item.appz.includes(name)); return (kind && Object.keys(RAIL).find((key) => RAIL[key].kinds?.includes(kind.name))) || 'apps'; };
+const sideOf = (route) => Object.keys(RAIL).find((key) => RAIL[key].scrn === route.split('/')[0]) || 'apps';
 function drawRail() {
-const here = nowRoute().split('/')[0]; const open = state.view !== 'desk' && byId('apps').classList.contains('apps-side-open'); const lit = HUBS.includes(state.side) ? 'sche' : state.side;
+const here = nowRoute().split('/')[0]; const open = state.view !== 'desk' && byId('apps').classList.contains('apps-side-open'); const lit = state.side === 'hist' ? 'favo' : state.side;
 for (const btnz of byId('appsRail').querySelectorAll('[data-side]')) btnz.setAttribute('aria-pressed', String(btnz.dataset.side === lit && (lit !== 'apps' || open)));
 for (const btnz of byId('appsRail').querySelectorAll('[data-dest]')) btnz.setAttribute('aria-current', String(!open && btnz.dataset.dest === here)); }
 function drawSide() {
 drawRail();
 const body = byId('appsSideBody'); const find = byId('appsSideFind').value.toLowerCase(); const route = nowRoute(); const here = route.split('/')[0];
 byId('apps').dataset.sidz = HUBS.includes(state.side) ? 'hub' : 'apps';
-const grp = state.side !== 'sche' && Object.hasOwn(RAIL, state.side) ? RAIL[state.side] : null; byId('appsSideName').textContent = grp ? grp.titl : state.side === 'apps' ? 'Apps' : SIDE[state.side][0];
+const grp = !HUBS.includes(state.side) && Object.hasOwn(RAIL, state.side) ? RAIL[state.side] : null; byId('appsSideName').textContent = grp ? SCRN[grp.scrn].titl : state.side === 'apps' ? 'Menu' : SIDE[state.side][0];
 const link = (text, dest, clas = '', pick = null) => make('button', { type: 'button', class: 'apps-link ' + clas + (!pick && dest === route ? ' apps-on' : ''), text, on: { click: () => (pick ? pick(text) : goto(dest)) } });
 const screen = (name) => [make('button', { type: 'button', class: 'apps-link apps-dayz' + (here === name ? ' apps-on' : ''), on: { click: () => goto(name) } }, icon(SCRN[name].icon), make('span', { text: SCRN[name].titl })), ...(here === name && Object.keys(SCRN[name].actz).length > 1 ? Object.entries(SCRN[name].actz).map(([key, actn]) => link(actn.labl, name + '/' + key, 'apps-kidz')) : [])];
-if (grp) { const apps = KIND.filter((kind) => grp.kinds?.includes(kind.name)).flatMap((kind) => kind.appz).filter((app) => app.includes(find)).map((app) => link(app, app + '/main')); const rows = [...(grp.scrn ? screen(grp.scrn) : []), ...apps]; body.replaceChildren(...(rows.length ? rows : [emptyBox('No app matches')])); paintIcons(); return; }
+const list = (rows) => { body.replaceChildren(...(rows.length ? rows : [emptyBox('No match')])); paintIcons(); };
+if (grp) { list(screen(grp.scrn)); return; }
 if (state.side !== 'apps') { const [, items, dest, pick] = SIDE[state.side]; const hits = items.filter((text) => text.toLowerCase().includes(find)); body.replaceChildren(...(hits.length ? hits.map((text) => link(text, dest, '', pick)) : [emptyBox('No match')])); paintIcons(); return; }
-const daily = ['partners', 'products', 'queue', 'sche', 'conf'].filter((name) => SCRN[name].titl.toLowerCase().includes(find)).flatMap(screen);
-const folds = KIND.map((kind) => { const hits = kind.appz.filter((app) => app.includes(find) || kind.name.includes(find)); if (!hits.length) return null; const open = Boolean(find) || state.open.has(kind.name); return make('div', {}, make('button', { type: 'button', class: 'apps-fold', 'aria-expanded': String(open), on: { click: () => { if (state.open.has(kind.name)) state.open.delete(kind.name); else state.open.add(kind.name); drawSide(); } } }, icon(open ? 'chevron-down' : 'chevron-right'), make('span', { text: kind.name + ' ' + hits.length })), ...(open ? hits.map((app) => link(app, app + '/main', 'apps-kidz')) : [])); }).filter(Boolean);
-const all = [...daily, ...folds]; body.replaceChildren(...(all.length ? all : [emptyBox('No app matches')])); paintIcons(); }
+list(['home', ...Object.values(RAIL).map((item) => item.scrn), 'conf'].filter((name) => SCRN[name].titl.toLowerCase().includes(find)).flatMap(screen)); }
 function drawFoot(scrn) {
 const item = (icoz, text, dest, tone = '') => make('button', { type: 'button', class: 'apps-fit apps-tone-' + tone, on: { click: () => goto(dest) } }, icon(icoz), make('span', { text }));
 const data = live.data || {}; const real = () => [item('circle-alert', STAT.red + ' red', 'sche', 'err'), item('play', runnOf().length + ' running', 'term'), item('calendar-clock', (data.armed ?? 0) + '/' + (data.total ?? 0) + ' armed', 'sche')];

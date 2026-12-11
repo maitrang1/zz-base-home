@@ -15,7 +15,7 @@ function autoSide(side) { if (!autoReady || !CFAD.tabz[side]) return false; byId
 function autoShow(route, entered) {
 if (!autoReady) return false; const [name, act] = route.split('/'); const here = scrnOf(name).actz[act].type === 'auto'; const clas = byId('apps').classList;
 clas.toggle('apps-isauto', here); byId('appsAuto').hidden = !here; if (!here) return false;
-if (entered && name === 'sche') { state.side = 'sche'; autoSide('sche'); } else if (entered) state.side = autoTab();
+if (entered) { const tab = autoTab(); state.side = name === 'sche' ? 'sche' : tab === 'sche' ? 'favo' : tab; autoSide(state.side); }
 autoSync(); return true; }
 const autoNode = (tagz, attr) => Object.assign(document.createElement(tagz), attr);
 const autoLoad = (src) => new Promise((done, fail) => { document.body.append(autoNode('script', { src, async: false, onload: done, onerror: () => fail(new Error('cannot load ' + src)) })); });

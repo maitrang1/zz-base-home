@@ -21,7 +21,7 @@ async function liveLoad() { const [tasks, jobs] = await Promise.all([call('/task
 async function liveStart() {
 if (!location.protocol.startsWith('http')) return; const resp = await call('/ping'); if (!resp.ok || !resp.data || !resp.data.ok) return;
 try { await autoMount(); } catch (erro) { console.error(erro); byId('bootLoad')?.remove(); return; }
-live.on = true; SCRN.sche.actz = { list: { labl: 'Jobs', type: 'auto', live: true, rows: [], cmdz: 'GET /tasks' } }; SCRN.term.info = 'real commands'; SCRN.term.actz = { main: { labl: 'shell', type: 'auto', live: true, cmdz: 'POST /run' } }; DRAW.auto = () => []; if (typeof partLive === 'function') partLive();
+live.on = true; SCRN.sche.actz = { list: { labl: 'Jobs', type: 'auto', live: true, rows: [], cmdz: 'GET /tasks' } }; SCRN.term.info = 'real commands'; SCRN.term.actz = { main: { labl: 'shell', type: 'auto', live: true, cmdz: 'POST /run' } }; DRAW.auto = () => []; if (typeof partLive === 'function') partLive(); if (typeof prodLive === 'function') prodLive();
 await confRead(); state.pagez.clear(); state.route = null; await liveLoad(); draw(); setInterval(() => { if (!document.hidden) liveLoad(); }, CFAL.pollz); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
