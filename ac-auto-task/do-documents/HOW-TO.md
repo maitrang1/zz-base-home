@@ -63,6 +63,14 @@ wrap (wrap long lines) · ansi (colors) · ts (time per line) · A- / A+ (text s
 4. To change a job: schedule icon, `edit`, change it, `Preview`, then `Save`.
 5. Running a command or saving a favorite there pauses the old page in other tabs. Click "use this tab instead" there to get it back.
 
+## Partners on the new screen
+1. Open the new screen (steps above), then `Partners`.
+2. It needs the `pn-part-dire` command on PATH. The skills installer puts it there (`as-apps/ai-mind/sk-skil-tool/`). It uses the app's built-in settings, not the `aa-conf-main.json` in the app folder.
+3. To save anything: fill it in, `Preview`, then `Save`.
+4. Typed text may not contain `" $ % ! ^`, a backtick, a backslash (file paths may) or a new line. Use the command line for those.
+5. `Import`: type the full path of a file on the computer that runs auto-task.
+6. Extra fields are shown but cannot be changed here.
+
 ## Stop auto-task
 Press Ctrl+C in its console. Any command still running stops with it.
 

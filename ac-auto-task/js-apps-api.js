@@ -23,7 +23,7 @@ for (const func of live.subs.values()) func(); state.pagez.delete('home/main'); 
 async function liveLoad() { const [tasks, jobs] = await Promise.all([call('/tasks'), call('/jobs')]); live.down = !tasks.ok; if (tasks.ok && tasks.data) live.data = tasks.data; if (jobs.ok && jobs.data) live.jobs = jobs.data.jobs || []; liveApply(); }
 async function liveStart() {
 if (!location.protocol.startsWith('http')) return; const resp = await call('/ping'); if (!resp.ok || !resp.data || !resp.data.ok) return;
-live.on = true; SCRN.sche.actz = { list: { labl: 'Jobs', type: 'jobs', live: true, rows: [], cmdz: 'GET /tasks' }, edit: { labl: 'Add / edit', type: 'jobf', live: true, cmdz: 'POST /tasks' } }; SCRN.term.info = 'real commands'; SCRN.term.actz = { main: { labl: 'shell', type: 'runz', live: true, cmdz: 'POST /run' } };
+live.on = true; SCRN.sche.actz = { list: { labl: 'Jobs', type: 'jobs', live: true, rows: [], cmdz: 'GET /tasks' }, edit: { labl: 'Add / edit', type: 'jobf', live: true, cmdz: 'POST /tasks' } }; SCRN.term.info = 'real commands'; SCRN.term.actz = { main: { labl: 'shell', type: 'runz', live: true, cmdz: 'POST /run' } }; if (typeof partLive === 'function') partLive();
 await confRead(); storSide(); state.pagez.clear(); await liveLoad(); draw(); setInterval(() => { if (!document.hidden) liveLoad(); }, CFAL.pollz); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

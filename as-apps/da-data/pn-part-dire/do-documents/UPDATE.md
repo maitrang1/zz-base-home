@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-11
+Added: partner screens (list, add, edit, diary, backlog, import) on the all-apps page of auto-task. The command itself did not change.
+
 ## 2026-12-06
 Added: `view` and every `--json` partner object now show the partner's `fold` (`aNNN/bNNN/cNNN`), the shard folder other apps use for the partner's data tree.
 
