@@ -26,7 +26,7 @@ File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing f
 | hash_dayz_maxz | most photos per 24 hours | 400 | 1-20000 |
 | hash_tryz | tries before a failing photo is left alone | 4 | 1-20 |
 | back_base_secs | first wait after a failure (doubles each try, max 1 day) | 600 | 60-86400 |
-| runz_maxz_secs | longest run (seconds) | 240 | 30-3600 |
+| runz_maxz_secs | longest run, seconds (the shipped file sets 60) | 240 | 30-3600 |
 | gone_stop_rowz | dead links in a row that stop the run | 10 | 1-1000 |
 | pace_shor_mill | usual wait between photos (ms) | 2500 | 500-60000 |
 | pace_long_mill | long wait (ms) | 20000 | pace_shor_mill-600000 |

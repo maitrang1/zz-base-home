@@ -26,7 +26,7 @@ File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing f
 | copy_dayz_maxz | most downloads per 24 hours | 1500 | 1-20000 |
 | copy_tryz | tries before a failed file stops | 4 | 1-20 |
 | back_base_secs | wait after the first fail (doubles each try, at most 1 day) | 600 | 60-86400 |
-| runz_maxz_secs | longest run | 600 | 30-3600 |
+| runz_maxz_secs | longest run (the shipped file sets 120) | 600 | 30-3600 |
 | gone_stop_rowz | dead links in a row that stop the run | 10 | 1-1000 |
 | pace_shor_mill | usual wait between downloads (ms) | 2500 | 500-60000 |
 | pace_long_mill | long wait, now and then (ms) | 20000 | pace_shor_mill-600000 |
