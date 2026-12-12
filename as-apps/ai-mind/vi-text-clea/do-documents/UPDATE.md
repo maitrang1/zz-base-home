@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-12 (0.5.9)
+Added: prices after "thu còn", "thu hạ", "thu giảm" and "thu bớt" (the same after "chào") are read.
+Added: after "xuống", "giảm" or "bớt", a small amount like "thu xuống 20" is kept as money off (20 triệu); the product app subtracts it from the old price. Saved messages are read again once.
+
 ## 2026-12-12 (0.5.8)
 Fixed: "thu xuống 490" is now read as a buy-in price of 490 triệu (before, the word "xuống" hid the number). Saved messages are read again once.
 Changed: the AI audit is told that "thu xuống" is a price and that "pre" means premium, not a year.

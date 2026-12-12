@@ -94,7 +94,7 @@ call :runapp data-back "%T%\as-apps\da-data\db-data-back\zig-out\bin\db-data-bac
 call :runapp reti-poli "%T%\as-apps\da-data\rv-reti-poli\zig-out\bin\rv-reti-poli.exe" "runz --live"
 call :runapp repo-week "%T%\as-apps\mn-moni\wr-repo-week\zig-out\bin\wr-repo-week.exe" "make --live"
 call :runapp post-cars "%T%\as-apps\mk-mark\pp-post-send\zig-out\bin\pp-post-send.exe" "runz --nich cars"
-call :runapp rank-cars "%T%\as-apps\mk-mark\rf-prom-rank\zig-out\bin\rf-prom-rank.exe" "runz --nich cars --live"
+call :runapp rank-cars "%T%\as-apps\mk-mark\pr-prod-rank\zig-out\bin\pr-prod-rank.exe" "runz --nich cars --live"
 call :runapp seoz-cars "%T%\as-apps\mk-mark\yt-vide-seoz\zig-out\bin\yt-vide-seoz.exe" "runz --nich cars --live"
 call :runapp conv-cars "%T%\as-apps\de-desi\px-imag-batc\zig-out\bin\px-imag-batc.exe" "runz --nich cars --live"
 call :runapp face-scra "%FBX%" "read feed --live --acct all"

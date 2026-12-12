@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: One run for one niche: the products rf-prom-rank picked > those without SEO text yet > per product build title, description, tags, chapters from its Short copy (de-desc-gene) and pm facts > live: save at most run_maxz rows (once per product)
+// Des: One run for one niche: the products pr-prod-rank picked > those without SEO text yet > per product build title, description, tags, chapters from its Short copy (de-desc-gene) and pm facts > live: save at most run_maxz rows (once per product)
 // Flo: picks > ledger says done? > copy + product > seozOf > live: save > runz row
 // I/O: Ctx (paths, settings, now) > Resu; sources only read; the SEO DB changes only when live
 // ===================================================================

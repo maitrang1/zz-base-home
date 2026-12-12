@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Read the rf-prom-rank DB (read-only): the picked products, best slot first (view pick_fina)
+// Des: Read the pr-prod-rank DB (read-only): the picked products, best slot first (view pick_fina)
 // Flo: file there? > open read-only > shape check > rows
 // I/O: DB path > Pick rows (arena owned); empty when the file is missing; RfSchema when the shape is unknown
 // ===================================================================

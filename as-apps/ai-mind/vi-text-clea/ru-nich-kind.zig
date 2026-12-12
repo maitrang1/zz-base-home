@@ -10,7 +10,7 @@ pub const Pick = struct { idz: []const u8, cfg: nch.Nich, kind: Kind };
 pub const EXTV_CARS: u32 = 1;
 pub const EXTV_PRIC: u32 = 2;
 // the version of the reader rules: bump it with any ru-extr-* change, and the next live sync reads the stored texts again
-pub const RULV = "2";
+pub const RULV = "3";
 pub fn kindOf(idz: []const u8) Kind { return if (std.mem.eql(u8, idz, "cars")) .cars else .pric; }
 pub fn extvOf(kind: Kind) u32 { return switch (kind) { .cars => EXTV_CARS, .pric => EXTV_PRIC }; }
 pub fn pickOf(conf: cfgz.Conf, idz: []const u8) !Pick { const cfg = try nch.nichFind(conf.nich_list, idz); return .{ .idz = idz, .cfg = cfg, .kind = kindOf(idz) }; }

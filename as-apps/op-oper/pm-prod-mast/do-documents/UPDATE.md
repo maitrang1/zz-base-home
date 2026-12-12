@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-12 (0.4.2)
+- Added: a later post that only says how much the price came off ("thu xuống 20") now lowers the product's price by that amount. A price under one tenth of the one before counts as money off.
+
 ## 2026-12-11
 - Added: `--part pa_.. --fold aNNN/bNNN/cNNN` (always both) to work on another partner than the one in the settings. Not for `impo` or `quot`.
 - Added: `list` shows each product's market price and its first photo (`pric_mark`, `phot` in `--json`).

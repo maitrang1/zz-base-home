@@ -1,12 +1,12 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Pick DB access: open + migrate + profile check, picked ids, counts per day and slot, add a pick, run rows; read-only brief and list
-// Flo: open > migr STEP > metz.prof = rf-prom-rank > pickHas / dayCount / slotCount / pickAdd / runzAdd
+// Flo: open > migr STEP > metz.prof = pr-prod-rank > pickHas / dayCount / slotCount / pickAdd / runzAdd
 // I/O: SQLite file (caller path) > rows (arena owned); OutSchema when it is not ours or newer
 // ===================================================================
 const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const schm = @import("st-rank-schm.zig");
 pub const STEP = schm.STEP;
-const CF = .{ .prof = "rf-prom-rank" };
+const CF = .{ .prof = "pr-prod-rank" };
 pub const Pick = struct { priv: []const u8, code: []const u8, name: []const u8, dayz: []const u8, slot: i64, scor: i64, whyz: []const u8, made: i64 = 0 };
 pub const Brief = struct { pick: i64 = 0, days: i64 = 0, runz: i64 = 0, last: i64 = 0 };
 const SQ = .{ .has = "SELECT 1 FROM pick WHERE prod_priv=?1;", .dcnt = "SELECT COUNT(*) FROM pick WHERE dayz=?1;", .scnt = "SELECT COUNT(*) FROM pick WHERE dayz=?1 AND slot=?2;", .padd = "INSERT INTO pick VALUES(?1,?2,?3,?4,?5,?6,?7,?8);", .radd = "INSERT INTO runz(time_made, live, cand, pick) VALUES(?,?,?,?);", .meg = "SELECT valu FROM metz WHERE keyz=?;", .mes = "INSERT INTO metz VALUES(?,?) ON CONFLICT(keyz) DO UPDATE SET valu=excluded.valu;", .brf1 = "SELECT COUNT(*), COUNT(DISTINCT dayz) FROM pick;", .brf2 = "SELECT COUNT(*), COALESCE(MAX(time_made),0) FROM runz;", .list = "SELECT prod_priv, prod_publ, name, dayz, slot, scor, whyz, time_made FROM pick_fina LIMIT ?1;" };

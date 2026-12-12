@@ -21,4 +21,4 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | utcz_mins | 420 | local time in minutes from UTC (slots, days) |
 
 ## Files
-Read only: `<partner folder>/mk-mark/pp-post-send/data/pp-post-send-<nich>.db` and `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`. Written: `<partner folder>/mk-mark/rf-prom-rank/data/rf-prom-rank-<nich>.db` + `run-rank.lock` while a live run is active.
+Read only: `<partner folder>/mk-mark/pp-post-send/data/pp-post-send-<nich>.db` and `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`. Written: `<partner folder>/mk-mark/pr-prod-rank/data/pr-prod-rank-<nich>.db` + `run-rank.lock` while a live run is active.

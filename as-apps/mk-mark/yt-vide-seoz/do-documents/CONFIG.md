@@ -5,8 +5,8 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | key | default | meaning |
 |---|---|---|
 | data_loca_wind / data_loca_unix | `E:\.zz-base-part` / `~/.zz-base-part` | data root on Windows / other OS |
-| part_iden | (empty) | partner id (`pa_...`); copy it from the rf-prom-rank config |
-| part_fold | (empty) | partner folder `aNNN/bNNN/cNNN`; copy it from the rf-prom-rank config |
+| part_iden | (empty) | partner id (`pa_...`); copy it from the pr-prod-rank config |
+| part_fold | (empty) | partner folder `aNNN/bNNN/cNNN`; copy it from the pr-prod-rank config |
 | list_maxz | 50 | rows `list` shows by default (1-1000) |
 
 ## Settings
@@ -26,4 +26,4 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | utcz_mins | 420 | local time in minutes from UTC (times shown) |
 
 ## Files
-Read only: `<partner folder>/mk-mark/rf-prom-rank/data/rf-prom-rank-<nich>.db`, `<partner folder>/dc-docs/de-desc-gene/data/de-desc-gene-<nich>.db`, `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`. Written: `<partner folder>/mk-mark/yt-vide-seoz/data/yt-vide-seoz-<nich>.db` + `run-seoz.lock` while a live run is active.
+Read only: `<partner folder>/mk-mark/pr-prod-rank/data/pr-prod-rank-<nich>.db`, `<partner folder>/dc-docs/de-desc-gene/data/de-desc-gene-<nich>.db`, `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`. Written: `<partner folder>/mk-mark/yt-vide-seoz/data/yt-vide-seoz-<nich>.db` + `run-seoz.lock` while a live run is active.

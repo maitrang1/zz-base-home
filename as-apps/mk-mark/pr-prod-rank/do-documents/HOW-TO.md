@@ -1,21 +1,21 @@
-# How to use rf-prom-rank
+# How to use pr-prod-rank
 Every command below works the same on Windows, Linux and macOS.
 
 ## See the ranking now
 ```
-rf-prom-rank runz --nich cars
+pr-prod-rank runz --nich cars
 ```
 Each product live on Marketplace shows its score and why. `PICK` = would be picked in the open slot; `done` = picked before. Nothing is saved.
 
 ## Save the picks
 ```
-rf-prom-rank runz --nich cars --live
+pr-prod-rank runz --nich cars --live
 ```
 Running it again in the same slot picks nothing new once the slot is full.
 
 ## Read saved picks
 ```
-rf-prom-rank list --nich cars
+pr-prod-rank list --nich cars
 ```
 
 ## Reading a score

@@ -111,7 +111,7 @@
 3. Reads the shared pt-prod-temp sheets (read-only); no sheet = `Base` and no spec parts. A fall-back sheet is ignored.
 4. A product year outside 1940 to next year is too thin.
 5. New config keys: `titl_elec` (channel), `titl_none`, `trim_none`, `gear_mapz`, `fuel_mapz` (niche).
-6. Captions and scripts are unchanged. Consumers renamed to the new ids: pq-prod-queu (`shor`), pp-post-send (`shor`), yt-vide-seoz (`long`), rf-prom-rank (`shor` in the pp ledger).
+6. Captions and scripts are unchanged. Consumers renamed to the new ids: pq-prod-queu (`shor`), pp-post-send (`shor`), yt-vide-seoz (`long`), pr-prod-rank (`shor` in the pp ledger).
 7. (same day) Title trim is cleaned: a Vietnamese trim ("Tiêu chuẩn") = `Base`; gear words, engine sizes and the model's own words are cut out. A product with no km gets no `odo...v` part (was `odo0.0v`).
 
 ## 2026-12-09 (0.3.0)

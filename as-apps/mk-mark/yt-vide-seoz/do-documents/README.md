@@ -5,7 +5,7 @@ The video SEO writer: titles, descriptions, tags and chapters for the Shorts you
 For each product picked for a Short it writes a YouTube-ready title (with #Shorts), description with hashtags, tags from brand, model and year, and chapters when the script is long enough. It uses text you already have and never uploads.
 
 ## Requirements
-Windows, Linux or macOS. The ranker (rf-prom-rank), sale copy (de-desc-gene) and product master (pm-prod-mast) data on the same machine.
+Windows, Linux or macOS. The ranker (pr-prod-rank), sale copy (de-desc-gene) and product master (pm-prod-mast) data on the same machine.
 
 ## Quick start
 ```

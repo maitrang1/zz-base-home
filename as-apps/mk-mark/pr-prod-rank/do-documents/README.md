@@ -1,4 +1,4 @@
-# rf-prom-rank
+# pr-prod-rank
 Picks which products to promote in Shorts: only products already on Marketplace and still for sale, best first, a few per time slot, each one once.
 
 ## What it does
@@ -9,10 +9,10 @@ Windows, Linux or macOS. The poster (pp-post-send) and product master (pm-prod-m
 
 ## Quick start
 ```
-rf-prom-rank stat --nich cars
-rf-prom-rank runz --nich cars
-rf-prom-rank runz --nich cars --live
-rf-prom-rank list --nich cars
+pr-prod-rank stat --nich cars
+pr-prod-rank runz --nich cars
+pr-prod-rank runz --nich cars --live
+pr-prod-rank list --nich cars
 ```
 `runz` alone is a practice run: it shows the scores and picks and saves nothing.
 

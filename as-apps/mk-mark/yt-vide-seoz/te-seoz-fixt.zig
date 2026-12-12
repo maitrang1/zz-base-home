@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test helper: a scratch data root with fake rf-prom-rank (pick_fina), de-desc-gene (copy_fina) and pm-prod-mast (prod_fina) DBs, run helper
+// Des: Test helper: a scratch data root with fake pr-prod-rank (pick_fina), de-desc-gene (copy_fina) and pm-prod-mast (prod_fina) DBs, run helper
 // Flo: init > seed > run (dry, live) > counts on the SEO DB
 // I/O: scratch folder under .zig-cache/tmp (test) > SQLite files; never the real data root
 // Run: used by ru-seoz-main-test.zig, te-exez-seoz-test.zig
