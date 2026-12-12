@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-12 (0.5.8)
+Fixed: "thu xuống 490" is now read as a buy-in price of 490 triệu (before, the word "xuống" hid the number). Saved messages are read again once.
+Changed: the AI audit is told that "thu xuống" is a price and that "pre" means premium, not a year.
+
 ## 2026-12-10 (0.5.7)
 Fixed: when the reading rules improve, saved messages are now read again once, so an old post can get its price, distance or year.
 
