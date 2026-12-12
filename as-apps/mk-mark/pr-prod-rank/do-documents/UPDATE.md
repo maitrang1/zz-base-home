@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-12 (0.3.0)
+1. The list of products now comes from pm-prod-mast alone: every product marked `live`, also ones you posted by hand.
+2. Freshness now counts from the day a product was marked live; a repost does not reset it.
+
 ## 2026-12-12 (0.2.1)
 1. Fixed: the installed command said `partner folder not set` unless you passed `--conf`. It now finds the app's settings from any folder.
 
