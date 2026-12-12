@@ -1,5 +1,10 @@
 # What changed
 
+## 2026-12-12
+
+Fixed
+- Renaming an app now also changes a database name written as `old-{s}.db` in code, and paths that start with a placeholder such as `<partner folder>/`. Both were skipped before without a warning.
+
 ## 2026-12-10
 
 Fixed

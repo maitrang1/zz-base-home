@@ -103,6 +103,7 @@ for (outz.items) |seen| { if (std.mem.eql(u8, seen, mir.sufx)) break; } else try
 }
 const nich = for (outz.items) |seen| { if (seen[0] == '-') break true; } else false;
 if (nich) for (part.CF.hold) |hold| try outz.append(ctxz.allo, try std.fmt.allocPrint(ctxz.allo, "-{s}{s}", .{ hold, part.CF.exte }));
+try outz.append(ctxz.allo, part.CF.tmpl ++ part.CF.exte); // a format string builds the db name even with no db file on this device
 return outz.toOwnedSlice(ctxz.allo);
 }
 fn rlenOf(ctxz: *const cx.Ctxz, old: []const u8) u8 { const rela = repoRel(ctxz, old) orelse return 0; return @intCast(@min(std.mem.count(u8, rela, "/"), 255)); }
