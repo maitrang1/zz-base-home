@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-12 (0.12.0)
+1. The AI rewrite is gone: no `copy_call` setting, no `ai_on` on a channel, no AI counts in `stat` and `draf`, no source word in `list` and `show`.
+2. The copy is rule text only. Old settings files that still hold `copy_call` or `ai_on` are refused: remove those keys.
+3. The database lost its AI columns and its AI history lines (a backup of the old file was kept); the current copy is unchanged.
+
 ## 2026-12-11 (0.11.2)
 1. A seller's `->` or `=>` no longer leaves a stray mark at the start of a line.
 2. Equipment the seller already names is no longer listed a second time.

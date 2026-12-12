@@ -10,16 +10,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | list_maxz | 50 | rows `list` shows by default (1-1000) |
 
 ## Settings
-`copy_call` = the AI rewrite.
-| key | default | meaning |
-|---|---|---|
-| enab | false | AI rewrite on or off |
-| chai_orde | `["clau"]` | tools in order: `clau` (Claude Code CLI), `llam` (llama.cpp) |
-| clau_exec / clau_argz | `claude` / see file | exe and args; `{p}` = the prompt, else it goes on stdin |
-| llam_exec / llam_argz | empty | the llama.cpp fallback |
-| time_secs | 180 | timeout per call (5-3600) |
-| call_runz / call_dayz | 2 / 20 | calls per run / per day |
-| try_maxz | 3 | tries per product + channel before giving up until its facts change |
+The AI rewrite and its `copy_call` block were removed in 0.12.0: a config that still has `copy_call` or a channel `ai_on` is refused (unknown key).
 
 ## Niche settings
 `nich_list.<id>` (id = 4 lowercase letters, e.g. `cars`).
@@ -45,7 +36,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | info_priv | empty (off) | data never shown in public: `sell_name sell_phon sell_pho2 sell_iden sell_addr sell_mapz sell_webs gara_name gara_phon gara_pho2 zalo_grou list_link plat_numb vinz_numb pric_priv pric_mark comm_note`. Phone, link, plate and chassis numbers are cut from titles and captions; the other items are never read at all. `cont_line` stays |
 | word_bill / word_mill | `tỷ` / `triệu` | price words |
 
-Channel `chan_list.<id>` (4 lowercase letters). One channel now: `shor` = every small post (Facebook post, group, profile, Zalo, Marketplace ...). Each product gets a title and a caption; there is no script. Keys: `titl`, `titl_elec` (title of an electric car), `capt`, `capt_elec` (caption of an electric car; the sheet's fuel is `elec`; empty = `capt`), `titl_maxz` (10-500), `capt_maxz` (50-10000) in characters, `ai_on` (false). `scri` and `scri_maxz` are still accepted but unused (always empty). Slots: `{bran} {modl} {year} {kmzz} {pric} {gear} {code} {cont}` and the sheet slots `{trim} {fuel} {engn} {seat} {vanz} {pino} {batt} {body} {driv} {orig} {pinv}`, and the `xtra_list` slots `{newz} {zinx} {safe} {good} {spar} {inew} {warr} {insu} {chrg} {vatz} {serv} {city} {regy} {pitc} {colr} {owne} {hist} {pain} {opts} {regi} {tyre} {plac} {inte} {engz} {tryz}`.
+Channel `chan_list.<id>` (4 lowercase letters). One channel now: `shor` = every small post (Facebook post, group, profile, Zalo, Marketplace ...). Each product gets a title and a caption; there is no script. Keys: `titl`, `titl_elec` (title of an electric car), `capt`, `capt_elec` (caption of an electric car; the sheet's fuel is `elec`; empty = `capt`), `titl_maxz` (10-500), `capt_maxz` (50-10000) in characters. `scri` and `scri_maxz` are still accepted but unused (always empty). Slots: `{bran} {modl} {year} {kmzz} {pric} {gear} {code} {cont}` and the sheet slots `{trim} {fuel} {engn} {seat} {vanz} {pino} {batt} {body} {driv} {orig} {pinv}`, and the `xtra_list` slots `{newz} {zinx} {safe} {good} {spar} {inew} {warr} {insu} {chrg} {vatz} {serv} {city} {regy} {pitc} {colr} {owne} {hist} {pain} {opts} {regi} {tyre} {plac} {inte} {engz} {tryz}`.
 - Caption engine: a sentence ends at `. `, a clause at `, `. A clause with an empty slot is dropped; a sentence with no clause left is dropped; a line with no sentence left is dropped. Clauses join with `, ` and a sentence that ended with a dot gets it back; the last piece (`{cont}`) has no dot. The first letter of a sentence is capitalized only when it starts with template text (never a code). A sentence that contains the title is cut. Slot values are put in after the split, so a value with a comma never splits. Each template line is one paragraph, parted by a blank line; over `capt_maxz` the text before the last paragraph is shortened.
 - Caption words: `{gear}` = `gear_capz` (the sheet; with no sheet the seller's AT MT CVT DCT AMT), `{pric}` = `799 triệu`, `{kmzz}` = `39.000 km` (dropped with no km), `{driv}` = `driv_capz` or `driv_4wdz`, `{pinv}` = `pino_capz` (`rent` only when the sheet says `leased`, else `own`: never dropped), `{body}` `body_capz`, `{orig}` `orig_capz`. `{trim}` `{engn}` `{seat}` `{batt}` follow the title rules.
 - Removing a channel from `chan_list` (e.g. the old `long`) marks its current rows `drop` on the next run (rows and history kept, event `copy_drop`).

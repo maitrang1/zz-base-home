@@ -5,7 +5,7 @@ Every command below works the same on Windows, Linux and macOS.
 ```
 de-desc-gene stat --nich cars
 ```
-Shows the partner folder, whether the AI rewrite is on, the channels and how many copies exist.
+Shows the partner folder, the channels and how many copies exist.
 
 ## Write the copy
 ```
@@ -30,12 +30,6 @@ Exit 3 lists products with no copy, copy built from old facts, copy over a lengt
 ## Change the wording
 Edit the templates in `aa-conf-main.json` (see CONFIG.md), then run `draf --live`: every product gets a new version.
 
-## Turn the AI rewrite on
-1. Read some rule copy first (`show`).
-2. In `aa-conf-main.json` set `copy_call.enab` to `true` and `ai_on` to `true` on the channels you want.
-3. Run `draf --nich cars --live`. At most `call_runz` products per run and `call_dayz` per day are rewritten.
-A rewrite that loses the year, price or code, or adds a phone or link, is refused and the rule copy stays (`show` says why).
-
 ## Read the events (for other apps)
 View `copy_fina` holds the current copy; table `evnt` lists `copy_new`, `copy_upd`, `copy_drop` in order.
 
@@ -44,4 +38,3 @@ View `copy_fina` holds the current copy; table `evnt` lists `copy_new`, `copy_up
 
 ## Hand-tasks
 1. Fill `cont_line` (the shop's phone or Zalo line) if you want it in every caption.
-2. Decide when to turn the AI rewrite on (it costs Claude usage).

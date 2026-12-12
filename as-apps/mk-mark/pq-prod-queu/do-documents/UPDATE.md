@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-12 (0.2.1)
+1. Reads de-desc-gene 0.12.0: its copy view no longer has a source column (the AI rewrite is gone). Items now always start as rule copy.
+
 ## 2026-12-11 (0.2.0)
 1. No more time slots: a post that passed the checks is ready at once, oldest first. Posting hours and daily caps are set in the channel app.
 2. No more yes or no asks, also for AI-written copy. The label stays.

@@ -284,7 +284,6 @@
 "word_bill": "tỷ",
 "word_mill": "triệu"
 }},
-"copy_call": {"enab": false, "chai_orde": ["clau"], "clau_exec": "claude", "clau_argz": ["-p", "--output-format", "json", "--tools", "", "--strict-mcp-config", "--no-session-persistence"], "llam_exec": "", "llam_argz": [], "time_secs": 180, "call_dayz": 20, "call_runz": 2, "try_maxz": 3},
 "draf_maxz": 500,
 "list_maxz": 50
 }

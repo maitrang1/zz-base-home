@@ -1,14 +1,14 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test helper: a fake pm-prod-mast DB (prod, sigh, view prod_fina, metz) in a scratch folder, a test conf (cars: shor + long), fake AI tools, and draf / chek runners
+// Des: Test helper: a fake pm-prod-mast DB (prod, sigh, view prod_fina, metz) in a scratch folder, a test conf (cars: shor + long), and draf / chek runners
 // Flo: init (flat) or initPart (partner tree for exe tests) > prodAdd / sighAdd / statSet > drafz / chekz > count on our DB
 // I/O: scratch folder under .zig-cache/tmp (test) > SQLite files; never the real partner folder
 // Run: used by ru-copy-main-test.zig, te-exez-copy-test.zig
 // ===================================================================
-const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const rm = @import("ru-copy-main.zig"); const ck = @import("ru-copy-chek.zig"); const call = @import("ru-copy-call.zig");
+const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const rm = @import("ru-copy-main.zig"); const ck = @import("ru-copy-chek.zig");
 const PSCH = "CREATE TABLE prod(prod_priv TEXT PRIMARY KEY, prod_publ TEXT NOT NULL, stat TEXT NOT NULL, bran TEXT NOT NULL, modl TEXT NOT NULL, year INTEGER NOT NULL, kmzz INTEGER NOT NULL, text TEXT NOT NULL, time_last INTEGER NOT NULL, spec_iden TEXT NOT NULL DEFAULT '', spec_fall INTEGER NOT NULL DEFAULT 0, pric_publ INTEGER NOT NULL DEFAULT 0, trim TEXT NOT NULL DEFAULT '', engn TEXT NOT NULL DEFAULT ''); CREATE TABLE sigh(bund_iden TEXT PRIMARY KEY, prod_priv TEXT NOT NULL, fild TEXT NOT NULL, time_frst INTEGER NOT NULL); CREATE VIEW prod_fina AS SELECT * FROM prod WHERE stat <> 'mrgd'; CREATE TABLE metz(keyz TEXT PRIMARY KEY, valu TEXT NOT NULL); INSERT INTO metz VALUES('prof', 'cars'); PRAGMA user_version=4;";
 pub const DAY: i64 = 86_400_000; pub const BASE: i64 = 1_800_000_000_000;
-pub const SMAL: cfgz.Chan = .{ .titl = "{bran} {modl} {year}", .capt = "{bran} {modl} {year}\nOdo: {kmzz}\nHộp số: {gear}\nGiá: {pric}\nMã xe: {code}", .titl_maxz = 60, .capt_maxz = 400, .scri_maxz = 0, .ai_on = true };
+pub const SMAL: cfgz.Chan = .{ .titl = "{bran} {modl} {year}", .capt = "{bran} {modl} {year}\nOdo: {kmzz}\nHộp số: {gear}\nGiá: {pric}\nMã xe: {code}", .titl_maxz = 60, .capt_maxz = 400, .scri_maxz = 0 };
 pub const LONG: cfgz.Chan = .{ .titl = "{bran} {modl} - {pric}", .capt = "{bran} {modl} {year}. {pric}.", .scri = "Xe {bran} {modl} đời {year}.\nGiá {pric}.", .titl_maxz = 100, .capt_maxz = 300, .scri_maxz = 300 };
 pub const Fx = struct { ar: std.heap.ArenaAllocator, tmpz: std.testing.TmpDir, pmdb: sq.Db, dirz: dirs.Dirs, conf: cfgz.Conf, root: []const u8 = "", nowz: i64 = BASE,
 fn base(self: *Fx) !void { self.tmpz = std.testing.tmpDir(.{}); self.ar = std.heap.ArenaAllocator.init(std.testing.allocator); self.nowz = BASE; self.conf = .{}; const aa = self.ar.allocator(); var nich: cfgz.Nich = .{}; try nich.chan_list.map.put(aa, "shor", SMAL); try nich.chan_list.map.put(aa, "long", LONG); try nich.name_map.map.put(aa, "cx5", "CX-5"); try nich.name_map.map.put(aa, "at", "Số tự động"); try nich.gear_capz.map.put(aa, "auto", "tự động"); try self.conf.nich_list.map.put(aa, "cars", nich); self.root = try std.fmt.allocPrint(aa, ".zig-cache/tmp/{s}", .{self.tmpz.sub_path}); }
@@ -23,7 +23,7 @@ pub fn sighAdd(self: *Fx, bund: []const u8, priv: []const u8, fild: []const u8, 
 // as pm does: the product's public price follows its newest post
 var upd = try self.pmdb.prep("UPDATE prod SET pric_publ = CAST(COALESCE((SELECT json_extract(s.fild, '$.pric_publ') FROM sigh s WHERE s.prod_priv = ?1 AND s.fild <> '' ORDER BY s.time_frst DESC, s.bund_iden DESC LIMIT 1), 0) AS INTEGER) WHERE prod_priv = ?1;"); defer upd.fini(); try upd.bindText(1, priv); _ = try upd.step(); }
 pub fn exec(self: *Fx, sqlz: [:0]const u8) !void { try self.pmdb.exec(sqlz); }
-pub fn drafz(self: *Fx, live: bool, ask: call.AskFn) !rm.Resu { return rm.drafRun(.{ .allo = self.ar.allocator(), .iozz = std.testing.io, .dirs = self.dirz, .conf = self.conf, .nich = "cars", .live = live, .nowz = self.nowz, .ask = ask }); }
+pub fn drafz(self: *Fx, live: bool) !rm.Resu { return rm.drafRun(.{ .allo = self.ar.allocator(), .iozz = std.testing.io, .dirs = self.dirz, .conf = self.conf, .nich = "cars", .live = live, .nowz = self.nowz }); }
 pub fn chekz(self: *Fx) !ck.Chek { return ck.chekRun(.{ .allo = self.ar.allocator(), .iozz = std.testing.io, .dirs = self.dirz, .conf = self.conf, .nich = "cars", .nowz = self.nowz }); }
 pub fn cntz(self: *Fx, sqlz: [:0]const u8) !i64 { var db = try sq.Db.openRo(self.dirz.outz); defer db.close(); var stm = try db.prep(sqlz); defer stm.fini(); if (!try stm.step()) return 0; return stm.colInt(0); }
 pub fn textOf(self: *Fx, sqlz: [:0]const u8) ![]const u8 { var db = try sq.Db.openRo(self.dirz.outz); defer db.close(); var stm = try db.prep(sqlz); defer stm.fini(); if (!try stm.step()) return ""; return self.ar.allocator().dupe(u8, stm.colText(0)); }
@@ -31,11 +31,6 @@ pub fn textOf(self: *Fx, sqlz: [:0]const u8) ![]const u8 { var db = try sq.Db.op
 pub fn specAdd(self: *Fx, iden: []const u8, name: []const u8, valu: []const u8) !void { try std.Io.Dir.cwd().createDirPath(std.testing.io, std.fs.path.dirname(self.dirz.spcz).?); var db = try sq.Db.open(self.dirz.spcz); defer db.close(); try db.exec("CREATE TABLE IF NOT EXISTS spev(spec_iden TEXT NOT NULL, name TEXT NOT NULL, valu TEXT NOT NULL, time_updt INTEGER NOT NULL, PRIMARY KEY(spec_iden, name));"); var stm = try db.prep("INSERT INTO spev VALUES(?,?,?,0);"); defer stm.fini(); try stm.bindText(1, iden); try stm.bindText(2, name); try stm.bindText(3, valu); _ = try stm.step(); }
 // run SQL on OUR DB (a test edits a saved row)
 pub fn outExec(self: *Fx, sqlz: [:0]const u8) !void { var db = try sq.Db.open(self.dirz.outz); defer db.close(); try db.exec(sqlz); }
-pub fn aiOn(self: *Fx) void { self.conf.copy_call.enab = true; }
 };
-// fake AI tools: a good answer keeping the facts, a made-up phone, a dead tool
-pub fn askGood(allo: std.mem.Allocator, iozz: std.Io, cfg: cfgz.Call, cwd: []const u8, prom: []const u8) anyerror!call.Answer { _ = iozz; _ = cfg; _ = cwd; _ = prom; return .{ .text = try allo.dupe(u8, "Sure:\n```json\n{\"titl\":\"Mazda CX-5 2018 đẹp\",\"capt\":\"Mazda CX-5 2018 chạy 50.000 km, giá 725 triệu. Mã xe cars_AAAA_BBBB\",\"scri\":\"\"}\n```"), .tool = "clau" }; }
-pub fn askPhon(allo: std.mem.Allocator, iozz: std.Io, cfg: cfgz.Call, cwd: []const u8, prom: []const u8) anyerror!call.Answer { _ = iozz; _ = cfg; _ = cwd; _ = prom; return .{ .text = try allo.dupe(u8, "{\"titl\":\"Mazda CX-5 2018\",\"capt\":\"Mazda CX-5 2018 giá 725 triệu, gọi 0912 345 678. Mã xe cars_AAAA_BBBB\"}"), .tool = "clau" }; }
-pub fn askDead(allo: std.mem.Allocator, iozz: std.Io, cfg: cfgz.Call, cwd: []const u8, prom: []const u8) anyerror!call.Answer { _ = allo; _ = iozz; _ = cfg; _ = cwd; _ = prom; return error.AiFail; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
