@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-12 (0.2.0)
+1. When a product is picked again (its price dropped), its title and description are written again; the old text is kept.
+2. Fixed: a practice run no longer changes the text database.
+
 ## 2026-12-12 (0.1.2)
 1. Reads de-desc-gene 0.12.0: its copy table no longer has a source column (the AI rewrite is gone).
 

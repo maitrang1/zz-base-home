@@ -1,8 +1,8 @@
 # pr-prod-rank
-Picks which products to promote in Shorts: only products already on Marketplace and still for sale, best first, a few per time slot, each one once.
+Picks which products to promote in Shorts: only products already on Marketplace and still for sale, best first, a few per time slot. A product comes back only when its price drops.
 
 ## What it does
-It scores every product you posted on Marketplace by price against the market, how fresh the post is and how likely it is to sell, then picks the best ones for the current time slot (2 per slot, 6 per day by default).
+It scores every product you posted on Marketplace by price against the market, how fresh the post is, a recent price drop and its photos, then picks the best ones for the current time slot (2 per slot, 6 per day by default).
 
 ## Requirements
 Windows, Linux or macOS. The poster (pp-post-send) and product master (pm-prod-mast) data on the same machine.

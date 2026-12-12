@@ -1,5 +1,13 @@
 # UPDATE
 
+## 2026-12-12 (0.2.0)
+1. Renamed from rf-prom-rank; your saved picks moved with it.
+2. New score: price buyers see vs market, freshness, recent price drop, photos. Reposts no longer add points.
+3. A product can be picked again after its price drops (3%, 7 days, 3 picks in all).
+4. Products with fewer than 3 photos are not picked; one pick per model in a slot.
+5. Settings are per niche in `nich_list`.
+6. Fixed: a practice run no longer changes the pick database.
+
 ## 2026-12-09 (0.1.0)
 1. First version: `stat`, `runz`, `list`.
 2. Scores products live on Marketplace by price vs market, freshness and sale odds.

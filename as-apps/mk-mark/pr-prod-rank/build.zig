@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Build script: exe, dist targets, auto-found tests
+// Des: Build script: exe, dist targets, auto-found tests; the path of this app's config is built into the exe (fallback)
 // Flo: CF consts > exe module > run step > dist-dev 3 targets > scan root for *-test.zig > one test run each
 // I/O: sibling *.zig (project root) + -Doptimize (CLI) > zig-out/bin/pr-prod-rank(.exe), zig-out/dist/<os>-<arch>/, test run
 // Run: zig build | zig build test | zig build dist-dev
@@ -8,7 +8,7 @@
 const std = @import("std"); const Targ = std.Build.ResolvedTarget; const Opti = std.builtin.Optimize;
 const CF = .{ .exez = "pr-prod-rank", .root = "ru-main-root.zig", .tail = "-test.zig", .sqld = "../../../vd-vend-deps/sqlite-3540100/sqlite-amalgamation-3540100", .sqlf = @as([]const []const u8, &.{ "-DSQLITE_THREADSAFE=1", "-DSQLITE_OMIT_LOAD_EXTENSION", "-DSQLITE_DQS=0" }), .sqpf = [_][]const u8{ "st-stor-", "st-rank-", "st-ppzz-", "st-pmzz-", "ru-rank-main", "ct-comm-", "te-rank-", "te-exez-" }, .dist = [_]struct { dirz: []const u8, quer: std.Target.Query }{ .{ .dirz = "dist/windows-x86_64", .quer = .{ .cpu_arch = .x86_64, .os_tag = .windows } }, .{ .dirz = "dist/linux-x86_64", .quer = .{ .cpu_arch = .x86_64, .os_tag = .linux, .abi = .musl } }, .{ .dirz = "dist/macos-aarch64", .quer = .{ .cpu_arch = .aarch64, .os_tag = .macos } } } };
 fn needSqlz(path: []const u8) bool { if (std.mem.eql(u8, path, CF.root)) return true; for (CF.sqpf) |pref| if (std.mem.startsWith(u8, path, pref)) return true; return false; }
-fn modzMake(buil: *std.Build, targ: Targ, opti: Opti, path: []const u8) *std.Build.Module { const modu = buil.createModule(.{ .root_source_file = buil.path(path), .target = targ, .optimize = opti, .link_libc = true }); if (needSqlz(path)) { modu.addCSourceFile(.{ .file = buil.path(CF.sqld ++ "/sqlite3.c"), .flags = CF.sqlf }); } return modu; }
+fn modzMake(buil: *std.Build, targ: Targ, opti: Opti, path: []const u8) *std.Build.Module { const modu = buil.createModule(.{ .root_source_file = buil.path(path), .target = targ, .optimize = opti, .link_libc = true }); const opts = buil.addOptions(); opts.addOptionPath("confz", buil.path("aa-conf-main.json")); modu.addOptions("build_opts", opts); if (needSqlz(path)) { modu.addCSourceFile(.{ .file = buil.path(CF.sqld ++ "/sqlite3.c"), .flags = CF.sqlf }); } return modu; }
 pub fn build(buil: *std.Build) void {
 const targ = buil.standardTargetOptions(.{});
 const opti = buil.standardOptimizeOption(.{});
