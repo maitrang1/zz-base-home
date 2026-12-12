@@ -1,5 +1,5 @@
 # pq-prod-queu
-The publish queue: every sale copy gets a claims check and a bot or AI label here, then waits to be posted.
+The publish queue: every sale copy gets a claims check and a bot label here, then waits to be posted.
 
 ## What it does
 Reads the sale copy from de-desc-gene, one item per product and channel. Each item is checked for banned claims (lw-clai-chec), gets the required label (ai-labe-stam). The poster reads only ready items, oldest first; hours and daily caps are set in the channel app. It never posts anything itself.

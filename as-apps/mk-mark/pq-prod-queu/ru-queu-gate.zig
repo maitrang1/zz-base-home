@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: The two gates on one queue item: lw-clai-chec (banned claims), ai-labe-stam (bot + AI label, gives the final post text); each tool's JSON read back
+// Des: The two gates on one queue item: lw-clai-chec (banned claims), ai-labe-stam (bot label, gives the final post text); each tool's JSON read back
 // Flo: claim check (title + caption + script) > label stamp (caption); a tool that will not run, is busy or answers oddly = fail (item stays new), a refusal = bloc with the reason
 // I/O: Gate (tools, timeouts, folder, live) + texts (caller) > Res; the tools write their own audit rows only with --live
 // ===================================================================
@@ -21,6 +21,6 @@ pub fn claimRead(allo: std.mem.Allocator, outp: call.Outp) !Res { if (outp.code 
 pub fn claim(g: Gate, text: []const u8) !Res { const outp = exec(g, try args(g, &.{ g.tool.lwcc, "chek", "--file", "-" }), text) orelse return .{ .fail = "lw-clai-chec did not run" }; return claimRead(g.allo, outp); }
 // exit 0 = the stamped text; 4 = refused (limit, channel): its code, but a busy lock is a failure; else failed
 pub fn stampRead(allo: std.mem.Allocator, outp: call.Outp) !Res { const objz = jsonOf(allo, outp.text); if (outp.code == 0) { const text = if (objz) |obj| strOf(obj, "text") else ""; if (text.len == 0) return .{ .fail = "ai-labe-stam gave no text" }; return .{ .okay = try allo.dupe(u8, text) }; } const code = if (objz) |obj| strOf(obj, "code") else "refused"; if (std.mem.eql(u8, code, CF.busy)) return .{ .fail = "ai-labe-stam is busy" }; if (outp.code == 4) return .{ .bloc = clip(try std.fmt.allocPrint(allo, "label: {s}", .{code})) }; return .{ .fail = try std.fmt.allocPrint(allo, "ai-labe-stam exit {d}", .{outp.code}) }; }
-pub fn stamp(g: Gate, chan: cfgz.Chan, aizz: bool, text: []const u8) !Res { var base: std.ArrayList([]const u8) = .empty; try base.appendSlice(g.allo, &.{ g.tool.labe, "stam", "--chan", chan.labl_chan, "--kind", chan.labl_kind, "--file", "-" }); if (aizz) try base.append(g.allo, "--ai"); const outp = exec(g, try args(g, base.items), text) orelse return .{ .fail = "ai-labe-stam did not run" }; return stampRead(g.allo, outp); }
+pub fn stamp(g: Gate, chan: cfgz.Chan, text: []const u8) !Res { var base: std.ArrayList([]const u8) = .empty; try base.appendSlice(g.allo, &.{ g.tool.labe, "stam", "--chan", chan.labl_chan, "--kind", chan.labl_kind, "--file", "-" }); const outp = exec(g, try args(g, base.items), text) orelse return .{ .fail = "ai-labe-stam did not run" }; return stampRead(g.allo, outp); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

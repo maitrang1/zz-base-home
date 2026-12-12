@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-12 (0.2.2)
+1. The AI label path is gone: every post gets the bot label. The database drops its source column (a backup of the old file was kept).
+
 ## 2026-12-12 (0.2.1)
 1. Reads de-desc-gene 0.12.0: its copy view no longer has a source column (the AI rewrite is gone). Items now always start as rule copy.
 

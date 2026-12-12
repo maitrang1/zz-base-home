@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Our DB schema (pq-prod-queu-<niche>.db), one migration step per entry: 1 = one queue item per product + channel, events (every status change), meta, the old outbox view; 2 = no slots or asks, outbox = ready items; 3 = check and label the ready items again (new label wording)
+// Des: Our DB schema (pq-prod-queu-<niche>.db), one migration step per entry: 1 = one queue item per product + channel, events (every status change), meta, the old outbox view; 2 = no slots or asks, outbox = ready items; 3 = check and label the ready items again (new label wording); 4 = the source column dropped
 // Flo: STEP[i] runs once when user_version = i (st-stor-sqli migr); append a STEP, never edit one
 // I/O: none (consts) > used by st-queu-sqli.zig
 // ===================================================================
@@ -14,6 +14,9 @@ pub const STEP = [_][:0]const u8{
 \\UPDATE item SET stat = CASE stat WHEN 'expd' THEN 'new' ELSE 'redy' END, whyz = '', slot = 0, ap_iden = '' WHERE stat IN ('slot', 'askd', 'expd'); DROP VIEW slot_fina; CREATE VIEW redy_fina AS SELECT prod_priv, prod_publ, chan, vers, titl, fina, time_made FROM item WHERE stat = 'redy' ORDER BY time_made, prod_priv, chan;
 ,
 \\UPDATE item SET stat = 'new' WHERE stat = 'redy';
+,
+// step 4: the AI label branch is gone (de-desc-gene dropped its AI): the source column goes too
+\\ALTER TABLE item DROP COLUMN sorc;
 };
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

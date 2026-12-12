@@ -9,9 +9,6 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key st
 | draf_maxz | 500 | products written per run at most (1-100000) |
 | list_maxz | 50 | rows `list` shows by default (1-1000) |
 
-## Settings
-The AI rewrite and its `copy_call` block were removed in 0.12.0: a config that still has `copy_call` or a channel `ai_on` is refused (unknown key).
-
 ## Niche settings
 `nich_list.<id>` (id = 4 lowercase letters, e.g. `cars`).
 | key | default | meaning |
