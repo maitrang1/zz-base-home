@@ -1,5 +1,5 @@
 # CONFIG
-File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key stops the app.
+File: `aa-conf-main.json`. An unknown key stops the app. Looked for in this order: `--conf <file>`, beside the app, then the app folder it was built from (so the installed command works from any folder).
 
 ## Program
 | key | default | meaning |

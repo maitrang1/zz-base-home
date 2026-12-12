@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-12 (0.2.1)
+1. Fixed: the installed command said `partner folder not set` unless you passed `--conf`. It now finds the app's settings from any folder.
+
 ## 2026-12-12 (0.2.0)
 1. Renamed from rf-prom-rank; your saved picks moved with it.
 2. New score: price buyers see vs market, freshness, recent price drop, photos. Reposts no longer add points.
