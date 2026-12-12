@@ -21,6 +21,8 @@ test('autoShow swaps screens and picks the schedule tab', () => { const page = m
 assert.deepStrictEqual([page.nodeOf('apps').classList.contains('apps-isauto'), page.nodeOf('appsAuto').hidden, page.run('state.side'), page.nodeOf('scheSectTab').clicks], [true, false, 'sche', 1]);
 assert.strictEqual(page.run('autoShow("partners/list", true)'), false); assert.deepStrictEqual([page.nodeOf('apps').classList.contains('apps-isauto'), page.nodeOf('appsAuto').hidden], [false, true]); });
 test('autoPress leaves other screens to the shell', () => { const page = mkPage(); page.run('autoReady = true'); assert.strictEqual(page.run('autoPress("wrap")'), false); assert.strictEqual(page.nodeOf('wrapBtn').clicks, 0); });
+test('screens wait for boot: ready settles after live mode is known, also when the hub is not there', async () => { const page = mkPage(); let done = false; page.run('live.ready').then(() => { done = true; }); await Promise.resolve(); assert.strictEqual(done, false);
+page.run('location = { protocol: "file:" }'); await page.run('liveStart()'); await page.run('live.ready'); assert.strictEqual(page.run('live.on'), false); });
 (async () => { let fail = 0; for (const [name, func] of tests) { try { await func(); console.log('ok   ' + name); } catch (erro) { fail++; console.log('FAIL ' + name + ': ' + erro.message); } } console.log((tests.length - fail) + '/' + tests.length + ' passed'); process.exit(fail ? 1 : 0); })();
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
