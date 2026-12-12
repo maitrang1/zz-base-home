@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std");
 const cx = @import("ct-ctrl-ctxz.zig");
-pub const CF = .{ .dirz = [_][]const u8{ "", "data/" }, .exte = ".db", .side = [_][]const u8{ "", "-wal", "-shm", "-journal" }, .hold = [_][]const u8{ "<nich>", "<niche>", "<id>" } };
+pub const CF = .{ .dirz = [_][]const u8{ "", "data/" }, .exte = ".db", .side = [_][]const u8{ "", "-wal", "-shm", "-journal" }, .hold = [_][]const u8{ "<nich>", "<niche>", "<id>" }, .tmpl = "-{s}" };
 pub const Part = struct { top: []const u8, glob: []const u8 };
 pub fn partOf(item: []const u8) ?Part {
 const eqlx = std.mem.indexOfScalar(u8, item, '=') orelse return null;

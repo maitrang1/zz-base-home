@@ -116,6 +116,12 @@ try std.testing.expectEqual(@as(?u8, null), boun.tailDeep(NIX, text, offz, &TAIL
 const half = "zz-tena/qq-syst/qq-demo-tool";
 try std.testing.expectEqual(@as(?u8, null), boun.tailDeep(NIX, half, std.mem.indexOf(u8, half, "qq-demo-tool").?, &TAIL, 2, &.{}));
 }
+test "tail: a <placeholder> folder ends the walk like <root> does; a real other folder is still another path" {
+const holo = "<partner folder>/qq-syst/qq-demo-tool/data";
+try std.testing.expectEqual(@as(?u8, 1), boun.tailDeep(NIX, holo, std.mem.indexOf(u8, holo, "qq-demo-tool").?, &TAIL, 2, &.{}));
+const real = "folder/qq-syst/qq-demo-tool/data";
+try std.testing.expectEqual(@as(?u8, null), boun.tailDeep(NIX, real, std.mem.indexOf(u8, real, "qq-demo-tool").?, &TAIL, 2, &.{}));
+}
 test "tail: right after an exe folder (bin, dist target) a folder's name is its exe; deeper or other folders are not" {
 const EXED = [_][]const u8{ "bin", "linux-x86_64" };
 const runz = "run ~/zz/qq-apps/qq-syst/qq-demo-tool/zig-out/bin/qq-demo-tool --help";
