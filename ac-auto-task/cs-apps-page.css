@@ -58,5 +58,16 @@ I/O: knobs from cs-apps-vars.css > screen content styles
 .apps-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: var(--fss); }
 .apps .apps-stat.apps-live { color: var(--cmain); }
 .apps-empt { display: flex; flex-direction: column; align-items: center; gap: var(--gaps); padding: var(--gap); color: var(--cmute); font-size: var(--fss); text-align: center; }
+.apps-ptil { grid-template-columns: repeat(auto-fit, minmax(calc(var(--tap) * 3), 1fr)); }
+.apps .apps-ptil .apps-tile[aria-pressed="true"] { color: var(--cmain); border-color: var(--cedge); background: var(--cfill); }
+.apps .apps-ptil .apps-tile b { font-size: var(--fs); }
+.apps-tabl th { cursor: pointer; user-select: none; }
+.apps-tabl th[aria-sort="ascending"] span::after { content: " \25B2"; }
+.apps-tabl th[aria-sort="descending"] span::after { content: " \25BC"; }
+.apps-late { color: var(--cerr); }
+.apps .apps-cmdr .apps-inpt:not([type="search"]) { width: auto; flex: 0 0 auto; }
+.apps .apps-chek { flex-direction: row; align-items: center; gap: var(--gaps); }
+.apps-fgrd { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--tap) * 6), 1fr)); gap: var(--gaps) var(--gap); padding-top: var(--gaps); }
+.apps .apps-fgrp { border-bottom: var(--line) solid var(--cline); padding-bottom: var(--gaps); }
 /* =======================___THIS_IS_THE_END___=======================
 ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___============== */
