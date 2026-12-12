@@ -1,6 +1,6 @@
 .{
     .name = .ytvs,
-    .version = "0.1.2",
+    .version = "0.2.0",
     .fingerprint = 0xd4e20e70d27a21cb,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},

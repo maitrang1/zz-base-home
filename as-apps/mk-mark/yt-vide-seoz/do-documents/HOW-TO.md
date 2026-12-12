@@ -11,7 +11,7 @@ It lists every picked product that has no text yet. Nothing is saved.
 ```
 yt-vide-seoz runz --nich cars --live
 ```
-Each product gets its text once.
+Each product gets its text once. When it is picked again (price dropped), the text is written again.
 
 ## Read a saved text
 ```
