@@ -32,5 +32,9 @@ try eq(@as(u8, 2), (try exec(&f, &argz)).code); const root = try std.json.String
 try eq(@as(u8, 2), (try exec(&f, &argz)).code); try eq(@as(u8, 0), (try exec(&f, &.{ "runz", "--nich", "cars", "--live" })).code);
 const dr = try exec(&f, &argz); try eq(@as(u8, 0), dr.code); try tt.expect(has(dr.outp, "new or changed 2")); try eq(false, f.has(f.dirz.txtz));
 const lv = try exec(&f, &.{ "desc", "--nich", "cars", "--live", "--json" }); try eq(@as(u8, 0), lv.code); try tt.expect(has(lv.outp, "\"orig\":2")); try eq(true, f.has(f.dirz.txtz)); try eq(false, f.has(try std.fs.path.join(aa, &.{ f.dirz.data, "run-desc.lock" }))); }
+test "desc: your own partner folder's desc wins; categories there are refused; runz never reads it" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try f.seed(); try f.copies(); const aa = f.ar.allocator(); try eq(@as(u8, 0), (try exec(&f, &.{ "runz", "--nich", "cars", "--live" })).code);
+const dirz = try std.fs.path.join(aa, &.{ f.tena, "pn-part-data", "a000", "b000", "c000", fx.PART, "APPs-zzOWN.com", "op-oper", "pp-prod-part" }); try std.Io.Dir.cwd().createDirPath(tt.io, dirz); const own = try std.fs.path.join(aa, &.{ dirz, "aa-conf-main.json" });
+try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = own, .data = "{\"desc\":{\"contact\":\"Zalo: 0922\"}}" }); try eq(@as(u8, 0), (try exec(&f, &.{ "desc", "--nich", "cars", "--live" })).code); const text = try std.Io.Dir.cwd().readFileAlloc(tt.io, f.dirz.txtz, aa, .limited(65536)); try tt.expect(has(text, "Zalo: 0922"));
+try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = own, .data = "{\"nich_list\":{\"cars\":{\"cate_list\":{}}}}" }); try eq(@as(u8, 2), (try exec(&f, &.{ "desc", "--nich", "cars" })).code); try eq(@as(u8, 0), (try exec(&f, &.{ "runz", "--nich", "cars" })).code); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

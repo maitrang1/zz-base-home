@@ -21,18 +21,6 @@
 },
 "utcz_mins": 420,
 "list_maxz": 50,
-"desc": {
-"ai_on": true,
-"prompt": [
-"Rewrite this Vietnamese used-car listing (title and description) in natural Vietnamese for a sales post.",
-"Title in plain words."
-],
-"tone": "friendly, honest, short sentences",
-"contact": "Zalo: 0834_017_147",
-"opening": "",
-"closing": "",
-"chan": "shor"
-},
 "smar": {
 "chai_orde": ["clau", "llam"],
 "clau_exec": "claude",

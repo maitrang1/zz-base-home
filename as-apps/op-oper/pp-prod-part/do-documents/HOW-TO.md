@@ -74,7 +74,7 @@ For a group, the id on the left is what counts; the name on the right is a note 
 `list`, `show` and `chek` take the same `--part` and `--fold`. To hide seller or group lines later: `pp show` and `pp list` stop showing them as soon as you remove them from the file. Run `--live` again so the saved result drops them too.
 
 ## Write sale texts for a partner
-1. In that partner's `aa-conf-main.json`, fill in `desc` (your own file is in the app folder):
+1. Fill in `desc` in the `aa-conf-main.json` of that partner's `op-oper\pp-prod-part\` partner folder. Yours holds `desc` only, your categories stay in the app folder's file:
 ```
 "desc": { "ai_on": true, "tone": "friendly, honest, short sentences", "contact": "Zalo: 0900_000_000", "opening": "", "closing": "" }
 ```

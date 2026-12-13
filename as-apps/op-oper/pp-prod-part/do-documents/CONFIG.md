@@ -40,7 +40,9 @@
 With `band_list` [500, 800] and `unit` 1000000 the values are `<500`, `500-799`, `800+` (millions).
 
 ## Partner file
-Another partner (`--part`, `--fold`) has its own `aa-conf-main.json` in its `op-oper/pp-prod-part/` partner folder. It holds `nich_list` and `desc` only; any other setting is refused. It does not take over your `desc` settings. Without this file the command stops.
+Another partner (`--part`, `--fold`) has its own `aa-conf-main.json` in its `op-oper/pp-prod-part/` partner folder. It holds `nich_list` and `desc` only; any other setting is refused. It does not take over your `desc` settings.
+
+Your own partner folder may hold the same file with `desc` only. `desc` reads it in place of the app file's `desc`; `nich_list` there is refused. Without this file the command stops.
 
 Removing a category hides it at once. Old rows stay in the database, switched off, and are not in `memb_fina`.
 
