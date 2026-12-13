@@ -66,6 +66,7 @@ if "%~1"=="docs-sync" call "%CMDS_MISE%" exec -- "%WOZ%" docs sync --live & call
 if "%~1"=="secr-sync" call "%CMDS_MISE%" exec -- "%WOZ%" secr sync --live & call exit /b %%errorlevel%%
 if "%~1"=="part-sync" call "%CMDS_MISE%" exec -- "%WOZ%" part sync --live & call exit /b %%errorlevel%%
 if "%~1"=="code-sync" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live & call exit /b %%errorlevel%%
+if "%~1"=="sync-doct" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="home-beat" call "%CMDS_MISE%" exec -- "%WOZ%" beat --live & call exit /b %%errorlevel%%
 if "%~1"=="home-bkup-stat" call "%CMDS_MISE%" exec -- "%WOZ%" bkup stat --live & call exit /b %%errorlevel%%
 if "%~1"=="home-bkup-nigh" call "%CMDS_MISE%" exec -- "%WOZ%" bkup nigh --live & call exit /b %%errorlevel%%

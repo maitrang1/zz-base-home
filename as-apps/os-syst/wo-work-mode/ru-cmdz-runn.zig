@@ -17,10 +17,20 @@ pub fn exec(self: Runn, allo: std.mem.Allocator, argv: []const []const u8, envp:
 pub const Real = struct {
 iozz: std.Io,
 envm: *const std.process.Environ.Map,
+last: [64]u8 = undefined,
+lastn: usize = 0,
 pub fn runn(self: *Real) Runn { return .{ .ctxz = self, .runz = realRunz }; }
+pub fn lastRun(self: *const Real) []const u8 { return if (self.lastn == 0) "no outside app ran" else self.last[0..self.lastn]; }
 };
+// Exe + subcommand only: later args may hold a secret.
+fn noteRun(self: *Real, argv: []const []const u8) void {
+const sub = if (argv.len > 1 and !std.mem.startsWith(u8, argv[1], "-")) argv[1] else "";
+const text = std.fmt.bufPrint(&self.last, "{s} {s}", .{ std.fs.path.basename(argv[0]), sub }) catch std.fs.path.basename(argv[0])[0..0];
+self.lastn = std.mem.trimEnd(u8, text, " ").len;
+}
 fn realRunz(ctxz: *anyopaque, allo: std.mem.Allocator, argv: []const []const u8, envp: []const Envp) anyerror!Outp {
 const self: *Real = @ptrCast(@alignCast(ctxz));
+noteRun(self, argv);
 var envm = try self.envm.clone(allo);
 defer envm.deinit();
 for (envp) |pair| try envm.put(pair[0], pair[1]);

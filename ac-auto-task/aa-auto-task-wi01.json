@@ -2,11 +2,11 @@
 
 {"type":"puls","sche":"99h","id":"chai-draf","on":false,"ids":["scra-raws","scra-cars","scra-cont","scra-sync","skil-copy","face-watc","zalo-watc","loca-clou"]},
 
-{"type":"puls","sche":"4m","plus":["h","m",[2]],"id":"puls-04mi","on":true,"tmo":3600,"ids":["zalo-mess","text-cars","bund-cars","spec-cars","prod-cars","rank-cars","desc-cars"]},
+{"type":"puls","sche":"4m","plus":["h","m",[8]],"id":"puls-04mi","on":true,"tmo":3600,"ids":["zalo-mess","text-cars","bund-cars","spec-cars","prod-cars","rank-cars","desc-cars"]},
 
-{"type":"puls","sche":"15m","plus":["h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"ids":["code-sync","docs-sync","part-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele"]}, 
+{"type":"puls","sche":"15m","plus":["h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"ids":["code-sync","docs-sync","part-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele"]},
 
-{"type":"cron","sche":"[00..59] [07..11],[13..17] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"twic-aday","on":true,"tmo":3600,"catc":1,"ids":["cicd-test","cicd-leak","cicd-lock","home-doct","bund-chek"]},
+{"type":"cron","sche":"[00..59] [07..11],[13..17] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"twic-aday","on":true,"tmo":3600,"catc":1,"ids":["cicd-test","cicd-leak","cicd-lock","sync-doct","home-doct","bund-chek"]},
 
 {"type":"cron","sche":"[00..59] [07..11],[13..17],[19..23] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"thri-aday","on":false,"tmo":5400,"catc":1,"ids":["face-scra","zalo-scra","scra-inge"]}
 

@@ -65,7 +65,7 @@ var real: runm.Real = .{ .iozz = init.io, .envm = init.environ_map };
 const ctxz: cx.Ctxz = .{ .allo = allo, .iozz = init.io, .runn = real.runn(), .conf = cfgv, .home = home, .devi = try devName(allo, init.environ_map, cfgv.devi_name_main), .ladd = pars.ladd, .prof = pars.prof orelse cfgv.prof_main, .outw = outw, .nowf = cx.realNow };
 return dispatch(&ctxz, pars.rest) catch |err| switch (err) {
 exit.Erro.Usag => { std.debug.print(CF.usag, .{}); return .usag; },
-else => { std.debug.print("wo-work-mode: failed: {s}\n", .{@errorName(err)}); return .fail; },
+else => { std.debug.print("wo-work-mode: failed: {s} (last step: {s})\n", .{ @errorName(err), real.lastRun() }); return .fail; },
 };
 }
 pub fn main(init: std.process.Init) !void {

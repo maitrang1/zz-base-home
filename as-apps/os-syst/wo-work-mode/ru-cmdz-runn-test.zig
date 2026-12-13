@@ -13,7 +13,11 @@ var arna = std.heap.ArenaAllocator.init(std.testing.allocator);
 defer arna.deinit();
 var envm: std.process.Environ.Map = .init(arna.allocator());
 var real: runm.Real = .{ .iozz = std.testing.io, .envm = &envm };
+try std.testing.expectEqualStrings("no outside app ran", real.lastRun());
 try std.testing.expectError(runm.Erro.ToolAbsent, real.runn().exec(arna.allocator(), &.{"wo-no-such-tool-xyz"}, &.{}));
+try std.testing.expectEqualStrings("wo-no-such-tool-xyz", real.lastRun());
+try std.testing.expectError(runm.Erro.ToolAbsent, real.runn().exec(arna.allocator(), &.{ "wo-no-such-tool-xyz", "sub", "secret" }, &.{}));
+try std.testing.expectEqualStrings("wo-no-such-tool-xyz sub", real.lastRun());
 }
 test "real run returns the exit code and stdout" {
 var arna = std.heap.ArenaAllocator.init(std.testing.allocator);

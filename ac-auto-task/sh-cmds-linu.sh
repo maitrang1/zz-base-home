@@ -34,6 +34,7 @@ docs-sync) exec "$CMDS_MISE" exec -- "$WOZ" docs sync --live ;;
 secr-sync) exec "$CMDS_MISE" exec -- "$WOZ" secr sync --live ;;
 part-sync) exec "$CMDS_MISE" exec -- "$WOZ" part sync --live ;;
 code-sync) exec "$CMDS_MISE" exec -- "$WOZ" sync --live ;;
+sync-doct) exec "$CMDS_MISE" exec -- "$WOZ" sync --live ;;
 home-beat) exec "$CMDS_MISE" exec -- "$WOZ" beat --live ;;
 home-bkup-stat) exec "$CMDS_MISE" exec -- "$WOZ" bkup stat --live ;;
 home-bkup-nigh) exec "$CMDS_MISE" exec -- "$WOZ" bkup nigh --live ;;
