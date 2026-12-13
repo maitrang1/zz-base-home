@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: One run lock per command per data folder (run-rank.lock), stale-safe
+// Des: One run lock per command per data folder (run-part.lock), stale-safe
 // Flo: exclusive create <name> with our pid > on conflict read pid > live other pid: Locked; dead pid: replace > release removes
 // I/O: data folder (caller) > Lock handle; error Locked while another run is alive
 // ===================================================================
