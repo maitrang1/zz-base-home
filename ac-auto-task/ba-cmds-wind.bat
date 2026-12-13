@@ -38,6 +38,7 @@ set "MBZ=%R%\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe"
 set "DDZ=%R%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
 set "PTZ=%R%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "PMZ=%R%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
+set "PPPZ=%R%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
 set "PDZ=%R%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
 set "PQZ=%R%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
@@ -179,6 +180,16 @@ set "RC1=!errorlevel!"
 call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --live
 set "RC2=!errorlevel!"
 if "!RC2!"=="4" set "RC2=0"
+if not "!RC1!"=="0" exit /b !RC1!
+exit /b !RC2!
+)
+if "%~1"=="prod-part" (
+rem one run per partner, all run even if one fails; the exit code is the first failure: the own partner, then each other partner by --part and --fold
+setlocal EnableDelayedExpansion
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --live
+set "RC1=!errorlevel!"
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live
+set "RC2=!errorlevel!"
 if not "!RC1!"=="0" exit /b !RC1!
 exit /b !RC2!
 )

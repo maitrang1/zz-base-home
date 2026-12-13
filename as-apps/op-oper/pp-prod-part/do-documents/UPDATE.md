@@ -1,9 +1,13 @@
 # Updates
 ## 2026-12-13
+### 0.3.1
+- Empty leftover records (no live post, no brand or model) are no longer counted as products.
+
 ### 0.3.0
 - `only_list`: show only the Zalo groups (by group id) or brands you list.
 - `drop`: leave out every product with no listed value.
 - The practice run warns when a listed group id matches no group.
+- The sorting now runs on its own every 4 minutes, after the products update.
 
 ### 0.2.0
 - Each partner can sort one shared product pool with their own categories (a settings file per partner).

@@ -84,3 +84,6 @@ For a group, the id on the left is what counts; the name on the right is a note 
 | no Zalo message DB | run za-zalo-mess first, or remove the group line |
 | no spec sheet DB | run pt-prod-temp first, or remove the `spec:` lines |
 | another run is active | wait, then run again |
+
+## Automatic updates
+The scheduler sorts every listed partner again every 4 minutes. To add a partner to it, add one more command to the `prod-part` step in `ac-auto-task`.

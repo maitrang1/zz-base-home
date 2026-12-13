@@ -77,6 +77,15 @@ call "%DISP%" prod-cars
 if "%errorlevel%"=="5" (call :ok "prod-cars exits with the first failure") else (call :bad "prod-cars exits with the first failure")
 findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && call :ok "prod-cars still runs pm quot after a failure" || call :bad "prod-cars still runs pm quot after a failure"
 set "FAKE_RC=0"
+set "PPX=%T%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
+set "PPA=runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live"
+call :runapp prod-part "%PPX%" "runz --nich cars --live"
+findstr /x /c:"mise exec -- \"%PPX%\" %PPA%" "%LOGZ%" >nul && call :ok "prod-part then runs the second partner" || call :bad "prod-part then runs the second partner"
+set "FAKE_RC=5" & type nul > "%LOGZ%"
+call "%DISP%" prod-part
+if "%errorlevel%"=="5" (call :ok "prod-part exits with the first failure") else (call :bad "prod-part exits with the first failure")
+findstr /x /c:"mise exec -- \"%PPX%\" %PPA%" "%LOGZ%" >nul && call :ok "prod-part still runs the second partner after a failure" || call :bad "prod-part still runs the second partner after a failure"
+set "FAKE_RC=0"
 set "SCX=%T%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
 call :runapp desc-cars "%SCX%" "draf --nich cars --live"
 set "QPX=%T%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
