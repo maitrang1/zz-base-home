@@ -14,6 +14,8 @@
 | data_loca_unix | data root elsewhere | ~/.zz-base-part | path |
 | part_iden | partner id | empty | letters, digits, _ - |
 | part_fold | partner folder | empty | a000/b000/c000 |
+| pool_iden | partner id that holds the product list | same as part_iden | letters, digits, _ - |
+| pool_fold | folder of that partner | same as part_fold | a000/b000/c000 |
 | nich_list.<id>.cate_list.<name>.from | what the category reads | none | group, seller, bran, modl, year, stat, trim, engn, price, spec:<field> |
 | ...<name>.band_list | range edges (price, year) | none | up to 30 ascending numbers |
 | ...<name>.unit | divides the value before ranging | 1 | 1 or more |
@@ -22,8 +24,13 @@
 
 With `band_list` [500, 800] and `unit` 1000000 the values are `<500`, `500-799`, `800+` (millions).
 
+## Partner file
+Another partner (`--part`, `--fold`) has its own `aa-conf-main.json` in its `op-oper/pp-prod-part/` partner folder. It holds `nich_list` only; any other setting is refused. Without this file the command stops.
+
+Removing a category hides it at once. Old rows stay in the database, switched off, and are not in `memb_fina`.
+
 ## Input
-pm-prod-mast, za-zalo-mess and pt-prod-temp databases, read only.
+pm-prod-mast and za-zalo-mess databases of the pool partner, and the shared pt-prod-temp database, read only.
 
 ## Output
 `pp-prod-part-<niche>.db`, view `memb_fina` (private code, public code, category, value).

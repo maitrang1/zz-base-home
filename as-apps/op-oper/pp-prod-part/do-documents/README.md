@@ -1,8 +1,8 @@
 # pp-prod-part
-Sorts one partner's products into categories: Zalo group, brand, car type, price range and more.
+Sorts products into categories: Zalo group, brand, car type, price range and more. Each partner sorts the same product list their own way.
 
 ## What it does
-It reads your product list, applies the rules in the settings file and saves which product is in which category. It never changes your product list. A product with no data for a rule goes to "unknown".
+It reads the product list, applies the partner's rules in the settings file and saves which product is in which category. It never changes your product list. A product with no data for a rule goes to "unknown".
 
 ## Requirements
 Windows, Linux or macOS. Product list (pm-prod-mast), Zalo messages (za-zalo-mess) and spec sheets (pt-prod-temp) on the same machine.

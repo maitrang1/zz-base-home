@@ -35,10 +35,36 @@ Open `aa-conf-main.json` in the app folder, add one line under `cate_list`, then
 "fuel": { "from": "spec:fuel_type" },
 ```
 
-## Sort another partner
+## Sort for another partner
+Every partner sorts the same product pool with their own categories.
+
+1. Create this file:
 ```
-pp runz --nich cars --part <partner id> --fold <folder like a000/b000/c000>
+E:\.zz-base-part\pn-part-data\<aNNN>\<bNNN>\<cNNN>\<partner id>\APPs-zzOWN.com\op-oper\pp-prod-part\aa-conf-main.json
 ```
+2. Paste this, then keep, change or add lines. Seller and Zalo group names are left out; add them only if this partner may see them.
+```
+{
+"nich_list": {
+"cars": {
+"cate_list": {
+"brand": { "from": "bran" },
+"model": { "from": "modl" },
+"year": { "from": "year" },
+"status": { "from": "stat" },
+"body": { "from": "spec:body_type" },
+"price": { "from": "price", "band_list": [500, 800, 1000, 1500], "unit": 1000000 }
+}
+}
+}
+}
+```
+3. Practice run, then save:
+```
+pp runz --nich cars --part <partner id> --fold <aNNN/bNNN/cNNN>
+pp runz --nich cars --part <partner id> --fold <aNNN/bNNN/cNNN> --live
+```
+`list`, `show` and `chek` take the same `--part` and `--fold`. To hide seller or group lines later: `pp show` and `pp list` stop showing them as soon as you remove them from the file. Run `--live` again so the saved result drops them too.
 
 ## Errors
 | Message | Fix |
@@ -46,7 +72,8 @@ pp runz --nich cars --part <partner id> --fold <folder like a000/b000/c000>
 | nothing saved yet | run `runz --live` first |
 | unknown category | check the name in `cate_list` |
 | product not found | check the code, then run `runz --live` |
-| no product list | run pm-prod-mast first, or check the partner |
+| no product list | run pm-prod-mast first, or check `pool_iden` and `pool_fold` |
+| this partner has no settings file | create the file named in the message |
 | no Zalo message DB | run za-zalo-mess first, or remove the group line |
 | no spec sheet DB | run pt-prod-temp first, or remove the `spec:` lines |
 | another run is active | wait, then run again |

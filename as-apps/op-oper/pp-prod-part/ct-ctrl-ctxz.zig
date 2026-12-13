@@ -1,17 +1,17 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Run context: settings (--conf, or aa-conf-main.json beside the exe, or the one in the app folder it was built from), --part/--fold, home folder, output sink, paths
-// Flo: --conf file > exe dir candidates (.. ../.. .) > the built-in path > Conf (defaults when none) > --part/--fold override > home from USERPROFILE / HOME
+// Flo: --conf file > exe dir candidates (.. ../.. .) > the built-in path > Conf (defaults when none) > home from USERPROFILE / HOME > --part/--fold override (another partner: its own settings file; the pool stays)
 // I/O: Args + process init > Ctxz; output to stdout or the JSON sink
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin"); const logz = @import("lo-logz-line.zig"); const cfgz = @import("cf-conf-load.zig"); const targ = @import("ct-ctrl-args.zig"); const dirs = @import("cf-dirs-main.zig");
 const CF = .{ .file = "aa-conf-main.json", .cand = [_][]const u8{ "..", "../..", "." } };
 // the config of the app folder this exe was built from: an installed copy (on PATH, no config beside it) reads that one
 const CONFZ = @import("build_opts").confz;
-pub const VERS = "0.1.0";
+pub const VERS = "0.2.0";
 pub const Ctxz = struct { init: std.process.Init, allo: std.mem.Allocator, iozz: std.Io, conf: cfgz.Conf, args: targ.Args, home: []const u8, sink: ?*std.ArrayList(u8) = null };
 pub fn confFind(allo: std.mem.Allocator, iozz: std.Io, args: targ.Args) !cfgz.Conf { if (args.conf.len > 0) { _ = std.Io.Dir.cwd().statFile(iozz, args.conf, .{}) catch { logz.logz("conf", .erro, "config file not found", args.conf, "check the --conf path"); return error.BadConfig; }; return cfgz.confLoad(allo, iozz, args.conf); } const dirz = std.process.executableDirPathAlloc(iozz, allo) catch "."; for (CF.cand) |rela| { const path = std.fs.path.join(allo, &.{ dirz, rela, CF.file }) catch continue; _ = std.Io.Dir.cwd().statFile(iozz, path, .{}) catch continue; return cfgz.confLoad(allo, iozz, path); } return cfgz.confLoad(allo, iozz, CONFZ); }
-pub fn ctxzMake(init: std.process.Init, args: targ.Args) !Ctxz { const allo = init.arena.allocator(); var conf = try confFind(allo, init.io, args); if (args.part.len > 0) { conf.part_iden = args.part; conf.part_fold = args.fold; try cfgz.confChek(conf); } const home = init.environ_map.get("USERPROFILE") orelse init.environ_map.get("HOME") orelse ""; return .{ .init = init, .allo = allo, .iozz = init.io, .conf = conf, .args = args, .home = home }; }
+pub fn ctxzMake(init: std.process.Init, args: targ.Args) !Ctxz { const allo = init.arena.allocator(); var conf = try confFind(allo, init.io, args); const home = init.environ_map.get("USERPROFILE") orelse init.environ_map.get("HOME") orelse ""; if (args.part.len > 0) { const own = std.mem.eql(u8, args.part, conf.part_iden) and std.mem.eql(u8, args.fold, conf.part_fold); conf.part_iden = args.part; conf.part_fold = args.fold; try cfgz.confChek(conf); if (!own) conf = try cfgz.partConf(allo, init.io, conf, try dirs.partFile(allo, conf, builtin.os.tag == .windows, home)); } return .{ .init = init, .allo = allo, .iozz = init.io, .conf = conf, .args = args, .home = home }; }
 pub fn dirsGet(ctx2: *const Ctxz, nich: []const u8) !dirs.Dirs { return dirs.dirsOf(ctx2.allo, ctx2.conf, builtin.os.tag == .windows, ctx2.home, nich); }
 pub fn outz(ctx2: *const Ctxz, text: []const u8) !void { const line = try std.fmt.allocPrint(ctx2.allo, "{s}\n", .{text}); if (ctx2.sink) |sink| { try sink.appendSlice(ctx2.allo, line); return; } try std.Io.File.stdout().writeStreamingAll(ctx2.iozz, line); }
 pub fn jsonOrzz(ctx2: *const Ctxz, valu: anytype, plai: []const u8) ![]const u8 { if (ctx2.args.json) return std.json.Stringify.valueAlloc(ctx2.allo, valu, .{}); return plai; }
