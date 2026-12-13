@@ -64,6 +64,13 @@ E:\.zz-base-part\pn-part-data\<aNNN>\<bNNN>\<cNNN>\<partner id>\APPs-zzOWN.com\o
 pp runz --nich cars --part <partner id> --fold <aNNN/bNNN/cNNN>
 pp runz --nich cars --part <partner id> --fold <aNNN/bNNN/cNNN> --live
 ```
+To share only some Zalo groups or brands, change these lines inside `cate_list`:
+```
+"group": { "from": "group", "only_list": { "g0000000000000000001": "My group" } },
+"brand": { "from": "bran", "only_list": ["vinfast", "mazda"], "drop": true },
+```
+For a group, the id on the left is what counts; the name on the right is a note for you. With `"drop": true`, products with no listed value are left out completely; without it they stay, just with no line for that category.
+
 `list`, `show` and `chek` take the same `--part` and `--fold`. To hide seller or group lines later: `pp show` and `pp list` stop showing them as soon as you remove them from the file. Run `--live` again so the saved result drops them too.
 
 ## Errors

@@ -18,6 +18,8 @@
 | pool_fold | folder of that partner | same as part_fold | a000/b000/c000 |
 | nich_list.<id>.cate_list.<name>.from | what the category reads | none | group, seller, bran, modl, year, stat, trim, engn, price, spec:<field> |
 | ...<name>.band_list | range edges (price, year) | none | up to 30 ascending numbers |
+| ...<name>.only_list | only these values (group, bran). Group: the Zalo group id; `{"id": "note"}` or `["id"]` | empty = all | list |
+| ...<name>.drop | also leave out products with no listed value | false | true, false (needs only_list) |
 | ...<name>.unit | divides the value before ranging | 1 | 1 or more |
 | utcz_mins | local time offset | 420 | -720 to 840 |
 | list_maxz | rows shown | 50 | 1-1000 |
