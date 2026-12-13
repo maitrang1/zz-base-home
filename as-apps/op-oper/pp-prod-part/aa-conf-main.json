@@ -20,5 +20,25 @@
 }
 },
 "utcz_mins": 420,
-"list_maxz": 50
+"list_maxz": 50,
+"desc": {
+"ai_on": true,
+"tone": "friendly, honest, short sentences",
+"contact": "Zalo: 0834_017_147",
+"opening": "",
+"closing": "",
+"chan": "shor"
+},
+"smar": {
+"chai_orde": ["clau", "llam"],
+"clau_exec": "claude",
+"clau_argz": ["-p", "--safe-mode", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
+"llam_exec": "llama-cli",
+"llam_argz": ["-p", "{p}", "-n", "900", "--no-display-prompt"],
+"time_secs": 120,
+"call_maxz": 20,
+"titl_maxz": 100,
+"body_maxz": 1500,
+"bann_list": ["cam kết", "đảm bảo", "bảo hành", "100%", "số 1", "tốt nhất", "rẻ nhất", "chính chủ", "không đâm", "không ngập", "xe zin", "như mới"]
+}
 }

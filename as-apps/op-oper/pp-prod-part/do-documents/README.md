@@ -4,8 +4,10 @@ Sorts products into categories: Zalo group, brand, car type, price range and mor
 ## What it does
 It reads the product list, applies the partner's rules in the settings file and saves which product is in which category. It never changes your product list. A product with no data for a rule goes to "unknown".
 
+It can also write each partner their own sale title and description (`desc`), with AI, ready to copy and paste.
+
 ## Requirements
-Windows, Linux or macOS. Product list (pm-prod-mast), Zalo messages (za-zalo-mess) and spec sheets (pt-prod-temp) on the same machine.
+Windows, Linux or macOS. Product list (pm-prod-mast), Zalo messages (za-zalo-mess) and spec sheets (pt-prod-temp) on the same machine. For `desc`: sale copy (pd-prod-desc), plus Claude Code or llama.cpp when AI is on.
 
 ## Quick start
 ```

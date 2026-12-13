@@ -73,6 +73,26 @@ For a group, the id on the left is what counts; the name on the right is a note 
 
 `list`, `show` and `chek` take the same `--part` and `--fold`. To hide seller or group lines later: `pp show` and `pp list` stop showing them as soon as you remove them from the file. Run `--live` again so the saved result drops them too.
 
+## Write sale texts for a partner
+1. In that partner's `aa-conf-main.json`, fill in `desc` (your own file is in the app folder):
+```
+"desc": { "ai_on": true, "tone": "friendly, honest, short sentences", "contact": "Zalo: 0900_000_000", "opening": "", "closing": "" }
+```
+2. Practice run (counts only, no AI):
+```
+pp desc --nich cars
+```
+3. Write 5 cars, then read them:
+```
+pp desc --nich cars --max 5 --live
+```
+4. Open `desc-cars.txt` in the partner's `op-oper\pp-prod-part\data\` folder and copy what you need.
+5. Happy with it? Run step 3 without `--max 5`; each run does up to 20 cars. Run it again until "left for next run" is 0.
+
+For another partner add `--part <partner id> --fold <aNNN/bNNN/cNNN>` to each command.
+
+Only new or changed cars are rewritten. The price and car code stay as they were. If the AI changes a number or adds a claim, the original wording is kept. Read the text before you post it.
+
 ## Errors
 | Message | Fix |
 |---|---|
@@ -84,6 +104,9 @@ For a group, the id on the left is what counts; the name on the right is a note 
 | no Zalo message DB | run za-zalo-mess first, or remove the group line |
 | no spec sheet DB | run pt-prod-temp first, or remove the `spec:` lines |
 | another run is active | wait, then run again |
+| partner skipped: no contact | fill in `desc.contact` for that partner |
+| no sale copy | run pd-prod-desc first |
+| "AI silent" above 0 | check that `claude` runs in a terminal, then run again |
 
 ## Automatic updates
 The scheduler sorts every listed partner again every 4 minutes. To add a partner to it, add one more command to the `prod-part` step in `ac-auto-task`.

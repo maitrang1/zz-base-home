@@ -21,13 +21,25 @@
 | ...<name>.only_list | only these values (group, bran). Group: the Zalo group id; `{"id": "note"}` or `["id"]` | empty = all | list |
 | ...<name>.drop | also leave out products with no listed value | false | true, false (needs only_list) |
 | ...<name>.unit | divides the value before ranging | 1 | 1 or more |
+| desc.ai_on | `desc` rewrites with AI (off: source wording, your contact and lines) | false | true, false |
+| desc.tone | writing style for the AI | friendly, clear, short | text |
+| desc.contact | contact part of the last line; empty = `desc` skips the partner | empty | one line |
+| desc.opening, desc.closing | your own lines before and after | empty | text |
+| desc.chan | which pd-prod-desc channel to start from | shor | channel id |
+| smar.chai_orde | AI tools in order | ["clau", "llam"] | clau, llam |
+| smar.clau_exec, smar.llam_exec | program names or paths | claude, llama-cli | text |
+| smar.clau_argz, smar.llam_argz | their arguments; `{p}` = the prompt, else it goes on input | see file | list |
+| smar.time_secs | wait per answer | 120 | 5-600 |
+| smar.call_maxz | cars rewritten per run (`--max` overrides) | 20 | 1-1000 |
+| smar.titl_maxz, smar.body_maxz | longest title and description | 100, 1500 | 20-300, 100-5000 |
+| smar.bann_list | words the AI may not add | empty (the shipped file has a list) | list |
 | utcz_mins | local time offset | 420 | -720 to 840 |
 | list_maxz | rows shown | 50 | 1-1000 |
 
 With `band_list` [500, 800] and `unit` 1000000 the values are `<500`, `500-799`, `800+` (millions).
 
 ## Partner file
-Another partner (`--part`, `--fold`) has its own `aa-conf-main.json` in its `op-oper/pp-prod-part/` partner folder. It holds `nich_list` only; any other setting is refused. Without this file the command stops.
+Another partner (`--part`, `--fold`) has its own `aa-conf-main.json` in its `op-oper/pp-prod-part/` partner folder. It holds `nich_list` and `desc` only; any other setting is refused. It does not take over your `desc` settings. Without this file the command stops.
 
 Removing a category hides it at once. Old rows stay in the database, switched off, and are not in `memb_fina`.
 
@@ -38,4 +50,4 @@ pm-prod-mast and za-zalo-mess databases of the pool partner, and the shared pt-p
 `pp-prod-part-<niche>.db`, view `memb_fina` (private code, public code, category, value).
 
 ## Files
-`run-part.lock` while a live run works.
+`desc-<niche>.txt`: the current sale texts, ready to copy. `run-part.lock` or `run-desc.lock` while a live run works.

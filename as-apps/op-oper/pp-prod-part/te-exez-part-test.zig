@@ -27,5 +27,10 @@ try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = conf, .data = "{\"nich_list
 const lv = try exec(&f, &([_][]const u8{ "runz", "--live" } ++ base)); try eq(@as(u8, 0), lv.code); try tt.expect(has(lv.outp, "products 3 | memberships 6")); try tt.expect(!has(lv.outp, "group:")); try eq(true, f.has(outz)); try eq(false, f.has(f.dirz.outz));
 try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = conf, .data = "{\"nich_list\":{\"cars\":{\"cate_list\":{\"brand\":{\"from\":\"bran\"}}}}}" });
 const sh = try exec(&f, &([_][]const u8{ "show", "cars_AAAA_AAAA" } ++ base)); try eq(@as(u8, 0), sh.code); try tt.expect(has(sh.outp, "brand: kia") and !has(sh.outp, "seller")); }
+test "desc: needs a contact; dry-run writes nothing; live writes the text file; lock gone" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try f.seed(); try f.copies(); const aa = f.ar.allocator(); const argz = [_][]const u8{ "desc", "--nich", "cars" };
+try eq(@as(u8, 2), (try exec(&f, &argz)).code); const root = try std.json.Stringify.valueAlloc(aa, f.tena, .{}); try std.Io.Dir.cwd().writeFile(tt.io, .{ .sub_path = try f.confPath(), .data = try std.fmt.allocPrint(aa, "{{\"data_loca_wind\":{s},\"data_loca_unix\":{s},\"part_iden\":\"" ++ fx.PART ++ "\",\"part_fold\":\"" ++ fx.FOLD ++ "\",\"desc\":{{\"contact\":\"Zalo: 0911\"}},{s}}}", .{ root, root, fx.CATE }) });
+try eq(@as(u8, 2), (try exec(&f, &argz)).code); try eq(@as(u8, 0), (try exec(&f, &.{ "runz", "--nich", "cars", "--live" })).code);
+const dr = try exec(&f, &argz); try eq(@as(u8, 0), dr.code); try tt.expect(has(dr.outp, "new or changed 2")); try eq(false, f.has(f.dirz.txtz));
+const lv = try exec(&f, &.{ "desc", "--nich", "cars", "--live", "--json" }); try eq(@as(u8, 0), lv.code); try tt.expect(has(lv.outp, "\"orig\":2")); try eq(true, f.has(f.dirz.txtz)); try eq(false, f.has(try std.fs.path.join(aa, &.{ f.dirz.data, "run-desc.lock" }))); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

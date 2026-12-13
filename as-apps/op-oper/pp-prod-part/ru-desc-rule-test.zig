@@ -1,0 +1,27 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests of the sale-text rules: tail split, layout, answer parse, number / claim / link checks, fingerprint
+// Flo: fixed strings > rule fns > asserts
+// I/O: none
+// Run: zig build test -Dfile=ru-desc-rule-test.zig
+// ===================================================================
+const std = @import("std"); const rule = @import("ru-desc-rule.zig"); const cfgz = @import("cf-conf-load.zig");
+const tt = std.testing; const eq = tt.expectEqualStrings;
+const TITL = "Kia Morning 2020 Odo3.5V 600Triệu"; const BODY = "Kia Morning, đời 2020. Đã chạy 35.000 km. 1 chủ.";
+const CAPT = BODY ++ "\n\nSale: 600 triệu - Zalo: 0900 - Code: cars_AAAA_AAAA.";
+fn why(ar: std.mem.Allocator, title: []const u8, desc: []const u8) !?[]const u8 { return rule.check(ar, .{ .bann_list = &.{ "cam kết", "đảm bảo" } }, TITL, BODY, .{ .title = title, .desc = desc }); }
+test "split and layout: contact swapped, price and code kept" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const got = rule.split(CAPT, "cars_AAAA_AAAA").?; try eq(BODY, got.body); try eq("Sale: 600 triệu", got.pric); try tt.expect(rule.split(CAPT, "cars_BBBB_BBBB") == null); try tt.expect(rule.split("one line - Code: cars_AAAA_AAAA.", "cars_AAAA_AAAA") == null);
+const text = try rule.layout(aa, .{ .contact = "Zalo: 0911", .opening = "Chào!" }, got.body, got.pric, "cars_AAAA_AAAA"); try eq("Chào!\n\n" ++ BODY ++ "\n\nSale: 600 triệu - Zalo: 0911 - Code: cars_AAAA_AAAA.", text); }
+test "parse takes the JSON block out of chatter" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const got = rule.parse(aa, "ok:\n```json\n{\"title\":\" A \",\"desc\":\"B\"}\n```").?; try eq("A", got.title); try eq("B", got.desc); try tt.expect(rule.parse(aa, "no json") == null); try tt.expect(rule.parse(aa, "{\"title\":\"A\"}") == null); }
+test "check: numbers kept, none added, no new claim or link" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const desc = "Xe Kia Morning đời 2020, mới đi 35.000 km, 1 chủ.";
+try tt.expect((try why(aa, "Kia Morning 2020 - 600Triệu, Odo3.5V", desc)) == null);
+try eq("a number not in the source", (try why(aa, TITL, desc ++ " Gọi 0987654321.")).?);
+try eq("title lost a number", (try why(aa, "Kia Morning 2020", desc ++ " 600 3.5")).?);
+try eq("lost a number", (try why(aa, TITL, "Xe đẹp, 1 chủ, đời 2020.")).?);
+try eq("added a claim", (try why(aa, TITL, desc ++ " CAM KẾT zin.")).?);
+try eq("added a claim", (try why(aa, TITL, desc ++ " ĐẢM BẢO.")).?);
+try eq("added a link", (try why(aa, TITL, desc ++ " www.x.vn")).?);
+try eq("empty", (try why(aa, "", desc)).?); }
+test "fingerprint follows source, settings and the AI switch" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const one = try rule.hashOf(aa, .{ .contact = "a" }, "t", "c"); try eq(one, try rule.hashOf(aa, .{ .contact = "a" }, "t", "c")); for ([_]cfgz.Desc{ .{ .contact = "b" }, .{ .contact = "a", .tone = "x" }, .{ .contact = "a", .ai_on = true } }) |two| try tt.expect(!std.mem.eql(u8, one, try rule.hashOf(aa, two, "t", "c"))); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

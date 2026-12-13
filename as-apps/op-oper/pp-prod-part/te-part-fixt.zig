@@ -3,7 +3,7 @@
 // Des: Test helper: a scratch data root with fake pm, za and pt DBs, and the category rules
 // Flo: init > seed > build / save against .zig-cache/tmp
 // I/O: scratch folder under .zig-cache/tmp > SQLite files; never the real data root
-// Run: used by ru-part-main-test.zig, te-exez-part-test.zig
+// Run: used by ru-part-main-test.zig, ru-desc-main-test.zig, te-exez-part-test.zig
 // ===================================================================
 const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const main = @import("ru-part-main.zig");
 pub const PART = "pa_test01"; pub const FOLD = "a000/b000/c000";
@@ -20,6 +20,9 @@ pub fn seed(self: *Fx) !void { try self.exec(self.dirz.pmdb, "CREATE TABLE prod_
 "INSERT INTO sigh VALUES('pr_p1','a','g1',1),('pr_p1','a','g2',1),('pr_p2','a','u1',0),('pr_p3','a','g1',1),('pr_p3','a','g1',1),('pr_p4','a','g1',0);");
 try self.exec(self.dirz.zadb, "CREATE TABLE thre(acct TEXT, iden TEXT, name TEXT, grpz INTEGER); INSERT INTO thre VALUES('a','g1','Cho Xe',1),('a','g2','Xe Cu',1),('a','u1','Mr Binh',0);");
 try self.exec(self.dirz.ptdb, "CREATE TABLE spec(spec_iden TEXT, here INTEGER); CREATE TABLE spev(spec_iden TEXT, name TEXT, valu TEXT); INSERT INTO spec VALUES('s1',1),('s2',0); INSERT INTO spev VALUES('s1','body_type','suv'),('s2','body_type','sedan');"); }
+// pd-prod-desc copy for p1 and p2 (p3 has none)
+pub fn copies(self: *Fx) !void { try self.exec(self.dirz.cpdb, "CREATE TABLE copy_fina(prod_priv TEXT, prod_publ TEXT, chan TEXT, titl TEXT, capt TEXT, time_updt INTEGER);" ++
+"INSERT INTO copy_fina VALUES('pr_p1','cars_AAAA_AAAA','shor','Kia 2020','Nguồn một, 600.000 km.'||char(10)||char(10)||'Sale: 600 triệu - Zalo: 0900 - Code: cars_AAAA_AAAA.',2),('pr_p2','cars_BBBB_BBBB','shor','Honda 2020','Nguồn hai, 700.000 km.'||char(10)||char(10)||'Sale: Liên hệ - Zalo: 0900 - Code: cars_BBBB_BBBB.',1);"); }
 pub fn build(self: *Fx) !main.Built { return main.build(self.ar.allocator(), std.testing.io, self.dirz, cfgz.nichGet(self.conf, "cars").?); }
 pub fn has(_: *Fx, path: []const u8) bool { _ = std.Io.Dir.cwd().statFile(std.testing.io, path, .{}) catch return false; return true; }
 };
