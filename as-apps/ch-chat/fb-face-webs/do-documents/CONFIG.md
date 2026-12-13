@@ -1,6 +1,6 @@
 # fb settings
 
-Program: `fb` · settings file: `aa-conf-main.json` (next to the exe, one or two folders up, or `--conf <file>`) · built with Zig.
+Program: `fb` · settings file: `aa-conf-main.json` (next to the exe, one or two folders up, or `--conf <file>`) · built with Zig. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 Missing keys use the defaults below. A name this program does not know (a typo) or a bad value stops it with "bad config" (exit 2) and the unknown name is printed.
 
 ## Settings

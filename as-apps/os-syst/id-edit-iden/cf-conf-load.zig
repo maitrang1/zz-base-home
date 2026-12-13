@@ -31,12 +31,14 @@ curl_name_wind: []const u8 = "curl.exe",
 curl_name_unix: []const u8 = "curl",
 };
 pub fn confParse(allo: std.mem.Allocator, data: []const u8) !Conf { return std.json.parseFromSliceLeaky(Conf, allo, data, .{ .ignore_unknown_fields = true, .allocate = .alloc_always }); }
+// the installed copy (~/.zz-base-bins) has no config beside it: it looks in the repo app folder instead
+pub fn homeDirz(allo: std.mem.Allocator, dirz: []const u8) []const u8 { if (!std.mem.eql(u8, std.fs.path.basename(dirz), ".zz-base-bins")) return dirz; const home = std.fs.path.dirname(dirz) orelse return dirz; const repo = if (@import("builtin").os.tag == .windows) "E:/zz-base-home" else std.fs.path.join(allo, &.{ home, "zz-base-home" }) catch return dirz; return std.fs.path.join(allo, &.{ repo, "as-apps/os-syst/id-edit-iden" }) catch dirz; }
 pub fn confLoad(allo: std.mem.Allocator, iozz: std.Io, path: ?[]const u8) !Conf {
 if (path) |explicit| {
 const data = try std.Io.Dir.cwd().readFileAlloc(iozz, explicit, allo, .limited(CF.maxz));
 return confParse(allo, data);
 }
-const exed: ?[]const u8 = std.process.executableDirPathAlloc(iozz, allo) catch null;
+const exer: ?[]const u8 = std.process.executableDirPathAlloc(iozz, allo) catch null; const exed: ?[]const u8 = if (exer) |dirz| homeDirz(allo, dirz) else null;
 for (try candList(allo, exed)) |item| {
 const data = std.Io.Dir.cwd().readFileAlloc(iozz, item, allo, .limited(CF.maxz)) catch continue;
 return confParse(allo, data);

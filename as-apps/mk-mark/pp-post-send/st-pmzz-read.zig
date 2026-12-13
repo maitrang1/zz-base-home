@@ -1,11 +1,11 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Read the pm-prod-mast DB (read-only): one product's price and status, and its photo files (paths under the pm data folder), oldest message first
+// Des: Read the pm-prod-mast DB (read-only): one product's price and status, and its photo files (paths under the mb-medi-bund data folder), oldest message first
 // Flo: file there? > open read-only > shape check > prod row + medi rows
 // I/O: DB path + private product id > Prod (arena owned); null DB when the file is missing; PmSchema when the shape is unknown
 // ===================================================================
 const std = @import("std"); const sq = @import("st-stor-sqli.zig");
-// pric = pm's public price, prod.pric_publ (whole currency units, 0 = none); file = path under the pm data folder, '/' between parts
+// pric = pm's public price, prod.pric_publ (whole currency units, 0 = none); file = path under the mb-medi-bund data folder, '/' between parts
 pub const Prod = struct { found: bool = false, stat: []const u8 = "", pric: i64 = 0, file: []const []const u8 = &.{} };
 const SQ = .{ .shap = "SELECT p.prod_priv, p.stat, p.pric_publ, m.file, m.time_sent FROM prod p, medi m LIMIT 0;", .prod = "SELECT stat, pric_publ FROM prod WHERE prod_priv=?1;", .medi = "SELECT file FROM medi WHERE prod_priv=?1 ORDER BY time_sent, hash;" };
 pub fn pmOpen(iozz: std.Io, path: [:0]const u8) !?sq.Db { _ = std.Io.Dir.cwd().statFile(iozz, path, .{}) catch return null; var db = sq.Db.openRo(path) catch return error.PmSchema; errdefer db.close(); var stm = db.prep(SQ.shap) catch return error.PmSchema; stm.fini(); return db; }

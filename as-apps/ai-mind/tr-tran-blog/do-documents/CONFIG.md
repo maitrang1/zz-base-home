@@ -2,7 +2,7 @@
 
 ## Program
 - File: `~/zz-base-home/as-apps/ai-mind/tr-tran-blog/zig-out/bin/tr-tran-blog` (Windows: `.exe`)
-- Settings file: `aa-conf-main.json`, next to the program or one or two folders up. `--conf <file>` picks another. A missing file means the defaults below.
+- Settings file: `aa-conf-main.json`, next to the program or one or two folders up. `--conf <file>` picks another. A missing file means the defaults below. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 - Built with: Zig 0.17.0. The model runs in `funcs/server.py` (Python, CTranslate2, NLLB-200).
 - Exit codes: 0 ok · 1 failed · 2 wrong use or bad settings · 3 findings · 4 another run is active.
 

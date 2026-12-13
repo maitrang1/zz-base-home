@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: wo-work-mode entry: parse flags, load config, run command
-// Flo: args > ladder flags > config > context > dispatch stat/conf/doct/wipz/bkup/dril/kill/secr > flush > exit
+// Flo: args > ladder flags > config > context > dispatch stat/conf/doct/wipz/bkup/dril/kill/secr/part > flush > exit
 // I/O: argv + aa-conf-main.json > text or JSON on stdout, errors on stderr, exit 0-4
 // Run: E:\zz-base-home\wo-work-mode\zig-out\bin\wo-work-mode.exe doct --prof ci
 // ===================================================================
@@ -24,7 +24,8 @@ const beat = @import("ct-comm-beat.zig");
 const rels = @import("ct-comm-rels.zig");
 const ciii = @import("ct-comm-ci.zig");
 const sync = @import("ct-comm-sync.zig");
-const CF = .{ .bufz = 8192, .usag = "usage: wo-work-mode [--conf FILE] [--prof t0|box|ci] [--json] [--live [--force]] stat|conf|doct|wipz|sync [--bigz]|bkup [stat|nigh]|docs init|sync [--bigz]|beat|rels sign TAG|ci stat|test|leak|lock|rele|repr|deps|dril|kill|secr init|lend|stat|sync|pull|push [--bigz] [--only PATT]\n" };
+const part = @import("ct-comm-part.zig");
+const CF = .{ .bufz = 8192, .usag = "usage: wo-work-mode [--conf FILE] [--prof t0|box|ci] [--json] [--live [--force]] stat|conf|doct|wipz|sync [--bigz]|bkup [stat|nigh]|docs init|sync [--bigz]|beat|rels sign TAG|ci stat|test|leak|lock|rele|repr|deps|dril|kill|secr init|lend|stat|sync|pull|push [--bigz] [--only PATT]|part init|stat|sync|pull|push [--bigz]\n" };
 fn devName(allo: std.mem.Allocator, envm: *const std.process.Environ.Map, name: []const u8) ![]const u8 {
 if (envm.get("WO_DEVI_NAME")) |envv| { if (envv.len > 0) return envv; }
 if (name.len > 0) return name;
@@ -42,6 +43,7 @@ if (std.mem.eql(u8, comm, "wipz")) return wipz.comm(ctxz, tail);
 if (std.mem.eql(u8, comm, "dril")) return dril.comm(ctxz, tail);
 if (std.mem.eql(u8, comm, "kill")) return kill.comm(ctxz, tail);
 if (std.mem.eql(u8, comm, "secr")) return secr.comm(ctxz, tail);
+if (std.mem.eql(u8, comm, "part")) return part.comm(ctxz, tail);
 if (std.mem.eql(u8, comm, "bkup")) return bkup.comm(ctxz, tail);
 if (std.mem.eql(u8, comm, "docs")) return docs.comm(ctxz, tail);
 if (std.mem.eql(u8, comm, "beat")) return beat.comm(ctxz, tail);

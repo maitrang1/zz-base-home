@@ -15,7 +15,7 @@ pub const STEP = [_][:0]const u8{
 ,
 \\UPDATE item SET stat = 'new' WHERE stat = 'redy';
 ,
-// step 4: the AI label branch is gone (de-desc-gene dropped its AI): the source column goes too
+// step 4: the AI label branch is gone (pd-prod-desc dropped its AI): the source column goes too
 \\ALTER TABLE item DROP COLUMN sorc;
 };
 // =======================___THIS_IS_THE_END___=======================

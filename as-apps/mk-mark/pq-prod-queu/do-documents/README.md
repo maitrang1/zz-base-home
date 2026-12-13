@@ -2,10 +2,10 @@
 The publish queue: every sale copy gets a claims check and a bot label here, then waits to be posted.
 
 ## What it does
-Reads the sale copy from de-desc-gene, one item per product and channel. Each item is checked for banned claims (lw-clai-chec), gets the required label (ai-labe-stam). The poster reads only ready items, oldest first; hours and daily caps are set in the channel app. It never posts anything itself.
+Reads the sale copy from pd-prod-desc, one item per product and channel. Each item is checked for banned claims (lw-clai-chec), gets the required label (ai-labe-stam). The poster reads only ready items, oldest first; hours and daily caps are set in the channel app. It never posts anything itself.
 
 ## Requirements
-Windows, Linux or macOS. de-desc-gene run at least once. lw-clai-chec and ai-labe-stam installed.
+Windows, Linux or macOS. pd-prod-desc run at least once. lw-clai-chec and ai-labe-stam installed.
 
 ## Quick start
 ```

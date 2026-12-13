@@ -78,6 +78,19 @@ vaul_move_minz: u64 = 1,
 vaul_file_maxz: u64 = 10485760,
 vaul_repo_maxz: u64 = 524288000,
 vaul_tryz_maxz: u32 = 3,
+part_gitd_name: []const u8 = ".zz-base-part-encr",
+part_remo_list: []const []const u8 = &.{ "origin", "mirr" },
+part_bran_main: []const u8 = "main",
+part_incl_list: []const []const u8 = &.{ "pn-part-data/", "as-apps/da-data/pn-part-dire/", "as-apps/op-oper/pt-prod-temp/", "as-apps/ws-webs/sc-scra-webs/", "as-apps/ch-chat/zl-zalo-mess/", "as-apps/ai-mind/vi-text-clea/" },
+part_extn_list: []const []const u8 = &.{ ".db", ".txt", ".json", ".jsonl", ".ndj", ".ndjson", ".csv" },
+part_excl_list: []const []const u8 = &.{ "**/zig-cache*/", "**/zz-dele-auto/", "**/prof/", "**/*-prof/", "**/back/", "**/logs/", "**/social-in/", "**/trash/", "lock.txt", "*-bak-*" },
+part_tiez_secz: i64 = 120,
+part_bigz_file: usize = 1000,
+part_dele_file: usize = 50,
+part_dele_pcnt: usize = 30,
+part_file_maxz: u64 = 10485760,
+part_repo_maxz: u64 = 1073741824,
+part_tryz_maxz: u32 = 3,
 kill_step_list: []const []const []const u8 =&.{ &.{ "gh", "variable", "set", "AGEN_ENAB", "--body", "false" }, &.{ "sudo", "-n", "-u", "agen", "claude", "auth", "logout" } },
 };
 pub fn confParse(allo: std.mem.Allocator, data: []const u8) !Conf { return std.json.parseFromSliceLeaky(Conf, allo, data, .{ .ignore_unknown_fields = true, .allocate = .alloc_always }); }
@@ -94,9 +107,11 @@ return confParse(allo, data);
 }
 return .{};
 }
+// the installed copy (~/.zz-base-bins) has no config beside it: it looks in the repo app folder instead
+fn homeDirz(allo: std.mem.Allocator, dirz: []const u8) []const u8 { if (!std.mem.eql(u8, std.fs.path.basename(dirz), ".zz-base-bins")) return dirz; const home = std.fs.path.dirname(dirz) orelse return dirz; const repo = if (@import("builtin").os.tag == .windows) "E:/zz-base-home" else std.fs.path.join(allo, &.{ home, "zz-base-home" }) catch return dirz; return std.fs.path.join(allo, &.{ repo, "as-apps/os-syst/wo-work-mode" }) catch dirz; }
 fn exeConf(allo: std.mem.Allocator, iozz: std.Io) ?[]u8 {
 const dirz = std.process.executableDirPathAlloc(iozz, allo) catch return null;
-return exeConfIn(allo, iozz, dirz);
+return exeConfIn(allo, iozz, homeDirz(allo, dirz));
 }
 pub fn exeConfIn(allo: std.mem.Allocator, iozz: std.Io, dirz: []const u8) ?[]u8 {
 const rels = [_][]const u8{ CF.name, "../../" ++ CF.name };

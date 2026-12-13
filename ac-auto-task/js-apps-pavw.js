@@ -10,18 +10,21 @@ const pavwPick = (list, valu = '') => { const node = make('select', { class: 'ap
 const pavwWarn = () => make('div', { class: 'apps-warn', role: 'alert' });
 const pavwWhen = (msec) => new Date(msec).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 const pavwLine = (part) => (part.full_name || '-') + ' · ' + part.mail + ' · ' + part.stat + ' · v' + part.ver;
+// A box is typed-in when it differs from what it was drawn with (a checkbox reads by its tick, not its value).
+const pavwTyped = (node) => (node.type === 'checkbox' ? node.checked !== node.defaultChecked : node.value !== (node.defaultValue || ''));
+const pavwClean = (root) => { for (const node of root.querySelectorAll('input, select')) { if (node.type === 'checkbox') node.defaultChecked = node.checked; else node.defaultValue = node.value; } };
 // build(live) returns the command or throws a plain reason. Save runs exactly what Preview checked, plus --live.
 function pavwForm({ nodes, build, say, emit, done, run = partRun, after = partInfo }) {
 const warn = pavwWarn(); let next = ''; let turn = 0;
 const stop = () => { turn++; next = ''; save.disabled = true; };
-const save = butn('Save', async () => { const cmdz = next; if (!cmdz) return; stop(); const got = await run(cmdz); warn.textContent = got.why; emit(got.ok ? 'okay' : 'err', got.ok ? 'Saved: ' + say(got.doc) : got.why, cmdz); if (got.ok && done) done(got.doc); after(); }, 'apps-prim', 'save'); save.disabled = true;
+const save = butn('Save', async () => { const cmdz = next; if (!cmdz) return; stop(); const got = await run(cmdz); warn.textContent = got.why; emit(got.ok ? 'okay' : 'err', got.ok ? 'Saved: ' + say(got.doc) : got.why, cmdz); if (got.ok) { pavwClean(form); if (done) done(got.doc); } after(); }, 'apps-prim', 'save'); save.disabled = true;
 const prev = butn('Preview', async (evnt) => { evnt.preventDefault(); stop(); const mine = turn; warn.textContent = ''; let dry = ''; let real = ''; try { dry = build(false); real = build(true); } catch (erro) { warn.textContent = erro.message; emit('err', erro.message, null); return; }
 const got = await run(dry); if (mine !== turn) return; warn.textContent = got.why; emit(got.ok ? 'okay' : 'err', got.ok ? 'Preview: ' + say(got.doc) + '. Nothing saved yet.' : got.why, dry); if (got.ok) { next = real; save.disabled = false; } }, '', 'eye');
 const form = make('form', { class: 'apps-card', novalidate: '' }, ...nodes, warn, make('div', { class: 'apps-btns' }, prev, save)); form.addEventListener('input', () => { stop(); warn.textContent = ''; }); form.addEventListener('submit', (evnt) => { evnt.preventDefault(); prev.click(); }); form.stop = stop; return form; }
 const PAVW_COLS = [['full_name', 'Name'], ['mail', 'Email'], ['phon', 'Phone'], ['stage', 'Stage'], ['next', 'Next'], ['stat', 'Status']];
 const pavwStage = (part) => (part.meta && part.meta.buyi_stag) || '';
 const pavwNext = (part) => (part.meta && part.meta.date_next) || '';
-const pavwToday = () => new Date().toISOString().slice(0, 10);
+const pavwToday = () => { const now = new Date(); return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-'); };
 const pavwSort = (rows, key, desc) => { const pick = (part) => (key === 'stage' ? pavwStage(part) : key === 'next' ? pavwNext(part) : part[key] || ''); const out = [...rows].sort((one, two) => pick(one).localeCompare(pick(two))); return desc ? out.reverse() : out; };
 function pavwList(pick) {
 let skip = 0; let stat = ''; let turn = 0; let wait = 0; let rows = []; let sums = null; let sort = ''; let desc = false;
@@ -48,8 +51,8 @@ return { node, load, mark }; }
 // One tab: list on the left, panel on the right; narrow screens show one of the two.
 function pavwMain(actn, emit) {
 const side = make('div', { class: 'apps-cell apps-pane' }); const root = make('div', { class: 'apps-split' });
-// Typed but not saved: a box that no longer holds what it was drawn with.
-const dirty = () => [...side.querySelectorAll('input, select')].some((node) => node.value !== (node.defaultValue || ''));
+// Typed but not saved.
+const dirty = () => [...side.querySelectorAll('input, select')].some(pavwTyped);
 const sure = () => !dirty() || window.confirm('Discard what you typed?');
 const draw = () => { root.classList.toggle('apps-open', Boolean(PART.pick || PART.mode)); list.mark(); papnShow(side, { emit, pick, reload: list.load, sure }); };
 const pick = (pubi, mode) => { if (pubi === PART.pick && mode === PART.mode) return; if (!sure()) return; PART.pick = pubi; PART.mode = mode; draw(); };

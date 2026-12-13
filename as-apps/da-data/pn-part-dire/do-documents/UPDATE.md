@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-13
+Fixed: `list --find` now ignores upper and lower case in Vietnamese and other accented names, and finds a phone typed with a leading 0.
+
 ## 2026-12-11
 Added: `list --find <text>` searches names, emails and phones.
 Added: partner screen (list, add, edit, diary, backlog, import) on the all-apps page of auto-task.

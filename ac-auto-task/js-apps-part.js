@@ -38,6 +38,7 @@ const partFlag = (live) => (live ? ['--live'] : []);
 function partTyped(typz, raw) { const text = String(raw).trim(); if (text === '') return null;
 if (typz === 'text') { if (!partFits('mtxt', text)) throw new Error(PRUL.mtxt[1]); return text; } if (typz === 'inte') { if (!partFits('mint', text)) throw new Error(PRUL.mint[1]); return Number(text); } if (typz === 'real') { if (!partFits('mnum', text)) throw new Error(PRUL.mnum[1]); return Number(text); }
 if (typz === 'bool') { if (text !== 'true' && text !== 'false') throw new Error('yes or no only'); return text === 'true'; } if (typz === 'date') { if (!partFits('mdat', text)) throw new Error(PRUL.mdat[1]); return text; }
+if (typz === 'last') { if (!partFits('mtxt', text)) throw new Error(PRUL.mtxt[1]); return [text]; } // a list that keeps one item
 if (typz === 'list') return text.split(',').map((item) => item.trim()).filter(Boolean).map((item) => { if (!partFits('mitm', item)) throw new Error(PRUL.mitm[1]); return item; });
 if (typz === 'obje') { const out = {}; for (const pair of text.split(';')) { const [key, ...rest] = pair.split('='); const val = rest.join('=').trim(); if (!key.trim() && !val) continue; if (!partFits('mkey', key.trim())) throw new Error(PRUL.mkey[1]); if (!partFits('mitm', val)) throw new Error(PRUL.mitm[1]); out[key.trim()] = val; } return out; } throw new Error('unknown type'); }
 function partMeta(meta) { const keys = Object.keys(meta); if (!keys.length) return []; for (const key of keys) if (!partFits('mnam', key)) throw new Error(PRUL.mnam[1]); return ['--meta', '"' + JSON.stringify(meta).replace(/"/g, '\\"') + '"']; }
@@ -72,7 +73,9 @@ else if (verb === 'view') doc = part; else if (verb === 'list') { const find = w
 else if (verb === 'expo') doc = { file: 'sample', format: 'csv', rows: FAKE.length, written: false, full: cmdz.includes('--full'), stat: word('--stat') };
 else if (cmdz.includes(' list ')) doc = { partner: part, entries: [{ seqz: 1, time_ms: Date.now(), text: 'sample line' }], count: 1, total: 1 };
 return { ok: true, code: 0, doc, why: '' }; }
-async function partInfo() { let cmdz = ''; try { cmdz = partStat(); } catch { return null; } const got = await partRun(cmdz); SCRN.partners.info = got.ok ? got.doc.partners + ' partners' : 'partners: no answer'; if (nowRoute().startsWith('partners/')) drawFoot(SCRN.partners); return got; }
+// Deleted ones are only marked, so they are not counted: same number as the All tile.
+const partTotal = (doc) => { const cnt = doc.partners - doc.deleted; return cnt + (cnt === 1 ? ' partner' : ' partners'); };
+async function partInfo() { let cmdz = ''; try { cmdz = partStat(); } catch { return null; } const got = await partRun(cmdz); SCRN.partners.info = got.ok ? partTotal(got.doc) : 'partners: no answer'; if (nowRoute().startsWith('partners/')) drawFoot(SCRN.partners); return got; }
 function partLive() { SCRN.partners.actz.main.live = true; SCRN.partners.info = 'partners';
 window.addEventListener('hashchange', () => { if (nowRoute().startsWith('partners/')) partInfo(); });
 if (nowRoute().startsWith('partners/')) partInfo(); }

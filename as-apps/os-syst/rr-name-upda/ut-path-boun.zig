@@ -43,7 +43,7 @@ return okBefore(kind, text, offz) and okAfter(text, offz + lenz);
 fn sepz(byte: u8) bool { return byte == '/' or byte == '\\'; }
 fn segChar(byte: u8) bool { return !sepz(byte) and !std.ascii.isWhitespace(byte) and std.mem.indexOfScalar(u8, "\"'`()[]{},;|=*", byte) == null; }
 fn stopper(segm: []const u8) bool {
-if (std.mem.eql(u8, segm, ".") or std.mem.eql(u8, segm, "..") or std.mem.eql(u8, segm, "~")) return true;
+if (std.mem.eql(u8, segm, ".") or std.mem.eql(u8, segm, "..") or std.mem.eql(u8, segm, "...") or std.mem.eql(u8, segm, "…") or std.mem.eql(u8, segm, "~")) return true;
 return segm[0] == '$' or segm[0] == '%' or segm[0] == '<' or segm[segm.len - 1] == '>' or segm[segm.len - 1] == ':';
 }
 fn endDir(osy: osys.Osys, text: []const u8, endz: usize, item: []const u8) bool {

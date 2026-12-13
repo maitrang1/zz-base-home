@@ -1,5 +1,22 @@
 # UPDATE
 
+## 2026-12-12 (0.4.0)
+- New: `down --bund <bundle id>` downloads one bundle's deleted, waiting and failed files; practice run unless `--live`.
+- Fixed: a file downloaded again several times could stop being retried after one network error.
+- Fixed: `show` said `moved` for a deleted file whose new download had failed; it now says `fail` or `gone`.
+- Changed: an animated JPEG XL stays `.jxl` instead of becoming a single picture.
+
+## 2026-12-12 (0.3.0)
+- Changed: a JPEG XL photo is now saved as a `.jpg` (same file name), so it can be viewed and posted anywhere. No `.jxl` copy is kept. A photo that cannot be converted stays `.jxl`.
+- New: setting `jpeg_qual` (default 90).
+
+## 2026-12-12 (0.2.0)
+- New: `copy --only <sha256,..>` downloads again just the deleted files with those hashes.
+
+## 2026-12-12 (dele)
+- Changed: `dele` now **deletes** files downloaded more than 24 hours ago (`dele_aged_hour`) for good, instead of moving them to the trash. No undo.
+- Removed: settings `dele_root_wind` and `dele_root_unix`; delete them from your own config file or the app will not start.
+
 ## 2026-12-11 (config)
 - Changed: one download run now stops after 2 minutes (was 10 minutes), so the 4-minute chain is not held up; the rest is picked up next run (setting only: `runz_maxz_secs`).
 

@@ -1,7 +1,7 @@
 # CONFIG
 
 ## Program
-- Settings file: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`.
+- Settings file: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 - Campaign file: `camp-term.json` in the data folder (your business data, never in the code folder).
 - Run: `lw-disc-chec help`
 - Built with: Zig 0.17.0, no extra parts.

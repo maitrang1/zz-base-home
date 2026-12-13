@@ -37,7 +37,7 @@ const pars = ladz.parse(allo, args.items) catch |err| { std.debug.print("id-edit
 const cfgv = cfgz.confLoad(allo, init.io, pars.conf) catch |err| { std.debug.print("id-edit-iden: config unreadable: {s}\nfix: check aa-conf-main.json\n", .{@errorName(err)}); return .usag; };
 const home = init.environ_map.get("USERPROFILE") orelse init.environ_map.get("HOME") orelse { std.debug.print("id-edit-iden: no HOME or USERPROFILE in the environment\n", .{}); return .fail; };
 const cwdz = std.process.currentPathAlloc(init.io, allo) catch |err| { std.debug.print("id-edit-iden: cannot read the current folder: {s}\n", .{@errorName(err)}); return .fail; };
-const exed: ?[]const u8 = std.process.executableDirPathAlloc(init.io, allo) catch null;
+const exer: ?[]const u8 = std.process.executableDirPathAlloc(init.io, allo) catch null; const exed: ?[]const u8 = if (exer) |dirz| cfgz.homeDirz(allo, dirz) else null;
 const repo = cx.repoFind(allo, init.io, cfgv, cwdz, exed) catch { std.debug.print("id-edit-iden: repo root not found (no ac-auto-task/aa-conf-main.json above here)\nfix: run from inside the repo, or set repo_root in aa-conf-main.json\n", .{}); return .bloc; };
 var real: runm.Real = .{ .iozz = init.io, .envm = init.environ_map };
 const ctxz: cx.Ctxz = .{ .allo = allo, .gpaz = init.gpa, .iozz = init.io, .conf = cfgv, .ladd = pars.ladd, .outw = outw, .home = home, .repo = repo, .nowf = cx.realNow, .runn = real.runn() };

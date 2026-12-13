@@ -9,7 +9,7 @@ Before the first real `impo` it ends with `cars: not built (run impo)`. After it
 
 ## Bring in new products
 1. Run dd-dupe-find `find --live` first, so its groups are fresh.
-2. Practice run (writes nothing, copies nothing):
+2. Practice run (writes nothing):
 ```
 E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe impo --nich cars
 ```
@@ -17,7 +17,7 @@ E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe impo -
 ```
 E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe impo --nich cars --live
 ```
-No internet is used. `no caption` = groups with no captioned post in pb-prod-bund (photos with no text, or posts it dropped): skipped until a caption comes. `joined` = products that turned out to be the same car. `photos miss` = mb-medi-bund has no file for it yet: tried again next run. Run it as often as you like: a run with nothing new changes nothing.
+No internet is used. `no caption` = groups with no captioned post in pb-prod-bund (photos with no text, or posts it dropped): skipped until a caption comes. `joined` = products that turned out to be the same car. `photos added` = new photo links; `urls filled` = older rows that just got their URL. Run it as often as you like: a run with nothing new changes nothing.
 
 ## List products
 ```
@@ -57,7 +57,7 @@ E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe mark c
 ```
 E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe chek --nich cars
 ```
-Exit 0 = all good. Exit 3 = a gap; up to 20 are listed (dd listing with no post, post with no product, product with no post or no status history, bad code, joined product with posts left, photo file missing on disk).
+Exit 0 = all good. Exit 3 = a gap; up to 20 are listed (dd listing with no post, post with no product, product with no post or no status history, bad code, joined product with posts left, photo row with no URL).
 
 ## Read the events (for other apps)
 The `evnt` table in `pm-prod-mast-cars.db` holds one row per change: `new`, `pric`, `upda`, `sold`, `hide`, `stat`, `mrgd`. Keep the last `rowi` you read and ask for rows above it.

@@ -19,8 +19,8 @@ const prodChek = () => prodCmd(['chek', ...prodNich()]);
 const prodMark = (code, stat, real) => prodCmd(['mark', prodQ('code', code), partOne(PROD.stat, stat), ...prodNich(), ...partFlag(real)]);
 const prodPeople = () => partCmd(['list', '--limit', '1000', '--skip', '0']);
 const prodRun = (cmdz) => partRun(cmdz, { appz: PROD.appz, fake: prodFake });
-// "cars/4a/<hash>.jxl" > the JPEG copy px-imag-batc made, else the product's own file.
-function prodPics(file) { if (!PROD.part || !live.on) return []; const bits = String(file).split('/'); if (bits.length !== 3) return []; const base = '/media?p=' + PROD.part.fold + '/' + PROD.part.pubi + '/APPs-zzOWN.com/'; const made = base + 'de-desi/px-imag-batc/data/' + bits[0] + '/fbmp/' + bits[1] + '/' + bits[2].replace(/\.[a-z]+$/i, '.jpg'); return /\.(jpe?g|png|webp)$/i.test(bits[2]) ? [base + 'op-oper/pm-prod-mast/data/' + file, made] : [made]; }
+// "cars/4a/<hash>.jpg" > the file in mb-medi-bund (the only media copy; purged after a day = no photo); mb keeps a JPEG XL as .jpg.
+function prodPics(file) { if (!PROD.part || !live.on) return []; const path = String(file).replace(/\.jxl$/i, '.jpg'), bits = path.split('/'); if (bits.length !== 3) return []; const base = '/media?p=' + PROD.part.fold + '/' + PROD.part.pubi + '/APPs-zzOWN.com/'; return /\.(jpe?g|png|webp)$/i.test(bits[2]) ? [base + 'op-oper/mb-medi-bund/data/' + path] : []; }
 const prodCash = (numb) => (numb ? Math.round(numb / 1e6) + ' M' : '-');
 const prodDiff = (asks, mark) => (asks && mark ? (asks >= mark ? '+' : '') + Math.round((asks - mark) / mark * 100) + '%' : '-');
 const prodName = (item) => [item.bran, item.modl, item.trim, item.year || ''].filter(Boolean).join(' ') || '-';

@@ -1,6 +1,6 @@
 # Config
 ## Program
-File `aa-conf-main.json` beside the program (or `--conf <file>`). Run `zz-zown-dcom help`. Output: the site folder. Built with Zig 0.17.0.
+File `aa-conf-main.json` beside the program (or `--conf <file>`). Run `zz-zown-dcom help`. Output: the site folder. Built with Zig 0.17.0. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 
 ## Settings
 | Name | Does | Default | Allowed |

@@ -9,7 +9,7 @@
 | Built with | Zig 0.17.0, SQLite (included) |
 
 ## Settings
-The settings file is `aa-conf-main.json` beside the program (or one or two folders up), or the file you name with `--conf`. No file = the defaults below. An unknown name stops the program.
+The settings file is `aa-conf-main.json` beside the program (or one or two folders up), or the file you name with `--conf`. No file = the defaults below. An unknown name stops the program. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 
 | Name | Does | Default | Allowed |
 |---|---|---|---|

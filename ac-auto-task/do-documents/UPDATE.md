@@ -1,6 +1,9 @@
 # Updates
 What changed, newest first.
 
+## 2026-12-13
+Fixed: Partners screen: no more "Discard what you typed?" when nothing was typed or after a save; "Last task done" takes commas; the footer count matches the All button; late follow-ups use your local date. Buttons that did nothing there (favorite, export, import, named session, sidebar +) now show only on Schedule and Terminal, and the Output copy button really copies.
+
 ## 2026-12-11
 Changed: on the all-apps page, the left bar now has one icon per job, and the sidebar lists every app under Recent, Favorite (click the star) and Basehome (by repo folder). Most app screens there still show made-up data.
 Added: `Products` on the new screen is real: pick a partner, see its cars with photo, price and gap to the market, open one for all photos and details, change its status with Preview then Save. See HOW-TO "Products on the new screen". Needs the updated `pm-prod-mast`.

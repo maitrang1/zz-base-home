@@ -1,5 +1,5 @@
 # CONFIG
-File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key stops the app. No file = the defaults below.
+File: `aa-conf-main.json` beside the app (or `--conf <file>`). An unknown key stops the app. No file = the defaults below. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 
 ## Program
 | key | default | meaning |

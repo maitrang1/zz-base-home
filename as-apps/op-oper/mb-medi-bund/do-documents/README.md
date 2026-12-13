@@ -2,7 +2,7 @@
 Attach every product bundle's photos, videos and files to their Zalo links, and keep a local copy of each file.
 
 ## What it does
-pb-prod-bund groups a seller's chat into one bundle per product, but it only knows message ids. mb-medi-bund finds each media message's Zalo link and lists it under its bundle. A repost with no photos of its own shows the photos of its first post. Then it downloads each file once, slowly, like a person would, and stores it by its content. The same photo sent twice is kept once. Zalo links can stop working, so a local copy keeps the product's photos safe. It uses fixed rules, no AI. It never writes the sources, never deletes, and never sends anything.
+pb-prod-bund groups a seller's chat into one bundle per product, but it only knows message ids. mb-medi-bund finds each media message's Zalo link and lists it under its bundle. A repost with no photos of its own shows the photos of its first post. Then it downloads each file once, slowly, like a person would, and stores it by its content. The same photo sent twice is kept once. Zalo links can stop working, so a local copy keeps the product's photos safe. It uses fixed rules, no AI. It never writes the sources and never sends anything. Its own downloaded files are deleted after 24 hours.
 
 ## Requirements
 Windows, Linux or macOS, 64-bit. Zig 0.17.0 to build it. pb-prod-bund must have built the niche's database first (`pb-prod-bund bund --nich cars --live`). `link` needs no internet; `copy` does.
@@ -36,11 +36,12 @@ E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe chek -
 ```
 
 ## Key behavior
-- `link`, `copy` and `dele` are a practice run until you add `--live`.
+- `link`, `copy`, `down` and `dele` are a practice run until you add `--live`.
+- `down --bund <bundle id>` downloads one bundle's deleted or waiting files again.
 - `copy` waits a few seconds (sometimes longer) between downloads, and stops at 60 files a run and 1500 a day by default.
 - A dead link (404, 403) is marked `gone` and never tried again unless you add `--gone`. A rate limit (429) or a login wall (401) stops the run (exit 4).
 - Bundles with no caption (`noca`) get their media too, but they are marked "not a listing".
-- `dele` moves files downloaded more than 24 hours ago to the trash folder (`zz-dele-auto`); it never deletes. `copy --moved` brings them back.
+- `dele` deletes files downloaded more than 24 hours ago, for good. `copy --moved` can only download them again, if the link still works.
 - `chek` recounts everything and exits 3 if a media item or a file is missing.
 
 ## Next

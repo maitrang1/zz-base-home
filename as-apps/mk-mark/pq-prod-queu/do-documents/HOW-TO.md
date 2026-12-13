@@ -28,4 +28,4 @@ pq-prod-queu mark cars_QPJ9_WNMY new --nich cars --chan shor --live
 `new` sends it through the checks again (use it after a blocked item or a label wording change). `sent`, `fail` and `drop` are for the poster or for you. A sent item, or one you dropped, stays that way when its copy changes; to reopen a dropped one, mark it `new`. To list a sent car again: set it back to `draf` in pm-prod-mast, then mark it `new` here.
 
 ## Exit codes
-0 ok · 1 failed (also: a check tool would not run; the item waits) · 2 usage or product not found · 4 blocked (another run, de-desc-gene DB missing or unknown).
+0 ok · 1 failed (also: a check tool would not run; the item waits) · 2 usage or product not found · 4 blocked (another run, pd-prod-desc DB missing or unknown).

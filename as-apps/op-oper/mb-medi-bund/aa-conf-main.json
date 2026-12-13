@@ -19,6 +19,5 @@
 "pace_long_mill": 20000,
 "pace_long_pcnt": 20,
 "dele_aged_hour": 24,
-"dele_root_wind": "E:\\zz-base-home\\zz-dele-auto",
-"dele_root_unix": "~/zz-base-home/zz-dele-auto"
+"jpeg_qual": 90
 }

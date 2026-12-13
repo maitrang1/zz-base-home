@@ -35,6 +35,6 @@ var src: Srcz = .{ .bund = .empty, .fild = try fildMap(aa, fild) }; for (bund) |
 var out = try outOpen(aa, a.iozz, a.dirs.outz, a.live); defer out.close(); const frsh = try profChek(aa, &out, a.nich); try out.begin(); errdefer out.rollback(); if (frsh) try out.metSet(CF.kprf, a.nich);
 var s: st.State = .{ .allo = aa, .iozz = a.iozz, .out = &out, .nich = a.nich, .nowz = nowOf(a), .repo = &repo }; try s.load();
 var order: std.ArrayList([]const u8) = .empty; var grps: std.StringHashMapUnmanaged(std.ArrayList(sr.Clus)) = .empty; for (clus) |one| { const got = try grps.getOrPut(aa, one.clus); if (!got.found_existing) { got.value_ptr.* = .empty; try order.append(aa, one.clus); } try got.value_ptr.append(aa, one); }
-repo.clus = @intCast(order.items.len); for (order.items) |key| try clusOne(&s, &src, grps.get(key).?.items); try sn.snapAll(&s, nich, link, shet); try md.mediAll(&s, medi, a.dirs, a.conf, nich, a.live); if (a.live) try out.commit() else out.rollback(); return repo; }
+repo.clus = @intCast(order.items.len); for (order.items) |key| try clusOne(&s, &src, grps.get(key).?.items); try sn.snapAll(&s, nich, link, shet); try md.mediAll(&s, medi, nich); if (a.live) try out.commit() else out.rollback(); return repo; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

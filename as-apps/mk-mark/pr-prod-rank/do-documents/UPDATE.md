@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-12 (0.4.0)
+1. Changed: it now only ranks. Every product not sold or hidden gets a place; no more picks, time slots or daily limits.
+2. Newness now counts from the day a product was first seen.
+3. Removed settings: `slot_list`, `slot_maxz`, `day_maxz`, `medi_minz`, `drop_pcnt`, `redo_days`, `redo_maxz`, `same_maxz`. Delete them from your own config file or the app will not start.
+
 ## 2026-12-12 (0.3.0)
 1. The list of products now comes from pm-prod-mast alone: every product marked `live`, also ones you posted by hand.
 2. Freshness now counts from the day a product was marked live; a repost does not reset it.

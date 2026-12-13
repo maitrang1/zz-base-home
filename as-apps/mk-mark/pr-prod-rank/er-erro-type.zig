@@ -15,7 +15,7 @@ error.NoPart => .{ .what = "partner folder not set", .whyz = "part_iden and part
 error.NoNich => .{ .what = "unknown niche", .whyz = "--nich is missing or not in nich_list", .fixz = "run: pr-prod-rank stat (it lists the niches)" },
 error.Locked => .{ .what = "another run is active", .whyz = "run-rank.lock in the data folder is held by a live process", .fixz = "wait for that run to end, then run again" },
 error.PmSchema => .{ .what = "the pm-prod-mast DB has an unknown shape", .whyz = "view prod_fina or a needed column is missing", .fixz = "update pm-prod-mast and pr-prod-rank to matching versions" },
-error.OutSchema => .{ .what = "pick DB is not usable", .whyz = "it is not a pr-prod-rank DB, or its schema is newer than this app", .fixz = "update pr-prod-rank, or move that file aside by hand" },
+error.OutSchema => .{ .what = "rank DB is not usable", .whyz = "it is not a pr-prod-rank DB, or its schema is newer than this app", .fixz = "update pr-prod-rank, or move that file aside by hand" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Flag risky places and files by path and name
-// Flo: path parts > git, sync, system, package, other user > file name > signed, archive > class bit mask
+// Flo: path parts > git, sync, system, package, other user > file name > signed, archive, history file > class bit mask
 // I/O: normalized path + Conf lists + home > u16 mask (one bit per risk class)
 // ===================================================================
 const std = @import("std");
@@ -24,6 +24,7 @@ for (conf.risk_user_list) |root| {
 if (osys.insid(osy, path, root) and !osys.eqlz(osy, path, root) and (home.len == 0 or !osys.insid(osy, path, home))) mask |= plan.bitOf(.othe);
 }
 const name = osys.baseOf(path);
+for (conf.hist_file_list) |item| { if (osys.eqlz(osy, name, item)) mask |= plan.bitOf(.hist); }
 if (suffz(osy, name, conf.risk_sign_list)) mask |= plan.bitOf(.sign);
 if (suffz(osy, name, conf.risk_arch_list)) mask |= plan.bitOf(.arch);
 return mask;

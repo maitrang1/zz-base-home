@@ -5,7 +5,7 @@
 // I/O: argv + env pairs > Outp {code, stdout, stderr}; error.ToolAbsent when the exe is not found
 // ===================================================================
 const std = @import("std");
-const CF = .{ .maxz = 16 * 1024 * 1024 };
+const CF = .{ .maxz = 256 * 1024 * 1024 };
 pub const Erro = error{ToolAbsent};
 pub const Outp = struct { code: u8, outz: []u8, errz: []u8 };
 pub const Envp = [2][]const u8;

@@ -155,5 +155,6 @@ try std.testing.expect(boun.okBefore(.stem, "a\\old", 2));
 try std.testing.expect(!boun.okBefore(.name, "x-old", 2));
 try std.testing.expect(!boun.okBefore(.name, ".old", 1));
 }
+test "tail: an ellipsis before a partial path means folders left out" { const tail = &.{ "as-apps", "dc-docs" }; for ([_][]const u8{ ".../dc-docs/old-app/data", "\u{2026}/dc-docs/old-app" }) |text| { const offz = std.mem.indexOf(u8, text, "old-app").?; try std.testing.expect(boun.tailDeep(.{ .wind = false, .caze = false }, text, offz, tail, 2, &.{}) != null); } try std.testing.expect(boun.tailDeep(.{ .wind = false, .caze = false }, "x/dc-docs/old-app", 10, tail, 2, &.{}) == null); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

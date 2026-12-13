@@ -20,6 +20,10 @@ pub const STEP = [_][:0]const u8{
 \\INSERT INTO pick(prod_priv, prod_publ, name, dayz, slot, scor, whyz, time_made) SELECT prod_priv, prod_publ, name, dayz, slot, scor, whyz, time_made FROM pick_old ORDER BY time_made;
 \\CREATE INDEX pick_slot ON pick(dayz, slot); CREATE INDEX pick_prod ON pick(prod_priv, time_made);
 \\CREATE VIEW pick_fina AS SELECT prod_priv, prod_publ, name, dayz, slot, scor, whyz, time_made FROM pick ORDER BY dayz DESC, slot DESC, scor DESC;
+,
+// 0.4.0 rank only: one row per product, rank 0 = no longer ranked; the pick tables stay as history (pick_fina unchanged)
+\\CREATE TABLE rank(prod_priv TEXT NOT NULL PRIMARY KEY, prod_publ TEXT NOT NULL, name TEXT NOT NULL, stat TEXT NOT NULL, rank INTEGER NOT NULL, scor INTEGER NOT NULL, whyz TEXT NOT NULL, time_made INTEGER NOT NULL) WITHOUT ROWID; CREATE INDEX rank_rank ON rank(rank);
+\\CREATE VIEW rank_fina AS SELECT prod_priv, prod_publ, name, stat, rank, scor, whyz, time_made FROM rank WHERE rank>0 ORDER BY rank;
 };
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

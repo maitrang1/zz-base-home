@@ -1,5 +1,8 @@
 # What changed
 
+## 2026-12-13
+Added: `wo part init|sync|pull|push|stat` syncs your app data (databases and text) between devices through the private repo `zz-base-part` on GitHub and GitLab, encrypted with your vault key.
+
 ## 2026-12-10
 Fixed: a `sync`, `docs sync` or `secr sync` stopped by the many-files-gone brake, or by too many files to commit, now fails (exit 1) instead of "blocked" (exit 4). The hub reads exit 4 inside a chain as "skipped", so it showed green while nothing was committed for days.
 Fixed: `sync` with thousands of changed files no longer fails with `NameTooLong` on Windows.

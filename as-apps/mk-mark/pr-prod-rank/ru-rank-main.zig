@@ -1,29 +1,19 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: One run for one niche: products marked live in pm-prod-mast > score each > in the open slot pick the best, new ones first, then ones whose price fell; up to slot_maxz per slot, day_maxz per day and same_maxz per model per slot
-// Flo: live list > pm product > score + earlier picks > sort > open slot? > room = caps - picks already made > walk (skip done, too few photos, model full) > live: save picks + runz row
-// I/O: Ctx (paths, settings, niche, now) > Resu; sources only read; the pick DB changes only when live
+// Des: One run for one niche: every unsold product in pm-prod-mast > score each > order best first > live: save the whole ranking
+// Flo: unsold list > pm product > score > sort > number 1..N > live: save ranking + runz row
+// I/O: Ctx (paths, settings, niche, now) > Resu; sources only read; the rank DB changes only when live
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const pr = @import("st-pmzz-read.zig"); const sc = @import("ru-rank-scor.zig"); const st = @import("st-rank-sqli.zig");
 pub const Ctx = struct { allo: std.mem.Allocator, iozz: std.Io, dirs: dirs.Dirs, conf: cfgz.Conf, live: bool, nowz: i64, nich: []const u8 = "cars" };
-// pick: chosen this run · turn: new, again (price fell since the last pick) or done · thin: fewer photos than medi_minz, never picked
-pub const Cand = struct { priv: []const u8, code: []const u8, name: []const u8, kind: []const u8, pric: i64, scor: i64, whyz: []const u8, turn: sc.Turn = .new, thin: bool = false, pick: bool = false };
-pub const Resu = struct { live: bool, live_cntz: usize = 0,thin_cntz: usize = 0, dayz: []const u8 = "", slot: i64 = -1, room: i64 = 0, note: []const u8 = "", cands: []const Cand = &.{}, picks: usize = 0, out: []const u8 };
-fn eq(one: []const u8, two: []const u8) bool { return std.mem.eql(u8, one, two); }
-// new before again, then best score
-fn more(_: void, one: Cand, two: Cand) bool { if ((one.turn == .again) != (two.turn == .again)) return two.turn == .again; if (one.scor != two.scor) return one.scor > two.scor; return std.mem.lessThan(u8, one.priv, two.priv); }
-pub fn candList(ctx: Ctx, nich: cfgz.Nich, outo: *?st.Out, resu: *Resu) ![]Cand { const aa = ctx.allo; var pmop = try pr.pmOpen(ctx.iozz, ctx.dirs.pmdb); defer if (pmop) |*db| db.close(); var outp: std.ArrayList(Cand) = .empty; const db = if (pmop) |*one| one else { resu.note = "no pm-prod-mast DB for this niche"; return outp.items; };
-const lives = try pr.liveList(aa, db); resu.live_cntz = lives.len; for (lives) |one| { const prod = try pr.prodOf(aa, db, one.priv); if (!prod.found) continue; const ss = try sc.scorOf(aa, prod, one.since,ctx.nowz, nich); var cand: Cand = .{ .priv = one.priv, .code = prod.code, .name = prod.name, .kind = prod.kind, .pric = prod.pric, .scor = ss.scor, .whyz = ss.whyz, .thin = prod.medi < nich.medi_minz }; if (cand.thin) resu.thin_cntz += 1;
-if (outo.*) |*out| { const hist = try out.histOf(one.priv); cand.turn = sc.turnOf(hist.cntz, hist.last, hist.pric, prod.pric, ctx.nowz, nich); } try outp.append(aa, cand); } std.mem.sort(Cand, outp.items, {}, more); return outp.items; }
-fn fileHas(ctx: Ctx, path: []const u8) bool { _ = std.Io.Dir.cwd().statFile(ctx.iozz, path, .{}) catch return false; return true; }
-// picks of this model in this slot: saved ones (they include this live run's) + in a dry-run the ones chosen so far
-fn kindUsed(ctx: Ctx, outo: *?st.Out, cands: []const Cand, sl: sc.Slot, kind: []const u8) !i64 { var used: i64 = 0; if (outo.*) |*out| used = try out.kindCount(sl.dayz, sl.hour, kind); if (!ctx.live) { for (cands) |one| { if (one.pick and eq(one.kind, kind)) used += 1; } } return used; }
+pub const Resu = struct { live: bool, ranked: usize = 0, note: []const u8 = "", rows: []const st.Rank = &.{}, out: []const u8 };
+// best score first; same score = product id, so the order is stable
+fn more(_: void, one: st.Rank, two: st.Rank) bool { if (one.scor != two.scor) return one.scor > two.scor; return std.mem.lessThan(u8, one.priv, two.priv); }
 pub fn runzRun(ctx: Ctx) !Resu { const aa = ctx.allo; const nich = cfgz.nichGet(ctx.conf, ctx.nich) orelse return error.NoNich; var resu: Resu = .{ .live = ctx.live, .out = if (ctx.live) ctx.dirs.outz else "(dry-run, nothing saved)" };
-var outo: ?st.Out = null; defer if (outo) |*out| out.close(); if (ctx.live) { try std.Io.Dir.cwd().createDirPath(ctx.iozz, ctx.dirs.data); outo = try st.Out.open(aa, ctx.dirs.outz); } else if (fileHas(ctx, ctx.dirs.outz)) outo = try st.Out.openRo(ctx.dirs.outz);
-const cands = try candList(ctx, nich, &outo, &resu); resu.cands = cands; const sl = (try sc.slotNow(aa, ctx.nowz, ctx.conf.utcz_mins, ctx.conf.slot_list)) orelse { if (resu.note.len == 0) resu.note = "no pick slot open yet today"; return finish(ctx, &resu, &outo); }; resu.dayz = sl.dayz; resu.slot = sl.hour;
-var slotUsed: i64 = 0; var dayUsed: i64 = 0; if (outo) |*out| { slotUsed = try out.slotCount(sl.dayz, sl.hour); dayUsed = try out.dayCount(sl.dayz); } resu.room = @max(0, @min(@as(i64, ctx.conf.slot_maxz) - slotUsed, @as(i64, ctx.conf.day_maxz) - dayUsed));
-var left = resu.room; var full: usize = 0; for (cands) |*one| { if (left <= 0) break; if (one.turn == .done or one.thin) continue; if (nich.same_maxz > 0 and one.kind.len > 0 and try kindUsed(ctx, &outo, cands, sl, one.kind) >= nich.same_maxz) { full += 1; continue; } one.pick = true; left -= 1; resu.picks += 1; if (ctx.live) try outo.?.pickAdd(.{ .priv = one.priv, .code = one.code, .name = one.name, .dayz = sl.dayz, .slot = sl.hour, .scor = one.scor, .whyz = one.whyz, .made = ctx.nowz, .pric = one.pric, .kind = one.kind }); }
-if (resu.note.len == 0) { if (cands.len == 0) resu.note = "no product marked live in pm-prod-mast yet" else if (resu.room == 0) resu.note = "this slot or day is full" else if (resu.picks == 0) resu.note = if (full > 0) "only models already picked in this slot are left" else if (resu.thin_cntz == cands.len) "every live product has too few photos" else "nothing left: picked before (or too few photos)"; } return finish(ctx, &resu, &outo); }
-fn finish(ctx: Ctx, resu: *Resu, outo: *?st.Out) !Resu { if (ctx.live) { if (outo.*) |*out| try out.runzAdd(ctx.nowz, true, resu.cands.len, resu.picks); } return resu.*; }
+// no source = keep the saved ranking as it is
+var pmop = try pr.pmOpen(ctx.iozz, ctx.dirs.pmdb); defer if (pmop) |*db| db.close(); const db = if (pmop) |*one| one else { resu.note = "no pm-prod-mast DB for this niche"; return resu; };
+var list: std.ArrayList(st.Rank) = .empty; for (try pr.itemList(aa, db)) |one| { const prod = try pr.prodOf(aa, db, one.priv); if (!prod.found) continue; const ss = try sc.scorOf(aa, prod, one.since, ctx.nowz, nich); try list.append(aa, .{ .priv = one.priv, .code = prod.code, .name = prod.name, .stat = one.stat, .scor = ss.scor, .whyz = ss.whyz }); }
+std.mem.sort(st.Rank, list.items, {}, more); for (list.items, 1..) |*one, place| one.rank = @intCast(place); resu.rows = list.items; resu.ranked = list.items.len; if (list.items.len == 0) resu.note = "no unsold product in pm-prod-mast";
+if (ctx.live) { try std.Io.Dir.cwd().createDirPath(ctx.iozz, ctx.dirs.data); var out = try st.Out.open(aa, ctx.dirs.outz); defer out.close(); try out.save(list.items, ctx.nowz); } return resu; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

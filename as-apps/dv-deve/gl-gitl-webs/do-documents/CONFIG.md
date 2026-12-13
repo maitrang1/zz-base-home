@@ -4,7 +4,7 @@
 | Item | Value |
 |---|---|
 | File | `gl-gitl-webs.exe` (`gl-gitl-webs` on Linux and macOS) |
-| Settings | `aa-conf-main.json` next to the program, or `--conf <file>` |
+| Settings | `aa-conf-main.json` next to the program, or `--conf <file>` | The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 | Output | lines on screen; state in the data folder |
 | Built with | Zig, Chrome DevTools, SQLite |
 

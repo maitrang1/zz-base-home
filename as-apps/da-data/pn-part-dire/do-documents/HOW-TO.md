@@ -60,7 +60,7 @@ Ann Lee | ann@example.com | active | v1 | pa_n8r9tm47gjanv57snx88kscp0kbcx2zq7
 ```
 The first line is the count. Deleted partners are hidden. To see them, add `--stat deleted`.
 Only one status: add `--stat active` (or `pending`, `suspended`, `deleted`).
-To search, add `--find ann`: it matches part of a name, email or phone. Upper or lower case does not matter for a to z.
+To search, add `--find ann`: it matches part of a name, email or phone. Upper or lower case does not matter in names, Vietnamese letters included. A phone can be typed whole, in part, or the local way with a leading 0 (`0919000111` finds `+84919000111`).
 
 ## Change a partner
 1. Run `view` and note the version (`v1` means `--ver 1`).

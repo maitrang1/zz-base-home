@@ -11,17 +11,9 @@
 "phot_maxz": 15,
 "fres_days": 30,
 "pric_band": 20,
-"drop_days": 30,
-"medi_minz": 3,
-"drop_pcnt": 3,
-"redo_days": 7,
-"redo_maxz": 3,
-"same_maxz": 1
+"drop_days": 30
 }
 },
-"slot_list": [9, 13, 19],
-"slot_maxz": 2,
-"day_maxz": 6,
 "utcz_mins": 420,
 "list_maxz": 50
 }

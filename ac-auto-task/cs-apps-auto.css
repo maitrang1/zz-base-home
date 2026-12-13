@@ -7,6 +7,8 @@ I/O: knobs from cs-apps-vars.css > mounted auto-task screens
 :root { --topBarHei:calc(var(--bar) + var(--line)); }
 .corner-btns { bottom: calc(var(--foot) + var(--gaps)); }
 .apps:not(.apps-isauto) ~ .corner-btns { display: none; }
+/* on the real hub, session buttons and the sidebar + act on the hub tabs only: elsewhere they would do nothing */
+.apps:not(.apps-isauto) .apps-sidf, .apps.apps-onhub:not(.apps-isauto) :is([data-do="favo"], [data-do="expo"], [data-do="sess"], #appsSideAdd) { display: none; }
 .apps-foot > button.apps-fit, .apps-foot > span:first-child { flex-shrink: 0; }
 body > .topbar, body > .statusbar { display: none; }
 .apps-auto { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }

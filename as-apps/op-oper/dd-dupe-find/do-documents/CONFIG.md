@@ -9,7 +9,7 @@
 | Built with | Zig 0.17.0, SQLite 3.54.1 (built in) |
 
 ## Settings
-File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing file = the defaults below. An unknown key stops the app (exit 2).
+File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing file = the defaults below. An unknown key stops the app (exit 2). The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 | name | does | default | allowed |
 |---|---|---|---|
 | data_loca_wind | data root on Windows | `E:\.zz-base-part` | a folder |

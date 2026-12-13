@@ -9,7 +9,7 @@
 | Built with | Zig 0.17.0 and SQLite 3.54.1 |
 
 ## Settings
-File `aa-conf-main.json`, next to the program or two folders up. Use `--conf <file>` to pick another. An unknown name stops the program.
+File `aa-conf-main.json`, next to the program or two folders up. Use `--conf <file>` to pick another. An unknown name stops the program. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 | Name | Does | Default | Allowed |
 |---|---|---|---|
 | data_dirz_wind | Data folder on Windows | `E:\.zz-base-part\as-apps\da-data\pn-part-dire` | any path |

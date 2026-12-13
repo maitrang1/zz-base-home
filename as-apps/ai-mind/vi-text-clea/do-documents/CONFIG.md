@@ -9,7 +9,7 @@
 - Built with: Zig 0.17.0 (nothing else).
 
 ## Settings
-Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing file means the defaults below. An unknown name stops the program.
+Put `aa-conf-main.json` next to the exe (or pass `--conf <file>`). A missing file means the defaults below. An unknown name stops the program. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 | Name | Does | Default | Allowed |
 |---|---|---|---|
 | data_dirz_wind | Data folder on Windows (holds `run.lock` during a live `bulk`) | `E:\.zz-base-part\as-apps\ai-mind\vi-text-clea` | any path, `~` ok |

@@ -10,10 +10,11 @@
 "pqzz_exez_unix": "pq-prod-queu",
 "pmzz_exez_wind": "E:\\zz-base-home\\as-apps\\op-oper\\pm-prod-mast\\zig-out\\bin\\pm-prod-mast.exe",
 "pmzz_exez_unix": "pm-prod-mast",
+"mbzz_exez_wind": "E:\\zz-base-home\\as-apps\\op-oper\\mb-medi-bund\\zig-out\\bin\\mb-medi-bund.exe",
+"mbzz_exez_unix": "mb-medi-bund",
 "tool_secs": 900,
 "run_maxz": 1,
 "rest_mins": 60,
 "utcz_mins": 420,
-"list_maxz": 50,
-"phot_chan": "fbmp"
+"list_maxz": 50
 }

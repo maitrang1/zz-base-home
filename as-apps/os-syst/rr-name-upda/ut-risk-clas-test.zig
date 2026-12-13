@@ -67,5 +67,6 @@ conf.risk_syst_list = &.{"/srv"};
 try std.testing.expect(has(risk.pathMask(NIX, conf, "/h", "/srv/x"), .syst));
 try std.testing.expect(!has(risk.pathMask(NIX, conf, "/h", "/etc/x"), .syst));
 }
+test "a change log is history: flagged and skipped; other docs are not" { const conf: cfgz.Conf = .{}; const logz = risk.pathMask(NIX, conf, "/home/u", "/repo/app/do-documents/UPDATE.md"); try std.testing.expect(has(logz, .hist) and plan.maskSkip(conf, logz)); try std.testing.expect(!has(risk.pathMask(NIX, conf, "/home/u", "/repo/app/do-documents/CONFIG.md"), .hist)); try std.testing.expect(!plan.maskSkip(.{ .skip_hist_file = false }, logz)); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

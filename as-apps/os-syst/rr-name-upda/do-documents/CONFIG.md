@@ -12,7 +12,7 @@
 
 ## Settings
 
-Settings live in `aa-conf-main.json` in the `rr-name-upda` folder (two folders above the program). `rr` also accepts a copy placed right next to the program. A key you leave out uses the default below. To use another file, add `--conf FILE`.
+Settings live in `aa-conf-main.json` in the `rr-name-upda` folder (two folders above the program). `rr` also accepts a copy placed right next to the program. A key you leave out uses the default below. To use another file, add `--conf FILE`. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 
 Paths in lists may use `\` or `/`.
 
@@ -47,6 +47,7 @@ Paths in lists may use `\` or `/`.
 | skip_urls_exte | Reserved. There is no web address check yet | `true` | true, false |
 | skip_enco_vari | Paths written with `\\` or as `file:///` | `false` | true, false |
 | skip_gitz_hist | Anything inside a `.git` folder | `true` | true, false |
+| skip_hist_file | Change logs (`hist_file_list`): old names there are history | `true` | true, false |
 | skip_path_list | Single files to leave alone | `[]` | list of paths |
 | skip_glob_list | Reserved, not used yet | `[]` | list |
 | risk_syst_list | Folders that count as system | `C:/Windows`, `/etc`, `/usr`, ... | list |
@@ -54,6 +55,7 @@ Paths in lists may use `\` or `/`.
 | risk_sync_list | Folder names that count as cloud-synced | `OneDrive`, `Dropbox`, ... | list |
 | risk_user_list | Folders that hold user homes | `C:/Users`, `/home`, `/Users` | list |
 | risk_sign_list | File endings that count as signed or locked | `.lock`, `.sig`, `.sha256`, ... | list |
+| hist_file_list | File names that hold history | `UPDATE.md` | list |
 | risk_arch_list | File endings that count as archives | `.zip`, `.docx`, ... | list |
 | loca_on | Also check the Windows registry or your crontab (with `--alls` or your own `scan_root_list` only) | `true` | true, false |
 | loca_regk_list | Registry keys to check on Windows | environment, Run, Services | list |

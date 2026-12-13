@@ -48,9 +48,11 @@ pub fn envGet(c: Ctx, name: []const u8) ?[]const u8 {
 return c.env.get(name);
 }
 };
+// the installed copy (~/.zz-base-bins) has no config beside it: it looks in the repo app folder instead
+fn homeDirz(allo: std.mem.Allocator, dirz: []const u8) []const u8 { if (!std.mem.eql(u8, std.fs.path.basename(dirz), ".zz-base-bins")) return dirz; const home = std.fs.path.dirname(dirz) orelse return dirz; const repo = if (@import("builtin").os.tag == .windows) "E:/zz-base-home" else std.fs.path.join(allo, &.{ home, "zz-base-home" }) catch return dirz; return std.fs.path.join(allo, &.{ repo, "as-apps/ws-webs/ww-site-stat" }) catch dirz; }
 fn findBesideExe(io: std.Io, a: std.mem.Allocator, name: []const u8) ?[]const u8 {
 if (std.process.executableDirPathAlloc(io, a)) |exe_dir| {
-var dir: []const u8 = exe_dir;
+var dir: []const u8 = homeDirz(a, exe_dir);
 var i: usize = 0;
 while (i <= CF.up) : (i += 1) {
 const p = std.fs.path.join(a, &.{ dir, name }) catch return null;

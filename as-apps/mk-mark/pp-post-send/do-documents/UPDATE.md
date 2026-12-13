@@ -1,5 +1,13 @@
 # UPDATE
 
+## 2026-12-12 (0.4.1)
+- Changed: JPEG XL photos are no longer a dead end: `mb-medi-bund` now keeps them as `.jpg`, and purged `.jxl` ones are downloaded again before posting.
+
+## 2026-12-12 (0.4.0)
+- Changed: photos are read from mb-medi-bund's folder. A photo already purged there is downloaded again just before a live post.
+- New: settings `mbzz_exez_wind` and `mbzz_exez_unix`.
+- Removed: JPEG XL conversion and the `phot_chan` setting. Only real JPEG or PNG photos are posted.
+
 ## 2026-12-11 (0.3.0)
 1. The queue no longer has time slots: every ready post is taken, oldest first. Hours and daily caps are fb-face-webs settings.
 2. A listing gets up to 10 photos (was 1). Needs fb-face-webs built 2026-12-11 or later.

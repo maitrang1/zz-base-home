@@ -1,5 +1,11 @@
 # What changed
 
+## 2026-12-12 (history and short paths)
+
+Fixed
+- A path with the start left out (`.../dc-docs/old`) is now changed too.
+- Change logs (`UPDATE.md`) are no longer rewritten: their old names are listed as `hist` so you can check them.
+
 ## 2026-12-12
 
 Fixed

@@ -70,6 +70,13 @@ On each other device: pull the code, build, run `wo secr init --live`, then the 
 Rules: one version of every file. The newer edit wins; the older copy goes to the repo trash, `zz-dele-auto/_secr/`. A file you delete or rename on one device is deleted or renamed on the others too (their copy goes to `zz-dele-auto/`, never really deleted). If another device edited it meanwhile, the delete still wins and that edit is saved in `zz-dele-auto/`. A file that never synced before is never treated as deleted. `wo secr pull` takes the vault's copy on a clash, `wo secr push` keeps yours. `wo secr stat` shows what changed. Sync only matching files: `--only PATTERN`.
 `wo secr lend` is not ready yet. It says so and exits with 4.
 
+## Sync your app data across devices
+Needs the vault key on the device (see above).
+1. First device: `wo part init --live`, then `wo part sync` (preview) and `wo part sync --live`.
+2. Every other device: `wo part init --live`, then `wo part pull --live`. Pull first: it takes the cloud copy and keeps yours in `zz-dele-auto/_part/`.
+3. Happy? Turn on the hourly job `puls-part` in the hub.
+It syncs databases and text files of the folders in `part_incl_list` only. Browser logins, queues, logs and backups stay on each device. There is no merging: if two devices change the same database between syncs, the newer one wins and the other copy goes to the trash. A database an app has open is updated on a later run. `wo part stat` shows where you stand.
+
 ## Get machine-readable output
 Add `--json` to any command: `wo doct --json`
 

@@ -38,7 +38,7 @@ set "MBZ=%R%\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe"
 set "DDZ=%R%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
 set "PTZ=%R%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "PMZ=%R%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
-set "DEZ=%R%\as-apps\dc-docs\de-desc-gene\zig-out\bin\de-desc-gene.exe"
+set "PDZ=%R%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
 set "PQZ=%R%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
 set "DRZ=%R%\as-apps\da-data\da-loca-driv\zig-out\bin\da-loca-driv.exe"
@@ -53,7 +53,6 @@ set "WRZ=%R%\as-apps\mn-moni\wr-repo-week\zig-out\bin\wr-repo-week.exe"
 set "PPZ=%R%\as-apps\mk-mark\pp-post-send\zig-out\bin\pp-post-send.exe"
 set "RFZ=%R%\as-apps\mk-mark\pr-prod-rank\zig-out\bin\pr-prod-rank.exe"
 set "YTZ=%R%\as-apps\mk-mark\yt-vide-seoz\zig-out\bin\yt-vide-seoz.exe"
-set "PXZ=%R%\as-apps\de-desi\px-imag-batc\zig-out\bin\px-imag-batc.exe"
 set "SEED=%R%\..\.zz-base-part\as-apps\ws-webs\sc-scra-webs\seeds.txt"
 rem no labels in this file: an LF-only copy makes cmd lose them (garbled lines, "unknown task id")
 if exist "%~dp0aa-conf-main.env" for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%~dp0aa-conf-main.env") do (
@@ -65,6 +64,7 @@ cd /d "%R%"
 if "%~1"=="wipz-sync" call "%CMDS_MISE%" exec -- "%WOZ%" wipz --live & call exit /b %%errorlevel%%
 if "%~1"=="docs-sync" call "%CMDS_MISE%" exec -- "%WOZ%" docs sync --live & call exit /b %%errorlevel%%
 if "%~1"=="secr-sync" call "%CMDS_MISE%" exec -- "%WOZ%" secr sync --live & call exit /b %%errorlevel%%
+if "%~1"=="part-sync" call "%CMDS_MISE%" exec -- "%WOZ%" part sync --live & call exit /b %%errorlevel%%
 if "%~1"=="code-sync" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="home-beat" call "%CMDS_MISE%" exec -- "%WOZ%" beat --live & call exit /b %%errorlevel%%
 if "%~1"=="home-bkup-stat" call "%CMDS_MISE%" exec -- "%WOZ%" bkup stat --live & call exit /b %%errorlevel%%
@@ -135,7 +135,7 @@ exit /b !RC2!
 )
 if "%~1"=="bund-chek" call "%CMDS_MISE%" exec -- "%PBZ%" chek --nich cars & call exit /b %%errorlevel%%
 if "%~1"=="bund-cars" (
-rem all six run in order even if one fails; the exit code is the first failure: pb bund, then mb link = DB only, then mb copy = downloads, then mb dele = old files to the trash, then dd hash = photo dHashes, then dd find = duplicate groups + pric_lowe
+rem all six run in order even if one fails; the exit code is the first failure: pb bund, then mb link = DB only, then mb copy = downloads, then mb dele = media over 24h old deleted for good, then dd hash = photo dHashes, then dd find = duplicate groups + pric_lowe
 setlocal EnableDelayedExpansion
 call "%CMDS_MISE%" exec -- "%PBZ%" bund --nich cars --live
 set "RC1=!errorlevel!"
@@ -181,7 +181,7 @@ if "!RC2!"=="4" set "RC2=0"
 if not "!RC1!"=="0" exit /b !RC1!
 exit /b !RC2!
 )
-if "%~1"=="desc-cars" call "%CMDS_MISE%" exec -- "%DEZ%" draf --nich cars --live & call exit /b %%errorlevel%%
+if "%~1"=="desc-cars" call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="queu-cars" call "%CMDS_MISE%" exec -- "%PQZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
@@ -196,7 +196,6 @@ if "%~1"=="repo-week" call "%CMDS_MISE%" exec -- "%WRZ%" make --live & call exit
 if "%~1"=="post-cars" call "%CMDS_MISE%" exec -- "%PPZ%" runz --nich cars & call exit /b %%errorlevel%%
 if "%~1"=="rank-cars" call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="seoz-cars" call "%CMDS_MISE%" exec -- "%YTZ%" runz --nich cars --live & call exit /b %%errorlevel%%
-if "%~1"=="conv-cars" call "%CMDS_MISE%" exec -- "%PXZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
 if "%~1"=="skil-copy" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
 if "%~1"=="zalo-scra" (

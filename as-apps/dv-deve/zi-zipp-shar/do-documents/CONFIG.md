@@ -2,7 +2,7 @@
 
 ## Program
 - File: `~/zz-base-home/as-apps/dv-deve/zi-zipp-shar/zig-out/bin/zi-zipp-shar` (Windows: `.exe`)
-- Settings file: `aa-conf-main.json`, found next to the program, or one or two folders up. Use `--conf <file>` to pick another. A missing file means the defaults below.
+- Settings file: `aa-conf-main.json`, found next to the program, or one or two folders up. Use `--conf <file>` to pick another. A missing file means the defaults below. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 - Built with: Zig 0.17.0, no other parts.
 - Exit codes: 0 ok · 1 failed · 2 wrong use or bad settings · 3 a secret was found · 4 another run is active.
 

@@ -1,7 +1,7 @@
 # CONFIG
 
 ## Program
-- Settings file: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`.
+- Settings file: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 - Data folder files: `acco-snap.json` (latest line per account), `heal-outb.ndjson` (alert events), `heal.lock` (while a `--live` run works). Account names and ids live only here, never in the code folder.
 - Run: `ah-acco-heal help`
 - Built with: Zig 0.17.0, no extra parts.

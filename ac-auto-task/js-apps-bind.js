@@ -11,8 +11,10 @@ function shutFind() { byId('appsFind').close(); }
 function press(btnz) { state[btnz.dataset.do] = !state[btnz.dataset.do]; drawFlags(); paintIcons(); }
 function wipe() { if (state.panl === 'logz') state.logz.length = 0; else state.outp.set(nowRoute(), []); drawPanel(nowRoute()); }
 function shutSide() { byId('apps').classList.remove('apps-side-open'); drawRail(); }
-const DOES = { newz: () => goto('term'), them: () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'), fdec: () => setZoom(-1), finc: () => setZoom(1), load: () => location.reload(), wrap: press, lock: press, wipe };
-const SAYS = { favo: 'Saved to favorite', expo: 'Session exported', impo: 'Session imported', sess: 'Session saved', copy: 'Output copied' };
+// What the Output panel shows now, as plain text.
+async function copyPanl() { const route = nowRoute(); const text = panelRows(route).map(([, line]) => line).join('\n'); if (!text) { emit(route, 'info', 'Nothing to copy', null); return; } try { await navigator.clipboard.writeText(text); emit(route, 'okay', 'Output copied', null); } catch { emit(route, 'err', 'Copy blocked by the browser', null); } }
+const DOES = { copy: copyPanl, newz: () => goto('term'), them: () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'), fdec: () => setZoom(-1), finc: () => setZoom(1), load: () => location.reload(), wrap: press, lock: press, wipe };
+const SAYS = { favo: 'Saved to favorite', expo: 'Session exported', impo: 'Session imported', sess: 'Session saved' };
 const isDesk = () => viewOf() === 'desk';
 function bind() {
 byId('apps').addEventListener('click', (evnt) => { const btnz = evnt.target.closest('[data-do]'); if (!btnz) return; const todo = btnz.dataset.do; if (autoPress(todo)) { evnt.stopPropagation(); return; } if (DOES[todo]) DOES[todo](btnz); else emit(nowRoute(), 'okay', SAYS[todo] + ' (fake)', null); });

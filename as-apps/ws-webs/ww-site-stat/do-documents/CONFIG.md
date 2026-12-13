@@ -9,7 +9,7 @@ Plain facts: where things go, every setting, what each file is. For steps, see `
 |---|---|
 | File | `ww-site-stat.exe` (Windows) · `ww-site-stat` (Linux) |
 | Run | `ww-site-stat <command> [flags]` · `ww-site-stat help` lists every command |
-| Settings | `aa-conf-main.json` and `so-host-limi.json` beside the program (or `--config <file>`; limits beside that file, else beside the program) |
+| Settings | `aa-conf-main.json` and `so-host-limi.json` beside the program (or `--config <file>`; limits beside that file, else beside the program) | The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 | Your sites | the folder given by `--account-root`, or `account_root` in `aa-conf-main.json`, or the `WEBSITE_ACCOUNT_ROOT` variable |
 | Built with | Zig 0.17.0 and SQLite (built in) |
 | Exit codes | `0` ok · `1` failed · `2` wrong command or setting · `3` stopped on purpose (limit, site off, problems found) · `4` key or token missing · `5` some sites failed |

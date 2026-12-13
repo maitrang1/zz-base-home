@@ -31,11 +31,11 @@ Output (example):
 ```
 live | cars | picked 3 (run cap 60, day 0/1500) | fetched 3 done 3 reused 0 fail 0 gone 0 left 2010 | 812345 bytes
 ```
-Zalo photos arrive as JPEG XL (`.jxl`), the only format Zalo keeps. They open in Safari, macOS, iOS and Chrome, but most sites refuse them as uploads; a JPEG copy is made later, by the app that exports or uploads. Newest media go first. `reused` = same link already saved, no download. `left` = still waiting. Files land in `data\cars\<2 letters>\<sha256>.<ext>` beside the database. A run ends early at the run cap, the day cap or 10 minutes, and says `cap time` or `cap dayz`; the next run goes on from there.
+Zalo photos arrive as JPEG XL (`.jxl`), which most sites refuse, so each one is saved as a `.jpg` right after the download (full size, `jpeg_qual`). One that cannot be converted stays `.jxl`. Newest media go first. `reused` = same link already saved, no download. `left` = still waiting. Files land in `data\cars\<2 letters>\<sha256>.<ext>` beside the database. A run ends early at the run cap, the day cap or 10 minutes, and says `cap time` or `cap dayz`; the next run goes on from there.
 
 ## Clear old files
-Files downloaded more than 24 hours ago (`dele_aged_hour`) move to the trash folder `E:\zz-base-home\zz-dele-auto`, keeping their path. The trash cleaner deletes them later; this app never deletes anything.
-1. Practice run (moves nothing):
+Files downloaded more than 24 hours ago (`dele_aged_hour`) are **deleted for good**. There is no trash and no undo. Only files under `data\<id>\` are touched.
+1. Practice run (deletes nothing):
 ```
 E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe dele --nich cars
 ```
@@ -45,13 +45,31 @@ E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe dele -
 ```
 Output (example):
 ```
-live | cars | older than 24h: files 63 | moved 63 (name taken 0) already gone 0 | rows 63 | 7712345 bytes | trash E:\zz-base-home\zz-dele-auto\pn-part-data\...\mb-medi-bund\data
+live | cars | older than 24h: files 63 | deleted 63 already gone 0 skipped 0 | rows 63 | 7712345 bytes freed
 ```
-`name taken` = a file with that name was already in the trash: both are kept, the new one gets a `_yyMMdd_HHmmss` suffix. `already gone` = the file was not on disk any more; its rows are marked anyway. The hub runs this every 4 minutes after `copy`.
-A moved file is never downloaded again by itself. To get moved files back (while their links still work):
+`already gone` = the file was not on disk any more; its rows are marked anyway. `skipped` = a saved path outside `data\<id>\`; nothing was touched. The hub runs this every 4 minutes after `copy`.
+A deleted file is never downloaded again by itself. The only way back is downloading it again, while its link still works:
 ```
 E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe copy --nich cars --live --moved
 ```
+
+To bring back only some files, name them by their sha256 (comma list, no spaces). Other apps do this, for example pp-post-send before a post:
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe copy --nich cars --live --only <sha256>,<sha256>
+```
+A file that came back stays for another 24 hours. A dead link stays gone.
+
+## Get one bundle's files back
+Copy the bundle id (see "See one bundle"), then:
+1. Practice run (shows how many files it would take):
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe down --nich cars --bund 00e6dd8fcaa77c05
+```
+2. Real run:
+```
+E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe down --nich cars --bund 00e6dd8fcaa77c05 --live
+```
+It takes that bundle's deleted, waiting and failed files (a repost gets its first post's), at the same pace and daily cap as `copy`. Recalled files and dead links are skipped. More than 60 files → run it again.
 
 ## Check that nothing is missing
 ```
@@ -68,7 +86,7 @@ Copy a bundle id from pb-prod-bund (or `--json` output), then:
 ```
 E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe show 00e6dd8fcaa77c05 --nich cars
 ```
-The first line: id, status, listing or not, group, seller, media count, copied count, and the first post when it is a repost. Then one line per media item: message id#index, kind (`phot`, `vide`, `file`, `othr`), status (`new`, `done`, `fail`, `gone`, or `moved` once `dele` moved its file), and the file or the link.
+The first line: id, status, listing or not, group, seller, media count, copied count, and the first post when it is a repost. Then one line per media item: message id#index, kind (`phot`, `vide`, `file`, `othr`), status (`new`, `done`, `fail`, `gone`, or `moved` once `dele` deleted its file), and the file or the link.
 
 ## Links stop working
 1. Run `stat --nich cars`. Many `gone` or `fail` rows, or `copy` stopping with exit 4, means Zalo refuses the links.

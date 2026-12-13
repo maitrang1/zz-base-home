@@ -6,7 +6,7 @@
 // ===================================================================
 const cfgz = @import("cf-conf-load.zig");
 const vari = @import("ut-path-vari.zig");
-pub const Clas = enum(u4) { safe, comp, enco, bina, arch, sign, othe, syst, runn, sync, pack, urls, gitz };
+pub const Clas = enum(u4) { safe, comp, enco, bina, arch, sign, othe, syst, runn, sync, pack, urls, gitz, hist };
 pub const Item = struct { path: []const u8, line: u32, offz: usize, lenz: usize, kind: vari.Kind, clas: Clas, mask: u16 = 0, skip: bool, newz: []const u8, deep: u8 = 0 };
 pub const Summ = struct { appl: usize = 0, skip: usize = 0, comp: usize = 0, enco: usize = 0, risk: usize = 0 };
 pub const Decd = struct { clas: Clas, mask: u16, skip: bool };
@@ -27,10 +27,11 @@ return switch (clas) {
 .pack => conf.skip_pack_mana,
 .urls => conf.skip_urls_exte,
 .gitz => conf.skip_gitz_hist,
+.hist => conf.skip_hist_file,
 };
 }
 pub fn firstOf(mask: u16) Clas {
-const order = [_]Clas{ .sign, .arch, .gitz, .syst, .pack, .sync, .othe, .runn, .urls, .bina, .enco, .comp };
+const order = [_]Clas{ .sign, .arch, .gitz, .syst, .pack, .sync, .othe, .runn, .urls, .bina, .enco, .hist, .comp };
 for (order) |clas| { if (mask & bitOf(clas) != 0) return clas; }
 return .safe;
 }

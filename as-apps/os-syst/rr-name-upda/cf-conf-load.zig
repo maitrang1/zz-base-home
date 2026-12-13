@@ -34,6 +34,7 @@ skip_comp_part: bool = true,
 skip_urls_exte: bool = true,
 skip_enco_vari: bool = false,
 skip_gitz_hist: bool = true,
+skip_hist_file: bool = true,
 skip_path_list: []const []const u8 = &.{},
 skip_glob_list: []const []const u8 = &.{},
 scan_binz_maxz: u64 = 4,
@@ -42,6 +43,7 @@ risk_syst_list: []const []const u8 = &.{ "C:/Windows", "C:/ProgramData", "/etc",
 risk_pack_list: []const []const u8 = &.{ "C:/Program Files", "C:/Program Files (x86)", "/opt", "/snap", "/usr/local", "/usr/lib", "/usr/share" },
 risk_sync_list: []const []const u8 = &.{ "OneDrive", "Dropbox", "Google Drive", "iCloud", "Nextcloud", "MEGA", "pCloud" },
 risk_user_list: []const []const u8 = &.{ "C:/Users", "/home", "/Users" },
+hist_file_list: []const []const u8 = &.{"UPDATE.md"},
 risk_sign_list: []const []const u8 = &.{ ".lock", "-lock.json", ".sig", ".asc", ".gpg", ".sha256", ".sha512", ".md5", "go.sum" },
 risk_arch_list: []const []const u8 = &.{ ".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".docx", ".xlsx", ".pptx", ".odt", ".ods", ".apk", ".jar", ".whl", ".epub", ".iso" },
 loca_on: bool = true,
@@ -50,12 +52,14 @@ lock_retr: u32 = 3,
 plan_line_maxz: usize = 200,
 };
 pub fn confParse(allo: std.mem.Allocator, data: []const u8) !Conf { return std.json.parseFromSliceLeaky(Conf, allo, data, .{ .ignore_unknown_fields = true, .allocate = .alloc_always }); }
+// the installed copy (~/.zz-base-bins) has no config beside it: it looks in the repo app folder instead
+fn homeDirz(allo: std.mem.Allocator, dirz: []const u8) []const u8 { if (!std.mem.eql(u8, std.fs.path.basename(dirz), ".zz-base-bins")) return dirz; const home = std.fs.path.dirname(dirz) orelse return dirz; const repo = if (@import("builtin").os.tag == .windows) "E:/zz-base-home" else std.fs.path.join(allo, &.{ home, "zz-base-home" }) catch return dirz; return std.fs.path.join(allo, &.{ repo, "as-apps/os-syst/rr-name-upda" }) catch dirz; }
 pub fn confLoad(allo: std.mem.Allocator, iozz: std.Io, path: ?[]const u8) !Conf {
 if (path) |explicit| {
 const data = try std.Io.Dir.cwd().readFileAlloc(iozz, explicit, allo, .limited(CF.maxz));
 return confParse(allo, data);
 }
-const exed: ?[]const u8 = std.process.executableDirPathAlloc(iozz, allo) catch null;
+const exer: ?[]const u8 = std.process.executableDirPathAlloc(iozz, allo) catch null; const exed: ?[]const u8 = if (exer) |dirz| homeDirz(allo, dirz) else null;
 for (try candList(allo, exed)) |item| {
 const data = std.Io.Dir.cwd().readFileAlloc(iozz, item, allo, .limited(CF.maxz)) catch continue;
 return confParse(allo, data);

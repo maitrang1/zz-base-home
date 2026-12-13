@@ -20,7 +20,7 @@ set "LOGZ=%T%\calls.log" & set "WOX=%T%\as-apps\os-syst\wo-work-mode\zig-out\bin
 >> "%T%\fake-mise.bat" echo exit /b %%FAKE_RC%%
 set "FAKE_RC=0"
 echo -- cmds-wind
-for %%P in ("wipz-sync|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps") do for /f "tokens=1,2 delims=|" %%A in ("%%~P") do call :runid "%%A" "%%B"
+for %%P in ("wipz-sync|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "part-sync|part sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps") do for /f "tokens=1,2 delims=|" %%A in ("%%~P") do call :runid "%%A" "%%B"
 set "SCX=%T%\as-apps\ws-webs\sc-scra-webs\zig-out\bin\sc-scra-webs.exe"
 type nul > "%LOGZ%"
 set "WO_DEVI_NAME=" & set "CMDS_MISE=%T%\fake-mise.bat"
@@ -77,7 +77,7 @@ call "%DISP%" prod-cars
 if "%errorlevel%"=="5" (call :ok "prod-cars exits with the first failure") else (call :bad "prod-cars exits with the first failure")
 findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && call :ok "prod-cars still runs pm quot after a failure" || call :bad "prod-cars still runs pm quot after a failure"
 set "FAKE_RC=0"
-set "SCX=%T%\as-apps\dc-docs\de-desc-gene\zig-out\bin\de-desc-gene.exe"
+set "SCX=%T%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
 call :runapp desc-cars "%SCX%" "draf --nich cars --live"
 set "QPX=%T%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 call :runapp queu-cars "%QPX%" "runz --nich cars --live"
@@ -96,7 +96,6 @@ call :runapp repo-week "%T%\as-apps\mn-moni\wr-repo-week\zig-out\bin\wr-repo-wee
 call :runapp post-cars "%T%\as-apps\mk-mark\pp-post-send\zig-out\bin\pp-post-send.exe" "runz --nich cars"
 call :runapp rank-cars "%T%\as-apps\mk-mark\pr-prod-rank\zig-out\bin\pr-prod-rank.exe" "runz --nich cars --live"
 call :runapp seoz-cars "%T%\as-apps\mk-mark\yt-vide-seoz\zig-out\bin\yt-vide-seoz.exe" "runz --nich cars --live"
-call :runapp conv-cars "%T%\as-apps\de-desi\px-imag-batc\zig-out\bin\px-imag-batc.exe" "runz --nich cars --live"
 call :runapp face-scra "%FBX%" "read feed --live --acct all"
 call :runapp zalo-scra "%ZAX%" "run read --live --acct all"
 call :runapp zalo-scra "%ZAX%" "feed --live --acct all"

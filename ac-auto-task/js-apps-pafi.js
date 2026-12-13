@@ -5,7 +5,7 @@
 // I/O: partner meta + typed boxes > { key: typed value | null } for pn-part-dire --meta
 // ===================================================================
 // Mirrors cf-conf-fiel.zig (built-in list). "key:type", default text. A fiel_list in the app config may differ: the app then refuses and says why.
-const PAFI = [['Work', 'task_next:list task_done:list pers_note shor_dema long_dema buyi_stag date_next:date'],
+const PAFI = [['Work', 'task_next:list task_done:last pers_note shor_dema long_dema buyi_stag date_next:date'],
 ['Identity', 'kind lega_name trad_name disp_name alia_list:list sour_name dupe_keyz'],
 ['Legal', 'lega_form regi_ctry regi_numb taxz_iden vatz_iden leiz_iden duns_iden foun_date:date indu_code size_band webs_urlz'],
 ['Person', 'firs_name midd_name last_name nick_name birt_date:date gend titl salu role empl_iden lang phot_urlz docu_numb'],
@@ -19,9 +19,9 @@ const PAFI = [['Work', 'task_next:list task_done:list pers_note shor_dema long_d
 ['Activity', 'last_cont:date orde_coun:inte tick_coun:inte trai_stat rati:real note tags:list atta_list:list']]
 .map(([name, text]) => ({ name, keys: text.split(' ').map((item) => { const [key, typz = 'text'] = item.split(':'); return { key, typz }; }) }));
 const PAFI_LABL = { task_next: 'Next tasks', task_done: 'Last task done', pers_note: 'Personal note', shor_dema: 'Short-term demand', long_dema: 'Long-term demand', buyi_stag: 'Deal stage', date_next: 'Next follow-up' };
-const PAFI_HINT = { text: 'text', inte: 'whole number', real: 'number', bool: 'yes / no', date: 'YYYY-MM-DD', list: 'items, comma apart', obje: 'key=value; key=value' };
+const PAFI_HINT = { text: 'text', inte: 'whole number', real: 'number', bool: 'yes / no', date: 'YYYY-MM-DD', list: 'items, comma apart', last: 'one item', obje: 'key=value; key=value' };
 const pafiKnown = () => new Set(PAFI.flatMap((grup) => grup.keys.map((item) => item.key)));
-function pafiShow(typz, val) { if (val === undefined || val === null) return ''; if (typz === 'list') return Array.isArray(val) ? val.join(', ') : String(val); if (typz === 'obje') return val && typeof val === 'object' ? Object.entries(val).map(([key, one]) => key + '=' + one).join('; ') : String(val); return String(val); }
+function pafiShow(typz, val) { if (val === undefined || val === null) return ''; if (typz === 'list' || typz === 'last') return Array.isArray(val) ? val.join(', ') : String(val); if (typz === 'obje') return val && typeof val === 'object' ? Object.entries(val).map(([key, one]) => key + '=' + one).join('; ') : String(val); return String(val); }
 // One box: input (or a yes/no select); the stored text is its default, so "changed" = value differs from it.
 function pafiBox({ key, typz }, meta) { const dflt = pafiShow(typz, meta[key]); let node;
 if (typz === 'bool') node = pavwPick([['', 'not set'], ['true', 'yes'], ['false', 'no']], dflt); else { node = pavwInpt({ placeholder: PAFI_HINT[typz], ...(typz === 'date' ? { type: 'date' } : {}) }); node.value = dflt; }

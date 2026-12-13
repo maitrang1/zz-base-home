@@ -1,0 +1,6 @@
+libjxl v0.13.0 (tag, commit 5a7da83447212fe4900fc29ce97430b881caa67e) decoder only: lib/jxl headers + the decoder + cms sources of lib/jxl_lists.cmake, lib/include, gen/ (hand-written export headers, version.h from version.h.in).
+highway 457c891775a7397bdb0376bb1031e6e027af1c48 (hwy headers + ops + abort, aligned_allocator, per_target, print, targets, timer)
+skcms 96d9171c94b937a1b5f0293de7309ac16311b722 (skcms.cc, skcms.h, src/)
+Build flags: -std=c++17 -DJXL_STATIC_DEFINE -DJPEGXL_ENABLE_SKCMS=1 -DJPEGXL_ENABLE_BOXES=0 -DJPEGXL_ENABLE_TRANSCODE_JPEG=0 -fno-exceptions -DHWY_COMPILE_ONLY_STATIC -DSKCMS_PORTABLE -DSKCMS_DISABLE_HSW -DSKCMS_DISABLE_SKX
+Licenses: libjxl BSD-3 (src/LICENSE, PATENTS) · highway Apache-2.0 · skcms BSD-3.
+Left out: encoder, tools, tests, jpegli, brotli (only for boxes, off), box and JPEG-transcode sources.

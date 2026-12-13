@@ -22,7 +22,10 @@ pp-post-send settle <code> --nich cars --chan shor --stat sent --live
 Use `--stat fail` when the listing is not there.
 
 ## Common block reasons
-- `photos are JPEG XL only ... px-imag-batc has not made their JPEG yet`: wait for the px-imag-batc runs (the hub does them); Marketplace needs JPEG or PNG photos.
+- `photos are JPEG XL only ... Marketplace needs JPEG or PNG`: `mb-medi-bund` could not convert them (or they were downloaded before 0.3.0: gone after 24 h, then fetched again). Add JPEG or PNG photos if it stays.
+- `purged photos are downloaded again before posting`: not a block. The live run fetches them from Zalo first.
+- `purged photos could not be downloaded again`: the Zalo links are dead or mb-medi-bund failed; the next item goes.
+- `purged photos cannot be downloaded right now`: mb-medi-bund is busy, blocked or missing; the next run tries again.
 - `product is sold`: the product master says it is gone.
 - `no adapter for channel X yet`: that channel has no poster yet.
 

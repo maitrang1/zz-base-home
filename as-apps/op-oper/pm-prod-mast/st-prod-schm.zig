@@ -22,6 +22,8 @@ pub const STEP = [_][:0]const u8{
 \\CREATE VIEW hist_fina AS SELECT h.* FROM hist_note h WHERE h.rowi = (SELECT MAX(x.rowi) FROM hist_note x WHERE x.prod_priv = h.prod_priv);
 ,
 \\ALTER TABLE prod ADD COLUMN pric_publ INTEGER NOT NULL DEFAULT 0; ALTER TABLE prod ADD COLUMN trim TEXT NOT NULL DEFAULT ''; ALTER TABLE prod ADD COLUMN engn TEXT NOT NULL DEFAULT ''; ALTER TABLE pric ADD COLUMN kind TEXT NOT NULL DEFAULT 'ask';
+,
+\\ALTER TABLE medi ADD COLUMN urlz TEXT NOT NULL DEFAULT '';
 };
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

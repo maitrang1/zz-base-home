@@ -1,7 +1,7 @@
 # CONFIG
 
 ## Program
-- File: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`.
+- File: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 - Run: `lw-clai-chec help`
 - Output: the verdict on screen; with `--live` also one line in `clai-audi.ndjson`.
 - Built with: Zig 0.17.0, no extra parts.

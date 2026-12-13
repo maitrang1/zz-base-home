@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: chek: read-only full recount: every dd listing (in a group with a captioned pb post) has a sighting, every sighting a live product, every live product a sighting and a status history, joins point to a live product, codes are valid, photo files exist, each sheet link points to a live pt-prod-temp sheet (pt missing = not checked)
+// Des: chek: read-only full recount: every dd listing (in a group with a captioned pb post) has a sighting, every sighting a live product, every live product a sighting and a status history, joins point to a live product, codes are valid, every photo row has its URL, each sheet link points to a live pt-prod-temp sheet (pt missing = not checked)
 // Flo: dd + pb + pt rows (read-only) + our DB (read-only) > one finding per gap (kind + id) > counts; up to 20 listed
 // I/O: Args (caller) > Chek; never writes
 // ===================================================================
@@ -22,7 +22,7 @@ for (prod) |one| { var part = std.mem.splitScalar(u8, one[1], '|'); const publ =
 if (std.mem.eql(u8, sttz, "mrgd")) { const tost = stat.get(into) orelse ""; if (tost.len == 0 or std.mem.eql(u8, tost, "mrgd")) try add(c, "into", one[0]); } else { if (!mk.statOk(sttz)) try add(c, "stat", one[0]); if (std.mem.eql(u8, sigz, "0")) try add(c, "empt", one[0]); } }
 const sigh = try rows(aa, &db, "SELECT bund_iden, prod_priv FROM sigh;"); chk.sigh = @intCast(sigh.len); var have: std.StringHashMapUnmanaged(void) = .empty; for (sigh) |one| { try have.put(aa, one[0], {}); const sttz = stat.get(one[1]) orelse ""; if (sttz.len == 0) try add(c, "orph", one[0]) else if (std.mem.eql(u8, sttz, "mrgd")) try add(c, "mrgd", one[0]); }
 for (clus) |one| { if (real.contains(one.clus) and !have.contains(one.iden)) try add(c, "miss", one.iden); }
-const medi = try rows(aa, &db, "SELECT prod_priv, file FROM medi;"); chk.medi = @intCast(medi.len); for (medi) |one| { const copy = try aa.dupe(u8, one[1]); std.mem.replaceScalar(u8, copy, '/', std.fs.path.sep); if (!fileHas(a.iozz, try std.fs.path.join(aa, &.{ a.dirs.data, copy }))) try add(c, "file", one[1]); }
+const medi = try rows(aa, &db, "SELECT urlz, file FROM medi;"); chk.medi = @intCast(medi.len); for (medi) |one| { if (one[0].len == 0) try add(c, "url", one[1]); }
 var ptdb = sr.specOpen(aa, a.iozz, a.dirs.spcz, a.nich); chk.spec_read = ptdb != null; if (ptdb) |*pdb| { defer pdb.close(); const live = try sr.specLive(aa, pdb); const link = try rows(aa, &db, "SELECT prod_priv, spec_iden FROM prod WHERE spec_iden<>'' AND stat<>'mrgd';"); chk.spec = @intCast(link.len); for (link) |one| { if (!live.contains(one[1])) try add(c, "spec", one[0]); } } chk.find = list.items; return chk; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

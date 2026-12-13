@@ -6,7 +6,7 @@
 | File | `da-loca-driv.exe` (Windows) · `da-loca-driv` (Linux, macOS) |
 | Run | `da-loca-driv <command> [flags]` |
 | Output | Your files in Google Drive under the top folder `gdri_fold_namz` (shipped: `pn-part-data/`); a status line or one JSON document |
-| Settings file | `aa-conf-main.json` beside the program, or `--conf <file>` |
+| Settings file | `aa-conf-main.json` beside the program, or `--conf <file>` | The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 
 A setting name the program does not know stops it with `unknown config key`.
 

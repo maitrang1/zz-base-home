@@ -1,7 +1,7 @@
 # CONFIG
 
 ## Program
-- File: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`.
+- File: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 - Run: `wh-sign-recv help`
 - Output: results on screen; with `--live` also lines in `recv-ledg.ndjson` and body files in the data folder.
 - Built with: Zig 0.17.0, no extra parts.

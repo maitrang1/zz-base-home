@@ -5,7 +5,7 @@
 # I/O: task id (argv 1, from the scheduler) + optional aa-conf-main.env (CMDS_MISE, WO_DEVI_NAME) > command exit code, or stderr + exit 2
 # Run: bash "~/zz-base-home/ac-auto-task/sh-cmds-linu.sh" <task-id>
 # ===================================================================
-dirz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); R=$(cd "$dirz/.." && pwd); WOZ=$R/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode; SCRA=$R/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs; FBZ=$R/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs; ZAZ=$R/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs; ZLZ=$R/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess; VCZ=$R/as-apps/ai-mind/vi-text-clea/zig-out/bin/vi-text-clea; PBZ=$R/as-apps/op-oper/pb-prod-bund/zig-out/bin/pb-prod-bund; MBZ=$R/as-apps/op-oper/mb-medi-bund/zig-out/bin/mb-medi-bund; DDZ=$R/as-apps/op-oper/dd-dupe-find/zig-out/bin/dd-dupe-find; PTZ=$R/as-apps/op-oper/pt-prod-temp/zig-out/bin/pt-prod-temp; PMZ=$R/as-apps/op-oper/pm-prod-mast/zig-out/bin/pm-prod-mast; DEZ=$R/as-apps/dc-docs/de-desc-gene/zig-out/bin/de-desc-gene; PQZ=$R/as-apps/mk-mark/pq-prod-queu/zig-out/bin/pq-prod-queu;DAZ=$R/as-apps/da-data/da-loca-clou/zig-out/bin/da-loca-clou; DRZ=$R/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv; SLZ=$R/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time; HBZ=$R/as-apps/mn-moni/hb-apps-stat/zig-out/bin/hb-apps-stat; AXZ=$R/as-apps/mn-moni/ax-aler-dedu/zig-out/bin/ax-aler-dedu; GPZ=$R/as-apps/ch-chat/gp-chat-dige/zig-out/bin/gp-chat-dige; CMZ=$R/as-apps/sa-sale/cm-cust-view/zig-out/bin/cm-cust-view; SQZ=$R/as-apps/da-data/db-data-back/zig-out/bin/db-data-back; RVZ=$R/as-apps/da-data/rv-reti-poli/zig-out/bin/rv-reti-poli; WRZ=$R/as-apps/mn-moni/wr-repo-week/zig-out/bin/wr-repo-week; PPZ=$R/as-apps/mk-mark/pp-post-send/zig-out/bin/pp-post-send; RFZ=$R/as-apps/mk-mark/pr-prod-rank/zig-out/bin/pr-prod-rank; YTZ=$R/as-apps/mk-mark/yt-vide-seoz/zig-out/bin/yt-vide-seoz; PXZ=$R/as-apps/de-desi/px-imag-batc/zig-out/bin/px-imag-batc; SEED=$HOME/.zz-base-part/as-apps/ws-webs/sc-scra-webs/seeds.txt;SSS=$R/as-apps/os-syst/ss-star-shut
+dirz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); R=$(cd "$dirz/.." && pwd); WOZ=$R/as-apps/os-syst/wo-work-mode/zig-out/bin/wo-work-mode; SCRA=$R/as-apps/ws-webs/sc-scra-webs/zig-out/bin/sc-scra-webs; FBZ=$R/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs; ZAZ=$R/as-apps/ch-chat/za-zalo-webs/zig-out/bin/za-zalo-webs; ZLZ=$R/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess; VCZ=$R/as-apps/ai-mind/vi-text-clea/zig-out/bin/vi-text-clea; PBZ=$R/as-apps/op-oper/pb-prod-bund/zig-out/bin/pb-prod-bund; MBZ=$R/as-apps/op-oper/mb-medi-bund/zig-out/bin/mb-medi-bund; DDZ=$R/as-apps/op-oper/dd-dupe-find/zig-out/bin/dd-dupe-find; PTZ=$R/as-apps/op-oper/pt-prod-temp/zig-out/bin/pt-prod-temp; PMZ=$R/as-apps/op-oper/pm-prod-mast/zig-out/bin/pm-prod-mast; PDZ=$R/as-apps/dc-docs/pd-prod-desc/zig-out/bin/pd-prod-desc; PQZ=$R/as-apps/mk-mark/pq-prod-queu/zig-out/bin/pq-prod-queu;DAZ=$R/as-apps/da-data/da-loca-clou/zig-out/bin/da-loca-clou; DRZ=$R/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv; SLZ=$R/as-apps/ch-chat/sl-tick-time/zig-out/bin/sl-tick-time; HBZ=$R/as-apps/mn-moni/hb-apps-stat/zig-out/bin/hb-apps-stat; AXZ=$R/as-apps/mn-moni/ax-aler-dedu/zig-out/bin/ax-aler-dedu; GPZ=$R/as-apps/ch-chat/gp-chat-dige/zig-out/bin/gp-chat-dige; CMZ=$R/as-apps/sa-sale/cm-cust-view/zig-out/bin/cm-cust-view; SQZ=$R/as-apps/da-data/db-data-back/zig-out/bin/db-data-back; RVZ=$R/as-apps/da-data/rv-reti-poli/zig-out/bin/rv-reti-poli; WRZ=$R/as-apps/mn-moni/wr-repo-week/zig-out/bin/wr-repo-week; PPZ=$R/as-apps/mk-mark/pp-post-send/zig-out/bin/pp-post-send; RFZ=$R/as-apps/mk-mark/pr-prod-rank/zig-out/bin/pr-prod-rank; YTZ=$R/as-apps/mk-mark/yt-vide-seoz/zig-out/bin/yt-vide-seoz; SEED=$HOME/.zz-base-part/as-apps/ws-webs/sc-scra-webs/seeds.txt;SSS=$R/as-apps/os-syst/ss-star-shut
 GLZ=$R/as-apps/dv-deve/gl-gitl-webs/zig-out/bin/gl-gitl-webs
 GHZ=$R/as-apps/dv-deve/gh-gith-webs/zig-out/bin/gh-gith-webs
 GCZ=$R/as-apps/in-inte/gc-ggcr-webs/zig-out/bin/gc-ggcr-webs
@@ -32,6 +32,7 @@ case "$1" in
 wipz-sync) exec "$CMDS_MISE" exec -- "$WOZ" wipz --live ;;
 docs-sync) exec "$CMDS_MISE" exec -- "$WOZ" docs sync --live ;;
 secr-sync) exec "$CMDS_MISE" exec -- "$WOZ" secr sync --live ;;
+part-sync) exec "$CMDS_MISE" exec -- "$WOZ" part sync --live ;;
 code-sync) exec "$CMDS_MISE" exec -- "$WOZ" sync --live ;;
 home-beat) exec "$CMDS_MISE" exec -- "$WOZ" beat --live ;;
 home-bkup-stat) exec "$CMDS_MISE" exec -- "$WOZ" bkup stat --live ;;
@@ -94,7 +95,7 @@ bund-chek) exec "$CMDS_MISE" exec -- "$PBZ" chek --nich cars ;;
 bund-cars) "$CMDS_MISE" exec -- "$PBZ" bund --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$MBZ" link --nich cars --live; rc2=$?; "$CMDS_MISE" exec -- "$MBZ" copy --nich cars --live; rc3=$?; "$CMDS_MISE" exec -- "$MBZ" dele --nich cars --live; rc4=$?; "$CMDS_MISE" exec -- "$DDZ" hash --nich cars --live; rc5=$?; "$CMDS_MISE" exec -- "$DDZ" find --nich cars --live; rc6=$?; exit $(( rc1 != 0 ? rc1 : rc2 != 0 ? rc2 : rc3 != 0 ? rc3 : rc4 != 0 ? rc4 : rc5 != 0 ? rc5 : rc6 )) ;;
 spec-cars) "$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$PTZ" spec find --nich cars --live; rc2=$?; [ "$rc2" = 4 ] && rc2=0; "$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --live; rc3=$?; exit $(( rc1 != 0 ? rc1 : rc2 != 0 ? rc2 : rc3 )) ;;
 prod-cars) "$CMDS_MISE" exec -- "$PMZ" impo --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$PMZ" quot --nich cars --live; rc2=$?; [ "$rc2" = 4 ] && rc2=0; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
-desc-cars) exec "$CMDS_MISE" exec -- "$DEZ" draf --nich cars --live ;;
+desc-cars) exec "$CMDS_MISE" exec -- "$PDZ" draf --nich cars --live ;;
 queu-cars) exec "$CMDS_MISE" exec -- "$PQZ" runz --nich cars --live ;;
 loca-clou) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
 loca-driv) exec "$CMDS_MISE" exec -- "$DRZ" sync --live ;;
@@ -109,7 +110,6 @@ repo-week) exec "$CMDS_MISE" exec -- "$WRZ" make --live ;;
 post-cars) exec "$CMDS_MISE" exec -- "$PPZ" runz --nich cars ;;
 rank-cars) exec "$CMDS_MISE" exec -- "$RFZ" runz --nich cars --live ;;
 seoz-cars) exec "$CMDS_MISE" exec -- "$YTZ" runz --nich cars --live ;;
-conv-cars) exec "$CMDS_MISE" exec -- "$PXZ" runz --nich cars --live ;;
 face-scra) exec "$CMDS_MISE" exec -- "$FBZ" read feed --live --acct all ;;
 zalo-scra) "$CMDS_MISE" exec -- "$ZAZ" run read --live --acct all; rc1=$?; "$CMDS_MISE" exec -- "$ZAZ" feed --live --acct all; rc2=$?; [ "$rc2" = 3 ] && rc2=0; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
 skil-copy) exec bash "$R/as-apps/ai-mind/sk-skil-tool/sh-bins-inst.sh" ;;

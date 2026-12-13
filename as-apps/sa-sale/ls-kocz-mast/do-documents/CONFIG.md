@@ -5,7 +5,7 @@
 |---|---|
 | Name | ls-kocz-mast |
 | Exe | `zig-out\bin\ls-kocz-mast.exe` |
-| Config file | `aa-conf-main.json`, next to the exe or given with `--conf` |
+| Config file | `aa-conf-main.json`, next to the exe or given with `--conf` | The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 | Data folder | see Data folder below |
 
 ## Settings

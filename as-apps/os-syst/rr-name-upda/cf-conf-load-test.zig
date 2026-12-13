@@ -22,7 +22,7 @@ test "every skip key defaults to true except enco_vari (D12)" {
 const dflt: cfgz.Conf = .{};
 try std.testing.expect(dflt.skip_bina and dflt.skip_arch and dflt.skip_sign_hash and dflt.skip_othe_user);
 try std.testing.expect(dflt.skip_syst_owne and dflt.skip_runn_proc and dflt.skip_sync_remo and dflt.skip_pack_mana);
-try std.testing.expect(dflt.skip_comp_part and dflt.skip_urls_exte and dflt.skip_gitz_hist);
+try std.testing.expect(dflt.skip_comp_part and dflt.skip_urls_exte and dflt.skip_gitz_hist and dflt.skip_hist_file);
 try std.testing.expect(!dflt.skip_enco_vari);
 }
 test "a partial file overrides only what it names" {

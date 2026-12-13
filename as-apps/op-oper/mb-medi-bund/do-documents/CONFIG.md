@@ -4,12 +4,12 @@
 | | |
 |---|---|
 | File | `E:\zz-base-home\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe` |
-| Run | `mb-medi-bund <stat|link|copy|dele|chek|show> [--nich id] [--live] [--max N] [--gone] [--moved] [--json] [--conf file]` |
+| Run | `mb-medi-bund <stat|link|copy|dele|chek|show> [--nich id] [--live] [--max N] [--gone] [--moved] [--only hashes] [--json] [--conf file]` |
 | Output | one line per command, or one JSON document with `--json` |
 | Built with | Zig 0.17.0, SQLite 3.54.1 (built in) |
 
 ## Settings
-File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing file = the defaults below. An unknown key stops the app (exit 2).
+File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing file = the defaults below. An unknown key stops the app (exit 2). The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 | name | does | default | allowed |
 |---|---|---|---|
 | data_loca_wind | data root on Windows | `E:\.zz-base-part` | a folder |
@@ -31,9 +31,8 @@ File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing f
 | pace_shor_mill | usual wait between downloads (ms) | 2500 | 500-60000 |
 | pace_long_mill | long wait, now and then (ms) | 20000 | pace_shor_mill-600000 |
 | pace_long_pcnt | share of long waits (%) | 20 | 1-50 |
-| dele_aged_hour | `dele` moves a file once its first download is older than this (hours) | 24 | 1-8760 |
-| dele_root_wind | trash folder on Windows (`dele` moves files here; a cleaner deletes them later) | `E:\zz-base-home\zz-dele-auto` | a folder |
-| dele_root_unix | trash folder on Linux and macOS | `~/zz-base-home/zz-dele-auto` | a folder |
+| dele_aged_hour | `dele` deletes a file for good once its first download is older than this (hours) | 24 | 1-8760 |
+| jpeg_qual | JPEG quality of a converted JPEG XL photo | 90 | 50-100 |
 
 ## Input
 Read-only, in your partner folder (`<data root>\pn-part-data\<part_fold>\<part_iden>\APPs-zzOWN.com\`):
@@ -45,12 +44,12 @@ Read-only, in your partner folder (`<data root>\pn-part-data\<part_fold>\<part_i
 | table | holds |
 |---|---|
 | bund | one row per bundle: seller, times, status (`done`, `noca`), repost of, whose media it shows, listing or not |
-| medi | one row per media item: link, kind, status (`new`, `done`, `fail`, `gone`), tries, file, sha256, size, type, when `dele` moved its file (0 = still here) |
+| medi | one row per media item: link, kind, status (`new`, `done`, `fail`, `gone`), tries, file, sha256, size, type, when `dele` deleted its file (0 = still here) |
 | fetc | one row per download: time, result code, bytes, milliseconds |
 | bund_medi (view) | each bundle with its media (a repost with none: its first post's) |
 | bund_fina (view) | bund + media and copied counts |
-| file_list (view) | every saved file still here (not moved by `dele`) |
-Files: `op-oper\mb-medi-bund\data\<id>\<2 letters>\<sha256>.<ext>`. `dele` moves them to the same path under the trash folder: `<trash>\pn-part-data\<part_fold>\<part_iden>\APPs-zzOWN.com\op-oper\mb-medi-bund\data\<id>\...`.
+| file_list (view) | every saved file still here (not deleted by `dele`) |
+Files: `op-oper\mb-medi-bund\data\<id>\<2 letters>\<sha256>.<ext>`. `dele` deletes them there for good.
 
 ## Files
 `run-link.lock` / `run-copy.lock` (copy and dele) in the output folder during a run. `data\<id>\tmpz\*.part` while a file downloads.

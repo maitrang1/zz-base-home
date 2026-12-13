@@ -1,7 +1,7 @@
 # CONFIG
 
 ## Program
-- File: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`.
+- File: `aa-conf-main.json`, found beside the app (two folders up from the exe) or given with `--conf <file>`. The installed copy in `~/.zz-base-bins` reads the one in the repo app folder.
 - Run: `ai-labe-stam help`
 - Output: the stamped text on screen; with `--live` also one line in `stam-audi.ndjson`.
 - Built with: Zig 0.17.0, no extra parts.
