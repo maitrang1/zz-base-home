@@ -22,6 +22,7 @@
 | ...<name>.drop | also leave out products with no listed value | false | true, false (needs only_list) |
 | ...<name>.unit | divides the value before ranging | 1 | 1 or more |
 | desc.ai_on | `desc` rewrites with AI (off: source wording, your contact and lines) | false | true, false |
+| desc.prompt | your writing instruction for the AI, one line per item; the number rules and checks stay | built-in instruction | list, up to 4000 characters |
 | desc.tone | writing style for the AI | friendly, clear, short | text |
 | desc.contact | contact part of the last line; empty = `desc` skips the partner | empty | one line |
 | desc.opening, desc.closing | your own lines before and after | empty | text |

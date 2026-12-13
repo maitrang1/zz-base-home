@@ -2,7 +2,7 @@
 ## 2026-12-13
 ### 0.4.0
 - New command `desc`: each partner's own sale title and description for their cars, rewritten by AI, with their contact, saved to `desc-cars.txt`.
-- New settings `desc` (per partner) and `smar` (AI tools).
+- New settings `desc` (per partner) and `smar` (AI tools). `desc.prompt` holds your own writing instruction for the AI.
 
 ### 0.3.1
 - Empty leftover records (no live post, no brand or model) are no longer counted as products.
