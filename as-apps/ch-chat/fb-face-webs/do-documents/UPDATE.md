@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-14 (slow publish)
+Fixed: `list-cars` waited only 6 seconds after Publish, so a listing that went up could be reported as unsure. It now waits up to 90 seconds.
+
 ## 2026-12-14 (covered window)
 Fixed: a run could stop with a timeout when the Chrome window was covered or minimized. Chrome now keeps working in the background.
 

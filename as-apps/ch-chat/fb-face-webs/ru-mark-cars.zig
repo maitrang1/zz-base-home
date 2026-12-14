@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const task = @import("ru-task-runn.zig"); const flow = @import("ru-flow-runz.zig"); const pack = @import("ut-loca-pack.zig");
 // Facebook refuses a price of 1,000,000,000 and over typed in full: sellers drop the last three zeros
-const CF = .{ .big = 1_000_000_000, .kilo = 1000, .form = 1500, .sugg = 1500, .phot = 5000, .next = 3000 };
+const CF = .{ .big = 1_000_000_000, .kilo = 1000, .form = 1500, .sugg = 1500, .phot = 5000, .next = 3000, .done = 90000 };
 pub fn priceTyped(allo: std.mem.Allocator, price: []const u8) ![]const u8 { const num = std.fmt.parseInt(u64, price, 10) catch return error.BadUsage; return if (num >= CF.big) std.fmt.allocPrint(allo, "{d}", .{num / CF.kilo}) else price; }
 // a screenshot is a help, never a reason to fail
 fn shot(ctx: *task.Ctx) void { if (ctx.statd.len == 0) return; shotSave(ctx) catch |err| task.say(ctx, "no screenshot: {s}", .{@errorName(err)}); }
@@ -28,7 +28,7 @@ try frm.pick("cars_body", args.body); try frm.pick("cars_cond", args.cond); try 
 if (args.desc.len > 0) try frm.text(ctx.conf.labl_mark_desc, args.desc);
 try frm.add(.{ .op = .wait, .ms = CF.phot }); try frm.add(.{ .op = .click, .labs = frm.labs("mark_next") }); try frm.add(.{ .op = .wait, .ms = CF.next });
 var itr = std.mem.splitScalar(u8, args.tick, '|'); while (itr.next()) |one| { if (one.len > 0) try frm.add(.{ .op = .toggle, .labs = try ctx.aren.dupe([]const u8, &.{one}), .text = "on" }); }
-if (args.rehearse) { try frm.add(.{ .op = .hover, .labs = ctx.conf.labl_mark_subm }); } else { try frm.add(.{ .op = .click, .labs = ctx.conf.labl_mark_subm, .commit = true }); try frm.add(.{ .op = .expect, .labs = ctx.conf.labl_mark_done }); }
+if (args.rehearse) { try frm.add(.{ .op = .hover, .labs = ctx.conf.labl_mark_subm }); } else { try frm.add(.{ .op = .click, .labs = ctx.conf.labl_mark_subm, .commit = true }); try frm.add(.{ .op = .expect, .labs = ctx.conf.labl_mark_done, .ms = CF.done }); }
 return frm.list.items; }
 pub fn carsRun(ctx: *task.Ctx, args: task.Args) !task.Out { for ([_][]const u8{ args.year, args.make, args.model, args.km, args.body, args.cond, args.fuel, args.trans, args.price, args.photo }) |one| { if (one.len == 0) return error.BadUsage; }
 const titl = try std.fmt.allocPrint(ctx.aren, "{s} {s} {s}", .{ args.year, args.make, args.model }); const what = try std.fmt.allocPrint(ctx.aren, "{s} car \"{s}\" for {s}", .{ if (args.rehearse) "rehearse" else "list", titl, args.price }); const stps = try stepsOf(ctx, args);
