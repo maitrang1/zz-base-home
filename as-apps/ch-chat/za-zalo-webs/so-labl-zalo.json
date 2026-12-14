@@ -4,6 +4,7 @@
 "mesg_boxz": {"role": "textbox", "vi": ["Nhập @, tin nhắn tới", "Nhập tin nhắn"], "en": ["Type @, message to"]},
 "send_butt": {"role": "button", "vi": ["Gửi", "Gửi tin nhắn"], "en": ["Send"]},
 "atta_butt": {"role": "button", "vi": ["Đính kèm file", "Gửi file"], "en": ["Attach file"]},
+"phot_butt": {"role": "button", "vi": ["Gửi hình ảnh", "Gửi ảnh"], "en": ["Send photos", "Send images"]},
 "stic_butt": {"role": "button", "vi": ["Nhãn dán"], "en": ["Sticker"]},
 "stic_sear": {"role": "textbox", "vi": ["Tìm nhãn dán"], "en": ["Search stickers"]},
 "stic_item": {"role": "button", "vi": ["Sticker"], "en": ["Sticker"]},
@@ -89,6 +90,7 @@
 },
 "real": {
 "dom_read": true,
+"phot_sel": "#messageViewScroll img",
 "msg_sel": "#messageViewScroll div.text-message__container, #messageViewScroll div.link-message",
 "id_atr": "data-id",
 "dir_atr": ".chat-item.me",
@@ -110,6 +112,7 @@
 "group": {"rest": [], "chat": ["grou_butt"]},
 "forward": {"rest": [], "chat": ["forw_butt"]},
 "file": {"rest": [], "chat": ["atta_butt"]},
+"album": {"rest": [], "chat": ["phot_butt"]},
 "sticker": {"rest": [], "chat": ["stic_butt"]},
 "react": {"rest": [], "chat": []},
 "friends": {"rest": [], "chat": ["frie_butt", "addf_butt", "mreq_butt"]},
