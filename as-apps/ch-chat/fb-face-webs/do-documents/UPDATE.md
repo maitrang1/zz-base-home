@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-14 (covered window)
+Fixed: a run could stop with a timeout when the Chrome window was covered or minimized. Chrome now keeps working in the background.
+
 ## 2026-12-14 (UK English car form)
 Fixed: `list-cars` stopped at the first field on a UK English Facebook, where the vehicle type is called "Car/van".
 Fixed: `list-cars` waits for a location suggestion that names the city, picks it, and checks Facebook accepted it. If not, it retries with the arrow and Enter keys (3 tries), then stops without publishing.
