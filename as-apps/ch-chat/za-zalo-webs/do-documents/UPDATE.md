@@ -1,7 +1,9 @@
 # Updates
 
 ## 2026-12-14 (album)
-Added: `run album <chat> <photo> ...` sends many photos as one album and counts as one upload. Not yet proven on real Zalo.
+Added: `run album <chat> <photo> ...` sends many photos as one album and counts as one upload. Proven on real Zalo (17 photos).
+Fixed: the photo button on real Zalo is found by its icon.
+Fixed: an album that never started can be sent again, and `--again` repeats an unconfirmed one.
 
 ## 2026-12-14 (0.1.1)
 Fixed: on real Zalo, a chat found only by search was reported "chat not found".

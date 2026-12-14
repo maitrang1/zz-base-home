@@ -39,7 +39,7 @@ test "unsaved photos wait, a .check.txt is left alone, --code sends an old car o
 try rig.car("cars_wait", 2, "new"); try rig.put(OWN ++ "/op-oper/pp-prod-part/data/raw-cars/cars_addr.check.txt", "has an address"); const res = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 0), rcOf(res)); try has(res.stdout, "\"waiting\":1"); try T.expectEqualStrings("", try rig.calls());
 const one = try rig.run(&.{ "--code", "cars_old", "--live" }); try T.expectEqual(@as(u8, 0), rcOf(one)); try has(try rig.calls(), "text of cars_old"); const twic = try rig.run(&.{ "--code", "cars_old", "--live" }); try T.expectEqual(@as(u8, 3), rcOf(twic)); }
 test "a cap or block is tried again; an unconfirmed album holds all automatic sending" { var rig: Rig = undefined; try rig.up(); defer rig.down(); try rig.conf(4); _ = try rig.run(&.{"--live"}); try rig.car("cars_aa", 1, "done");
-const block = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 4), rcOf(block)); try rig.conf(1); const bad = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 1), rcOf(bad)); try has(bad.stdout, "not confirmed");
+const block = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 4), rcOf(block)); try rig.conf(1); const bad = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 1), rcOf(bad)); try has(bad.stdout, "--code cars_aa --again");
 try rig.conf(0); const before = try rig.calls(); const held = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 4), rcOf(held)); try has(held.stdout, "held: cars_aa"); try T.expectEqualStrings(before, try rig.calls());
 const fix = try rig.run(&.{ "--code", "cars_aa", "--again", "--live" }); try T.expectEqual(@as(u8, 0), rcOf(fix)); try has(fix.stdout, "\"state\":\"sent\""); }
 // =======================___THIS_IS_THE_END___=======================

@@ -90,7 +90,8 @@
 },
 "real": {
 "dom_read": true,
-"phot_sel": "#messageViewScroll img",
+"phot_sel": "#messageViewScroll img:not(.default-react-icon-thumb):not([data-ava-uid])",
+"phot_btn_sel": "#chat-box-bar-id .chat-box-toolbar i.fa-Photo_24_Line",
 "msg_sel": "#messageViewScroll div.text-message__container, #messageViewScroll div.link-message",
 "id_atr": "data-id",
 "dir_atr": ".chat-item.me",
