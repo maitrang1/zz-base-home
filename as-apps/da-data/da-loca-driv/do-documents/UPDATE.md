@@ -1,5 +1,10 @@
 # What changed
 
+## 2026-12-14
+Fixed: a file changed in the last few seconds before a run was filed away in Drive as deleted, then sent again with a new link. It now stays put until the next run.
+Fixed: when a replaced copy (for example a Sheet that grew too big) failed mid-upload, the old copy stayed shared in Drive for good. It is now filed away first.
+Fixed: a very slow call that timed out could crash the run.
+
 ## 2026-12-06
 Fixed: the partner now gets one share on the whole `APPs-zzOWN.com` folder, not just `ch-chat`. The refusal was Google's limit of 5 levels of folders under one shared folder, not a hidden item.
 Changed: the app shares a root before it uploads into it, so a new tree is shared while it is shallow and everything added later comes with it. A refused share no longer stops the run: it counts one failure and the files still upload.
