@@ -29,6 +29,8 @@
 | desc.chan | which pd-prod-desc channel to start from | shor | channel id |
 | desc.blan | keep blank lines; false = none, in the text and in `desc-<niche>.txt` | true | true, false |
 | desc.cont | add the last line (price, contact, code); false = no last line, `desc.contact` not needed | true | true, false |
+| desc.raw_tail | closing part that `raw` adds, such as `Lh: 0900_000_000`; empty = `raw` skips the partner | empty | one line |
+| desc.raw_join | what `raw` puts between the seller lines | `, ` | text |
 | smar.chai_orde | AI tools in order | ["clau", "llam"] | clau, llam |
 | smar.clau_exec, smar.llam_exec | program names or paths | claude, llama-cli | text |
 | smar.clau_argz, smar.llam_argz | their arguments; `{p}` = the prompt, else it goes on input | see file | list |
@@ -54,4 +56,4 @@ pm-prod-mast and za-zalo-mess databases of the pool partner, and the shared pt-p
 `pp-prod-part-<niche>.db`, view `memb_fina` (private code, public code, category, value).
 
 ## Files
-`desc-<niche>.txt`: the current sale texts, ready to copy. `run-part.lock` or `run-desc.lock` while a live run works.
+`desc-<niche>.txt`: the current sale texts, ready to copy. `raw-<niche>/`: one editable text file per car from `raw` (`<code>.check.txt` = read it for an address first). `run-part.lock`, `run-desc.lock` or `run-raw.lock` while a live run works.

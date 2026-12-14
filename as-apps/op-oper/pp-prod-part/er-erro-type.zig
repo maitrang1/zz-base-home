@@ -6,7 +6,7 @@
 // ===================================================================
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoPartConf, error.NoNich, error.NoCate, error.NoShow, error.NoBuild, error.NoCont => CF.usag, error.Locked, error.NoPm, error.PmSchema, error.NoZalo, error.ZaloSchema, error.NoSpec, error.SpecSchema, error.OutSchema, error.NoCopy, error.CopySchema => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoPartConf, error.NoNich, error.NoCate, error.NoShow, error.NoBuild, error.NoCont, error.NoTail => CF.usag, error.Locked, error.NoPm, error.PmSchema, error.NoZalo, error.ZaloSchema, error.NoSpec, error.SpecSchema, error.OutSchema, error.NoCopy, error.CopySchema, error.NoBund, error.BundSchema => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: pp-prod-part help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json (or --part/--fold) has a bad or unknown value", .fixz = "fix the key named above" },
@@ -25,6 +25,9 @@ error.NoSpec => .{ .what = "no spec sheet DB", .whyz = "a spec: category reads p
 error.SpecSchema => .{ .what = "the pt-prod-temp DB has an unknown shape", .whyz = "table spec, spev or a needed column is missing", .fixz = "update pp-prod-part to match pt-prod-temp" },
 error.OutSchema => .{ .what = "our DB is not usable", .whyz = "it is not a pp-prod-part DB, or its schema is newer than this app", .fixz = "update pp-prod-part, or move that file aside by hand" },
 error.NoCont => .{ .what = "partner skipped: no contact", .whyz = "desc.contact is empty, and another number must not go on this partner's cars", .fixz = "set desc.contact in this partner's aa-conf-main.json" },
+error.NoTail => .{ .what = "partner skipped: no closing part", .whyz = "desc.raw_tail is empty, so no phone would be added", .fixz = "set desc.raw_tail in this partner settings file" },
+error.NoBund => .{ .what = "no bundle DB", .whyz = "the pb-prod-bund DB of the pool and niche is missing", .fixz = "run pb-prod-bund bund --nich <id> --live first" },
+error.BundSchema => .{ .what = "the pb-prod-bund DB has an unknown shape", .whyz = "table bund_mess or a needed column is missing", .fixz = "update pp-prod-part to match pb-prod-bund" },
 error.NoCopy => .{ .what = "no sale copy", .whyz = "the pd-prod-desc DB of the pool and niche is missing", .fixz = "run pd-prod-desc draf --nich <id> --live first" },
 error.CopySchema => .{ .what = "the pd-prod-desc DB has an unknown shape", .whyz = "view copy_fina or a needed column is missing", .fixz = "update pp-prod-part to match pd-prod-desc" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }

@@ -1,5 +1,10 @@
 # Updates
 ## 2026-12-14
+### 0.7.0
+- New command `raw`: the seller's own words, phone and address removed, on one line with your closing part, one editable file per car in `raw-cars`. Files are never written over.
+- New settings `desc.raw_tail` and `desc.raw_join`.
+
+## 2026-12-14
 ### 0.6.0
 - New: `--pool pa_..:aNNN/bNNN/cNNN` uses that partner's own cars and categories. For another partner, `desc.contact` from the main settings is left empty; set it in that partner's settings file.
 
