@@ -63,7 +63,7 @@ prod_cars() {
 prod_part() {
 "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --pool "$pool" --live; keep
 [ "$acct" = a001 ] || return 0
-"$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live; keep
+"$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live; keep
 }
 desc_cars() {
 "$CMDS_MISE" exec -- "$PDZ" draf --nich cars --pool "$pool" --live; keep

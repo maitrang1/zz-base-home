@@ -82,7 +82,7 @@ chk "desc-cars: draf for account 1" grep -q -x "mise exec -- $pdx draf --nich ca
 chk "desc-cars: draf for account 2" grep -q -x "mise exec -- $pdx draf --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
 chk "desc-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
 FAKE_RC=5 run desc-cars; chk "desc-cars exits with the first failure" test $? -eq 5; chk "desc-cars still runs the last account after a failure" grep -q -x "mise exec -- $pdx draf --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
-run prod-part; chk "the second partner runs once" test "$(grep -c -- ' --part ' "$logz")" = 1; chk "prod-part feeds the second partner" grep -q -x "mise exec -- $ppx runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live" "$logz"
+run prod-part; chk "the second partner runs once" test "$(grep -c -- ' --part ' "$logz")" = 1; chk "prod-part feeds the second partner" grep -q -x "mise exec -- $ppx runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live" "$logz"
 FAKE_RC=2 run text-cars; chk "text-cars: a sync exit 2 still fails" test $? -eq 2
 FAKE_RC=4 run spec-cars; chk "spec-cars: a sync exit 4 still fails" test $? -eq 4
 mv "$acc" "$acc.off"; run text-cars 2>/dev/null; chk "a missing account list is an error" test $? -eq 2; mv "$acc.off" "$acc"

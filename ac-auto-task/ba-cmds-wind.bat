@@ -227,7 +227,7 @@ rem the account's own categories; the first partner also feeds one more partner'
 call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --pool %~1 --live
 call :keep
 if not "%~2"=="a001" exit /b 0
-call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live
 call :keep
 exit /b 0
 :desc-cars

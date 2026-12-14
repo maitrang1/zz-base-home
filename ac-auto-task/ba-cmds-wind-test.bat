@@ -131,7 +131,7 @@ if "%errorlevel%"=="5" (call :ok "desc-cars exits with the first failure") else 
 findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars still runs the last account after a failure" || call :bad "desc-cars still runs the last account after a failure"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" prod-part
-findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part feeds the second partner once" || call :bad "prod-part feeds the second partner once"
+findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part feeds the second partner once" || call :bad "prod-part feeds the second partner once"
 for /f %%n in ('findstr /c:" --part " "%LOGZ%" ^| %SystemRoot%\System32\find.exe /c /v ""') do if "%%n"=="1" (call :ok "the second partner runs once") else (call :bad "the second partner runs once")
 set "FAKE_RC=2" & type nul > "%LOGZ%"
 call "%DISP%" text-cars
