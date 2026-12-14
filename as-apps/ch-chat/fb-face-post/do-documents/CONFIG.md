@@ -13,14 +13,14 @@
 | run_maxz | posts per live run | 3 | 1-20 |
 | gap_secs_minz, gap_secs_maxz | pause between posts, seconds | 60, 180 | 0-3600 |
 | rest_mins | wait after a block | 60 | 0-1440 |
-| tick_maxz | groups ticked in one listing | 10 | 0-20 |
+| tick_maxz | groups ticked in one listing | 10 | 1-20 |
 | media_maxz | files per post | 10 | 1-30 |
 | media_mbyt_maxz | largest file, MB | 100 | 1-1024 |
 | text_maxz | longest text, bytes | 8000 | 1-20000 |
 | utcz_mins | your time zone, minutes from UTC | 420 | -720 to 840 |
 | list_maxz | rows shown | 50 | 1-1000 |
 
-Each partner in `part_list`: `iden` (partner id) · `fold` (like `a000/b000/c000`) · `acct` (fb-face-webs account, empty = main) · `page_url` · `loca` (Marketplace location) · `regi` (your region).
+Each partner in `part_list`: `iden` (partner id) · `fold` (like `a000/b000/c000`) · `acct` (one fb-face-webs account, empty = main) · `page_url` · `loca` (Marketplace location) · `regi` (your region).
 
 ## Input
 - Text file, UTF-8.

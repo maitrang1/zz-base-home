@@ -53,6 +53,7 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe settle
 | Message | Fix |
 |---|---|
 | a post is unsure | "Fix an unsure post", above |
+| fb-face-webs did not start | Build fb-face-webs, or fix `fbzz_exez_*`; then run again |
 | fb-face-webs is blocked | Run `fb-face-webs status`; wait, log in, or give consent |
 | had posted it earlier | Same text and file names as before: rename the file or change the text |
 | no group to use | Add groups to `grou-list.json` or check `--tag` |

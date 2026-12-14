@@ -2,7 +2,7 @@
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: Build script: exe, dist targets, auto-found tests
 // Flo: CF consts > exe module > run step > dist-dev 3 targets > scan root for *-test.zig > one test run each
-// I/O: sibling *.zig (project root) + -Doptimize (CLI) > zig-out/bin/pp-post-send(.exe), zig-out/dist/<os>-<arch>/, test run
+// I/O: sibling *.zig (project root) + -Doptimize (CLI) > zig-out/bin/fb-face-post(.exe), zig-out/dist/<os>-<arch>/, test run
 // Run: zig build | zig build test | zig build dist-dev
 // ===================================================================
 const std = @import("std"); const Targ = std.Build.ResolvedTarget; const Opti = std.builtin.Optimize;
