@@ -1,7 +1,7 @@
 # CONFIG: za-zalo-mess
 
 ## Program
-File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe). Missing file = defaults. An unknown key stops the program. Run `E:\zz-base-home\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe help` for commands. Built with Zig 0.17.0.
+File `aa-conf-main.json` in the app folder (found up to 2 folders above the exe) holds the app-wide settings; a missing file = defaults. Each partner has its own `aa-conf-<acct>.json` with `part_iden`, `part_fold` and `acct_list`; pick it with `--conf aa-conf-a001.json` (a bare name is found beside the main file). Its keys win over the main file. An unknown key stops the program. Run `E:\zz-base-home\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe help` for commands. Built with Zig 0.17.0.
 
 ## Settings
 | name | does | default | allowed |

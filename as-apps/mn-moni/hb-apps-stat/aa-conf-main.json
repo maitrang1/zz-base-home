@@ -9,7 +9,9 @@
 "tool_secs": 30,
 "list_maxz": 100,
 "appz_list": {
-"za-zalo-mess": {"path": "as-apps/ch-chat/za-zalo-mess", "argz": ["status", "--json"]},
+"za-zalo-mess": {"path": "as-apps/ch-chat/za-zalo-mess", "argz": ["status", "--json", "--conf", "aa-conf-a001.json"]},
+"za-zalo-mess-a002": {"path": "as-apps/ch-chat/za-zalo-mess", "argz": ["status", "--json", "--conf", "aa-conf-a002.json"]},
+"za-zalo-mess-a011": {"path": "as-apps/ch-chat/za-zalo-mess", "argz": ["status", "--json", "--conf", "aa-conf-a011.json"]},
 "vi-text-clea": {"path": "as-apps/ai-mind/vi-text-clea", "argz": ["stat", "--json"]},
 "pb-prod-bund": {"path": "as-apps/op-oper/pb-prod-bund", "argz": ["stat", "--nich", "cars", "--json"]},
 "mb-medi-bund": {"path": "as-apps/op-oper/mb-medi-bund", "argz": ["stat", "--nich", "cars", "--json"]},

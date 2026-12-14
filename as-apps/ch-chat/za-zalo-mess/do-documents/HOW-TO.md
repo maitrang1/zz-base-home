@@ -4,7 +4,7 @@ Every command below is one line. Replace nothing; copy and run it.
 Short name used here: `zl` = `E:\zz-base-home\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe`
 
 ## Set your partner and accounts
-Open `aa-conf-main.json` and fill `part_iden` (the partner id from `pn-part-dire`) and `part_fold` (the `fold` shown by `pn-part-dire view <email>`). Every command except `help` stops with `partner not set` until both are filled.
+Make one file per partner, `aa-conf-<acct>.json` (for example `aa-conf-a001.json`), with `part_iden` (the partner id from `pn-part-dire`), `part_fold` (the `fold` shown by `pn-part-dire view <email>`) and `acct_list`. `aa-conf-main.json` keeps only the app-wide settings. Add `--conf aa-conf-a001.json` to every command below except `help`; without it they stop with `partner not set`.
 `acct_list` lists your Zalo accounts, one 4-character alias each (default `["a001"]`). With more than one account, add `--acct <alias>` to `login`, `probe`, `shape` and `migr`. `watch` and `backfill` go through all accounts in turn (`watch` then needs `--max-checks N`).
 
 ## Accept the risk
@@ -123,7 +123,7 @@ How to read it:
 ## When something goes wrong
 | Message | What to do |
 |---|---|
-| partner not set | fill `part_iden` and `part_fold` in `aa-conf-main.json` |
+| partner not set | add `--conf aa-conf-<acct>.json` |
 | risk not accepted | run `zl setup --yes` |
 | login needed | run `zl login` and scan the QR |
 | halted | open Zalo yourself, clear the lock or captcha, run again |

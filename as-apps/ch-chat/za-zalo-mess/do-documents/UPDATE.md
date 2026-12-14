@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-14 (one file per partner)
+Changed: `aa-conf-main.json` now holds only app-wide settings. Each partner has `aa-conf-<acct>.json` (partner and accounts), picked with `--conf`; without it, commands stop with `partner not set`.
+
 ## 2026-12-10 (catch-up after the PC was off)
 Fixed: messages that Zalo filled in a few minutes after the first check could be skipped for good. After a pause of more than 15 minutes the app now stays in catch-up for 3 hours and re-reads every chat back to the last good check minus 24 hours.
 Added: before the first read the app waits until the chat counts stop changing (45 seconds at most, 120 while catching up).
