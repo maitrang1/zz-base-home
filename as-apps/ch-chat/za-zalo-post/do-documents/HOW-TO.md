@@ -30,11 +30,38 @@ Add `--again`. Groups that got it less than 2 hours ago are left alone.
 ## Stop a run
 Create a file named `stop` in your partner folder. Remove it before the next run.
 
-## Put a post in your diary
+## Send a post to your own cloud chat
+```
+za-zalo-post clou --part PA --text post.txt --medi a.jpg --live
+```
+
+## Post to your profile page (Nhật ký)
+This drives the Zalo app on your own Android phone through a USB cable. iPhone does not work.
+
+Set up once:
+1. Install Android platform-tools on the computer. Windows: `winget install Google.PlatformTools`. Others: [download](https://developer.android.com/tools/releases/platform-tools).
+2. On the phone, turn on Developer options, then USB debugging.
+3. Plug the phone in and accept the prompt on it.
+4. Install [ADBKeyBoard](https://github.com/senzhk/ADBKeyBoard) on the phone. It lets the computer type Vietnamese. Your own keyboard comes back after each post; if it does not, switch it in the phone settings.
+5. Run `adb devices`, then put the id it shows in `phone_iden` for your partner.
+
+Check the screen steps (do this first, and after a Zalo update):
+1. Unlock the phone and open Zalo.
+2. List what is on screen. This taps nothing:
+```
+za-zalo-post prof --part PA --probe
+```
+3. Rehearse. It fills the post and stops before the post button:
+```
+za-zalo-post prof --part PA --text post.txt --medi a.jpg --try
+```
+4. If it says the screen did not match, fix that step's words in `diar_steps`. The screen it saw is saved as `prof-screen.xml` in your partner folder. The words shipped with the app have not been checked on a real phone.
+
+Post:
 ```
 za-zalo-post prof --part PA --text post.txt --medi a.jpg --live
 ```
-Then on your phone, open your cloud chat and share the message and photos to Nhật ký.
+Keep the phone unlocked and do not touch it during a run. Photos are copied to `DCIM/zzown-post` on the phone and stay there.
 
 ## Publish an Official Account article
 1. Your OA needs a package that allows the article API, and an app at developers.zalo.me.
@@ -56,4 +83,6 @@ For a first test, set `zaoa_stat` to `hide` in the settings file.
 | post text refused | Reword the claim |
 | not_found | Make the group name match Zalo exactly |
 | blocked | Run `za-zalo-webs status` |
-| article may or may not be posted | Look at your OA page; only if missing, add `--again` |
+| may or may not be posted | Look at your OA page or diary; only if missing, add `--again` |
+| phone not ready | Check the cable, `adb devices` and `phone_iden` |
+| phone screen did not match | Run `--probe`, then fix `diar_steps` |

@@ -22,10 +22,9 @@ var out: Out = .{ .dry_run = !ctx.args.live, .post = post.id, .state = "ready", 
 if (store) |*sto| { out.today = try sto.grouDay(CF.grou, plan.dayStart(ctx.conf, now)); if (!ctx.args.again) { if (try sto.pending(post.id)) return error.Unsure; if (try sto.done(post.id, CF.grou, CF.item, 0)) out.state = "done"; } }
 if (std.mem.eql(u8, out.state, "ready") and out.today >= ctx.conf.prof_cap_dayz) { out.state = "cap"; if (act) { out.ok = false; out.exit = 4; } }
 if (!act or !std.mem.eql(u8, out.state, "ready")) return report(ctx, out);
-if (ctx.args.live and ctx.args.again) try store.?.unpend(post.id);
 var mark: Mark = .{ .store = if (store) |*one| one else undefined, .post = post.id, .now = now };
 var job: flow.Job = .{ .ctx = ctx, .phone = try phoneOf(ctx, part), .dirz = dirz, .text = text, .medi = post.medi, .live = ctx.args.live, .mark = if (ctx.args.live) Mark.pend else null, .hand = &mark };
-switch (try flow.drive(&job)) { .tried => out.state = "tried", .posted => { try store.?.unpend(post.id); try store.?.add(post.id, CF.grou, CF.item, "sent", now); out.state = "posted"; out.today += 1; }, .unsure => return error.Unsure }
+switch (try flow.drive(&job)) { .tried => out.state = "tried", .posted => { try store.?.add(post.id, CF.grou, CF.item, "sent", now); try store.?.unpend(post.id); out.state = "posted"; out.today += 1; }, .unsure => return error.Unsure }
 return report(ctx, out); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

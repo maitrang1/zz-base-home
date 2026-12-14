@@ -27,6 +27,9 @@ try want(try rig.run(&.{"--live"}), 0, "posted"); try T.expectEqual(@as(usize, 5
 test "a screen that does not match taps nothing more and saves what it saw; no phone id is 2" { var rig: Rig = undefined; try rig.up(true, 3); defer rig.down(); try rig.screen(0, "<node text=\"Nhật ký\" bounds=\"[0,0][9,9]\" /><node text=\"Nhật ký\" bounds=\"[20,0][29,9]\" />"); try want(try rig.run(&.{"--live"}), 4, "step 1"); try T.expectEqual(@as(usize, 0), count(rig.read("phone/calls.log"), "input tap")); try T.expect(count(rig.read(PART ++ "/prof-screen.xml"), "hierarchy") > 0);
 var none: Rig = undefined; try none.up(false, 3); defer none.down(); try want(try none.run(&.{"--try"}), 2, "phone_iden"); }
 test "an unsure post freezes until --again; the daily cap blocks" { var rig: Rig = undefined; try rig.up(true, 1); defer rig.down(); try rig.screen(3, "<node text=\"Đăng\" bounds=\"[800,0][900,100]\" />"); try want(try rig.run(&.{"--live"}), 4, "may or may not"); try want(try rig.run(&.{"--live"}), 4, "may or may not");
+// a failed retry must not lift the freeze
+try rig.screen(0, ""); try want(try rig.run(&.{ "--live", "--again" }), 4, "step 1"); try want(try rig.run(&.{"--live"}), 4, "may or may not"); try rig.screen(0, "<node text=\"Nhật ký\" bounds=\"[0,900][100,1000]\" />");
 try rig.screen(3, "<node text=\"Nhật ký\" bounds=\"[0,900][100,1000]\" />"); try want(try rig.run(&.{ "--live", "--again" }), 0, "posted"); try want(try rig.run(&.{ "--live", "--again" }), 4, "cap"); }
+test "a stop file halts before the phone is touched" { var rig: Rig = undefined; try rig.up(true, 3); defer rig.down(); try rig.tmpz.dir.createDirPath(T.io, PART); try rig.put(PART ++ "/stop", ""); try want(try rig.run(&.{"--live"}), 4, "stop file"); try T.expectEqualStrings("", rig.read("phone/calls.log")); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

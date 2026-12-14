@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: clou: send a post to your own cloud chat
-// Flo: inputs > claim check > send text and media to own cloud chat > owner shares it from the phone
+// Flo: inputs > claim check > send text and media to own cloud chat
 // I/O: Ctx > za-zalo-webs calls, clou log, report on stdout, exit 0 1 3 4
 // ===================================================================
 const std = @import("std"); const ctxz = @import("ct-ctrl-ctxz.zig"); const cfgz = @import("cf-conf-load.zig"); const grou = @import("ct-comm-grou.zig");

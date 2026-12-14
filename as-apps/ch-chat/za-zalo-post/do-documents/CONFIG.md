@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | File | za-zalo-post |
-| Run | `za-zalo-post status | grou | prof | zaoa | help` |
+| Run | `za-zalo-post status`, `grou`, `clou`, `prof`, `zaoa` or `help` |
 | Output | text, or one JSON document with `--json` |
 | Built with | Zig 0.17.0, SQLite |
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | data_dirz_wind · data_dirz_unix | data root | E:\.zz-base-part · ~/.zz-base-part | folder |
 | secr_dirz | secrets folder | ~/.zz-base-secr/as-apps/ch-chat/za-zalo-post | folder |
-| part_list | partners: part_iden, part_fold, zalo_acct, self_chat, zaoa_auth | account `main`, chat `Cloud của tôi` | list |
+| part_list | partners: part_iden, part_fold, zalo_acct, self_chat, zaoa_auth, phone_iden | account `main`, chat `Cloud của tôi` | list |
 | zalo_exec | Zalo app to call | za-zalo-webs | program |
 | zalo_data_wind · zalo_data_unix | its data folder (holds `outb`) | under the data root | folder |
 | send_argz · file_argz · agai_argz | words passed to it | see file | list with {name} {text} {file} {acct} |
@@ -33,9 +33,17 @@
 | zaoa_tokn_urlz · zaoa_crea_urlz · zaoa_veri_urlz | Zalo OA addresses | see file | https |
 | zaoa_stat | article visibility | show | show, hide |
 | zaoa_tmoz_secs · zaoa_wait_secs | call limit · wait before check | 30 · 3 | 1 or more · 0 to 60 |
+| andr_exec | adb program | adb | program or full path |
+| andr_pkg | Zalo app id on the phone | com.zing.zalo | app id |
+| andr_dirz | photo folder on the phone | /sdcard/DCIM/zzown-post | under /sdcard/ |
+| andr_wait_msec · andr_find_secs | pause between taps (up to double) · wait for a screen | 1200 · 30 | 0 to 60000 · 0 to 600 |
+| prof_cap_dayz | profile page posts a day | 3 | 1 or more |
+| diar_steps | screen steps: act (tap, text, pick, post), find, need (medi, text), last | see file | one post, at the end; needs a text and a pick step |
+
+In `find`, a word must equal the label on screen. `~word` means the label contains it. `id:name` matches the element id.
 
 ## Input
-Text file (UTF-8, `---` splits versions) · media files (`grou`, `prof`) or https image links (`zaoa`) · `cf-grou-list.json`.
+Text file (UTF-8, `---` splits versions) · media files (`grou`, `clou`, `prof`) or https image links (`zaoa`) · `cf-grou-list.json`.
 
 ## Output and files
-Partner folder: sent logs (`st-post-rawz.db`, `st-prof-rawz.db`, `st-zaoa-rawz.db`), `run.lock`, `stop`. Media copies go to the Zalo app's `outb` folder.
+Partner folder: sent logs (`st-post-rawz.db`, `st-clou-rawz.db`, `st-prof-rawz.db`, `st-zaoa-rawz.db`), `run.lock`, `stop`, `prof-screen.xml` (last screen that did not match; it can hold private text). Media copies go to the Zalo app's `outb` folder.

@@ -1,7 +1,7 @@
 # za-zalo-post
 Post one message and its photos to your Zalo groups in one command.
 
-It sends through your own Zalo account at a human pace, holds back outside posting hours, and remembers what each group already got. It can also put a post on your phone for your diary, and publish an article on a Zalo Official Account.
+It sends through your own Zalo account at a human pace, holds back outside posting hours, and remembers what each group already got. It can also post to your profile page through your Android phone, and publish an article on a Zalo Official Account.
 
 ## What you need
 - `za-zalo-webs` set up and logged in to your Zalo account.
@@ -16,6 +16,7 @@ E:\zz-base-home\as-apps\ch-chat\za-zalo-post\zig-out\bin\za-zalo-post.exe status
 
 ## Good to know
 - Nothing is sent until you add `--live`.
-- Your diary cannot be posted from a computer. `prof` sends the post to your own cloud chat; you share it from the phone.
+- Zalo on a computer cannot post to your profile page, so `prof` needs an Android phone on a USB cable.
+- `clou` sends a post to your own cloud chat.
 
 Next: [HOW-TO](HOW-TO.md) · [CONFIG](CONFIG.md) · [UPDATE](UPDATE.md)
