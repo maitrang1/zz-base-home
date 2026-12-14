@@ -5,7 +5,7 @@
 // I/O: folder path + junk patterns + clock (caller) > Scan (items with rel path using /, size, mtime ms; busy and junk counts; wait = paths skipped for now); NoSource if the folder is missing
 // ===================================================================
 const std = @import("std");
-pub const Item = struct { rel: []const u8, size: u64, mtim: i64 };
+pub const Item = struct { rel: []const u8, size: u64, mtim: i64, sha: []const u8 = "", md5: []const u8 = "" };
 pub const Scan = struct { items: []Item = &.{}, busy: u32 = 0, junk: u32 = 0, wait: []const []const u8 = &.{} };
 pub fn globOk(pat: []const u8, name: []const u8) bool { var pix: usize = 0; var nix: usize = 0; var star: ?usize = null; var mark: usize = 0; while (nix < name.len) { if (pix < pat.len and (pat[pix] == '?' or std.ascii.toLower(pat[pix]) == std.ascii.toLower(name[nix]))) { pix += 1; nix += 1; } else if (pix < pat.len and pat[pix] == '*') { star = pix; mark = nix; pix += 1; } else if (star) |sti| { pix = sti + 1; mark += 1; nix = mark; } else return false; } while (pix < pat.len and pat[pix] == '*') pix += 1; return pix == pat.len; }
 pub fn junkOf(junk: []const []const u8, name: []const u8) bool { for (junk) |pat| { if (globOk(pat, name)) return true; } return false; }

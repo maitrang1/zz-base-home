@@ -1,6 +1,7 @@
 # What changed
 
 ## 2026-12-14
+Added: a source can send database views to Google Sheets (`view_list`): only the listed columns, the database is read-only and never uploaded, the link stays the same when data changes. A broken or empty view keeps the old Sheet.
 Fixed: a file changed in the last few seconds before a run was filed away in Drive as deleted, then sent again with a new link. It now stays put until the next run.
 Fixed: when a replaced copy (for example a Sheet that grew too big) failed mid-upload, the old copy stayed shared in Drive for good. It is now filed away first.
 Fixed: a very slow call that timed out could crash the run.

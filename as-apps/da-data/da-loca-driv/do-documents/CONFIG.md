@@ -49,6 +49,27 @@ A setting name the program does not know stops it with `unknown config key`.
 | shar_root | the Drive folder that gets the sharing, so several sources share one folder | empty (the source's own folder) | the start of `namz`, whole folders only, such as `a000/b000/c000/pa_x/APPs-zzOWN.com/ch-chat` for `namz` `a000/b000/c000/pa_x/APPs-zzOWN.com/ch-chat/za-zalo-mess/ndjs`. A partner config would share at `…/APPs-zzOWN.com`, so one share covers every app of a partner (the shipped config has no source now). Google refuses a share on a folder that holds more than 5 levels of folders, so the app shares this folder first, while it is still shallow; everything added later is shared with it. When you move `shar_root`, the grant left on the old folder is removed after the new one works |
 | mail_list | emails that can open it (with `mail`) | empty | emails |
 | colz_text | column names always kept as text | empty | names |
+| view_list | turns the source into a **database view source**: only the listed views become Sheets, no file in the folder is ever uploaded. `[]` still means a view source | not set (folder source) | list, needs `conv_mode` `auto` |
+
+### One view in `view_list`
+| Name | Does | Default | Allowed |
+|---|---|---|---|
+| file | SQLite database inside the source folder | (required) | file name, no folders |
+| view | view (or table) to read | (required) | name |
+| name | Sheet name in Drive | (required) | file-safe name, unique in the source |
+| cols | the only columns sent, in this order | (required) | names |
+| sort | column to order the rows by | empty (the view's own order) | a column name |
+
+Example:
+```json
+{"namz":"cars/lists","dirz_wind":"E:\\data","dirz_unix":"~/data","shar_mode":"mail","mail_list":["a@b.com"],
+"view_list":[{"file":"shop.db","view":"prod_fina","name":"Stock","cols":["code","bran","modl"],"sort":"code"}]}
+```
+- The database is opened read-only. Rename or reshape columns with an SQL view.
+- No rows, a wrong column, a missing database or over `shee_cell_maxz` / `tabl_maxx_byte`: the old Sheet stays as it is, with a warning (exit 3).
+- A view taken out of `view_list` moves its Sheet to `zz-dele-auto`.
+- A folder source may not cover a view source's folder (nothing is sent).
+- Keep the `view_list` key: a source without it is a folder source again and uploads every file, the database too.
 
 ## Input
 Every file in your folders except junk names. Tables: `.csv` `.tsv` `.ndj` `.ndjson` `.jsonl` (UTF-8). Made into Google files: `.xlsx` `.xls` `.ods` `.docx` `.doc` `.odt` `.rtf` `.md` `.pptx` `.ppt` `.odp`.

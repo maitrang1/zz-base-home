@@ -32,6 +32,8 @@ Open `aa-conf-main.json` beside the exe. In `srcs_list`, one entry per folder:
 - `conv_mode`: `auto` (tables → Sheets, office files → Google files) or `none` (all as they are).
 - `colz_text`: column names that always stay text, like `zip`.
 
+**Send database views instead of files:** add `view_list` to a folder entry (see `CONFIG.md`). Only the columns you list leave the computer. Run `drv check`: each view shows `reads` or `skipped`. The link is `drv link <namz>/<name>.ndj`.
+
 ## 5. Send
 Preview, then send for real:
 ```
@@ -79,6 +81,9 @@ In the hub, turn on the job `loca-driv` after your first good live run.
 | `stopped: quota` or `Drive is full` | Free space in your Drive, then run again. |
 | `login rejected` or `sign-in refused` | Run `drv auth` again. |
 | `many files gone, removals held` | Check the folder, then `drv sync --live --yes`. |
+| `view not sent, old Sheet kept` | Check the database file, view and column names in `view_list`. |
+| `view has no rows, old Sheet kept` | Fix the view, or remove it from `view_list`. |
+| `folder source covers a view database` | Move the database out of that folder, or drop that source. |
 | `source folder missing` | Plug the drive in or fix `dirz_wind` / `dirz_unix`. |
 | `table sent as a plain file` | The CSV is not clean UTF-8 or too big for a Sheet. Save it as UTF-8 CSV. |
 | `config file not found` | Fix the path after `--conf`. |
