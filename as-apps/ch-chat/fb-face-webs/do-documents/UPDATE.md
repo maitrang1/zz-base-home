@@ -3,6 +3,7 @@
 ## 2026-12-14 (posts with media anywhere)
 Added: jobs `post-media` and `group-post-media` post text with photos to any page or group (`--url`). `run list` takes `--tick "Group A|Group B"` to tick groups in the listing, and picks `--loca` from the suggestions. Tested on the fake site only.
 Fixed: a failure right after the Post click now prints the exact `unlock` command (quoted, with `--acct` when needed).
+Changed: the visible browser window is now 800 by 1200 (`brow_wind_widt`, `brow_wind_high`), scale 0.8 as before.
 
 ## 2026-12-11 (several photos, quiet nights)
 Added: `--photo` takes several files in one go, split by `|`: `--photo "C:\pics\a.jpg|C:\pics\b.jpg"`.
