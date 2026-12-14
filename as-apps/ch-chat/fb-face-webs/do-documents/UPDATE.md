@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-14 (posts with media anywhere)
+Added: jobs `post-media` and `group-post-media` post text with photos to any page or group (`--url`). `run list` takes `--tick "Group A|Group B"` to tick groups in the listing, and picks `--loca` from the suggestions. Tested on the fake site only.
+
 ## 2026-12-11 (several photos, quiet nights)
 Added: `--photo` takes several files in one go, split by `|`: `--photo "C:\pics\a.jpg|C:\pics\b.jpg"`.
 Changed: this install's quiet hours are now 21:00 to 08:00 (was 02:00 to 04:00), for every action that writes.

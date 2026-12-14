@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-14
+Added: `--again` sends a text or file that was already sent to that chat.
+Fixed: `run file` failed with "bad job" when `outb_dirz_path` was left empty; it now means the `outb` folder in the data root.
+
 ## 2026-11-30
 Fixed: the config file is now found two folders above the exe (the app folder), so it also works when the hub starts `za-zalo-webs` from its own folder. Before, `feed` there saw an empty `feed_chat_list` and every scheduled `zalo-scra` ended red.
 

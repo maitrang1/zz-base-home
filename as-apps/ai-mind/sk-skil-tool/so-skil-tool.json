@@ -2,6 +2,8 @@
 "sc-scra-webs":"sc-scra-webs|as-apps/ws-webs/sc-scra-webs",
 "fb-face-webs":"fb-face-webs|as-apps/ch-chat/fb-face-webs",
 "za-zalo-webs":"za-zalo-webs|as-apps/ch-chat/za-zalo-webs",
+"za-zalo-post":"za-zalo-post|as-apps/ch-chat/za-zalo-post",
+"fb-face-post":"fb-face-post|as-apps/ch-chat/fb-face-post",
 "zr-zrow-webs":"zr-zrow-webs|as-apps/in-inte/zr-zrow-webs",
 "or-orac-webs":"or-orac-webs|as-apps/in-inte/or-orac-webs",
 "gc-ggcr-webs":"gc-ggcr-webs|as-apps/in-inte/gc-ggcr-webs",

@@ -1,0 +1,20 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_list": [
+{ "iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze", "fold": "a000/b000/c000", "acct": "", "page_url": "", "loca": "", "regi": "" }
+],
+"fbzz_exez_wind": "E:\\zz-base-home\\as-apps\\ch-chat\\fb-face-webs\\zig-out\\bin\\fb-face-webs.exe",
+"fbzz_exez_unix": "fb-face-webs",
+"tool_secs": 900,
+"run_maxz": 3,
+"gap_secs_minz": 60,
+"gap_secs_maxz": 180,
+"rest_mins": 60,
+"tick_maxz": 10,
+"media_maxz": 10,
+"media_mbyt_maxz": 100,
+"text_maxz": 8000,
+"utcz_mins": 420,
+"list_maxz": 50
+}

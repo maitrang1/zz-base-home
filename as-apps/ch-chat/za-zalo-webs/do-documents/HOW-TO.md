@@ -20,7 +20,7 @@ List the accounts you own in `user-acct.json` in your secrets folder (`~/.zz-bas
 `za-zalo-webs run read --read` reads unread chats. `za-zalo-webs run summ` lists the last message of each unread chat. `za-zalo-webs run profile --live` opens your account info.
 
 ## Send
-- Text: `za-zalo-webs run send Mom "See you at 7"` (preview) then add `--live`. Same text to the same chat twice is skipped.
+- Text: `za-zalo-webs run send Mom "See you at 7"` (preview) then add `--live`. Same text or file to the same chat twice is skipped; add `--again` to send it once more on purpose.
 - Mention: `za-zalo-webs run send "Team A#group" "hello @Mom please call" --live`.
 - File or image: put it in the `outb` folder (see CONFIG), then `za-zalo-webs run file Mom report.pdf --live`.
 - Sticker: `za-zalo-webs run sticker Mom "Cười" --live`. Note to yourself: `za-zalo-webs run cloud "buy milk" --live`.
