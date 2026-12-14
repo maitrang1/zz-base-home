@@ -7,7 +7,7 @@
 const std = @import("std");
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoList, error.BadList, error.NoGrup, error.BadText, error.BadMedi, error.NoToken, error.NoAuthor, error.BadLink, error.NoPhone, error.NoAdb, error.NoKeyb => CF.usag, error.Locked, error.Claims, error.OaAuth, error.Unsure, error.ScreenLost, error.Stopped => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoList, error.BadList, error.NoGrup, error.BadText, error.BadMedi, error.NoToken, error.NoAuthor, error.BadLink, error.NoPhone, error.NoAdb, error.NoKeyb => CF.usag, error.Locked, error.Claims, error.NoOptIn, error.OaAuth, error.Unsure, error.ScreenLost, error.Stopped => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: za-zalo-post help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json is missing, or has a bad or unknown value", .fixz = "check the file and the --conf path" },
@@ -19,6 +19,8 @@ error.BadText => .{ .what = "bad post text", .whyz = "empty, not UTF-8, over tex
 error.BadMedi => .{ .what = "bad media file", .whyz = "missing, unreadable, too big, too many, or a type not in medi_exts", .fixz = "check the --medi paths" },
 error.Claims => .{ .what = "post text refused", .whyz = "the claim checker flagged it", .fixz = "run: lw-clai-chec chek --text \"...\" then reword" },
 error.ChekFail => .{ .what = "claim checker did not run", .whyz = "nothing is sent without it", .fixz = "check chek_exec, or set it to \"\" to switch the check off" },
+error.NoOptIn => .{ .what = "no opt-in on record", .whyz = "a stranger may be messaged only after they asked for it", .fixz = "record it: cn-cons-ledg grant --cont <phone> --chan zalo --purp care --src <where> --word \"<what they agreed to>\" --live" },
+error.ConsFail => .{ .what = "consent checker did not run", .whyz = "no stranger is messaged without it", .fixz = "check cons_exec, and that its chan_list has zalo" },
 error.NoToken => .{ .what = "no OA token file", .whyz = "au-zaoa-tokn.json is missing or incomplete in the partner secrets folder", .fixz = "status prints the path; fill app_id, secret_key, refresh_token" },
 error.NoAuthor => .{ .what = "no article author", .whyz = "zaoa_auth is empty for this partner", .fixz = "set zaoa_auth in part_list" },
 error.BadLink => .{ .what = "bad image link", .whyz = "an OA article takes public https image links only, at least one (the cover)", .fixz = "pass --medi https://...jpg,https://...jpg" },

@@ -24,6 +24,25 @@ za-zalo-post grou --part PA --text post.txt --medi a.jpg,b.jpg --tags hn --live
 ```
 A run sends to 5 groups at most. Run the same command again for the rest.
 
+## Message one person
+For replies, and for people who asked you to get in touch. Never for cold outreach.
+
+1. Reply to a contact (preview, then add `--live`):
+```
+za-zalo-post mess --part PA --to "Chi Lan" --text reply.txt
+```
+Use the full name. A short name can match someone else.
+
+2. Someone who is not a contact yet: first record what they agreed to:
+```
+cn-cons-ledg grant --cont 0900000000 --chan zalo --purp care --src web_form --word "Please message me on Zalo" --live
+```
+3. Then send to their phone number (digits only):
+```
+za-zalo-post mess --part PA --to 0900000000 --stranger --text reply.txt --live
+```
+At most 10 messages a day, 8:00 to 21:00. The same text to the same person needs `--again`.
+
 ## Repeat an old post
 Add `--again`. Groups that got it less than 2 hours ago are left alone.
 

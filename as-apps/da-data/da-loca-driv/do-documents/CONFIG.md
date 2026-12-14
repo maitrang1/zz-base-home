@@ -63,7 +63,7 @@ A setting name the program does not know stops it with `unknown config key`.
 Example:
 ```json
 {"namz":"cars/lists","dirz_wind":"E:\\data","dirz_unix":"~/data","shar_mode":"mail","mail_list":["a@b.com"],
-"view_list":[{"file":"shop.db","view":"prod_fina","name":"Stock","cols":["code","bran","modl"],"sort":"code"}]}
+"view_list":[{"file":"shop.db","view":"prod_fina","name":"Stock","cols":["prod_publ","bran","modl"],"sort":"prod_publ"}]}
 ```
 - The database is opened read-only. Rename or reshape columns with an SQL view.
 - No rows, a wrong column, a missing database or over `shee_cell_maxz` / `tabl_maxx_byte`: the old Sheet stays as it is, with a warning (exit 3).

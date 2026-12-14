@@ -16,6 +16,7 @@ E:\zz-base-home\as-apps\ch-chat\za-zalo-post\zig-out\bin\za-zalo-post.exe status
 
 ## Good to know
 - Nothing is sent until you add `--live`.
+- `mess` is for replies and for people who asked you to get in touch, never for cold outreach.
 - Zalo on a computer cannot post to your profile page, so `prof` needs an Android phone on a USB cable.
 - `clou` sends a post to your own cloud chat.
 

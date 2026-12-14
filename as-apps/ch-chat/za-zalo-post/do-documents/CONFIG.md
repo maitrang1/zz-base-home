@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | File | za-zalo-post |
-| Run | `za-zalo-post status`, `grou`, `clou`, `prof`, `zaoa` or `help` |
+| Run | `za-zalo-post status`, `grou`, `mess`, `clou`, `prof`, `zaoa` or `help` |
 | Output | text, or one JSON document with `--json` |
 | Built with | Zig 0.17.0, SQLite |
 
@@ -17,6 +17,9 @@
 | zalo_data_wind · zalo_data_unix | its data folder (holds `outb`) | under the data root | folder |
 | send_argz · file_argz · agai_argz | words passed to it | see file | list with {name} {text} {file} {acct} |
 | chek_exec · chek_argz | claim checker; `""` = off | lw-clai-chec | program, list with {text} |
+| forc_argz | word added for `mess --stranger` | --force | list |
+| cons_exec · cons_argz | opt-in checker for strangers; `""` = no strangers at all | cn-cons-ledg | program, list with {name} |
+| mess_cap_dayz | `mess` messages a day per partner | 10 | 1 or more |
 | tzon_mins | time zone offset | 420 | -840 to 840 |
 | hour_open · hour_shut | posting hours | 8 · 21 | 0 to 24 |
 | post_cap_dayz | group posts a day per partner | 10 | 1 or more |
@@ -43,7 +46,7 @@
 In `find`, a word must equal the label on screen. `~word` means the label contains it. `id:name` matches the element id.
 
 ## Input
-Text file (UTF-8, `---` splits versions) · media files (`grou`, `clou`, `prof`) or https image links (`zaoa`) · `cf-grou-list.json`.
+Text file (UTF-8, `---` splits versions) · media files (`grou`, `mess`, `clou`, `prof`) or https image links (`zaoa`) · `cf-grou-list.json`.
 
 ## Output and files
-Partner folder: sent logs (`st-post-rawz.db`, `st-clou-rawz.db`, `st-prof-rawz.db`, `st-zaoa-rawz.db`), `run.lock`, `stop`, `prof-screen.xml` (last screen that did not match; it can hold private text). Media copies go to the Zalo app's `outb` folder.
+Partner folder: sent logs (`st-post-rawz.db`, `st-mess-sent.db` (holds names and phone numbers), `st-clou-rawz.db`, `st-prof-rawz.db`, `st-zaoa-rawz.db`), `run.lock`, `stop`, `prof-screen.xml` (last screen that did not match; it can hold private text). Media copies go to the Zalo app's `outb` folder.

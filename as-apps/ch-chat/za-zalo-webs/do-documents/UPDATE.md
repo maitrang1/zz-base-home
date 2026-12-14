@@ -2,6 +2,7 @@
 
 ## 2026-12-14
 Added: `--again` sends a text or file that was already sent to that chat.
+Fixed: an account whose `prof` folder is a link to another folder no longer stops with `NotDir`.
 Fixed: `run file` failed with "bad job" when `outb_dirz_path` was left empty; it now means the `outb` folder in the data root.
 
 ## 2026-11-30

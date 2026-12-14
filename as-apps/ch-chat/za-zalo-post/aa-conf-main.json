@@ -2,7 +2,7 @@
 "data_dirz_wind": "E:\\.zz-base-part",
 "data_dirz_unix": "~/.zz-base-part",
 "part_list": [
-{"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze", "part_fold": "a000/b000/c000", "zalo_acct": "main", "self_chat": "Cloud của tôi", "zaoa_auth": "", "phone_iden": ""}
+{"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze", "part_fold": "a000/b000/c000", "zalo_acct": "a002", "self_chat": "Cloud của tôi", "zaoa_auth": "", "phone_iden": ""}
 ],
 "zalo_exec": "za-zalo-webs",
 "zalo_data_wind": "E:\\.zz-base-part\\as-apps\\ch-chat\\za-zalo-webs",
@@ -12,6 +12,10 @@
 "agai_argz": ["--again"],
 "chek_exec": "lw-clai-chec",
 "chek_argz": ["chek", "--text", "{text}"],
+"forc_argz": ["--force"],
+"cons_exec": "cn-cons-ledg",
+"cons_argz": ["chek", "--cont", "{name}", "--chan", "zalo", "--purp", "care"],
+"mess_cap_dayz": 10,
 "tzon_mins": 420,
 "hour_open": 8,
 "hour_shut": 21,

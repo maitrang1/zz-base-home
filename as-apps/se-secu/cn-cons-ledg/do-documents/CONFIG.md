@@ -15,7 +15,7 @@
 | word_byte_maxz | longest consent wording, in bytes | 1000 | 1 to 8000 |
 | ledg_byte_maxz | ledger size above which every check says no | 268435456 | 4096 or more |
 | expi_dayz | days an opt-in stays valid (0 = never expires) | 0 | 0 to 36500 |
-| chan_list | channels you may record | zalo_oa, zalo_zns, messenger, email, sms | at least 1; a-z, 0-9, `_`, up to 40; no repeats |
+| chan_list | channels you may record | zalo_oa, zalo_zns, zalo (personal chat), messenger, email, sms | at least 1; a-z, 0-9, `_`, up to 40; no repeats |
 | purp_list | purposes you may record | mark, care, news | same rules |
 
 ## Input

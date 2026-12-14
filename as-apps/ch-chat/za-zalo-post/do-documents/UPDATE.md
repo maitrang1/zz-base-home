@@ -2,6 +2,7 @@
 
 ## 2026-12-14
 ### Added
+- 0.3.0: `mess` sends one message to one person. A stranger needs a phone number and an opt-in on record.
 - `grou` posts text and media to a partner's Zalo groups.
 - `clou` sends a post to your own cloud chat (first named `prof`).
 - `prof` posts to your profile page through your Android phone, with `--probe` and `--try`. Not yet proven on a real phone.
