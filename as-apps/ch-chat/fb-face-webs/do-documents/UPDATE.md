@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-14 (car listings)
+Added: job `list-cars` fills the Marketplace vehicle form; `--rehearse` stops before Publish and saves a screenshot. Group lists are scrolled to find a group. Tested on a fake page only.
+
 ## 2026-12-14 (posts with media anywhere)
 Added: jobs `post-media` and `group-post-media` post text with photos to any page or group (`--url`). `run list` takes `--tick "Group A|Group B"` to tick groups in the listing, and picks `--loca` from the suggestions. Tested on the fake site only.
 Fixed: a failure right after the Post click now prints the exact `unlock` command (quoted, with `--acct` when needed).

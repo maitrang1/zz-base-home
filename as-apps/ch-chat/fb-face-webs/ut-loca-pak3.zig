@@ -66,6 +66,16 @@ pub const PACK = [_]E{
 .{ .key = "supp_send", .labs = &.{ "Send message", "Gửi tin nhắn" } },
 .{ .key = "supp_done", .labs = &.{ "Thanks for your message", "Cảm ơn bạn đã gửi" } },
 .{ .key = "errp_page", .labs = &.{ "Sorry, something went wrong", "This page isn't available", "Something went wrong", "Xin lỗi, đã xảy ra lỗi", "Trang này hiện không khả dụng", "Đã xảy ra lỗi" } },
+.{ .key = "cars_type", .labs = &.{ "Vehicle type", "Loại phương tiện" } },
+.{ .key = "cars_optn", .labs = &.{ "Car/Truck", "Ô tô/Xe tải" } },
+.{ .key = "cars_year", .labs = &.{ "Year", "Năm" } },
+.{ .key = "cars_make", .labs = &.{ "Make", "Hãng xe" } },
+.{ .key = "cars_modl", .labs = &.{ "Model", "Mẫu xe" } },
+.{ .key = "cars_mile", .labs = &.{ "Mileage", "Số km" } },
+.{ .key = "cars_body", .labs = &.{ "Body style", "Kiểu dáng" } },
+.{ .key = "cars_cond", .labs = &.{ "Vehicle condition", "Tình trạng xe" } },
+.{ .key = "cars_fuel", .labs = &.{ "Fuel type", "Nhiên liệu" } },
+.{ .key = "cars_gear", .labs = &.{ "Transmission", "Hộp số" } },
 };
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -36,6 +36,48 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe mpla -
 ```
 `--tag` also ticks those groups in the listing. The location comes from your settings.
 
+## List a car
+Cars use Facebook's vehicle form. `--cars` takes one car per file.
+
+### The car file
+Save as `E:\cars.txt`:
+```
+BRAND: Toyota
+MODEL: Vios
+YEAR: 2019
+ODO_KM: 45000
+BODY_STYLE: Sedan
+FUEL_TYPE: Gasoline
+TRANSMISSION: Automatic
+CONDITION: Good
+LOCATION: Hà Nội
+```
+| Line | Allowed |
+|---|---|
+| BODY_STYLE | Coupe, Truck, Pickup, Sedan, Hatchback, SUV, Convertible, Wagon, Minivan, MPV |
+| FUEL_TYPE | Diesel, Electric, Gasoline, Flex, Hybrid, Petrol, Plug-in hybrid |
+| TRANSMISSION | Automatic, CVT, DCT, Manual |
+| CONDITION | Excellent, Very good, Good, Fair, Poor |
+| ODO_KM | digits only; under 300 is listed as 300 |
+| LOCATION | city; may be left out if the partner has `loca` set |
+
+Give no `--title`: Facebook builds it from year, brand and model. A price of 1 billion or more is typed without its last three zeros, because the form refuses it in full.
+
+1. Preview (opens no browser):
+```
+E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe mpla --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze --cars E:\cars.txt --text E:\desc.txt --media E:\a.jpg,E:\b.jpg --price 385000000
+```
+2. Rehearse: fills the real form and stops before **Publish**. It prints the path of a screenshot. Facebook may still save your selling location.
+```
+E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe mpla --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze --cars E:\cars.txt --text E:\desc.txt --media E:\a.jpg,E:\b.jpg --price 385000000 --rehearse
+```
+3. Happy with it? Post:
+```
+E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe mpla --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze --cars E:\cars.txt --text E:\desc.txt --media E:\a.jpg,E:\b.jpg --price 385000000 --live
+```
+Add `--tag car` to tick your groups, after the first car has gone out fine.
+If the form has changed, a live run may stop as "unsure": check Facebook, then "Fix an unsure post".
+
 ## See what happened
 ```
 E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe list --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze
@@ -52,6 +94,8 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe settle
 ## Errors
 | Message | Fix |
 |---|---|
+| bad car file | Fix the line it names ("The car file") |
+| rehearsal failed | Read the lines under it and open the screenshot; nothing was published |
 | a post is unsure | "Fix an unsure post", above |
 | fb-face-webs did not start | Build fb-face-webs, or fix `fbzz_exez_*`; then run again |
 | fb-face-webs is blocked | Run `fb-face-webs status`; wait, log in, or give consent |

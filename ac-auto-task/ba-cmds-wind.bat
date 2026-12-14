@@ -123,7 +123,16 @@ if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%e
 if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
-if "%~1"=="zalo-mess" call "%CMDS_MISE%" exec -- "%ZLZ%" watch --max-checks 1 & call exit /b %%errorlevel%%
+if "%~1"=="zalo-mess" (
+rem one config per partner folder; all run even if one fails; the exit code is the first failure; off since 2026-12-14: a001 a011
+setlocal EnableDelayedExpansion
+set "ZRC=0"
+for %%c in (a002) do (
+call "%CMDS_MISE%" exec -- "%ZLZ%" --conf "%R%\as-apps\ch-chat\za-zalo-mess\aa-conf-%%c.json" watch --max-checks 1
+if !ZRC!==0 set "ZRC=!errorlevel!"
+)
+exit /b !ZRC!
+)
 if "%~1"=="text-cars" (
 rem both run in order even if one fails; the exit code is the first failure; revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
 setlocal EnableDelayedExpansion

@@ -14,6 +14,7 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe prof -
 You see a preview that starts with "dry-run (nothing posted, nothing saved)". Add `--live` to post.
 
 ## Good to know
+- A car goes on the vehicle form (`--cars`), and can be rehearsed first (`--rehearse`).
 - Posts go out slowly: a few per run, with pauses between.
 - The first block, error or unclear result stops the run.
 - A record of what was sent stays in the partner's data folder.

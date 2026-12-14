@@ -16,6 +16,13 @@ Every command shows a preview by default. Add `--live` to do it for real. See ev
 4. `fb-face-webs gaps`: shows buttons that changed and new buttons no job knows. `fb-face-webs gaps matrix` lists every job by area.
 fb never types your password on the command line and never prints it. A wrong password stops fb (no retry loop).
 
+## List a car
+`list-cars` fills the Marketplace vehicle form. `--rehearse` (with `--live`) stops before Publish and saves a screenshot in your data folder. `fb-face-post mpla --cars` calls this for you and checks every value first.
+```
+fb-face-webs run list-cars --year 2019 --make Toyota --model Vios --km 45000 --body Sedan --cond Good --fuel Gasoline --trans "Automatic transmission" --price 385000000 --desc "Text" --photo E:\a.jpg --loca "Hà Nội" --live --rehearse
+```
+The values must be the form's English words, so set Facebook to English.
+
 ## Several accounts
 Put every account in `user-acct.json`: `{"main":"shop1","accs":[{"id":"shop1","login":"a@mail.com","pass":"..."},{"id":"shop2","login":"b@mail.com","pass":"...","lang":"en","scal":50}]}` (`scal` = percent of the daily limits, optional). The old one-account file still works.
 - One account: add `--acct shop2` to any command, for example `fb-face-webs start --live --acct shop2`.
