@@ -2,7 +2,7 @@
 "data_dirz_wind": "E:\\.zz-base-part",
 "data_dirz_unix": "~/.zz-base-part",
 "part_list": [
-{"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze", "part_fold": "a000/b000/c000", "zalo_acct": "main", "self_chat": "Cloud của tôi", "zaoa_auth": ""}
+{"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze", "part_fold": "a000/b000/c000", "zalo_acct": "main", "self_chat": "Cloud của tôi", "zaoa_auth": "", "phone_iden": ""}
 ],
 "zalo_exec": "za-zalo-webs",
 "zalo_data_wind": "E:\\.zz-base-part\\as-apps\\ch-chat\\za-zalo-webs",
@@ -34,5 +34,20 @@
 "zaoa_veri_urlz": "https://openapi.zalo.me/v2.0/article/verify",
 "zaoa_stat": "show",
 "zaoa_tmoz_secs": 30,
-"zaoa_wait_secs": 3
+"zaoa_wait_secs": 3,
+"andr_exec": "adb",
+"andr_pkg": "com.zing.zalo",
+"andr_dirz": "/sdcard/DCIM/zzown-post",
+"andr_wait_msec": 1200,
+"andr_find_secs": 30,
+"prof_cap_dayz": 3,
+"diar_steps": [
+{"act": "tap", "find": ["Nhật ký"], "last": true},
+{"act": "tap", "find": ["Hôm nay bạn thế nào?", "Bạn đang nghĩ gì?"]},
+{"act": "text", "need": "text"},
+{"act": "tap", "find": ["Ảnh", "Ảnh/Video"], "need": "medi"},
+{"act": "pick", "find": ["id:chk_select"], "need": "medi"},
+{"act": "tap", "find": ["Xong", "Tiếp"], "need": "medi"},
+{"act": "post", "find": ["Đăng"]}
+]
 }
