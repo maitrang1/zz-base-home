@@ -61,3 +61,7 @@ Exit 0 means all is clean. Exit 3 lists up to 20 gaps: `base` (no database), `tm
 
 ## Exit codes
 0 ok · 1 failed · 2 usage (also an unknown niche, item, sheet or file) · 3 chek gap · 4 blocked (the database is not a pt-prod-temp one of this version, another run holds the lock, AI is off, or a dd-dupe-find database is not usable).
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` (repeatable) adds partners to `part_list` for this run; partners are only added, never left out.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

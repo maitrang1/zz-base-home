@@ -38,3 +38,7 @@ View `copy_fina` holds the current copy; table `evnt` lists `copy_new`, `copy_up
 
 ## Hand-tasks
 1. Fill `cont_line` (the shop's phone or Zalo line) if you want it in every caption.
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

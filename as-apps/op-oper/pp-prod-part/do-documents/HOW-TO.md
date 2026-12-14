@@ -121,3 +121,7 @@ Only new or changed cars are rewritten. The price and car code stay as they were
 
 ## Automatic updates
 The scheduler sorts every listed partner again every 4 minutes. To add a partner to it, add one more command to the `prod-part` step in `ac-auto-task`.
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` uses that partner's own cars and categories. For another partner, `desc.contact` from the main settings is left empty; set it in that partner's settings file.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

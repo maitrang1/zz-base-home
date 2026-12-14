@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-14 (0.7.0)
+- New: `--pool pa_..:aNNN/bNNN/cNNN` (repeatable) adds partners to `part_list` for this run; partners are only added, never left out.
+
 ## 2026-12-10 (0.6.0)
 - Added: field `same_list` on `base` sheets: which of `fuel_type`, `gear_type`, `engn_size` are the same on every version of that model year. Set by `spec load` only; the AI step never fills it.
 - Changed: the car template has 59 fields. Run `tmpl --nich cars --live` once.

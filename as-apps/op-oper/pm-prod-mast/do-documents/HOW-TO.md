@@ -67,3 +67,7 @@ The `evnt` table in `pm-prod-mast-cars.db` holds one row per change: `new`, `pri
 
 ## Hand-tasks
 None left. The first real run was done on 2026-12-08. Since then the hub runs `impo --live` every 4 minutes as step `prod-cars` in chain `puls-04mi`, right after `spec-cars` (so pt-prod-temp links the new dd groups first).
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

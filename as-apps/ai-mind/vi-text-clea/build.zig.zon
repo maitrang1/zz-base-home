@@ -1,6 +1,6 @@
 .{
     .name = .vitc,
-    .version = "0.1.0",
+    .version = "0.6.0",
     .fingerprint = 0xb7fe5ce3b150ed6b,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},

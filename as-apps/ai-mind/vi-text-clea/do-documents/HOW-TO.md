@@ -130,3 +130,7 @@ Output: `không xe số được rồi`
 | `unknown config key - cars_thre` | The old car settings moved: put them in `nich_list.cars` as `thre`, `word`, `teen`, `priv` (see CONFIG). |
 | `settings changed since this DB was built` (exit 4) | Put the old setting back, or move the old `.db` aside and run `sync` again. |
 | `unknown flag` | Check the flag name with `vi-text-clea help`. |
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data. For a partner other than the one in the settings, a niche with `word` takes every chat that passes the words (`thre` is skipped).
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

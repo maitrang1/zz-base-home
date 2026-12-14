@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-14 (0.2.0)
+- New: `--pool pa_..:aNNN/bNNN/cNNN --acct <alias>` runs on that partner's folder and account, with no extra settings file.
+
 ## 2026-12-14 (one file per partner)
 Changed: `aa-conf-main.json` now holds only app-wide settings. Each partner has `aa-conf-<acct>.json` (partner and accounts), picked with `--conf`; without it, commands stop with `partner not set`.
 

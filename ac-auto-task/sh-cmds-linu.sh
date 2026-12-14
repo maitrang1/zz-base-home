@@ -30,7 +30,8 @@ if [[ -r $dirz/aa-conf-main.env ]]; then while IFS='=' read -r key val; do case 
 cd "$R" || exit 1
 # car chain: one run per account line of aa-conf-accts.txt (column 2 = read chats, column 3 = car records); all run even if one fails; the exit code is the first failure
 keep() { local rc=$?; [ "$rc" = "${1:-0}" ] && return 0; [ "$erc" = 0 ] && erc=$rc; return 0; }
-each() { local col=$1 step=$2 acct read cars pool rest; [ -f "$dirz/aa-conf-accts.txt" ] || { echo "sh-cmds-linu.sh: missing $dirz/aa-conf-accts.txt" >&2; exit 2; }; erc=0; while read -r acct read cars pool rest <&3; do case $acct in ''|\#*) continue;; esac; pool=${pool%$'\r'}; if { [ "$col" = read ] && [ "$read" = on ]; } || { [ "$col" = cars ] && [ "$cars" = on ]; }; then "$step"; fi; done 3< "$dirz/aa-conf-accts.txt"; exit "$erc"; }
+each() { walk "$@"; exit "$erc"; }
+walk() { local col=$1 step=$2 acct read cars pool rest; [ -f "$dirz/aa-conf-accts.txt" ] || { echo "sh-cmds-linu.sh: missing $dirz/aa-conf-accts.txt" >&2; exit 2; }; erc=0; while read -r acct read cars pool rest <&3; do case $acct in ''|\#*) continue;; esac; pool=${pool%$'\r'}; if { [ "$col" = read ] && [ "$read" = on ]; } || { [ "$col" = cars ] && [ "$cars" = on ]; }; then "$step"; fi; done 3< "$dirz/aa-conf-accts.txt"; }
 zalo_mess() {
 "$CMDS_MISE" exec -- "$ZLZ" --pool "$pool" --acct "$acct" watch --max-checks 1; keep
 }
@@ -46,10 +47,14 @@ bund_cars() {
 "$CMDS_MISE" exec -- "$DDZ" hash --nich cars --pool "$pool" --live; keep
 "$CMDS_MISE" exec -- "$DDZ" find --nich cars --pool "$pool" --live; keep
 }
+# one run for all accounts (the spec DB is shared)
+gather() { pools+=(--pool "$pool"); }
 spec_cars() {
-"$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --pool "$pool" --live; keep
-"$CMDS_MISE" exec -- "$PTZ" spec find --nich cars --pool "$pool" --live; keep 4
-"$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --pool "$pool" --live; keep
+pools=(); walk cars gather; [ ${#pools[@]} = 0 ] && exit 0
+"$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars "${pools[@]}" --live; keep
+"$CMDS_MISE" exec -- "$PTZ" spec find --nich cars "${pools[@]}" --live; keep 4
+"$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars "${pools[@]}" --live; keep
+exit "$erc"
 }
 prod_cars() {
 "$CMDS_MISE" exec -- "$PMZ" impo --nich cars --pool "$pool" --live; keep
@@ -129,7 +134,7 @@ zalo-mess) each read zalo_mess ;;
 text-cars) each cars text_cars ;;
 bund-chek) exec "$CMDS_MISE" exec -- "$PBZ" chek --nich cars ;;
 bund-cars) each cars bund_cars ;;
-spec-cars) each cars spec_cars ;;
+spec-cars) spec_cars ;;
 prod-cars) each cars prod_cars ;;
 prod-part) each cars prod_part ;;
 desc-cars) each cars desc_cars ;;

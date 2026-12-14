@@ -61,12 +61,10 @@ chk "bund-cars: find for account 2" grep -q -x "mise exec -- $ddx find --nich ca
 chk "bund-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
 FAKE_RC=5 run bund-cars; chk "bund-cars exits with the first failure" test $? -eq 5; chk "bund-cars still runs the last account after a failure" grep -q -x "mise exec -- $ddx find --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
 run spec-cars
-chk "spec-cars: spec sync for account 1" grep -q -x "mise exec -- $ptx spec sync --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
-chk "spec-cars: spec sync for account 2" grep -q -x "mise exec -- $ptx spec sync --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
-chk "spec-cars: spec find for account 1" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
-chk "spec-cars: spec find for account 2" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "spec-cars: spec sync once for every account" grep -q -x "mise exec -- $ptx spec sync --nich cars --pool pa_one:a000/b000/c000 --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "spec-cars: spec find once for every account" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_one:a000/b000/c000 --pool pa_two:a000/b000/c000 --live" "$logz"
 chk "spec-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
-FAKE_RC=5 run spec-cars; chk "spec-cars exits with the first failure" test $? -eq 5; chk "spec-cars still runs the last account after a failure" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+FAKE_RC=5 run spec-cars; chk "spec-cars exits with the first failure" test $? -eq 5; chk "spec-cars still runs the last account after a failure" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_one:a000/b000/c000 --pool pa_two:a000/b000/c000 --live" "$logz"
 run prod-cars
 chk "prod-cars: impo for account 1" grep -q -x "mise exec -- $pmx impo --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
 chk "prod-cars: impo for account 2" grep -q -x "mise exec -- $pmx impo --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"

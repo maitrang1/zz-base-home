@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-14 (0.2.0)
+- New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+
 ## 2026-12-10 (0.1.0, field refresh)
 - Fixed: when the text app reads old messages again, finished bundles now take the new price, distance or year. Photos and captions stay as they are.
 

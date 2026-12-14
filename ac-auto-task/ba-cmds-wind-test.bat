@@ -91,16 +91,14 @@ if "%errorlevel%"=="5" (call :ok "bund-cars exits with the first failure") else 
 findstr /x /c:"mise exec -- \"%DDX%\" find --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars still runs the last account after a failure" || call :bad "bund-cars still runs the last account after a failure"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" spec-cars
-findstr /x /c:"mise exec -- \"%PTX%\" spec sync --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec sync for account 1" || call :bad "spec-cars: spec sync for account 1"
-findstr /x /c:"mise exec -- \"%PTX%\" spec sync --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec sync for account 2" || call :bad "spec-cars: spec sync for account 2"
+findstr /x /c:"mise exec -- \"%PTX%\" spec sync --nich cars --pool pa_one:a000/b000/c000 --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec sync once for every account" || call :bad "spec-cars: spec sync once for every account"
 findstr /x /c:"mise exec -- \"%PTX%\" spec sync --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "spec-cars: spec sync skips an off account" || call :ok "spec-cars: spec sync skips an off account"
-findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec find for account 1" || call :bad "spec-cars: spec find for account 1"
-findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec find for account 2" || call :bad "spec-cars: spec find for account 2"
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_one:a000/b000/c000 --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec find once for every account" || call :bad "spec-cars: spec find once for every account"
 findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "spec-cars: spec find skips an off account" || call :ok "spec-cars: spec find skips an off account"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" spec-cars
 if "%errorlevel%"=="5" (call :ok "spec-cars exits with the first failure") else (call :bad "spec-cars exits with the first failure")
-findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars still runs the last account after a failure" || call :bad "spec-cars still runs the last account after a failure"
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_one:a000/b000/c000 --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars still runs the last account after a failure" || call :bad "spec-cars still runs the last account after a failure"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" prod-cars
 findstr /x /c:"mise exec -- \"%PMX%\" impo --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-cars: impo for account 1" || call :bad "prod-cars: impo for account 1"

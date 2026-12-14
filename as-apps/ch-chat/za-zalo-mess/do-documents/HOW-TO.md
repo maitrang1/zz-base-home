@@ -131,3 +131,7 @@ How to read it:
 | already running | another `watch` is running. Wait, or run `zl stop`. After a hard stop it clears itself within 16 minutes |
 | browser start timeout | close Chrome windows that use the reader profile, then run again |
 | bad config | fix the key named in the message, or remove `aa-conf-main.json` for defaults |
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN --acct <alias>` runs on that partner's folder and account, with no extra settings file.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

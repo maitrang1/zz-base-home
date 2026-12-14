@@ -73,3 +73,7 @@ Add the words to `sold_word` of the niche in the settings. A line with one of th
 | a source was rebuilt | move the old database aside by hand and run again |
 | another run is active | wait for it to end |
 | bundle not found | copy the id from `bund_iden` |
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

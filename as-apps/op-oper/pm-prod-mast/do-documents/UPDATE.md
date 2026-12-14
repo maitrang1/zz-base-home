@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-14 (0.6.0)
+- New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+
 ## 2026-12-12 (0.5.0)
 - Changed: photos are no longer copied. Each photo keeps its Zalo URL, hash and mb-medi-bund path; the old copies were deleted for good.
 - Removed: settings `dele_root_wind`, `dele_root_unix`, `file_maxz_mebi`; delete them from your own config file or the app will not start.

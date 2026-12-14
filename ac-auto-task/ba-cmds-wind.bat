@@ -128,7 +128,7 @@ rem car chain: one run per account line of aa-conf-accts.txt (column 2 = read ch
 if "%~1"=="zalo-mess" call :each read zalo-mess & call exit /b %%errorlevel%%
 if "%~1"=="text-cars" call :each cars text-cars & call exit /b %%errorlevel%%
 if "%~1"=="bund-cars" call :each cars bund-cars & call exit /b %%errorlevel%%
-if "%~1"=="spec-cars" call :each cars spec-cars & call exit /b %%errorlevel%%
+if "%~1"=="spec-cars" goto :spec-cars
 if "%~1"=="prod-cars" call :each cars prod-cars & call exit /b %%errorlevel%%
 if "%~1"=="prod-part" call :each cars prod-part & call exit /b %%errorlevel%%
 if "%~1"=="desc-cars" call :each cars desc-cars & call exit /b %%errorlevel%%
@@ -200,13 +200,20 @@ call "%CMDS_MISE%" exec -- "%DDZ%" find --nich cars --pool %~1 --live
 call :keep
 exit /b 0
 :spec-cars
-rem pt spec sync = link dd groups to spec sheets, spec find = AI for misses (exit 4 = AI off), sync again = link the new sheets
-call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --pool %~1 --live
+rem one run for all accounts (the spec DB is shared). spec sync = link dd groups to spec sheets, spec find = AI for misses (exit 4 = AI off), sync again = link the new sheets
+set "POOLS="
+call :each cars gather
+if errorlevel 1 call exit /b %%errorlevel%%
+if not defined POOLS exit /b 0
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars%POOLS% --live
 call :keep
-call "%CMDS_MISE%" exec -- "%PTZ%" spec find --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PTZ%" spec find --nich cars%POOLS% --live
 call :keep 4
-call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars%POOLS% --live
 call :keep
+exit /b %ERC%
+:gather
+set "POOLS=%POOLS% --pool %~1"
 exit /b 0
 :prod-cars
 rem pm impo = products, pm quot = AI market price (exit 4 = AI off, not a failure)

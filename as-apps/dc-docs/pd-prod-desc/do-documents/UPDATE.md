@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-14 (0.14.0)
+- New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+
 ## 2026-12-12 (0.13.2)
 1. A caption no longer says the same thing twice: when the seller's own line already covers a fact (service history, no accidents, spare tire, colour), it appears once.
 

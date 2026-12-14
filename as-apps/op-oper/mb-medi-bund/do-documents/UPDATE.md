@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-14 (0.5.0)
+- New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+
 ## 2026-12-12 (0.4.0)
 - New: `down --bund <bundle id>` downloads one bundle's deleted, waiting and failed files; practice run unless `--live`.
 - Fixed: a file downloaded again several times could stop being retried after one network error.

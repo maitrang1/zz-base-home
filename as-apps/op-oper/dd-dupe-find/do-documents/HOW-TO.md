@@ -55,3 +55,7 @@ E:\zz-base-home\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe stat -
 
 ## Hand-tasks
 1. After the hub's next `bund-cars` run (or a hand run of `hash --nich cars --live --max 3`): `stat --nich cars`. Expect photos `done` above 0. Any `h401`, `h403` or `h429` → tell the developer.
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

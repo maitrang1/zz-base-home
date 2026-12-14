@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-14 (0.5.0)
+- New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+
 ## 2026-12-11 (config)
 - Changed: one download run now stops after 1 minute (was 4 minutes), so the 4-minute chain is not held up; the rest is picked up next run (setting only: `runz_maxz_secs`).
 

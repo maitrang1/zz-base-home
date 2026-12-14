@@ -107,3 +107,7 @@ The first line: id, status, listing or not, group, seller, media count, copied c
 | another run of this command is active | wait for it to end |
 | bundle not found | copy the id from pb-prod-bund |
 | copy stopped by the server | wait a few hours; see "Links stop working" |
+
+## Run on another partner
+`--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
+The car chain does this for every account line in `ac-auto-task/aa-conf-accts.txt`.

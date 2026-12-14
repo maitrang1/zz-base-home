@@ -1,5 +1,9 @@
 # Updates
 ## 2026-12-14
+### 0.6.0
+- New: `--pool pa_..:aNNN/bNNN/cNNN` uses that partner's own cars and categories. For another partner, `desc.contact` from the main settings is left empty; set it in that partner's settings file.
+
+## 2026-12-14
 ### 0.5.0
 - New per-partner settings `desc.blan` (false = no blank lines) and `desc.cont` (false = no last line with price, contact and code). Both default to true, so other texts don't change.
 
