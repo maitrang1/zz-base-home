@@ -1,4 +1,8 @@
 # Updates
+## 2026-12-14
+### 0.5.0
+- New per-partner settings `desc.blan` (false = no blank lines) and `desc.cont` (false = no last line with price, contact and code). Both default to true, so other texts don't change.
+
 ## 2026-12-13
 ### 0.4.0
 - New command `desc`: each partner's own sale title and description for their cars, rewritten by AI, with their contact, saved to `desc-cars.txt`.

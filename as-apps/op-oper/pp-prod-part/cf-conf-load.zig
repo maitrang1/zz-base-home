@@ -19,8 +19,8 @@ pub const Cate = struct { from: []const u8, band_list: []const i64 = &.{}, unit:
 pub const Cates = std.json.ArrayHashMap(Cate);
 pub const Nich = struct { cate_list: Cates = .{} };
 pub const List = std.json.ArrayHashMap(Nich);
-// the partner's sale-text settings (command desc); contact = the whole contact part of the last caption line
-pub const Desc = struct { ai_on: bool = false, tone: []const u8 = "", contact: []const u8 = "", opening: []const u8 = "", closing: []const u8 = "", prompt: []const []const u8 = &.{}, chan: []const u8 = "shor" };
+// the partner's sale-text settings (command desc); contact = the whole contact part of the last caption line; blan = false: no blank lines; cont = false: no last line (price - contact - code)
+pub const Desc = struct { ai_on: bool = false, tone: []const u8 = "", contact: []const u8 = "", opening: []const u8 = "", closing: []const u8 = "", prompt: []const []const u8 = &.{}, chan: []const u8 = "shor", blan: bool = true, cont: bool = true };
 // AI tools and answer limits: app config only, so a partner file can never name a program
 pub const Smar = struct { chai_orde: []const []const u8 = &.{ "clau", "llam" }, clau_exec: []const u8 = "claude", clau_argz: []const []const u8 = &.{ "-p", "--safe-mode", "--tools", "", "--strict-mcp-config", "--no-session-persistence" }, llam_exec: []const u8 = "llama-cli", llam_argz: []const []const u8 = &.{ "-p", "{p}", "-n", "900", "--no-display-prompt" }, time_secs: u32 = 120, call_maxz: u32 = 20, titl_maxz: u32 = 100, body_maxz: u32 = 1500 };
 pub const Conf = struct { data_loca_wind: []const u8 = "E:\\.zz-base-part", data_loca_unix: []const u8 = "~/.zz-base-part", part_iden: []const u8 = "", part_fold: []const u8 = "", pool_iden: []const u8 = "", pool_fold: []const u8 = "", nich_list: List = .{}, utcz_mins: i32 = 420, list_maxz: u32 = 50, desc: Desc = .{}, smar: Smar = .{} };

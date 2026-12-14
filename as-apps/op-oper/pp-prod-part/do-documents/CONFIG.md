@@ -27,6 +27,8 @@
 | desc.contact | contact part of the last line; empty = `desc` skips the partner | empty | one line |
 | desc.opening, desc.closing | your own lines before and after | empty | text |
 | desc.chan | which pd-prod-desc channel to start from | shor | channel id |
+| desc.blan | keep blank lines; false = none, in the text and in `desc-<niche>.txt` | true | true, false |
+| desc.cont | add the last line (price, contact, code); false = no last line, `desc.contact` not needed | true | true, false |
 | smar.chai_orde | AI tools in order | ["clau", "llam"] | clau, llam |
 | smar.clau_exec, smar.llam_exec | program names or paths | claude, llama-cli | text |
 | smar.clau_argz, smar.llam_argz | their arguments; `{p}` = the prompt, else it goes on input | see file | list |
