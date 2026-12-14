@@ -1,5 +1,10 @@
 # Updates
 
+## 2026-12-14 (0.1.1)
+Fixed: on real Zalo, a chat found only by search was reported "chat not found".
+Fixed: sending on real Zalo now types into the real message box and sends with Enter.
+Changed: Zalo renamed "Cloud của tôi" / "My Cloud" to "My Documents"; the `cloud` job uses the new name.
+
 ## 2026-12-14
 Added: `--again` sends a text or file that was already sent to that chat.
 Fixed: an account whose `prof` folder is a link to another folder no longer stops with `NotDir`.

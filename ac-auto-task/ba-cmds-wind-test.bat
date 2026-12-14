@@ -134,7 +134,7 @@ findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" prod-part
 findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part feeds the second partner once" || call :bad "prod-part feeds the second partner once"
-for /f %%n in ('findstr /c:" --part " "%LOGZ%" ^| find /c /v ""') do if "%%n"=="1" (call :ok "the second partner runs once") else (call :bad "the second partner runs once")
+for /f %%n in ('findstr /c:" --part " "%LOGZ%" ^| %SystemRoot%\System32\find.exe /c /v ""') do if "%%n"=="1" (call :ok "the second partner runs once") else (call :bad "the second partner runs once")
 set "FAKE_RC=2" & type nul > "%LOGZ%"
 call "%DISP%" text-cars
 if "%errorlevel%"=="2" (call :ok "text-cars: a sync exit 2 still fails") else (call :bad "text-cars: a sync exit 2 still fails")

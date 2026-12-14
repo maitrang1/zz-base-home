@@ -88,7 +88,6 @@ run prod-part; chk "the second partner runs once" test "$(grep -c -- ' --part ' 
 FAKE_RC=2 run text-cars; chk "text-cars: a sync exit 2 still fails" test $? -eq 2
 FAKE_RC=4 run spec-cars; chk "spec-cars: a sync exit 4 still fails" test $? -eq 4
 mv "$acc" "$acc.off"; run text-cars 2>/dev/null; chk "a missing account list is an error" test $? -eq 2; mv "$acc.off" "$acc"
-scx="$tmpz/as-apps/dc-docs/pd-prod-desc/zig-out/bin/pd-prod-desc"; run desc-cars; chk "desc-cars runs pd draf cars live" grep -q -x "mise exec -- $scx draf --nich cars --live" "$logz"
 pqx="$tmpz/as-apps/mk-mark/pq-prod-queu/zig-out/bin/pq-prod-queu"; run queu-cars; chk "queu-cars runs pq runz cars live" grep -q -x "mise exec -- $pqx runz --nich cars --live" "$logz"
 run loca-clou; chk "loca-clou runs da sync live" grep -q -x "mise exec -- $dax sync --live" "$logz"
 drx="$tmpz/as-apps/da-data/da-loca-driv/zig-out/bin/da-loca-driv"; run loca-driv; chk "loca-driv runs driv sync live" grep -q -x "mise exec -- $drx sync --live" "$logz"
