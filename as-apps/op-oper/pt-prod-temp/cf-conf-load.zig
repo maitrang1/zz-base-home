@@ -48,5 +48,7 @@ pub fn nichIds(allo: std.mem.Allocator, conf: Conf) ![]const []const u8 { var ou
 pub fn dataRoot(conf: Conf, windows: bool) []const u8 { return if (windows) conf.data_loca_wind else conf.data_loca_unix; }
 // the template hash: every row's fields in order, so any edit makes a new version
 pub fn tmplHash(allo: std.mem.Allocator, rows: []const Tmpl) ![]const u8 { const text = try std.json.Stringify.valueAlloc(allo, rows, .{}); var outp: [32]u8 = undefined; std.crypto.hash.sha2.Sha256.hash(text, &outp, .{}); return std.fmt.allocPrint(allo, "{x}", .{outp[0..8]}); }
+// --pool: run on another partner's data, every other setting unchanged
+pub fn poolSet(allo: std.mem.Allocator, conf: *Conf, pool: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or at + 1 == pool.len) { logz.logz("conf", .erro, "--pool needs pa_...:aNNN/bNNN/cNNN", pool, "see HOW-TO.md"); return error.BadConfig; } conf.part_list = try allo.dupe(Part, &.{.{ .part_iden = pool[0..at], .part_fold = pool[at + 1 ..] }}); try confChek(conf.*); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

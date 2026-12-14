@@ -20,5 +20,7 @@ pub fn leftOf(conf: Conf, park: bool) i32 { return if (!park and conf.brow_wind_
 pub fn partReady(conf: Conf) bool { return conf.part_iden.len > 0 and foldOk(conf.part_fold); }
 pub fn dataRoot(cfg: Conf, windows: bool) []const u8 { return if (windows) cfg.data_loca_wind else cfg.data_loca_unix; }
 pub fn pathHome(allo: std.mem.Allocator, home: []const u8, path: []const u8) ![]u8 { if (std.mem.startsWith(u8, path, "~/") or std.mem.startsWith(u8, path, "~\\")) return std.fs.path.join(allo, &.{ home, path[2..] }); if (std.mem.eql(u8, path, "~")) return allo.dupe(u8, home); return allo.dupe(u8, path); }
+// --pool: run on another partner's data, every other setting unchanged
+pub fn poolSet(allo: std.mem.Allocator, conf: *Conf, pool: []const u8, acct: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or at + 1 == pool.len) { logz.logz("conf", .erro, "--pool needs pa_...:aNNN/bNNN/cNNN", pool, "see HOW-TO.md"); return error.BadConfig; } if (acct.len == 0) { logz.logz("conf", .erro, "--pool needs --acct <alias>", pool, "see HOW-TO.md"); return error.BadConfig; } conf.part_iden = pool[0..at]; conf.part_fold = pool[at + 1 ..]; conf.acct_list = try allo.dupe([]const u8, &.{acct}); try confChek(conf.*); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

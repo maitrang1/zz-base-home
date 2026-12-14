@@ -26,5 +26,7 @@ if (!rngz(conf.burs_gap_secs, 1, 3600)) return bad("burs_gap_secs must be 1-3600
 if (!rngz(conf.habi_minz, 1, 1000)) return bad("habi_minz must be 1-1000", "habi_minz"); if (!rngz(conf.habi_pcnt, 51, 100)) return bad("habi_pcnt must be 51-100", "habi_pcnt"); if (!rngz(conf.repo_days_maxz, 0, 365)) return bad("repo_days_maxz must be 0-365 (0 = off)", "repo_days_maxz"); try nichChek(conf.nich_list); }
 pub fn nichFind(conf: Conf, idz: []const u8) !Nich { return conf.nich_list.map.get(idz) orelse { logz.logz("conf", .erro, "niche not in nich_list", idz, "add it to nich_list in aa-conf-main.json (see CONFIG.md)"); return error.NoNich; }; }
 pub fn dataRoot(conf: Conf, windows: bool) []const u8 { return if (windows) conf.data_loca_wind else conf.data_loca_unix; }
+// --pool: run on another partner's data, every other setting unchanged
+pub fn poolSet(conf: *Conf, pool: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or at + 1 == pool.len) { logz.logz("conf", .erro, "--pool needs pa_...:aNNN/bNNN/cNNN", pool, "see HOW-TO.md"); return error.BadConfig; } conf.part_iden = pool[0..at]; conf.part_fold = pool[at + 1 ..]; try confChek(conf.*); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

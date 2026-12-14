@@ -76,7 +76,7 @@
 "pwdz_butt": {"role": "button", "vi": ["Đổi mật khẩu"], "en": ["Change password"]},
 "unfr_butt": {"role": "button", "vi": ["Hủy kết bạn"], "en": ["Unfriend"]},
 "benn_dlgz": {"role": "dialog", "vi": ["Cập nhật Zalo"], "en": ["Update Zalo"]},
-"cloud_chat": {"role": "listitem", "vi": ["Cloud của tôi"], "en": ["My Cloud"]},
+"cloud_chat": {"role": "listitem", "vi": ["My Documents", "Cloud của tôi"], "en": ["My Documents", "My Cloud"]},
 "chat_item": {"role": "listitem"},
 "mesg_item": {"role": "article"},
 "unre_mark": {"vi": ["chưa đọc"], "en": ["unread"]},
@@ -95,6 +95,7 @@
 "list_sel": "#conversationList",
 "scrl_sel": "#messageViewScroll",
 "chat_sel": "#conversationList div.msg-item",
+"find_sel": "div.conv-item",
 "sear_sel": "#contact-search-input",
 "chat_nam_atr": ".conv-item-title__name"
 },

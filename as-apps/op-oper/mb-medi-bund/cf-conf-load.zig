@@ -28,5 +28,7 @@ if (!rngz(conf.pace_shor_mill, 500, 60000)) return bad("pace_shor_mill must be 5
 if (!rngz(conf.dele_aged_hour, 1, 8760)) return bad("dele_aged_hour must be 1-8760", "dele_aged_hour"); if (!rngz(conf.jpeg_qual, 50, 100)) return bad("jpeg_qual must be 50-100", "jpeg_qual"); }
 pub fn nichFind(conf: Conf, idz: []const u8) !void { for (conf.nich_list) |one| { if (std.mem.eql(u8, one, idz)) return; } logz.logz("conf", .erro, "niche not in nich_list", idz, "add it to nich_list in aa-conf-main.json (see CONFIG.md)"); return error.NoNich; }
 pub fn dataRoot(conf: Conf, windows: bool) []const u8 { return if (windows) conf.data_loca_wind else conf.data_loca_unix; }
+// --pool: run on another partner's data, every other setting unchanged
+pub fn poolSet(conf: *Conf, pool: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or at + 1 == pool.len) { logz.logz("conf", .erro, "--pool needs pa_...:aNNN/bNNN/cNNN", pool, "see HOW-TO.md"); return error.BadConfig; } conf.part_iden = pool[0..at]; conf.part_fold = pool[at + 1 ..]; try confChek(conf.*); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

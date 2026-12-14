@@ -53,5 +53,8 @@ if ((conf.pool_iden.len == 0) != (conf.pool_fold.len == 0)) return bad("pool_ide
 if (conf.nich_list.map.count() > CF.nichmax) return bad("nich_list: up to 20 niches", "nich_list"); var iter = conf.nich_list.map.iterator(); while (iter.next()) |item| { if (!nameOk(item.key_ptr.*)) return bad("nich_list: lowercase letters and digits, up to 20", item.key_ptr.*); const cates = item.value_ptr.cate_list.map; if (cates.count() > CF.catemax) return bad("cate_list: up to 50 categories", item.key_ptr.*); var cit = cates.iterator(); while (cit.next()) |one| try cateOne(one.key_ptr.*, one.value_ptr.*); }
 if (conf.utcz_mins < -720 or conf.utcz_mins > 840) return bad("utcz_mins must be -720 to 840 (minutes from UTC)", "utcz_mins"); if (conf.list_maxz < 1 or conf.list_maxz > 1000) return bad("list_maxz 1-1000", "list_maxz"); }
 pub fn pick(windows: bool, wind: []const u8, unix: []const u8) []const u8 { return if (windows) wind else unix; }
+// --pool: run on another partner's data, every other setting unchanged
+// the pool and the partner both move; the main partner's contact never goes into another partner's text
+pub fn poolSet(conf: *Conf, pool: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or at + 1 == pool.len) { logz.logz("conf", .erro, "--pool needs pa_...:aNNN/bNNN/cNNN", pool, "see HOW-TO.md"); return error.BadConfig; } if (!std.mem.eql(u8, conf.part_iden, pool[0..at])) conf.desc.contact = ""; conf.part_iden = pool[0..at]; conf.part_fold = pool[at + 1 ..]; conf.pool_iden = pool[0..at]; conf.pool_fold = pool[at + 1 ..]; try confChek(conf.*); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

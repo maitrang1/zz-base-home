@@ -23,5 +23,8 @@ pub fn foldOk(text: []const u8) bool { if (text.len != 14 or text[4] != '/' or t
 pub fn partReady(conf: Conf) bool { return conf.part_iden.len > 0 and foldOk(conf.part_fold); }
 pub fn dataRoot(cfg: Conf, windows: bool) []const u8 { return if (windows) cfg.data_loca_wind else cfg.data_loca_unix; }
 pub fn dataDirz(conf: Conf) []const u8 { return if (@import("builtin").os.tag == .windows) conf.data_dirz_wind else conf.data_dirz_unix; }
+// --pool: run on another partner's data, every other setting unchanged
+// another partner has other group ids: a niche that also has words then takes every chat that passes them
+pub fn poolSet(conf: *Conf, pool: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or at + 1 == pool.len) { logz.logz("conf", .erro, "--pool needs pa_...:aNNN/bNNN/cNNN", pool, "see HOW-TO.md"); return error.BadConfig; } const same = std.mem.eql(u8, conf.part_iden, pool[0..at]); conf.part_iden = pool[0..at]; conf.part_fold = pool[at + 1 ..]; if (!same) { for (conf.nich_list.map.values()) |*one| { if (one.word.len > 0) one.thre = &.{}; } } try confChek(conf.*); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
