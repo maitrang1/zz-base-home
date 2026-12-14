@@ -11,7 +11,7 @@ Run: `pj-prod-join help`. Built with Zig and SQLite.
 | part_iden | account's partner id | empty | `pa_...` |
 | part_fold | partner folder | empty | `aNNN/bNNN/cNNN` |
 | nich_list | niches | `["cars"]` | lowercase words |
-| sorc_list | databases to join: `name`, `base` (`part` = partner folder, `data` = data root), `path` (`{nich}` = niche) | pm, mb, rank, desc, part (the shipped file also lists text, pb, dd, pt) | 1-10, must include `pm` |
+| sorc_list | databases to join: `name`, `base` (`part` = partner folder, `data` = data root), `path` (`{nich}` = niche) | pm, mb, rank, desc (the shipped file also lists text, pb, dd, pt) | 1-10, must include `pm` |
 | sale_stat | statuses that count as for sale | `["draf","redy","live"]` | lowercase words |
 | list_maxz | rows `list` shows | 50 | 1-1000 |
 

@@ -21,7 +21,7 @@ pub fn joinRun(o: Opts) !Resu { var resu: Resu = .{ .live = o.live, .out = o.dir
 for (o.dirs.srcs) |src| { try mark.appendSlice(o.allo, try std.fmt.allocPrint(o.allo, ";{s}={s}", .{ src.name, src.path })); if (!try sign(o, &mark, src.path)) { if (std.mem.eql(u8, src.name, "pm")) { logz.logz("join", .erro, "the car database is missing", src.path, "run pm-prod-mast impo first"); return error.NoSorc; } try skip.append(o.allo, src.name); continue; } _ = try sign(o, &mark, try std.fmt.allocPrint(o.allo, "{s}-wal", .{src.path})); try have.append(o.allo, src); try used.append(o.allo, src.name); }
 resu.used = used.items; resu.skip = skip.items; if (o.live) try std.Io.Dir.cwd().createDirPath(o.iozz, o.dirs.data);
 var dbzz = try sqli.Db.openUri(if (o.live) o.dirs.outz else ":memory:"); defer dbzz.close(); try guard(&dbzz); if (o.live and try markSame(&dbzz, mark.items)) { resu.same = true; try oldCnts(&dbzz, &resu); return resu; }
-for (have.items) |src| try attach(o, &dbzz, src);
+if (o.live) try dbzz.wal(); for (have.items) |src| try attach(o, &dbzz, src);
 try dbzz.exec("BEGIN;"); errdefer dbzz.exec("ROLLBACK;") catch {}; const cnts = try st.build(o.allo, &dbzz, used.items, o.dirs.medi, o.stat); try dbzz.exec("CREATE TABLE IF NOT EXISTS main.metz(keyz TEXT NOT NULL PRIMARY KEY, valu TEXT NOT NULL) WITHOUT ROWID;"); try keep(&dbzz, "prof", CF.prof); try keep(&dbzz, "mark", mark.items); try dbzz.exec("COMMIT;");
 resu.tabs = cnts.tabs; resu.cars = cnts.cars; resu.sale = cnts.sale; resu.medi = cnts.medi; resu.here = cnts.here; return resu; }
 // =======================___THIS_IS_THE_END___=======================

@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Test fixture: a scratch data root with fake pm, mb, rank, desc, part and pt databases shaped like the real ones
+// Des: Test fixture: a scratch data root with fake pm, mb, rank, desc and pt databases shaped like the real ones
 // Flo: tmpDir > config (partner + data root) > seed each source > run the join > read back
 // I/O: scratch folder only; never the real data root
 // ===================================================================
@@ -13,14 +13,13 @@ const PMZZ: [:0]const u8 = "CREATE TABLE prod(prod_priv TEXT PRIMARY KEY, prod_p
 const MBZZ: [:0]const u8 = "CREATE TABLE medi(hash TEXT, file TEXT, time_dele INTEGER); CREATE VIEW file_list AS SELECT hash, MIN(file) AS file FROM medi WHERE time_dele=0 GROUP BY hash; INSERT INTO medi VALUES('h1','cars/h1/h1.jpg',0),('h2','cars/h2/h2.jpg',5),('h3','cars/h3/h3.jpg',0);";
 const RANK: [:0]const u8 = "CREATE TABLE rank_fina(prod_priv TEXT, rank INTEGER, scor INTEGER, whyz TEXT); INSERT INTO rank_fina VALUES('p2',1,80,'why two'),('p1',2,60,'why one');";
 const DESC: [:0]const u8 = "CREATE TABLE copy_fina(prod_priv TEXT, chan TEXT, titl TEXT, capt TEXT, vers INTEGER); INSERT INTO copy_fina VALUES('p1','shor','Kia Morning','nice',3),('p1','long','no','no',1);";
-const PART2: [:0]const u8 = "CREATE TABLE memb_fina(prod_priv TEXT, cate TEXT, valu TEXT); INSERT INTO memb_fina VALUES('p1','body','hatchback'),('p1','price','under 500'),('p1','seller','Secret Seller');";
 const PTZZ: [:0]const u8 = "CREATE TABLE spec(spec_iden TEXT, bran TEXT); INSERT INTO spec VALUES('kia|ray','kia');";
 pub const Fx = struct { ar: std.heap.ArenaAllocator, tmp: std.testing.TmpDir, root: []const u8, conf: cfgz.Conf, dirz: dirs.Dirs,
 pub fn init(self: *Fx) !void { self.ar = std.heap.ArenaAllocator.init(tt.allocator); const aa = self.ar.allocator(); self.tmp = tt.tmpDir(.{}); const cwdz = try std.process.currentPathAlloc(tt.io, aa); self.root = try std.fs.path.join(aa, &.{ cwdz, ".zig-cache", "tmp", &self.tmp.sub_path }); self.conf = .{ .data_loca_wind = self.root, .data_loca_unix = self.root, .part_iden = PART, .part_fold = FOLD, .sorc_list = &SORC }; self.dirz = try dirs.dirsOf(aa, self.conf, builtin.os.tag == .windows, "", "cars"); }
 pub fn deinit(self: *Fx) void { self.tmp.cleanup(); self.ar.deinit(); }
 pub fn pathOf(self: *Fx, name: []const u8) ![]const u8 { for (self.dirz.srcs) |src| { if (std.mem.eql(u8, src.name, name)) return src.path; } return error.NoSuchSorc; }
 pub fn sql(self: *Fx, path: []const u8, text: [:0]const u8) !void { const aa = self.ar.allocator(); if (std.fs.path.dirname(path)) |dirz| try std.Io.Dir.cwd().createDirPath(tt.io, dirz); var dbzz = try sqli.Db.open(try aa.dupeSentinel(u8, path, 0)); defer dbzz.close(); try dbzz.exec(text); }
-pub fn seed(self: *Fx) !void { for ([_]struct { name: []const u8, text: [:0]const u8 }{ .{ .name = "pm", .text = PMZZ }, .{ .name = "mb", .text = MBZZ }, .{ .name = "rank", .text = RANK }, .{ .name = "desc", .text = DESC }, .{ .name = "part", .text = PART2 }, .{ .name = "pt", .text = PTZZ } }) |one| try self.sql(try self.pathOf(one.name), one.text); }
+pub fn seed(self: *Fx) !void { for ([_]struct { name: []const u8, text: [:0]const u8 }{ .{ .name = "pm", .text = PMZZ }, .{ .name = "mb", .text = MBZZ }, .{ .name = "rank", .text = RANK }, .{ .name = "desc", .text = DESC }, .{ .name = "pt", .text = PTZZ } }) |one| try self.sql(try self.pathOf(one.name), one.text); }
 pub fn run(self: *Fx, live: bool) !rj.Resu { return rj.joinRun(.{ .allo = self.ar.allocator(), .iozz = tt.io, .dirs = self.dirz, .stat = self.conf.sale_stat, .vers = "t", .live = live }); }
 // first column of every row of a query on the joined DB, joined with ';'
 pub fn read(self: *Fx, text: [:0]const u8) ![]const u8 { const aa = self.ar.allocator(); var dbzz = try sqli.Db.openRo(self.dirz.outz); defer dbzz.close(); var stmt = try dbzz.prep(text); defer stmt.fini(); var outp: std.ArrayList(u8) = .empty; var first = true; while (try stmt.step()) { if (!first) try outp.append(aa, ';'); first = false; try outp.appendSlice(aa, if (stmt.colNull(0)) "-" else stmt.colText(0)); } return outp.items; }
