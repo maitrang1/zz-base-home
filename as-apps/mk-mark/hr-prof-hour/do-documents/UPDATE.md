@@ -1,6 +1,9 @@
 # UPDATE
 Newest first.
 
+## 2026-12-14
+Fixed: a very slow call that timed out could crash the run.
+
 ## 0.1.0 (2026-12-03)
 First release.
 - Keeps weekly hours, special days and attributes equal to one file.

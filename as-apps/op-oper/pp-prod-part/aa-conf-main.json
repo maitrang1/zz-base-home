@@ -30,7 +30,6 @@
 "time_secs": 120,
 "call_maxz": 20,
 "titl_maxz": 100,
-"body_maxz": 1500,
-"bann_list": ["cam kết", "đảm bảo", "bảo hành", "100%", "số 1", "tốt nhất", "rẻ nhất", "chính chủ", "không đâm", "không ngập", "xe zin", "như mới"]
+"body_maxz": 1500
 }
 }

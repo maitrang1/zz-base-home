@@ -1,0 +1,31 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Typed errors, exit codes and the what/why/fix text
+// Flo: error name > exit code (2 usage or input, 4 blocked, 1 fail) > message
+// I/O: anyerror (callers) > u8 exit code, Mesg
+// ===================================================================
+const std = @import("std");
+const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
+pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoList, error.BadList, error.NoGrup, error.BadText, error.BadMedi, error.NoToken, error.NoAuthor, error.BadLink => CF.usag, error.Locked, error.Claims, error.OaAuth, error.Unsure => CF.bloc, else => CF.fail }; }
+pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
+error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: za-zalo-post help" },
+error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json is missing, or has a bad or unknown value", .fixz = "check the file and the --conf path" },
+error.NoPart => .{ .what = "unknown partner", .whyz = "--part is not in part_list", .fixz = "add the partner to part_list, or check the id" },
+error.NoList => .{ .what = "no group list", .whyz = "cf-grou-list.json is missing in the partner folder", .fixz = "create it; status prints the folder" },
+error.BadList => .{ .what = "bad group list", .whyz = "not {\"grou_list\":[{\"name\":..,\"tags\":[..]}]}, or an empty, repeated or dash-led name", .fixz = "fix cf-grou-list.json" },
+error.NoGrup => .{ .what = "no group matches", .whyz = "the list is empty or no group has that tag", .fixz = "check --tags against cf-grou-list.json" },
+error.BadText => .{ .what = "bad post text", .whyz = "empty, not UTF-8, over text_byte_maxz, or starts with --", .fixz = "fix the --text file; --- on its own line splits versions" },
+error.BadMedi => .{ .what = "bad media file", .whyz = "missing, unreadable, too big, too many, or a type not in medi_exts", .fixz = "check the --medi paths" },
+error.Claims => .{ .what = "post text refused", .whyz = "the claim checker flagged it", .fixz = "run: lw-clai-chec chek --text \"...\" then reword" },
+error.ChekFail => .{ .what = "claim checker did not run", .whyz = "nothing is sent without it", .fixz = "check chek_exec, or set it to \"\" to switch the check off" },
+error.NoToken => .{ .what = "no OA token file", .whyz = "au-zaoa-tokn.json is missing or incomplete in the partner secrets folder", .fixz = "status prints the path; fill app_id, secret_key, refresh_token" },
+error.NoAuthor => .{ .what = "no article author", .whyz = "zaoa_auth is empty for this partner", .fixz = "set zaoa_auth in part_list" },
+error.BadLink => .{ .what = "bad image link", .whyz = "an OA article takes public https image links only, at least one (the cover)", .fixz = "pass --medi https://...jpg,https://...jpg" },
+error.OaAuth => .{ .what = "Zalo refused the OA token", .whyz = "refresh failed or the token is dead", .fixz = "get a new refresh token in the Zalo developer console" },
+error.OaReject => .{ .what = "Zalo refused the article", .whyz = "the API answered with an error code (see the line above)", .fixz = "fix the text or links, or check the OA package" },
+error.Unsure => .{ .what = "article may or may not be posted", .whyz = "the call went out and no clear answer came back", .fixz = "look at your OA page; only if it is not there, rerun with --again" },
+error.Locked => .{ .what = "another run is active", .whyz = "run.lock in the partner folder is held by a live process", .fixz = "wait for that run to end" },
+else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "run: za-zalo-post status" } }; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

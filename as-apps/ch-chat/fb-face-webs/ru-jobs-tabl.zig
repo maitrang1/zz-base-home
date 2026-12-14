@@ -9,6 +9,8 @@ pub const Risk = t.Risk; pub const Area = t.Area; pub const Src = t.Src; pub con
 const g = t.g; const c = t.c; const cm = t.cm; const cf = t.cf; const cl = t.cl; const ty = t.ty; const tyi = t.tyi; const ck = t.ck; const up = t.up; const ex = t.ex; const sl = t.sl; const hv = t.hv; const mi = t.mi; const en = t.en;
 const BASE = [_]Job{
 .{ .name = "post-photo", .kind = .post, .risk = .w, .src = .home, .need = &.{ .text, .photo }, .steps = &.{ g(), c("post_open"), up(.photo), ty("post_boxz", .text), cm("post_subm"), ex(.text) } },
+.{ .name = "post-media", .kind = .post, .risk = .w, .src = .url, .need = &.{ .url, .text, .photo }, .steps = &.{ g(), c("post_open"), up(.photo), ty("post_boxz", .text), cm("post_subm"), ex(.text) } },
+.{ .name = "group-post-media", .kind = .grou, .risk = .w, .src = .url, .need = &.{ .url, .text, .photo }, .steps = &.{ g(), c("post_open"), up(.photo), ty("post_boxz", .text), cm("post_subm"), ex(.text) } },
 .{ .name = "post-audience", .kind = .post, .risk = .w, .src = .home, .need = &.{ .text, .opt }, .steps = &.{ g(), c("post_open"), sl("audi_btnz", .opt), ty("post_boxz", .text), cm("post_subm"), ex(.text) } },
 .{ .name = "post-poll", .kind = .post, .risk = .w, .src = .home, .need = &.{ .text, .title, .desc }, .steps = &.{ g(), c("post_open"), c("poll_addz"), ty("post_boxz", .text), ty("poll_opt1", .title), ty("poll_opt2", .desc), cm("post_subm"), ex(.text) } },
 .{ .name = "post-edit", .kind = .post, .risk = .w, .src = .url, .need = &.{ .url, .text }, .steps = &.{ g(), c("more_menu"), c("post_edit"), ck("post_boxz"), ty("post_boxz", .text), cm("post_updt"), ex(.text) } },

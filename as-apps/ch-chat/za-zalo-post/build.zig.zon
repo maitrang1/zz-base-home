@@ -1,0 +1,8 @@
+.{
+.name = .zazp,
+.version = "0.1.0",
+.fingerprint = 0xe906deb3be330b3e,
+.minimum_zig_version = "0.17.0",
+.dependencies = .{},
+.paths = .{""},
+}

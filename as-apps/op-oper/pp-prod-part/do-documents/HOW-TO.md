@@ -100,7 +100,7 @@ To change how the AI writes, edit the `prompt` lines inside `desc`:
 ```
 The next `desc --live` rewrites that partner's cars with the new instruction.
 
-Only new or changed cars are rewritten. The price and car code stay as they were. If the AI changes a number or adds a claim, the original wording is kept. Read the text before you post it.
+Only new or changed cars are rewritten. The price and car code stay as they were. If the AI changes a number or adds a link, the original wording is kept. Claims are not checked. Read the text before you post it.
 
 ## Errors
 | Message | Fix |

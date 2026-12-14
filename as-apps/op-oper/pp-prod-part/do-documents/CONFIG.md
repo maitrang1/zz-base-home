@@ -33,7 +33,6 @@
 | smar.time_secs | wait per answer | 120 | 5-600 |
 | smar.call_maxz | cars rewritten per run (`--max` overrides) | 20 | 1-1000 |
 | smar.titl_maxz, smar.body_maxz | longest title and description | 100, 1500 | 20-300, 100-5000 |
-| smar.bann_list | words the AI may not add | empty (the shipped file has a list) | list |
 | utcz_mins | local time offset | 420 | -720 to 840 |
 | list_maxz | rows shown | 50 | 1-1000 |
 

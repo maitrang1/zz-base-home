@@ -1,6 +1,9 @@
 # UPDATE
 Newest first.
 
+## 2026-12-14
+Fixed: a very slow call that timed out could crash the run.
+
 ## 0.1.0 (2026-12-04)
 First release.
 - Checks every photo against Google's rules: JPG or PNG, 10 KB to 5 MB, at least 250 x 250 pixels.
