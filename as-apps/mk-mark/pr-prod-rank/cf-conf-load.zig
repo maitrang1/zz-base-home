@@ -18,6 +18,8 @@ pub fn confPars(allo: std.mem.Allocator, byte: []const u8) !Conf { const conf = 
 pub fn partOk(text: []const u8) bool { if (text.len == 0 or text.len > CF.partmax) return false; for (text) |chr| { if (!std.ascii.isAlphanumeric(chr) and chr != '_' and chr != '-') return false; } return true; }
 pub fn foldOk(text: []const u8) bool { if (text.len != 14 or text[4] != '/' or text[9] != '/') return false; const lead = "abc"; for (0..3) |ix| { const at = ix * 5; if (text[at] != lead[ix]) return false; for (text[at + 1 .. at + 4]) |chr| { if (!std.ascii.isDigit(chr)) return false; } } return true; }
 pub fn partReady(conf: Conf) bool { return partOk(conf.part_iden) and foldOk(conf.part_fold); }
+// --pool: run on another partner's data, every other setting unchanged
+pub fn poolSet(conf: *Conf, pool: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or !partOk(pool[0..at]) or !foldOk(pool[at + 1 ..])) return bad("--pool needs pa_...:aNNN/bNNN/cNNN", pool); conf.part_iden = pool[0..at]; conf.part_fold = pool[at + 1 ..]; }
 pub fn nichOk(text: []const u8) bool { if (text.len == 0 or text.len > CF.nichmax) return false; for (text) |chr| { if (!std.ascii.isLower(chr) and !std.ascii.isDigit(chr)) return false; } return true; }
 // null = not a configured niche
 pub fn nichGet(conf: Conf, nich: []const u8) ?Nich { if (conf.nich_list.map.count() == 0) return if (std.mem.eql(u8, nich, NICH_DEF)) .{} else null; return conf.nich_list.map.get(nich); }

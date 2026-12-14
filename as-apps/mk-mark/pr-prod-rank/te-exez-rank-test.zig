@@ -18,6 +18,8 @@ try eq(@as(u8, 2), (try exec(&f, &.{})).code); try eq(@as(u8, 0), (try exec(&f, 
 const st = try exec(&f, &.{ "stat", "--nich", "cars", "--json" }); try eq(@as(u8, 0), st.code); try eq(true, (try json(&f, st.outp)).object.get("pm_found").?.bool);
 const dr = try exec(&f, &.{ "runz", "--nich", "cars" }); try eq(@as(u8, 0), dr.code); try tt.expect(has(dr.outp, "ranked 6")); try tt.expect(has(dr.outp, "1 | C_p1 | live")); try eq(false, f.has(f.dirz.outz));
 const lv = try exec(&f, &.{ "runz", "--nich", "cars", "--live", "--json" }); try eq(@as(u8, 0), lv.code); try eq(@as(i64, 6), (try json(&f, lv.outp)).object.get("ranked").?.integer); try eq(@as(i64, 6), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM rank_fina;"));
-const ls = try exec(&f, &.{ "list", "--nich", "cars" }); try eq(@as(u8, 0), ls.code); try tt.expect(has(ls.outp, "rows 6")); try eq(false, f.has(try std.fs.path.join(f.ar.allocator(), &.{ f.dirz.data, "run-rank.lock" }))); }
+const ls = try exec(&f, &.{ "list", "--nich", "cars" }); try eq(@as(u8, 0), ls.code); try tt.expect(has(ls.outp, "rows 6")); try eq(false, f.has(try std.fs.path.join(f.ar.allocator(), &.{ f.dirz.data, "run-rank.lock" })));
+// --pool switches the partner folder: a partner with no data ranks nothing and leaves the saved ranking; a bad value is usage
+const other = try exec(&f, &.{ "stat", "--nich", "cars", "--pool", "pa_other:a000/b000/c000", "--json" }); try eq(@as(u8, 0), other.code); try eq(false, (try json(&f, other.outp)).object.get("pm_found").?.bool); try eq(@as(u8, 2), (try exec(&f, &.{ "stat", "--pool", "pa_other" })).code); try eq(@as(u8, 2), (try exec(&f, &.{ "stat", "--pool", "../x:a000/b000/c000" })).code); try eq(@as(i64, 6), try f.cntz(f.dirz.outz, "SELECT COUNT(*) FROM rank_fina;")); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
