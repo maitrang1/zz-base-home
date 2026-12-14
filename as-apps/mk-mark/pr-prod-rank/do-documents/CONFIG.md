@@ -9,6 +9,8 @@ File: `aa-conf-main.json`. An unknown key stops the app. Looked for in this orde
 | part_fold | (empty) | partner folder `aNNN/bNNN/cNNN`; copy it from the pm-prod-mast config |
 | list_maxz | 50 | rows `runz` and `list` show (1-1000) |
 
+`--pool pa_...:aNNN/bNNN/cNNN` replaces `part_iden` and `part_fold` for one run.
+
 ## Settings
 | key | default | meaning |
 |---|---|---|

@@ -1,0 +1,25 @@
+# pj-prod-join
+Puts everything about each car in one database.
+
+## What it does
+It reads your other product apps' databases and builds one database per account: every table, one full row per car, a public list of cars for sale, and each car's photos and videos. It never changes the originals.
+
+## Requirements
+Windows, Linux or macOS. The product master (pm-prod-mast) data on the same machine.
+
+## Quick start
+```
+pj-prod-join stat --nich cars
+pj-prod-join runz --nich cars
+pj-prod-join runz --nich cars --live
+pj-prod-join list --nich cars
+```
+`runz` alone is a practice run: it counts and saves nothing.
+
+**Keep the database on your computer.** It holds seller names and your own prices.
+
+## Next
+[How to use](HOW-TO.md) · [Settings](CONFIG.md) · [Changes](UPDATE.md) · [License](LICENSE)
+
+## License
+PolyForm Noncommercial 1.0.0: free for personal use, paid for commercial use. See [LICENSE](LICENSE).

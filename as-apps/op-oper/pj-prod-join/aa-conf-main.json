@@ -1,0 +1,20 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze",
+"part_fold": "a000/b000/c000",
+"nich_list": ["cars"],
+"sorc_list": [
+{ "name": "text", "base": "part", "path": "ai-mind/vi-text-clea/data/te-text-clea-{nich}.db" },
+{ "name": "pb", "base": "part", "path": "op-oper/pb-prod-bund/data/pb-prod-bund-{nich}.db" },
+{ "name": "mb", "base": "part", "path": "op-oper/mb-medi-bund/data/mb-medi-bund-{nich}.db" },
+{ "name": "dd", "base": "part", "path": "op-oper/dd-dupe-find/data/dd-dupe-find-{nich}.db" },
+{ "name": "pt", "base": "data", "path": "as-apps/op-oper/pt-prod-temp/pt-prod-temp-{nich}.db" },
+{ "name": "pm", "base": "part", "path": "op-oper/pm-prod-mast/data/pm-prod-mast-{nich}.db" },
+{ "name": "rank", "base": "part", "path": "mk-mark/pr-prod-rank/data/pr-prod-rank-{nich}.db" },
+{ "name": "desc", "base": "part", "path": "dc-docs/pd-prod-desc/data/pd-prod-desc-{nich}.db" },
+{ "name": "part", "base": "part", "path": "op-oper/pp-prod-part/data/pp-prod-part-{nich}.db" }
+],
+"sale_stat": ["draf", "redy", "live"],
+"list_maxz": 50
+}

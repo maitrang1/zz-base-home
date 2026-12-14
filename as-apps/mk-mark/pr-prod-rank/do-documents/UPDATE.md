@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-14 (0.5.0)
+1. Added: `--pool` ranks another account's products, each account on its own.
+
 ## 2026-12-12 (0.4.0)
 1. Changed: it now only ranks. Every product not sold or hidden gets a place; no more picks, time slots or daily limits.
 2. Newness now counts from the day a product was first seen.

@@ -13,6 +13,11 @@ pr-prod-rank runz --nich cars --live
 ```
 Each live run replaces the saved ranking. Sold and hidden products drop out.
 
+## Rank another account
+```
+pr-prod-rank runz --nich cars --pool pa_ID:a000/b000/c000 --live
+```
+
 ## Read the saved ranking
 ```
 pr-prod-rank list --nich cars

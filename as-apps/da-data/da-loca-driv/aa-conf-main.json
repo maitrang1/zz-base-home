@@ -2,7 +2,9 @@
 "secr_loca_main": "~/.zz-base-secr/as-apps/da-data/da-loca-driv",
 "data_loca_wind": "E:\\.zz-base-part\\as-apps\\da-data\\da-loca-driv",
 "data_loca_unix": "~/.zz-base-part/as-apps/da-data/da-loca-driv",
-"srcs_list": [],
+"srcs_list": [
+{"namz": "cars/a002", "dirz_wind": "E:\\.zz-base-part\\pn-part-data\\a000\\b000\\c000\\pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p\\APPs-zzOWN.com\\op-oper\\pj-prod-join\\data", "dirz_unix": "~/.zz-base-part/pn-part-data/a000/b000/c000/pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p/APPs-zzOWN.com/op-oper/pj-prod-join/data", "shar_mode": "priv", "view_list": [{"file": "pj-prod-join-cars.db", "view": "sale_fina", "name": "Cars", "cols": ["rank", "prod_publ", "stat", "bran", "modl", "trim", "engn", "year", "kmzz", "pric_publ", "scor", "body", "pric_rang", "titl", "capt"], "sort": "rank"}]}
+],
 "gdri_clie_idzz": "",
 "gdri_apiz_urlz": "https://www.googleapis.com",
 "shee_apiz_urlz": "https://sheets.googleapis.com",
