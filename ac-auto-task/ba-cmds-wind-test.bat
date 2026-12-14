@@ -129,10 +129,18 @@ set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" desc-cars
 if "%errorlevel%"=="5" (call :ok "desc-cars exits with the first failure") else (call :bad "desc-cars exits with the first failure")
 findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars still runs the last account after a failure" || call :bad "desc-cars still runs the last account after a failure"
+set "ZPX=%T%\as-apps\ch-chat\za-zalo-post\zig-out\bin\za-zalo-post.exe"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" prod-part
-findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part feeds the second partner once" || call :bad "prod-part feeds the second partner once"
-for /f %%n in ('findstr /c:" --part " "%LOGZ%" ^| %SystemRoot%\System32\find.exe /c /v ""') do if "%%n"=="1" (call :ok "the second partner runs once") else (call :bad "the second partner runs once")
+findstr /c:" --part " "%LOGZ%" >nul && call :bad "prod-part no longer feeds a011" || call :ok "prod-part no longer feeds a011"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" a011-post
+findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "a011-post sorts" || call :bad "a011-post sorts"
+findstr /x /c:"mise exec -- \"%PPX%\" raw --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "a011-post writes text" || call :bad "a011-post writes text"
+findstr /x /c:"mise exec -- \"%ZPX%\" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live" "%LOGZ%" >nul && call :ok "a011-post sends" || call :bad "a011-post sends"
+set "FAKE_RC=4" & type nul > "%LOGZ%"
+call "%DISP%" a011-post
+findstr /c:" cars --part " "%LOGZ%" >nul && call :ok "a011-post runs every step after a failure" || call :bad "a011-post runs every step after a failure"
 set "FAKE_RC=2" & type nul > "%LOGZ%"
 call "%DISP%" text-cars
 if "%errorlevel%"=="2" (call :ok "text-cars: a sync exit 2 still fails") else (call :bad "text-cars: a sync exit 2 still fails")

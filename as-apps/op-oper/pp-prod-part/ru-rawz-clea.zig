@@ -5,7 +5,7 @@
 // I/O: strings (caller) > strings (arena owned) + a "check by hand" flag; no files, no network
 // ===================================================================
 const std = @import("std");
-const CF = .{ .mark = [_][]const u8{ "-", "+", "*", "•" }, .sepz = 3, .edge = " \t\r:,;.-(", .trail = " \t\r,;.", .label = [_][]const u8{ "liên hệ", "Liên hệ", "Liên Hệ", "LIÊN HỆ", "lh", "sđt", "SĐT", "Sđt", "sdt", "đt", "ĐT", "Đt", "zalo", "hotline", "call", "alo", "a/c" },
+const CF = .{ .mark = [_][]const u8{ "-", "+", "*", "•" }, .sepz = 3, .edge = " \t\r:,;.-(", .trail = " \t\r,;.", .label = [_][]const u8{ "☎️", "☎", "📞", "📱", "liên hệ", "Liên hệ", "Liên Hệ", "LIÊN HỆ", "lh", "sđt", "SĐT", "Sđt", "sdt", "đt", "ĐT", "Đt", "zalo", "hotline", "call", "alo", "a/c" },
 .addr = [_][]const u8{ "địa chỉ", "Địa chỉ", "Địa Chỉ", "ĐỊA CHỈ", "đ/c", "Đ/c", "Đ/C", "đc:", "Đc:", "ĐC:", "dc:", "xem xe tại", "Xem xe tại", "xe tại", "Xe tại", "xem tại", "Xem tại", "số nhà", "Số nhà" },
 .sus = [_][]const u8{ "xem xe", "Xem xe", "đường ", "Đường ", "phường", "Phường", "quận", "Quận", "ngõ ", "Ngõ ", "ngách", "thôn ", "Thôn ", "huyện", "Huyện", "tỉnh ", "Tỉnh ", "xã ", "Xã ", "TP.", "tp." },
 .word = [_]struct { text: []const u8, numb: u8 }{ .{ .text = "không", .numb = 0 }, .{ .text = "Không", .numb = 0 }, .{ .text = "một", .numb = 1 }, .{ .text = "mốt", .numb = 1 }, .{ .text = "hai", .numb = 2 }, .{ .text = "ba", .numb = 3 }, .{ .text = "bốn", .numb = 4 }, .{ .text = "tư", .numb = 4 }, .{ .text = "năm", .numb = 5 }, .{ .text = "lăm", .numb = 5 }, .{ .text = "sáu", .numb = 6 }, .{ .text = "bảy", .numb = 7 }, .{ .text = "bẩy", .numb = 7 }, .{ .text = "tám", .numb = 8 }, .{ .text = "chín", .numb = 9 } } };

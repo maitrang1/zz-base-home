@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-14 (album)
+Added: `run album <chat> <photo> ...` sends many photos as one album and counts as one upload. Not yet proven on real Zalo.
+
 ## 2026-12-14 (0.1.1)
 Fixed: on real Zalo, a chat found only by search was reported "chat not found".
 Fixed: sending on real Zalo now types into the real message box and sends with Enter.

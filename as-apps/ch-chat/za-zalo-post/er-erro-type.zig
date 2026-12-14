@@ -7,10 +7,12 @@
 const std = @import("std");
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoList, error.BadList, error.NoGrup, error.BadText, error.BadMedi, error.NoToken, error.NoAuthor, error.BadLink, error.NoPhone, error.NoAdb, error.NoKeyb => CF.usag, error.Locked, error.Claims, error.NoOptIn, error.OaAuth, error.Unsure, error.ScreenLost, error.Stopped => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoCars, error.NoPart, error.NoList, error.BadList, error.NoGrup, error.BadText, error.BadMedi, error.NoToken, error.NoAuthor, error.BadLink, error.NoPhone, error.NoAdb, error.NoKeyb => CF.usag, error.Locked, error.Claims, error.NoOptIn, error.OaAuth, error.Unsure, error.ScreenLost, error.Stopped => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: za-zalo-post help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json is missing, or has a bad or unknown value", .fixz = "check the file and the --conf path" },
+error.NoCars => .{ .what = "cars not set up", .whyz = "this partner has no cars_pool_iden", .fixz = "set cars_pool_iden and cars_pool_fold in part_list" },
+error.NoSource => .{ .what = "car data not readable", .whyz = "the pool's pm-prod-mast or mb-medi-bund database is missing or unknown", .fixz = "run the car chain for the pool first" },
 error.NoPart => .{ .what = "unknown partner", .whyz = "--part is not in part_list", .fixz = "add the partner to part_list, or check the id" },
 error.NoList => .{ .what = "no group list", .whyz = "cf-grou-list.json is missing in the partner folder", .fixz = "create it; status prints the folder" },
 error.BadList => .{ .what = "bad group list", .whyz = "not {\"grou_list\":[{\"name\":..,\"tags\":[..]}]}, or an empty, repeated or dash-led name", .fixz = "fix cf-grou-list.json" },

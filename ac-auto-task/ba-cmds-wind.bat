@@ -40,6 +40,7 @@ set "DDZ=%R%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
 set "PTZ=%R%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "PMZ=%R%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
 set "PPPZ=%R%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
+set "ZPOZ=%R%\as-apps\ch-chat\za-zalo-post\zig-out\bin\za-zalo-post.exe"
 set "PDZ=%R%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
 set "PQZ=%R%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
@@ -131,6 +132,7 @@ if "%~1"=="bund-cars" call :each cars bund-cars & call exit /b %%errorlevel%%
 if "%~1"=="spec-cars" goto :spec-cars
 if "%~1"=="prod-cars" call :each cars prod-cars & call exit /b %%errorlevel%%
 if "%~1"=="prod-part" call :each cars prod-part & call exit /b %%errorlevel%%
+if "%~1"=="a011-post" goto :a011-post
 if "%~1"=="desc-cars" call :each cars desc-cars & call exit /b %%errorlevel%%
 if "%~1"=="bund-chek" call "%CMDS_MISE%" exec -- "%PBZ%" chek --nich cars & call exit /b %%errorlevel%%
 if "%~1"=="queu-cars" call "%CMDS_MISE%" exec -- "%PQZ%" runz --nich cars --live & call exit /b %%errorlevel%%
@@ -223,13 +225,19 @@ call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --pool %~1 --live
 call :keep 4
 exit /b 0
 :prod-part
-rem the account's own categories; the first partner also feeds one more partner's categories
 call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --pool %~1 --live
 call :keep
-if not "%~2"=="a001" exit /b 0
+exit /b 0
+:a011-post
+rem partner a011 from account a002's cars: sort, clean text, send the next new car to its own cloud chat (exit 4 = hours, caps or switched off)
+set "ERC=0"
 call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live
 call :keep
-exit /b 0
+call "%CMDS_MISE%" exec -- "%PPPZ%" raw --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live
+call :keep 4
+exit /b %ERC%
 :desc-cars
 call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --pool %~1 --live
 call :keep

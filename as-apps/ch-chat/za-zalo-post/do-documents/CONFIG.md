@@ -13,6 +13,8 @@
 | data_dirz_wind · data_dirz_unix | data root | E:\.zz-base-part · ~/.zz-base-part | folder |
 | secr_dirz | secrets folder | ~/.zz-base-secr/as-apps/ch-chat/za-zalo-post | folder |
 | part_list | partners: part_iden, part_fold, zalo_acct, self_chat, zaoa_auth, phone_iden | account `main`, chat `My Documents` | list |
+| part_list cars_pool_iden · cars_pool_fold · cars_nich | whose car records `cars` reads | empty · empty · `cars` | partner id, folder |
+| album_argz | how `cars` calls the Zalo agent for an album | see file | list with `{name}` |
 | zalo_exec | Zalo app to call | za-zalo-webs | program |
 | zalo_data_wind · zalo_data_unix | its data folder (holds `outb`) | under the data root | folder |
 | send_argz · file_argz · agai_argz | words passed to it | see file | list with {name} {text} {file} {acct} |

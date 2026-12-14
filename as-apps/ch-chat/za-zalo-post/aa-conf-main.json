@@ -3,12 +3,13 @@
 "data_dirz_unix": "~/.zz-base-part",
 "part_list": [
 {"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze", "part_fold": "a000/b000/c000", "zalo_acct": "a002", "self_chat": "My Documents", "zaoa_auth": "", "phone_iden": ""},
-{"part_iden": "pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa", "part_fold": "a000/b000/c000", "zalo_acct": "a011", "self_chat": "My Documents", "zaoa_auth": "", "phone_iden": ""}
+{"part_iden": "pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa", "part_fold": "a000/b000/c000", "zalo_acct": "a011", "self_chat": "My Documents", "zaoa_auth": "", "phone_iden": "", "cars_pool_iden": "pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p", "cars_pool_fold": "a000/b000/c000"}
 ],
 "zalo_exec": "za-zalo-webs",
 "zalo_data_wind": "E:\\.zz-base-part\\as-apps\\ch-chat\\za-zalo-webs",
 "zalo_data_unix": "~/.zz-base-part/as-apps/ch-chat/za-zalo-webs",
 "send_argz": ["run", "send", "{name}", "{text}", "--acct", "{acct}", "--live", "--json"],
+"album_argz": ["run", "album", "{name}", "--acct", "{acct}", "--live", "--json"],
 "file_argz": ["run", "file", "{name}", "{file}", "--acct", "{acct}", "--live", "--json"],
 "agai_argz": ["--again"],
 "chek_exec": "lw-clai-chec",

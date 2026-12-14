@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-14 (UK English car form)
+Fixed: `list-cars` stopped at the first field on a UK English Facebook, where the vehicle type is called "Car/van".
+Fixed: `list-cars` now takes the first location suggestion, even when Facebook spells the place differently.
+
 ## 2026-12-14 (car listings)
 Added: job `list-cars` fills the Marketplace vehicle form; `--rehearse` stops before Publish and saves a screenshot. Group lists are scrolled to find a group. Tested on a fake page only.
 

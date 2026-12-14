@@ -67,7 +67,7 @@ pub const PACK = [_]E{
 .{ .key = "supp_done", .labs = &.{ "Thanks for your message", "Cảm ơn bạn đã gửi" } },
 .{ .key = "errp_page", .labs = &.{ "Sorry, something went wrong", "This page isn't available", "Something went wrong", "Xin lỗi, đã xảy ra lỗi", "Trang này hiện không khả dụng", "Đã xảy ra lỗi" } },
 .{ .key = "cars_type", .labs = &.{ "Vehicle type", "Loại phương tiện" } },
-.{ .key = "cars_optn", .labs = &.{ "Car/Truck", "Ô tô/Xe tải" } },
+.{ .key = "cars_optn", .labs = &.{ "Car/Truck", "Car/van", "Ô tô/Xe tải" } },
 .{ .key = "cars_year", .labs = &.{ "Year", "Năm" } },
 .{ .key = "cars_make", .labs = &.{ "Make", "Hãng xe" } },
 .{ .key = "cars_modl", .labs = &.{ "Model", "Mẫu xe" } },

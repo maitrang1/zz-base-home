@@ -21,8 +21,8 @@ try frm.add(task.goStep(ctx.conf.path_mark_cars));
 // the other fields appear only after the vehicle type is chosen
 try frm.add(.{ .op = .click, .role = "combobox", .labs = frm.labs("cars_type") }); try frm.add(.{ .op = .click, .role = "option", .labs = frm.labs("cars_optn") }); try frm.add(.{ .op = .wait, .ms = CF.form });
 try frm.add(.{ .op = .upload, .text = args.photo });
-// the location comes pre-filled: clear it, type, take the suggestion
-if (args.loca.len > 0) { try frm.add(.{ .op = .clear, .role = "combobox", .labs = frm.labs("mark_loca") }); try frm.add(.{ .op = .typez, .role = "combobox", .labs = frm.labs("mark_loca"), .text = args.loca }); try frm.add(.{ .op = .wait, .ms = CF.sugg }); try frm.add(.{ .op = .click, .role = "option", .labs = try ctx.aren.dupe([]const u8, &.{args.loca}) }); }
+// the location comes pre-filled: clear it, type, take the first suggestion (Facebook spells places its own way)
+if (args.loca.len > 0) { try frm.add(.{ .op = .clear, .role = "combobox", .labs = frm.labs("mark_loca") }); try frm.add(.{ .op = .typez, .role = "combobox", .labs = frm.labs("mark_loca"), .text = args.loca }); try frm.add(.{ .op = .wait, .ms = CF.sugg }); try frm.add(.{ .op = .click, .role = "option" }); }
 try frm.pick("cars_year", args.year); try frm.text(frm.labs("cars_make"), args.make); try frm.text(frm.labs("cars_modl"), args.model); try frm.text(frm.labs("cars_mile"), args.km); try frm.text(ctx.conf.labl_mark_pric, try priceTyped(ctx.aren, args.price));
 try frm.pick("cars_body", args.body); try frm.pick("cars_cond", args.cond); try frm.pick("cars_fuel", args.fuel); try frm.pick("cars_gear", args.trans);
 if (args.desc.len > 0) try frm.text(ctx.conf.labl_mark_desc, args.desc);

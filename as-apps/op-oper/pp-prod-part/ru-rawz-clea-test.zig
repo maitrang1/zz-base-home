@@ -22,5 +22,6 @@ const cut = (try clea.aiCut(aa, line, "```json\n{\"cut\":[\"ở Cầu Giấy\"]}
 const odd = (try clea.aiCut(aa, line, "{\"cut\":[\"not there\"]}", ", ")).?; try tt.expectEqualStrings(line.text, odd.text); try tt.expect(odd.check);
 const big = (try clea.aiCut(aa, line, try std.fmt.allocPrint(aa, "{{\"cut\":[\"{s}\"]}}", .{line.text}), ", ")).?; try tt.expectEqualStrings(line.text, big.text); try tt.expect(big.check);
 try tt.expect((try clea.aiCut(aa, line, "sorry", ", ")) == null); }
+test "phone marks go with their number" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const got = try clea.oneLine(ar.allocator(), &.{"Thu 250tr\n☎☎ 0912 345 678\n📞 0912345678"}, ", "); try tt.expectEqualStrings("Thu 250tr", got.text); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

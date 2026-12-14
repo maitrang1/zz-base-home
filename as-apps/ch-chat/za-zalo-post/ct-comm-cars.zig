@@ -5,7 +5,7 @@
 // I/O: Ctx > za-zalo-webs calls, st-cars-sent.db, report on stdout, exit 0 1 3 4
 // ===================================================================
 const std = @import("std"); const ctxz = @import("ct-ctrl-ctxz.zig"); const cfgz = @import("cf-conf-load.zig"); const load = @import("ru-post-load.zig"); const plan = @import("ru-post-plan.zig"); const tool = @import("ru-post-runz.zig"); const lock = @import("ru-lock-main.zig"); const cars = @import("st-cars-rawz.zig"); const pexp = @import("ut-path-expa.zig");
-const CF = .{ .dbnm = "st-cars-sent.db", .stop = "stop", .albm = 100, .appz = "APPs-zzOWN.com", .skip = ".check.txt", .text = ".txt" };
+const CF = .{ .dbnm = "st-cars-sent.db", .stop = "stop-cars", .albm = 100, .appz = "APPs-zzOWN.com", .skip = ".check.txt", .text = ".txt" };
 pub const Out = struct { ok: bool = true, cmd: []const u8 = "cars", exit: u8 = 0, dry_run: bool, code: []const u8 = "", state: []const u8 = "", photos: usize = 0, waiting: u32 = 0, lost: u32 = 0, note: []const u8 = "" };
 const Car = struct { code: []const u8, time: i96 };
 const Dirs = struct { text: []const u8, pmdb: [:0]const u8, mbdb: [:0]const u8, mbdir: []const u8 };
@@ -24,7 +24,7 @@ fn report(ctx: *const ctxz.Ctx, outp: Out) !u8 { var out = outp; out.ok = out.ex
 pub fn runz(ctx: *const ctxz.Ctx) !u8 {
 if (ctx.args.part.len == 0) return error.BadUsage; const part = cfgz.partOf(ctx.conf, ctx.args.part) orelse return error.NoPart; if (part.cars_pool_iden.len == 0) return error.NoCars;
 const live = ctx.args.live; const pick = ctx.args.code; var out: Out = .{ .dry_run = !live }; const dirz = try ctxz.partDirz(ctx, part); const dirs = try dirsOf(ctx, part);
-if (live) try std.Io.Dir.cwd().createDirPath(ctx.iozz, dirz); if (live and ctxz.have(ctx, try ctxz.joinz(ctx, dirz, CF.stop))) { out.exit = 4; out.note = "stop file"; return report(ctx, out); }
+if (live) try std.Io.Dir.cwd().createDirPath(ctx.iozz, dirz); if (live and pick.len == 0 and ctxz.have(ctx, try ctxz.joinz(ctx, dirz, CF.stop))) { out.exit = 4; out.note = "switched off: stop-cars file in the partner folder"; return report(ctx, out); }
 var held: ?lock.Lock = null; defer if (held) |*one| one.release(); if (live) held = try lock.take(ctx.allo, ctx.iozz, dirz);
 const dbzz = try ctxz.joinz(ctx, dirz, CF.dbnm); var ledg: ?cars.Ledg = if (live) try cars.Ledg.open(ctx.allo, dbzz, ctx.conf.busy_msec) else if (ctxz.have(ctx, dbzz)) try cars.Ledg.read(dbzz, ctx.conf.busy_msec) else null; defer if (ledg) |*one| one.close();
 const list = try listCars(ctx, dirs.text); const on = if (ledg) |*one| try one.isOn() else false;

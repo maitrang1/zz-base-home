@@ -2,6 +2,7 @@
 
 ## 2026-12-14
 ### Added
+- `cars` sends each new car once to your cloud chat: all its photos as one album, then its text. Not yet proven on real Zalo.
 - 0.3.0: `mess` sends one message to one person. A stranger needs a phone number and an opt-in on record.
 - `grou` posts text and media to a partner's Zalo groups.
 - `clou` sends a post to your own cloud chat (first named `prof`).
