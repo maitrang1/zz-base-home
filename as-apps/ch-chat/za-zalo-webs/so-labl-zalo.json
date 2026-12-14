@@ -96,6 +96,8 @@
 "scrl_sel": "#messageViewScroll",
 "chat_sel": "#conversationList div.msg-item",
 "find_sel": "div.conv-item",
+"box_sel": "#richInput",
+"comp_sel": "#richInput",
 "sear_sel": "#contact-search-input",
 "chat_nam_atr": ".conv-item-title__name"
 },

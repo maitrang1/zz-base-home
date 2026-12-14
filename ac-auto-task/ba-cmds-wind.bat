@@ -9,6 +9,7 @@
 rem exit code: "call exit /b %%errorlevel%%" - a plain "exit /b" after a command returns 0 and hides failures
 setlocal
 for %%I in ("%~dp0..") do set "R=%%~fI"
+set "ACCS=%~dp0aa-conf-accts.txt"
 set "WOZ=%R%\as-apps\os-syst\wo-work-mode\zig-out\bin\wo-work-mode.exe"
 set "SCRA=%R%\as-apps\ws-webs\sc-scra-webs\zig-out\bin\sc-scra-webs.exe"
 set "FBZ=%R%\as-apps\ch-chat\fb-face-webs\zig-out\bin\fb-face-webs.exe"
@@ -123,86 +124,15 @@ if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%e
 if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
-if "%~1"=="zalo-mess" (
-rem one config per partner folder; all run even if one fails; the exit code is the first failure; off since 2026-12-14: a001 a011
-setlocal EnableDelayedExpansion
-set "ZRC=0"
-for %%c in (a002) do (
-call "%CMDS_MISE%" exec -- "%ZLZ%" --conf "%R%\as-apps\ch-chat\za-zalo-mess\aa-conf-%%c.json" watch --max-checks 1
-if !ZRC!==0 set "ZRC=!errorlevel!"
-)
-exit /b !ZRC!
-)
-if "%~1"=="text-cars" (
-rem both run in order even if one fails; the exit code is the first failure; revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
-setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%VCZ%" sync --nich cars --live
-set "RC1=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%VCZ%" revi --nich cars --live
-set "RC2=!errorlevel!"
-if "!RC2!"=="2" set "RC2=0"
-if not "!RC1!"=="0" exit /b !RC1!
-exit /b !RC2!
-)
+rem car chain: one run per account line of aa-conf-accts.txt (column 2 = read chats, column 3 = car records); all run even if one fails; the exit code is the first failure
+if "%~1"=="zalo-mess" call :each read zalo-mess & call exit /b %%errorlevel%%
+if "%~1"=="text-cars" call :each cars text-cars & call exit /b %%errorlevel%%
+if "%~1"=="bund-cars" call :each cars bund-cars & call exit /b %%errorlevel%%
+if "%~1"=="spec-cars" call :each cars spec-cars & call exit /b %%errorlevel%%
+if "%~1"=="prod-cars" call :each cars prod-cars & call exit /b %%errorlevel%%
+if "%~1"=="prod-part" call :each cars prod-part & call exit /b %%errorlevel%%
+if "%~1"=="desc-cars" call :each cars desc-cars & call exit /b %%errorlevel%%
 if "%~1"=="bund-chek" call "%CMDS_MISE%" exec -- "%PBZ%" chek --nich cars & call exit /b %%errorlevel%%
-if "%~1"=="bund-cars" (
-rem all six run in order even if one fails; the exit code is the first failure: pb bund, then mb link = DB only, then mb copy = downloads, then mb dele = media over 24h old deleted for good, then dd hash = photo dHashes, then dd find = duplicate groups + pric_lowe
-setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%PBZ%" bund --nich cars --live
-set "RC1=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%MBZ%" link --nich cars --live
-set "RC2=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --live
-set "RC3=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --live
-set "RC4=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%DDZ%" hash --nich cars --live
-set "RC5=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%DDZ%" find --nich cars --live
-set "RC6=!errorlevel!"
-if not "!RC1!"=="0" exit /b !RC1!
-if not "!RC2!"=="0" exit /b !RC2!
-if not "!RC3!"=="0" exit /b !RC3!
-if not "!RC4!"=="0" exit /b !RC4!
-if not "!RC5!"=="0" exit /b !RC5!
-exit /b !RC6!
-)
-if "%~1"=="spec-cars" (
-rem all three run in order even if one fails; the exit code is the first failure: pt spec sync = link dd groups to spec sheets, then pt spec find = AI for misses (exit 4 = AI off, not a failure), then pt spec sync again = link the new sheets
-setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --live
-set "RC1=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%PTZ%" spec find --nich cars --live
-set "RC2=!errorlevel!"
-if "!RC2!"=="4" set "RC2=0"
-call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --live
-set "RC3=!errorlevel!"
-if not "!RC1!"=="0" exit /b !RC1!
-if not "!RC2!"=="0" exit /b !RC2!
-exit /b !RC3!
-)
-if "%~1"=="prod-cars" (
-rem both run in order even if one fails; the exit code is the first failure: pm impo = products, then pm quot = AI market price (exit 4 = AI off, not a failure)
-setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%PMZ%" impo --nich cars --live
-set "RC1=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --live
-set "RC2=!errorlevel!"
-if "!RC2!"=="4" set "RC2=0"
-if not "!RC1!"=="0" exit /b !RC1!
-exit /b !RC2!
-)
-if "%~1"=="prod-part" (
-rem one run per partner, all run even if one fails; the exit code is the first failure: the own partner, then each other partner by --part and --fold
-setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --live
-set "RC1=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live
-set "RC2=!errorlevel!"
-if not "!RC1!"=="0" exit /b !RC1!
-exit /b !RC2!
-)
-if "%~1"=="desc-cars" call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="queu-cars" call "%CMDS_MISE%" exec -- "%PQZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
@@ -232,5 +162,70 @@ exit /b !RC2!
 )
 echo ba-cmds-wind.bat: unknown task id: %~1 1>&2
 exit /b 2
+rem %~1 = column that must be on (read or cars), %~2 = step; a step gets partner:folder as %~1 and the account as %~2
+:each
+if not exist "%ACCS%" echo ba-cmds-wind.bat: missing %ACCS% 1>&2 & exit /b 2
+set "ERC=0"
+for /f "usebackq eol=# tokens=1-4" %%a in ("%ACCS%") do if /i "%~1"=="read" (if /i "%%b"=="on" call :%~2 "%%d" %%a) else (if /i "%%c"=="on" call :%~2 "%%d" %%a)
+exit /b %ERC%
+rem %~1 = an exit code that is not a failure
+:keep
+if "%errorlevel%"=="%~1" exit /b 0
+if "%ERC%"=="0" set "ERC=%errorlevel%"
+exit /b 0
+:zalo-mess
+call "%CMDS_MISE%" exec -- "%ZLZ%" --pool %~1 --acct %~2 watch --max-checks 1
+call :keep
+exit /b 0
+:text-cars
+rem revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
+call "%CMDS_MISE%" exec -- "%VCZ%" sync --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%VCZ%" revi --nich cars --pool %~1 --live
+call :keep 2
+exit /b 0
+:bund-cars
+rem pb bund, mb link = DB only, mb copy = downloads, mb dele = media over 24h old deleted for good, dd hash = photo dHashes, dd find = duplicate groups + pric_lowe
+call "%CMDS_MISE%" exec -- "%PBZ%" bund --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%MBZ%" link --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%DDZ%" hash --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%DDZ%" find --nich cars --pool %~1 --live
+call :keep
+exit /b 0
+:spec-cars
+rem pt spec sync = link dd groups to spec sheets, spec find = AI for misses (exit 4 = AI off), sync again = link the new sheets
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%PTZ%" spec find --nich cars --pool %~1 --live
+call :keep 4
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars --pool %~1 --live
+call :keep
+exit /b 0
+:prod-cars
+rem pm impo = products, pm quot = AI market price (exit 4 = AI off, not a failure)
+call "%CMDS_MISE%" exec -- "%PMZ%" impo --nich cars --pool %~1 --live
+call :keep
+call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --pool %~1 --live
+call :keep 4
+exit /b 0
+:prod-part
+rem the account's own categories; the first partner also feeds one more partner's categories
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --pool %~1 --live
+call :keep
+if not "%~2"=="a001" exit /b 0
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live
+call :keep
+exit /b 0
+:desc-cars
+call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --pool %~1 --live
+call :keep
+exit /b 0
 @rem =======================___THIS_IS_THE_END___=======================
 @rem ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -28,6 +28,41 @@ if [[ -r $dirz/aa-conf-main.env ]]; then while IFS='=' read -r key val; do case 
 [[ -n ${CMDS_MISE-} ]] || { command -v mise >/dev/null 2>&1 && CMDS_MISE=mise || CMDS_MISE=$HOME/.local/bin/mise; }
 [[ -z ${WO_DEVI_NAME-} ]] || export WO_DEVI_NAME
 cd "$R" || exit 1
+# car chain: one run per account line of aa-conf-accts.txt (column 2 = read chats, column 3 = car records); all run even if one fails; the exit code is the first failure
+keep() { local rc=$?; [ "$rc" = "${1:-0}" ] && return 0; [ "$erc" = 0 ] && erc=$rc; return 0; }
+each() { local col=$1 step=$2 acct read cars pool rest; [ -f "$dirz/aa-conf-accts.txt" ] || { echo "sh-cmds-linu.sh: missing $dirz/aa-conf-accts.txt" >&2; exit 2; }; erc=0; while read -r acct read cars pool rest <&3; do case $acct in ''|\#*) continue;; esac; pool=${pool%$'\r'}; if { [ "$col" = read ] && [ "$read" = on ]; } || { [ "$col" = cars ] && [ "$cars" = on ]; }; then "$step"; fi; done 3< "$dirz/aa-conf-accts.txt"; exit "$erc"; }
+zalo_mess() {
+"$CMDS_MISE" exec -- "$ZLZ" --pool "$pool" --acct "$acct" watch --max-checks 1; keep
+}
+text_cars() {
+"$CMDS_MISE" exec -- "$VCZ" sync --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$VCZ" revi --nich cars --pool "$pool" --live; keep 2
+}
+bund_cars() {
+"$CMDS_MISE" exec -- "$PBZ" bund --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$MBZ" link --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$MBZ" copy --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$MBZ" dele --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$DDZ" hash --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$DDZ" find --nich cars --pool "$pool" --live; keep
+}
+spec_cars() {
+"$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$PTZ" spec find --nich cars --pool "$pool" --live; keep 4
+"$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --pool "$pool" --live; keep
+}
+prod_cars() {
+"$CMDS_MISE" exec -- "$PMZ" impo --nich cars --pool "$pool" --live; keep
+"$CMDS_MISE" exec -- "$PMZ" quot --nich cars --pool "$pool" --live; keep 4
+}
+prod_part() {
+"$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --pool "$pool" --live; keep
+[ "$acct" = a001 ] || return 0
+"$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live; keep
+}
+desc_cars() {
+"$CMDS_MISE" exec -- "$PDZ" draf --nich cars --pool "$pool" --live; keep
+}
 case "$1" in
 wipz-sync) exec "$CMDS_MISE" exec -- "$WOZ" wipz --live ;;
 docs-sync) exec "$CMDS_MISE" exec -- "$WOZ" docs sync --live ;;
@@ -90,14 +125,14 @@ or-doct) exec "$CMDS_MISE" exec -- "$ORZ" doctor ;;
 ad-watc) exec "$CMDS_MISE" exec -- "$ADZ" alive --live ;;
 ad-doct) exec "$CMDS_MISE" exec -- "$ADZ" doctor ;;
 zalo-watc) exec "$CMDS_MISE" exec -- "$ZAZ" alive --acct all ;;
-zalo-mess) exec "$CMDS_MISE" exec -- "$ZLZ" watch --max-checks 1 ;;
-text-cars) "$CMDS_MISE" exec -- "$VCZ" sync --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$VCZ" revi --nich cars --live; rc2=$?; [ "$rc2" = 2 ] && rc2=0; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
+zalo-mess) each read zalo_mess ;;
+text-cars) each cars text_cars ;;
 bund-chek) exec "$CMDS_MISE" exec -- "$PBZ" chek --nich cars ;;
-bund-cars) "$CMDS_MISE" exec -- "$PBZ" bund --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$MBZ" link --nich cars --live; rc2=$?; "$CMDS_MISE" exec -- "$MBZ" copy --nich cars --live; rc3=$?; "$CMDS_MISE" exec -- "$MBZ" dele --nich cars --live; rc4=$?; "$CMDS_MISE" exec -- "$DDZ" hash --nich cars --live; rc5=$?; "$CMDS_MISE" exec -- "$DDZ" find --nich cars --live; rc6=$?; exit $(( rc1 != 0 ? rc1 : rc2 != 0 ? rc2 : rc3 != 0 ? rc3 : rc4 != 0 ? rc4 : rc5 != 0 ? rc5 : rc6 )) ;;
-spec-cars) "$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$PTZ" spec find --nich cars --live; rc2=$?; [ "$rc2" = 4 ] && rc2=0; "$CMDS_MISE" exec -- "$PTZ" spec sync --nich cars --live; rc3=$?; exit $(( rc1 != 0 ? rc1 : rc2 != 0 ? rc2 : rc3 )) ;;
-prod-cars) "$CMDS_MISE" exec -- "$PMZ" impo --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$PMZ" quot --nich cars --live; rc2=$?; [ "$rc2" = 4 ] && rc2=0; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
-prod-part) "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --live; rc1=$?; "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live; rc2=$?; exit $(( rc1 != 0 ? rc1 : rc2 )) ;;
-desc-cars) exec "$CMDS_MISE" exec -- "$PDZ" draf --nich cars --live ;;
+bund-cars) each cars bund_cars ;;
+spec-cars) each cars spec_cars ;;
+prod-cars) each cars prod_cars ;;
+prod-part) each cars prod_part ;;
+desc-cars) each cars desc_cars ;;
 queu-cars) exec "$CMDS_MISE" exec -- "$PQZ" runz --nich cars --live ;;
 loca-clou) exec "$CMDS_MISE" exec -- "$DAZ" sync --live ;;
 loca-driv) exec "$CMDS_MISE" exec -- "$DRZ" sync --live ;;

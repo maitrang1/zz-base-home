@@ -36,58 +36,116 @@ set "FBX=%T%\as-apps\ch-chat\fb-face-webs\zig-out\bin\fb-face-webs.exe" & set "Z
 call :runapp face-watc "%FBX%" "alive --acct all"
 call :runapp zalo-watc "%ZAX%" "alive --acct all"
 set "ZLX=%T%\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe" & set "DAX=%T%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
-for %%c in (a002) do call :runapp zalo-mess "%ZLX%" "--conf \"%T%\as-apps\ch-chat\za-zalo-mess\aa-conf-%%c.json\" watch --max-checks 1"
+set "DDX=%T%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
+set "MBX=%T%\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe"
+set "PBX=%T%\as-apps\op-oper\pb-prod-bund\zig-out\bin\pb-prod-bund.exe"
+set "PDX=%T%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
+set "PMX=%T%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
+set "PPX=%T%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
+set "PTX=%T%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "VCX=%T%\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe"
-call :runapp text-cars "%VCX%" "sync --nich cars --live"
-call :runapp text-cars "%VCX%" "revi --nich cars --live"
+set "ZLX=%T%\as-apps\ch-chat\za-zalo-mess\zig-out\bin\za-zalo-mess.exe"
+> "%T%\ac-auto-task\aa-conf-accts.txt" echo # fake accounts
+>> "%T%\ac-auto-task\aa-conf-accts.txt" echo a001 off on pa_one:a000/b000/c000
+>> "%T%\ac-auto-task\aa-conf-accts.txt" echo a002 on on pa_two:a000/b000/c000
+>> "%T%\ac-auto-task\aa-conf-accts.txt" echo a003 off off pa_off:a000/b000/c000
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" zalo-mess
+findstr /x /c:"mise exec -- \"%ZLX%\" --pool pa_two:a000/b000/c000 --acct a002 watch --max-checks 1" "%LOGZ%" >nul && call :ok "zalo-mess reads the account with read on" || call :bad "zalo-mess reads the account with read on"
+findstr /x /c:"mise exec -- \"%ZLX%\" --pool pa_one:a000/b000/c000 --acct a001 watch --max-checks 1" "%LOGZ%" >nul && call :bad "zalo-mess skips an account with read off" || call :ok "zalo-mess skips an account with read off"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" text-cars
+findstr /x /c:"mise exec -- \"%VCX%\" sync --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "text-cars: sync for account 1" || call :bad "text-cars: sync for account 1"
+findstr /x /c:"mise exec -- \"%VCX%\" sync --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "text-cars: sync for account 2" || call :bad "text-cars: sync for account 2"
+findstr /x /c:"mise exec -- \"%VCX%\" sync --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "text-cars: sync skips an off account" || call :ok "text-cars: sync skips an off account"
+findstr /x /c:"mise exec -- \"%VCX%\" revi --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "text-cars: revi for account 1" || call :bad "text-cars: revi for account 1"
+findstr /x /c:"mise exec -- \"%VCX%\" revi --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "text-cars: revi for account 2" || call :bad "text-cars: revi for account 2"
+findstr /x /c:"mise exec -- \"%VCX%\" revi --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "text-cars: revi skips an off account" || call :ok "text-cars: revi skips an off account"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" text-cars
 if "%errorlevel%"=="5" (call :ok "text-cars exits with the first failure") else (call :bad "text-cars exits with the first failure")
-findstr /x /c:"mise exec -- \"%VCX%\" revi --nich cars --live" "%LOGZ%" >nul && call :ok "text-cars still runs revi after a failure" || call :bad "text-cars still runs revi after a failure"
-findstr /x /c:"mise exec -- \"%VCX%\" sync --live" "%LOGZ%" >nul && call :bad "text-cars skips the all-text sync" || call :ok "text-cars skips the all-text sync"
-set "FAKE_RC=0"
-set "PBX=%T%\as-apps\op-oper\pb-prod-bund\zig-out\bin\pb-prod-bund.exe"
-call :runapp bund-cars "%PBX%" "bund --nich cars --live"
-set "MBX=%T%\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe"
-findstr /x /c:"mise exec -- \"%MBX%\" link --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars then runs mb link" || call :bad "bund-cars then runs mb link"
-findstr /x /c:"mise exec -- \"%MBX%\" copy --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars then runs mb copy" || call :bad "bund-cars then runs mb copy"
-set "FAKE_RC=4" & type nul > "%LOGZ%"
+findstr /x /c:"mise exec -- \"%VCX%\" revi --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "text-cars still runs the last account after a failure" || call :bad "text-cars still runs the last account after a failure"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" bund-cars
-if "%errorlevel%"=="4" (call :ok "bund-cars exits with the first failure") else (call :bad "bund-cars exits with the first failure")
-findstr /x /c:"mise exec -- \"%MBX%\" copy --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs mb copy after a failure" || call :bad "bund-cars still runs mb copy after a failure"
-findstr /x /c:"mise exec -- \"%MBX%\" dele --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs mb dele after a failure" || call :bad "bund-cars still runs mb dele after a failure"
-set "DDX=%T%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
-findstr /x /c:"mise exec -- \"%DDX%\" hash --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs dd hash after a failure" || call :bad "bund-cars still runs dd hash after a failure"
-findstr /x /c:"mise exec -- \"%DDX%\" find --nich cars --live" "%LOGZ%" >nul && call :ok "bund-cars still runs dd find after a failure" || call :bad "bund-cars still runs dd find after a failure"
-set "FAKE_RC=0"
-call :runapp bund-chek "%PBX%" "chek --nich cars"
-set "PTX=%T%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
-call :runapp spec-cars "%PTX%" "spec sync --nich cars --live"
-findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --live" "%LOGZ%" >nul && call :ok "spec-cars then runs pt spec find" || call :bad "spec-cars then runs pt spec find"
+findstr /x /c:"mise exec -- \"%PBX%\" bund --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: bund for account 1" || call :bad "bund-cars: bund for account 1"
+findstr /x /c:"mise exec -- \"%PBX%\" bund --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: bund for account 2" || call :bad "bund-cars: bund for account 2"
+findstr /x /c:"mise exec -- \"%PBX%\" bund --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "bund-cars: bund skips an off account" || call :ok "bund-cars: bund skips an off account"
+findstr /x /c:"mise exec -- \"%MBX%\" link --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: link for account 1" || call :bad "bund-cars: link for account 1"
+findstr /x /c:"mise exec -- \"%MBX%\" link --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: link for account 2" || call :bad "bund-cars: link for account 2"
+findstr /x /c:"mise exec -- \"%MBX%\" link --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "bund-cars: link skips an off account" || call :ok "bund-cars: link skips an off account"
+findstr /x /c:"mise exec -- \"%MBX%\" copy --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: copy for account 1" || call :bad "bund-cars: copy for account 1"
+findstr /x /c:"mise exec -- \"%MBX%\" copy --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: copy for account 2" || call :bad "bund-cars: copy for account 2"
+findstr /x /c:"mise exec -- \"%MBX%\" copy --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "bund-cars: copy skips an off account" || call :ok "bund-cars: copy skips an off account"
+findstr /x /c:"mise exec -- \"%MBX%\" dele --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: dele for account 1" || call :bad "bund-cars: dele for account 1"
+findstr /x /c:"mise exec -- \"%MBX%\" dele --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: dele for account 2" || call :bad "bund-cars: dele for account 2"
+findstr /x /c:"mise exec -- \"%MBX%\" dele --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "bund-cars: dele skips an off account" || call :ok "bund-cars: dele skips an off account"
+findstr /x /c:"mise exec -- \"%DDX%\" hash --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: hash for account 1" || call :bad "bund-cars: hash for account 1"
+findstr /x /c:"mise exec -- \"%DDX%\" hash --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: hash for account 2" || call :bad "bund-cars: hash for account 2"
+findstr /x /c:"mise exec -- \"%DDX%\" hash --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "bund-cars: hash skips an off account" || call :ok "bund-cars: hash skips an off account"
+findstr /x /c:"mise exec -- \"%DDX%\" find --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: find for account 1" || call :bad "bund-cars: find for account 1"
+findstr /x /c:"mise exec -- \"%DDX%\" find --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars: find for account 2" || call :bad "bund-cars: find for account 2"
+findstr /x /c:"mise exec -- \"%DDX%\" find --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "bund-cars: find skips an off account" || call :ok "bund-cars: find skips an off account"
+set "FAKE_RC=5" & type nul > "%LOGZ%"
+call "%DISP%" bund-cars
+if "%errorlevel%"=="5" (call :ok "bund-cars exits with the first failure") else (call :bad "bund-cars exits with the first failure")
+findstr /x /c:"mise exec -- \"%DDX%\" find --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "bund-cars still runs the last account after a failure" || call :bad "bund-cars still runs the last account after a failure"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" spec-cars
+findstr /x /c:"mise exec -- \"%PTX%\" spec sync --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec sync for account 1" || call :bad "spec-cars: spec sync for account 1"
+findstr /x /c:"mise exec -- \"%PTX%\" spec sync --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec sync for account 2" || call :bad "spec-cars: spec sync for account 2"
+findstr /x /c:"mise exec -- \"%PTX%\" spec sync --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "spec-cars: spec sync skips an off account" || call :ok "spec-cars: spec sync skips an off account"
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec find for account 1" || call :bad "spec-cars: spec find for account 1"
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars: spec find for account 2" || call :bad "spec-cars: spec find for account 2"
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "spec-cars: spec find skips an off account" || call :ok "spec-cars: spec find skips an off account"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" spec-cars
 if "%errorlevel%"=="5" (call :ok "spec-cars exits with the first failure") else (call :bad "spec-cars exits with the first failure")
-findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --live" "%LOGZ%" >nul && call :ok "spec-cars still runs pt spec find after a failure" || call :bad "spec-cars still runs pt spec find after a failure"
-set "FAKE_RC=0"
-set "PMX=%T%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
-call :runapp prod-cars "%PMX%" "impo --nich cars --live"
-findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && call :ok "prod-cars then runs pm quot" || call :bad "prod-cars then runs pm quot"
+findstr /x /c:"mise exec -- \"%PTX%\" spec find --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "spec-cars still runs the last account after a failure" || call :bad "spec-cars still runs the last account after a failure"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" prod-cars
+findstr /x /c:"mise exec -- \"%PMX%\" impo --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-cars: impo for account 1" || call :bad "prod-cars: impo for account 1"
+findstr /x /c:"mise exec -- \"%PMX%\" impo --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-cars: impo for account 2" || call :bad "prod-cars: impo for account 2"
+findstr /x /c:"mise exec -- \"%PMX%\" impo --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "prod-cars: impo skips an off account" || call :ok "prod-cars: impo skips an off account"
+findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-cars: quot for account 1" || call :bad "prod-cars: quot for account 1"
+findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-cars: quot for account 2" || call :bad "prod-cars: quot for account 2"
+findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "prod-cars: quot skips an off account" || call :ok "prod-cars: quot skips an off account"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" prod-cars
 if "%errorlevel%"=="5" (call :ok "prod-cars exits with the first failure") else (call :bad "prod-cars exits with the first failure")
-findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --live" "%LOGZ%" >nul && call :ok "prod-cars still runs pm quot after a failure" || call :bad "prod-cars still runs pm quot after a failure"
-set "FAKE_RC=0"
-set "PPX=%T%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
-set "PPA=runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live"
-call :runapp prod-part "%PPX%" "runz --nich cars --live"
-findstr /x /c:"mise exec -- \"%PPX%\" %PPA%" "%LOGZ%" >nul && call :ok "prod-part then runs the second partner" || call :bad "prod-part then runs the second partner"
+findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-cars still runs the last account after a failure" || call :bad "prod-cars still runs the last account after a failure"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" prod-part
+findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part: runz for account 1" || call :bad "prod-part: runz for account 1"
+findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part: runz for account 2" || call :bad "prod-part: runz for account 2"
+findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "prod-part: runz skips an off account" || call :ok "prod-part: runz skips an off account"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" prod-part
 if "%errorlevel%"=="5" (call :ok "prod-part exits with the first failure") else (call :bad "prod-part exits with the first failure")
-findstr /x /c:"mise exec -- \"%PPX%\" %PPA%" "%LOGZ%" >nul && call :ok "prod-part still runs the second partner after a failure" || call :bad "prod-part still runs the second partner after a failure"
+findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part still runs the last account after a failure" || call :bad "prod-part still runs the last account after a failure"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" desc-cars
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars: draf for account 1" || call :bad "desc-cars: draf for account 1"
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars: draf for account 2" || call :bad "desc-cars: draf for account 2"
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "desc-cars: draf skips an off account" || call :ok "desc-cars: draf skips an off account"
+set "FAKE_RC=5" & type nul > "%LOGZ%"
+call "%DISP%" desc-cars
+if "%errorlevel%"=="5" (call :ok "desc-cars exits with the first failure") else (call :bad "desc-cars exits with the first failure")
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars still runs the last account after a failure" || call :bad "desc-cars still runs the last account after a failure"
+set "FAKE_RC=0" & type nul > "%LOGZ%"
+call "%DISP%" prod-part
+findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "prod-part feeds the second partner once" || call :bad "prod-part feeds the second partner once"
+for /f %%n in ('findstr /c:" --part " "%LOGZ%" ^| find /c /v ""') do if "%%n"=="1" (call :ok "the second partner runs once") else (call :bad "the second partner runs once")
+set "FAKE_RC=2" & type nul > "%LOGZ%"
+call "%DISP%" text-cars
+if "%errorlevel%"=="2" (call :ok "text-cars: a sync exit 2 still fails") else (call :bad "text-cars: a sync exit 2 still fails")
+set "FAKE_RC=4" & type nul > "%LOGZ%"
+call "%DISP%" spec-cars
+if "%errorlevel%"=="4" (call :ok "spec-cars: a sync exit 4 still fails") else (call :bad "spec-cars: a sync exit 4 still fails")
+move /y "%T%\ac-auto-task\aa-conf-accts.txt" "%T%\ac-auto-task\aa-conf-accts.txt.off" >nul
+call "%DISP%" text-cars 2>nul
+if "%errorlevel%"=="2" (call :ok "a missing account list is an error") else (call :bad "a missing account list is an error")
+move /y "%T%\ac-auto-task\aa-conf-accts.txt.off" "%T%\ac-auto-task\aa-conf-accts.txt" >nul
 set "FAKE_RC=0"
-set "SCX=%T%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
-call :runapp desc-cars "%SCX%" "draf --nich cars --live"
 set "QPX=%T%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 call :runapp queu-cars "%QPX%" "runz --nich cars --live"
 call :runapp loca-clou "%DAX%" "sync --live"

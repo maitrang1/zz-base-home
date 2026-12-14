@@ -27,20 +27,67 @@ fbx="$tmpz/as-apps/ch-chat/fb-face-webs/zig-out/bin/fb-face-webs"; zax="$tmpz/as
 run face-watc; chk "face-watc runs fb alive" grep -q -x "mise exec -- $fbx alive --acct all" "$logz"
 run zalo-watc; chk "zalo-watc runs za alive" grep -q -x "mise exec -- $zax alive --acct all" "$logz"
 zlx="$tmpz/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess"; dax="$tmpz/as-apps/da-data/da-loca-clou/zig-out/bin/da-loca-clou"
-run zalo-mess; chk "zalo-mess runs zl watch" grep -q -x "mise exec -- $zlx watch --max-checks 1" "$logz"
-vcx="$tmpz/as-apps/ai-mind/vi-text-clea/zig-out/bin/vi-text-clea"; run text-cars; chk "text-cars runs vi sync cars live" grep -q -x "mise exec -- $vcx sync --nich cars --live" "$logz"
-chk "text-cars skips the all-text sync" test "$(grep -c -x "mise exec -- $vcx sync --live" "$logz")" = 0; chk "text-cars then runs vi revi live" grep -q -x "mise exec -- $vcx revi --nich cars --live" "$logz"
-FAKE_RC=5 run text-cars; chk "text-cars exits with the first failure" test $? -eq 5; chk "text-cars still runs revi after a failure" grep -q -x "mise exec -- $vcx revi --nich cars --live" "$logz"
+ddx="$tmpz/as-apps/op-oper/dd-dupe-find/zig-out/bin/dd-dupe-find"
+mbx="$tmpz/as-apps/op-oper/mb-medi-bund/zig-out/bin/mb-medi-bund"
+pbx="$tmpz/as-apps/op-oper/pb-prod-bund/zig-out/bin/pb-prod-bund"
+pdx="$tmpz/as-apps/dc-docs/pd-prod-desc/zig-out/bin/pd-prod-desc"
+pmx="$tmpz/as-apps/op-oper/pm-prod-mast/zig-out/bin/pm-prod-mast"
+ppx="$tmpz/as-apps/op-oper/pp-prod-part/zig-out/bin/pp-prod-part"
+ptx="$tmpz/as-apps/op-oper/pt-prod-temp/zig-out/bin/pt-prod-temp"
+vcx="$tmpz/as-apps/ai-mind/vi-text-clea/zig-out/bin/vi-text-clea"
+zlx="$tmpz/as-apps/ch-chat/za-zalo-mess/zig-out/bin/za-zalo-mess"
+acc="$tmpz/ac-auto-task/aa-conf-accts.txt"; printf '# fake accounts\na001 off on pa_one:a000/b000/c000\na002 on on pa_two:a000/b000/c000\r\na003 off off pa_off:a000/b000/c000\n' > "$acc"
+run zalo-mess; chk "zalo-mess reads the account with read on" grep -q -x "mise exec -- $zlx --pool pa_two:a000/b000/c000 --acct a002 watch --max-checks 1" "$logz"; chk "zalo-mess skips an account with read off" test "$(grep -c -- '--acct a001' "$logz")" = 0
+run text-cars
+chk "text-cars: sync for account 1" grep -q -x "mise exec -- $vcx sync --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "text-cars: sync for account 2" grep -q -x "mise exec -- $vcx sync --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "text-cars: revi for account 1" grep -q -x "mise exec -- $vcx revi --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "text-cars: revi for account 2" grep -q -x "mise exec -- $vcx revi --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "text-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
+FAKE_RC=5 run text-cars; chk "text-cars exits with the first failure" test $? -eq 5; chk "text-cars still runs the last account after a failure" grep -q -x "mise exec -- $vcx revi --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+run bund-cars
+chk "bund-cars: bund for account 1" grep -q -x "mise exec -- $pbx bund --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "bund-cars: bund for account 2" grep -q -x "mise exec -- $pbx bund --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "bund-cars: link for account 1" grep -q -x "mise exec -- $mbx link --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "bund-cars: link for account 2" grep -q -x "mise exec -- $mbx link --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "bund-cars: copy for account 1" grep -q -x "mise exec -- $mbx copy --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "bund-cars: copy for account 2" grep -q -x "mise exec -- $mbx copy --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "bund-cars: dele for account 1" grep -q -x "mise exec -- $mbx dele --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "bund-cars: dele for account 2" grep -q -x "mise exec -- $mbx dele --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "bund-cars: hash for account 1" grep -q -x "mise exec -- $ddx hash --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "bund-cars: hash for account 2" grep -q -x "mise exec -- $ddx hash --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "bund-cars: find for account 1" grep -q -x "mise exec -- $ddx find --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "bund-cars: find for account 2" grep -q -x "mise exec -- $ddx find --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "bund-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
+FAKE_RC=5 run bund-cars; chk "bund-cars exits with the first failure" test $? -eq 5; chk "bund-cars still runs the last account after a failure" grep -q -x "mise exec -- $ddx find --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+run spec-cars
+chk "spec-cars: spec sync for account 1" grep -q -x "mise exec -- $ptx spec sync --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "spec-cars: spec sync for account 2" grep -q -x "mise exec -- $ptx spec sync --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "spec-cars: spec find for account 1" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "spec-cars: spec find for account 2" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "spec-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
+FAKE_RC=5 run spec-cars; chk "spec-cars exits with the first failure" test $? -eq 5; chk "spec-cars still runs the last account after a failure" grep -q -x "mise exec -- $ptx spec find --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+run prod-cars
+chk "prod-cars: impo for account 1" grep -q -x "mise exec -- $pmx impo --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "prod-cars: impo for account 2" grep -q -x "mise exec -- $pmx impo --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "prod-cars: quot for account 1" grep -q -x "mise exec -- $pmx quot --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "prod-cars: quot for account 2" grep -q -x "mise exec -- $pmx quot --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "prod-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
+FAKE_RC=5 run prod-cars; chk "prod-cars exits with the first failure" test $? -eq 5; chk "prod-cars still runs the last account after a failure" grep -q -x "mise exec -- $pmx quot --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+run prod-part
+chk "prod-part: runz for account 1" grep -q -x "mise exec -- $ppx runz --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "prod-part: runz for account 2" grep -q -x "mise exec -- $ppx runz --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "prod-part skips an off account" test "$(grep -c pa_off "$logz")" = 0
+FAKE_RC=5 run prod-part; chk "prod-part exits with the first failure" test $? -eq 5; chk "prod-part still runs the last account after a failure" grep -q -x "mise exec -- $ppx runz --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+run desc-cars
+chk "desc-cars: draf for account 1" grep -q -x "mise exec -- $pdx draf --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
+chk "desc-cars: draf for account 2" grep -q -x "mise exec -- $pdx draf --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+chk "desc-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
+FAKE_RC=5 run desc-cars; chk "desc-cars exits with the first failure" test $? -eq 5; chk "desc-cars still runs the last account after a failure" grep -q -x "mise exec -- $pdx draf --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
+run prod-part; chk "the second partner runs once" test "$(grep -c -- ' --part ' "$logz")" = 1; chk "prod-part feeds the second partner" grep -q -x "mise exec -- $ppx runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live" "$logz"
 FAKE_RC=2 run text-cars; chk "text-cars: a sync exit 2 still fails" test $? -eq 2
-pbx="$tmpz/as-apps/op-oper/pb-prod-bund/zig-out/bin/pb-prod-bund"; run bund-cars; chk "bund-cars runs pb bund cars live" grep -q -x "mise exec -- $pbx bund --nich cars --live" "$logz"
-mbx="$tmpz/as-apps/op-oper/mb-medi-bund/zig-out/bin/mb-medi-bund"; chk "bund-cars then runs mb link cars live" grep -q -x "mise exec -- $mbx link --nich cars --live" "$logz"; chk "bund-cars then runs mb copy cars live" grep -q -x "mise exec -- $mbx copy --nich cars --live" "$logz"; chk "bund-cars then runs mb dele cars live" grep -q -x "mise exec -- $mbx dele --nich cars --live" "$logz"
-FAKE_RC=4 run bund-cars; chk "bund-cars exits with the first failure" test $? -eq 4; chk "bund-cars still runs mb copy after a failure" grep -q -x "mise exec -- $mbx copy --nich cars --live" "$logz"; chk "bund-cars still runs mb dele after a failure" grep -q -x "mise exec -- $mbx dele --nich cars --live" "$logz"; ddx="$tmpz/as-apps/op-oper/dd-dupe-find/zig-out/bin/dd-dupe-find"; chk "bund-cars still runs dd hash after a failure" grep -q -x "mise exec -- $ddx hash --nich cars --live" "$logz"; chk "bund-cars still runs dd find after a failure" grep -q -x "mise exec -- $ddx find --nich cars --live" "$logz"
-ptx="$tmpz/as-apps/op-oper/pt-prod-temp/zig-out/bin/pt-prod-temp"; run spec-cars; chk "spec-cars runs pt spec sync cars live" grep -q -x "mise exec -- $ptx spec sync --nich cars --live" "$logz"; chk "spec-cars then runs pt spec find cars live" grep -q -x "mise exec -- $ptx spec find --nich cars --live" "$logz"
-FAKE_RC=5 run spec-cars; chk "spec-cars exits with the first failure" test $? -eq 5; chk "spec-cars still runs pt spec find after a failure" grep -q -x "mise exec -- $ptx spec find --nich cars --live" "$logz"
-pmx="$tmpz/as-apps/op-oper/pm-prod-mast/zig-out/bin/pm-prod-mast"; run prod-cars; chk "prod-cars runs pm impo cars live" grep -q -x "mise exec -- $pmx impo --nich cars --live" "$logz"; chk "prod-cars then runs pm quot cars live" grep -q -x "mise exec -- $pmx quot --nich cars --live" "$logz"
-FAKE_RC=5 run prod-cars; chk "prod-cars exits with the first failure" test $? -eq 5; chk "prod-cars still runs pm quot after a failure" grep -q -x "mise exec -- $pmx quot --nich cars --live" "$logz"
-ppx="$tmpz/as-apps/op-oper/pp-prod-part/zig-out/bin/pp-prod-part"; ppa="runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --live"; run prod-part; chk "prod-part runs pp runz cars live" grep -q -x "mise exec -- $ppx runz --nich cars --live" "$logz"; chk "prod-part then runs the second partner" grep -q -x "mise exec -- $ppx $ppa" "$logz"
-FAKE_RC=5 run prod-part; chk "prod-part exits with the first failure" test $? -eq 5; chk "prod-part still runs the second partner after a failure" grep -q -x "mise exec -- $ppx $ppa" "$logz"
+FAKE_RC=4 run spec-cars; chk "spec-cars: a sync exit 4 still fails" test $? -eq 4
+mv "$acc" "$acc.off"; run text-cars 2>/dev/null; chk "a missing account list is an error" test $? -eq 2; mv "$acc.off" "$acc"
 scx="$tmpz/as-apps/dc-docs/pd-prod-desc/zig-out/bin/pd-prod-desc"; run desc-cars; chk "desc-cars runs pd draf cars live" grep -q -x "mise exec -- $scx draf --nich cars --live" "$logz"
 pqx="$tmpz/as-apps/mk-mark/pq-prod-queu/zig-out/bin/pq-prod-queu"; run queu-cars; chk "queu-cars runs pq runz cars live" grep -q -x "mise exec -- $pqx runz --nich cars --live" "$logz"
 run loca-clou; chk "loca-clou runs da sync live" grep -q -x "mise exec -- $dax sync --live" "$logz"
