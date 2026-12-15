@@ -6,7 +6,6 @@
 // ===================================================================
 const std = @import("std"); const sq = @import("st-stor-sqli.zig");
 // pric = the price buyers see, mark = market price (whole units, 0 = none); medi = photos; prev / chng = the public price before the last change and when it changed (0 = never)
-// aske = the seller's own price: only the margin points come from it, it is never saved or shown; text = the seller's post: only the feature words are counted, it is never saved or shown; kmet = km; last = when the seller last posted
 // name = brand model year, or the public code when a product has neither brand nor model (never the post text: it can hold a phone or a private price)
 // since = when the product was first seen (prod.time_frst: a repost does not reset it)
 pub const Item = struct { priv: []const u8, stat: []const u8, since: i64 };

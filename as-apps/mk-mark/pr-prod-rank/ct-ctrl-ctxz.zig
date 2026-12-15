@@ -8,7 +8,7 @@ const std = @import("std"); const builtin = @import("builtin"); const logz = @im
 const CF = .{ .file = "aa-conf-main.json", .cand = [_][]const u8{ "..", "../..", "." } };
 // the config of the app folder this exe was built from: an installed copy (on PATH, no config beside it) reads that one
 const CONFZ = @import("build_opts").confz;
-pub const VERS = "0.5.0";
+pub const VERS = "0.6.0";
 pub const Ctxz = struct { init: std.process.Init, allo: std.mem.Allocator, iozz: std.Io, conf: cfgz.Conf, args: targ.Args, home: []const u8, sink: ?*std.ArrayList(u8) = null };
 // the installed copy (~/.zz-base-bins) has no config beside it: it looks in the repo app folder instead
 fn homeDirz(allo: std.mem.Allocator, dirz: []const u8) []const u8 { if (!std.mem.eql(u8, std.fs.path.basename(dirz), ".zz-base-bins")) return dirz; const home = std.fs.path.dirname(dirz) orelse return dirz; const repo = if (@import("builtin").os.tag == .windows) "E:/zz-base-home" else std.fs.path.join(allo, &.{ home, "zz-base-home" }) catch return dirz; return std.fs.path.join(allo, &.{ repo, "as-apps/mk-mark/pr-prod-rank" }) catch dirz; }

@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-15 (0.6.0)
+1. New: bonus points for margin, fast-selling models, price range, low km for the car's age, model year and listed features; points off for slow sellers and sellers silent for 14 days. Scores have no top limit.
+2. A price more than 35% under market no longer earns price points.
+3. Every value is in `aa-conf-main.json` (see CONFIG.md); the four old rules are unchanged.
+
 ## 2026-12-14 (0.5.0)
 1. Added: `--pool` ranks another account's products, each account on its own.
 

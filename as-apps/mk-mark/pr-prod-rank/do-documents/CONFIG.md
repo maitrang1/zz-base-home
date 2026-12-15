@@ -24,6 +24,18 @@ File: `aa-conf-main.json`. An unknown key stops the app. Looked for in this orde
 | fres_days | 30 | days since first seen that a product still earns newness points (1-365) |
 | pric_band | 20 | percent under market, or percent price drop, that earns all points (1-90) |
 | drop_days | 30 | days a price drop keeps earning points (1-365) |
+| undr_cut | 35 | percent under market that earns no price points (1-90) |
+| marg_maxz / marg_full | 20 / 20 | most margin points / triệu of margin (public price minus the seller's own price) that earns all of them |
+| dem1_maxz / dem1_list | 20 / empty | points and models ("brand model", lower case) that sell fastest |
+| dem2_maxz / dem2_list | 10 / empty | the same, second tier |
+| rang_maxz / rang_lowz / rang_high | 10 / 300 / 700 | points when the public price (triệu) is inside |
+| kmzz_maxz / kmzz_year | 15 / 15000 | most points for low km / the km a year a car is expected to have |
+| year_maxz | 10 | points for this year's model, one less per year old |
+| feat_each / feat_maxz / feat_list | 3 / 15 / empty | points per feature found in the post / most points / rows ("word" or "word\|other word") |
+| slow_maxz / slow_list | 10 / empty | points taken off / rows ("brand model", "brand *" = any model, "x*" = starts with x) |
+| mute_days / mute_maxz | 14 / 15 | days without a seller post / points taken off |
+
+No score has a top limit: points add up and a score can be negative.
 
 ## Files
 Read only: `<partner folder>/op-oper/pm-prod-mast/data/pm-prod-mast-<nich>.db`. Written: `<partner folder>/mk-mark/pr-prod-rank/data/pr-prod-rank-<nich>.db` + `run-rank.lock` while a live run is active.

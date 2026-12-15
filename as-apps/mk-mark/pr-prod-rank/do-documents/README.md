@@ -2,7 +2,7 @@
 Ranks every product you have not sold yet, best first.
 
 ## What it does
-It scores each product in your product list by price against the market, how new it is, a recent price drop and its photos, then saves the ranking. It only ranks: it picks and posts nothing.
+It scores each product in your product list by price against the market, how new it is, a recent price drop and its photos, plus your margin, how fast the model sells, price range, km for its age, model year and listed features (slow sellers and silent sellers lose points), then saves the ranking. It only ranks: it picks and posts nothing.
 
 ## Requirements
 Windows, Linux or macOS. The product master (pm-prod-mast) data on the same machine.
