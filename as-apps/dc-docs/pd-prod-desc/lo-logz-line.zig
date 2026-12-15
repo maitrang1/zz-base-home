@@ -7,6 +7,8 @@
 const std = @import("std");
 const CF = .{ .maxz = 300, .hexz = "0123456789abcdef", .nonz = "00000000" };
 pub const Levl = enum { info, warn, erro };
+// --logs-ters: info lines are muted; warn and error start on their own line (a short piece may be pending)
+pub var ters: bool = false;
 var tidz: [8]u8 = CF.nonz.*; var iozz: ?std.Io = null;
 pub fn begin(ioxx: std.Io) void { iozz = ioxx; var rnd: [4]u8 = undefined; ioxx.random(&rnd); for (rnd, 0..) |byte, idx| { tidz[idx * 2] = CF.hexz[byte >> 4]; tidz[idx * 2 + 1] = CF.hexz[byte & 15]; } }
 pub fn traceId() []const u8 { return &tidz; }
@@ -20,6 +22,6 @@ pos = head.len; const body = @min(buff.len - 1, pos + CF.maxz); var cur = pos; v
 putz(buff[0..lim], &cur, what); if (whyz.len > 0) { putz(buff[0..lim], &cur, " - "); putz(buff[0..lim], &cur, whyz); } if (fixz.len > 0) { putz(buff[0..lim], &cur, "; fix: "); putz(buff[0..lim], &cur, fixz); }
 if (cur >= lim and lim >= 1) cur = lim - 1; lim = cur; buff[lim] = '\n'; return buff[0 .. lim + 1];
 }
-pub fn logz(modz: []const u8, levl: Levl, what: []const u8, whyz: []const u8, fixz: []const u8) void { var buff: [640]u8 = undefined; const outp = lineTwo(&buff, modz, levl, nowzMill(), &tidz, what, whyz, fixz); std.debug.print("{s}", .{outp}); }
+pub fn logz(modz: []const u8, levl: Levl, what: []const u8, whyz: []const u8, fixz: []const u8) void { if (ters and levl == .info) return; var buff: [640]u8 = undefined; const outp = lineTwo(&buff, modz, levl, nowzMill(), &tidz, what, whyz, fixz); std.debug.print("{s}{s}", .{ if (ters) "\n" else "", outp }); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

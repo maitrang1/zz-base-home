@@ -124,13 +124,13 @@ if "%errorlevel%"=="5" (call :ok "prod-part exits with the first failure") else 
 findstr /x /c:"mise exec -- \"%PPX%\" runz --nich cars --pool pa_two:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "prod-part still runs the last account after a failure" || call :bad "prod-part still runs the last account after a failure"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" desc-cars
-findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars: draf for account 1" || call :bad "desc-cars: draf for account 1"
-findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars: draf for account 2" || call :bad "desc-cars: draf for account 2"
-findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_off:a000/b000/c000 --live" "%LOGZ%" >nul && call :bad "desc-cars: draf skips an off account" || call :ok "desc-cars: draf skips an off account"
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_one:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "desc-cars: draf for account 1" || call :bad "desc-cars: draf for account 1"
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "desc-cars: draf for account 2" || call :bad "desc-cars: draf for account 2"
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_off:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :bad "desc-cars: draf skips an off account" || call :ok "desc-cars: draf skips an off account"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" desc-cars
 if "%errorlevel%"=="5" (call :ok "desc-cars exits with the first failure") else (call :bad "desc-cars exits with the first failure")
-findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "desc-cars still runs the last account after a failure" || call :bad "desc-cars still runs the last account after a failure"
+findstr /x /c:"mise exec -- \"%PDX%\" draf --nich cars --pool pa_two:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "desc-cars still runs the last account after a failure" || call :bad "desc-cars still runs the last account after a failure"
 set "ZPX=%T%\as-apps\ch-chat\za-zalo-post\zig-out\bin\za-zalo-post.exe"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" prod-part

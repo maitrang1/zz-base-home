@@ -247,10 +247,11 @@ call :keep 4
 exit /b %ERC%
 :desc-cars
 rem rewr = AI title/desc rewrite, saved for draf; does nothing unless rewr_call.enab is true
-call "%CMDS_MISE%" exec -- "%PDZ%" rewr --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PDZ%" rewr --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --pool %~1 --live --logs-ters
 call :keep
+echo.
 exit /b 0
 :rank-cars
 call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --pool %~1 --live --logs-ters

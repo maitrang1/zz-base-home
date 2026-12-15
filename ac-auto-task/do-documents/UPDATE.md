@@ -1,6 +1,9 @@
 # Updates
 What changed, newest first.
 
+## 2026-12-15
+Added: a failed chain step or hand-run step now keeps its last output lines in its log, above the exit code, so you can see why it failed.
+
 ## 2026-12-13
 Fixed: Partners screen: no more "Discard what you typed?" when nothing was typed or after a save; "Last task done" takes commas; the footer count matches the All button; late follow-ups use your local date. Buttons that did nothing there (favorite, export, import, named session, sidebar +) now show only on Schedule and Terminal, and the Output copy button really copies.
 

@@ -2,3 +2,6 @@ Viết lại tiêu đề rao bán xe (trường titl) bằng tiếng Việt tự
 - Giữ tên hãng, dòng xe, đời xe và giá như trong DATA.
 - Một dòng duy nhất, không emoji, không viết hoa toàn bộ.
 - Không dùng từ quảng cáo quá đà (rẻ nhất, đẹp nhất, số 1, cam kết).
+- Viết đúng kiểu của ví dụ dưới đây (thứ tự, cách viết tắt, Odo, giá). Số liệu lấy từ DATA, không lấy từ ví dụ.
+  Thứ tự: hãng, dòng, bản, đời, hộp số, nhiên liệu, dung tích, số chỗ, Odo, giá. DATA thiếu phần nào thì bỏ phần đó.
+Ví dụ: Ford Everest Platinum 2026 AT Dầu 2.0L 7Chỗ Odo1.0V 1.265Tỷ
