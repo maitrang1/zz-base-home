@@ -1,0 +1,29 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Settings: data root, partner folder, niches, which car statuses are looked at, the AI switch, caps and confidence bars, the AI program
+// Flo: aa-conf-main.json (missing = defaults) > parse (unknown keys refused) > range checks
+// I/O: JSON file > Conf; BadConfig with a log line
+// ===================================================================
+const std = @import("std"); const logz = @import("lo-logz-line.zig");
+const CF = .{ .maxz = 65536, .partmax = 100, .pathmax = 300, .nichmax = 20, .statmax = 8, .namemax = 8, .promlin = 20, .prommax = 4000 };
+pub const NICH_DEF = "cars";
+pub const Smar = struct { clau_exec: []const u8 = "claude", clau_argz: []const []const u8 = &.{ "-p", "--safe-mode", "--tools", "Read", "--strict-mcp-config", "--no-session-persistence" }, time_secs: u32 = 180, call_maxz: u32 = 6 };
+pub const Conf = struct { data_loca_wind: []const u8 = "E:\\.zz-base-part", data_loca_unix: []const u8 = "~/.zz-base-part", part_iden: []const u8 = "", part_fold: []const u8 = "", nich_list: []const []const u8 = &.{NICH_DEF}, stat_list: []const []const u8 = &.{ "draf", "redy", "live" }, ai_on: bool = false, photo_maxz: u32 = 20, shot_maxz: u32 = 10, bran_bar: u32 = 80, modl_bar: u32 = 70, prompt: []const []const u8 = &.{}, list_maxz: u32 = 50, smar: Smar = .{} };
+pub fn confLoad(allo: std.mem.Allocator, iozz: std.Io, path: []const u8) !Conf { const byte = std.Io.Dir.cwd().readFileAlloc(iozz, path, allo, .limited(CF.maxz)) catch |err3| { if (err3 == error.FileNotFound) return .{}; return err3; }; return confPars(allo, byte); }
+fn bad(what: []const u8, keyz: []const u8) error{BadConfig} { logz.logz("conf", .erro, what, keyz, "fix aa-conf-main.json (see CONFIG.md)"); return error.BadConfig; }
+pub fn confPars(allo: std.mem.Allocator, byte: []const u8) !Conf { const conf = std.json.parseFromSliceLeaky(Conf, allo, byte, .{ .ignore_unknown_fields = false, .allocate = .alloc_always }) catch return bad("config is not valid JSON, has an unknown key or a wrong value type", "aa-conf-main.json"); try confChek(conf); return conf; }
+pub fn partOk(text: []const u8) bool { if (text.len == 0 or text.len > CF.partmax) return false; for (text) |chr| { if (!std.ascii.isAlphanumeric(chr) and chr != '_' and chr != '-') return false; } return true; }
+pub fn foldOk(text: []const u8) bool { if (text.len != 14 or text[4] != '/' or text[9] != '/') return false; const lead = "abc"; for (0..3) |ix| { const at = ix * 5; if (text[at] != lead[ix]) return false; for (text[at + 1 .. at + 4]) |chr| { if (!std.ascii.isDigit(chr)) return false; } } return true; }
+pub fn partReady(conf: Conf) bool { return partOk(conf.part_iden) and foldOk(conf.part_fold); }
+pub fn poolSet(conf: *Conf, pool: []const u8) !void { const at = std.mem.findScalar(u8, pool, ':') orelse 0; if (at == 0 or !partOk(pool[0..at]) or !foldOk(pool[at + 1 ..])) return bad("--pool needs pa_...:aNNN/bNNN/cNNN", pool); conf.part_iden = pool[0..at]; conf.part_fold = pool[at + 1 ..]; }
+fn wordOk(text: []const u8, most: usize) bool { if (text.len == 0 or text.len > most) return false; for (text) |chr| { if (!std.ascii.isLower(chr)) return false; } return true; }
+pub fn nichHas(conf: Conf, nich: []const u8) bool { for (conf.nich_list) |one| { if (std.mem.eql(u8, one, nich)) return true; } return false; }
+pub fn statHas(conf: Conf, stat: []const u8) bool { for (conf.stat_list) |one| { if (std.mem.eql(u8, one, stat)) return true; } return false; }
+fn smarChek(smar: Smar) !void { if (smar.clau_exec.len == 0 or smar.clau_exec.len > CF.pathmax) return bad("clau_exec: the AI program, up to 300 characters", "smar.clau_exec"); if (smar.clau_argz.len > 20) return bad("clau_argz: up to 20 arguments", "smar.clau_argz"); if (smar.time_secs < 5 or smar.time_secs > 900) return bad("time_secs 5-900", "smar.time_secs"); if (smar.call_maxz < 1 or smar.call_maxz > 1000) return bad("call_maxz 1-1000", "smar.call_maxz"); }
+pub fn confChek(conf: Conf) !void { for ([_][]const u8{ conf.data_loca_wind, conf.data_loca_unix }) |one| { if (one.len == 0 or one.len > CF.pathmax) return bad("paths must be set, up to 300 characters", "data_loca_*"); } if (conf.part_iden.len > 0 and !partOk(conf.part_iden)) return bad("part_iden has a bad character", "part_iden"); if (conf.part_fold.len > 0 and !foldOk(conf.part_fold)) return bad("part_fold must look like a000/b000/c000", "part_fold");
+if (conf.nich_list.len == 0 or conf.nich_list.len > CF.nichmax) return bad("nich_list: 1 to 20 niches", "nich_list"); for (conf.nich_list) |one| { if (!wordOk(one, CF.nichmax)) return bad("nich_list: lowercase letters, up to 20", one); } if (conf.stat_list.len == 0 or conf.stat_list.len > CF.statmax) return bad("stat_list: 1 to 8 statuses", "stat_list"); for (conf.stat_list) |one| { if (!wordOk(one, CF.namemax)) return bad("stat_list: lowercase words such as draf, redy, live", one); }
+if (conf.photo_maxz < 1 or conf.photo_maxz > 100) return bad("photo_maxz 1-100", "photo_maxz"); if (conf.shot_maxz < 1 or conf.shot_maxz > 20) return bad("shot_maxz 1-20", "shot_maxz"); for ([_]u32{ conf.bran_bar, conf.modl_bar }) |one| { if (one < 1 or one > 100) return bad("bran_bar and modl_bar 1-100", "bran_bar"); }
+if (conf.prompt.len > CF.promlin) return bad("prompt: up to 20 lines", "prompt"); var size: usize = 0; for (conf.prompt) |line| size += line.len; if (size > CF.prommax) return bad("prompt: up to 4000 characters in all", "prompt"); if (conf.list_maxz < 1 or conf.list_maxz > 1000) return bad("list_maxz 1-1000", "list_maxz"); try smarChek(conf.smar); }
+pub fn pick(windows: bool, wind: []const u8, unix: []const u8) []const u8 { return if (windows) wind else unix; }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

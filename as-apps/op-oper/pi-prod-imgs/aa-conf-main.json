@@ -1,0 +1,21 @@
+{
+"data_loca_wind": "E:\\.zz-base-part",
+"data_loca_unix": "~/.zz-base-part",
+"part_iden": "pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze",
+"part_fold": "a000/b000/c000",
+"nich_list": ["cars"],
+"stat_list": ["draf", "redy", "live"],
+"ai_on": false,
+"photo_maxz": 20,
+"shot_maxz": 10,
+"bran_bar": 80,
+"modl_bar": 70,
+"prompt": [],
+"list_maxz": 50,
+"smar": {
+"clau_exec": "claude",
+"clau_argz": ["-p", "--safe-mode", "--tools", "Read", "--strict-mcp-config", "--no-session-persistence"],
+"time_secs": 180,
+"call_maxz": 6
+}
+}
