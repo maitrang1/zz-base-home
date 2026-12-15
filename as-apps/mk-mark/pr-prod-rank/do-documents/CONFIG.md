@@ -34,6 +34,8 @@ File: `aa-conf-main.json`. An unknown key stops the app. Looked for in this orde
 | feat_each / feat_maxz / feat_list | 3 / 15 / empty | points per feature found in the post / most points / rows ("word" or "word\|other word") |
 | slow_maxz / slow_list | 10 / empty | points taken off / rows ("brand model", "brand *" = any model, "x*" = starts with x) |
 | mute_days / mute_maxz | 14 / 15 | days without a seller post / points taken off |
+| redy_phot_minz | 3 | photos (0-50) a product needs to be flagged ready |
+| redy_spec | false (cars: true) | also needs brand, model and year to be ready |
 
 No score has a top limit: points add up and a score can be negative.
 

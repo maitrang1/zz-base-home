@@ -31,7 +31,9 @@
 "slow_maxz": 10,
 "slow_list": ["mercedes *", "bmw *", "audi *", "lexus *", "porsche *", "volvo *", "vinfast vf*", "mg *", "byd *", "chery *", "haval *", "geely *", "wuling *", "baic *"],
 "mute_days": 14,
-"mute_maxz": 15
+"mute_maxz": 15,
+"redy_phot_minz": 3,
+"redy_spec": true
 }
 },
 "utcz_mins": 420,

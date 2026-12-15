@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-16 (0.7.0)
+1. New: every ranked product is flagged ready or not, with what is missing (price, text, photos; cars also brand, model, year). `list --redy` shows ready products only; `stat` counts them.
+2. Same score now ranks the newest first seen first, then the one with more photos.
+3. New settings `redy_phot_minz` (3) and `redy_spec` (cars: true), see CONFIG.md. The saved ranking gets the flag on the next live run.
+
 ## 2026-12-15 (0.6.0)
 1. New: bonus points for margin, fast-selling models, price range, low km for the car's age, model year and listed features; points off for slow sellers and sellers silent for 14 days. Scores have no top limit.
 2. A price more than 35% under market no longer earns price points.

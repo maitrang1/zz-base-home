@@ -24,6 +24,9 @@ pub const STEP = [_][:0]const u8{
 // 0.4.0 rank only: one row per product, rank 0 = no longer ranked; the pick tables stay as history (pick_fina unchanged)
 \\CREATE TABLE rank(prod_priv TEXT NOT NULL PRIMARY KEY, prod_publ TEXT NOT NULL, name TEXT NOT NULL, stat TEXT NOT NULL, rank INTEGER NOT NULL, scor INTEGER NOT NULL, whyz TEXT NOT NULL, time_made INTEGER NOT NULL) WITHOUT ROWID; CREATE INDEX rank_rank ON rank(rank);
 \\CREATE VIEW rank_fina AS SELECT prod_priv, prod_publ, name, stat, rank, scor, whyz, time_made FROM rank WHERE rank>0 ORDER BY rank;
+,
+\\ALTER TABLE rank ADD COLUMN redy INTEGER NOT NULL DEFAULT 0; ALTER TABLE rank ADD COLUMN miss TEXT NOT NULL DEFAULT '';
+\\DROP VIEW rank_fina; CREATE VIEW rank_fina AS SELECT prod_priv, prod_publ, name, stat, rank, scor, whyz, time_made, redy, miss FROM rank WHERE rank>0 ORDER BY rank;
 };
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
