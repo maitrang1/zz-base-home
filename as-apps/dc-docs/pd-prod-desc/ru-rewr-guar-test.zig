@@ -12,5 +12,10 @@ test "numbers keep their value across dots" { var ar = std.heap.ArenaAllocator.i
 test "a good rewrite passes; each broken one is named" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const titl = "Mazda CX-5 2018, giá 725 Triệu"; const body = "Xe mới lăn bánh 50.000 km, máy 2.0L.";
 try tt.expectEqualStrings("ok", try why(aa, titl, body)); try tt.expectEqualStrings("line", try why(aa, "a\nb", body)); try tt.expectEqualStrings("empty", try why(aa, titl, "")); try tt.expectEqualStrings("long", try why(aa, &@as([61]u8, @splat('x')), body)); try tt.expectEqualStrings("phon", try why(aa, titl, "Gọi 0912 345 678")); try tt.expectEqualStrings("link", try why(aa, titl, "Xem www.abc")); try tt.expectEqualStrings("numb", try why(aa, titl, "Chạy 30.000 km"));
 try tt.expectEqualStrings("fact", try why(aa, "Mazda CX-5 giá 725 Triệu", body)); try tt.expectEqualStrings("fact", try why(aa, "Mazda CX-5 2018", body)); try tt.expectEqualStrings("clai", try why(aa, titl, "Xe tốt nhất chợ")); try tt.expectEqualStrings("dupl", try why(aa, titl, titl)); }
+test "a title names only this car's gearbox and fuel" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const src = "Mazda CX-5 2018 CVT xăng 2.0L";
+for ([_][]const u8{ "CX-5 CVT Xăng", "CX-5 Số Tự Động 2.0L", "CX-5 SốTựĐộng vô cấp", "Platinum 2.0L" }) |okay| try tt.expectEqual(@as(?[]const u8, null), try guar.wordBad(aa, src, okay));
+for ([_][]const u8{ "CX-5 AT", "CX-5 2.0AT", "CX-5 SốSàn", "CX-5 DCT" }) |bad| try tt.expectEqualStrings("gear", (try guar.wordBad(aa, src, bad)).?);
+for ([_][]const u8{ "CX-5 Dầu2.0L", "CX-5 MáyDầu", "CX-5 Diesel", "CX-5 Điện", "CX-5 Hybrid" }) |bad| try tt.expectEqualStrings("fuel", (try guar.wordBad(aa, src, bad)).?);
+try tt.expectEqual(@as(?[]const u8, null), try guar.wordBad(aa, "Everest AT dầu", "Everest SốAT Diesel")); try tt.expectEqualStrings("fuel", (try guar.wordBad(aa, "Tucson 2021", "Tucson Xăng")).?); }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

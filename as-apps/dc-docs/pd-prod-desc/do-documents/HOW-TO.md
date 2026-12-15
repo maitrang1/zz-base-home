@@ -21,7 +21,7 @@ pd-prod-desc rewr --nich cars
 pd-prod-desc rewr --nich cars --live
 pd-prod-desc draf --nich cars --live
 ```
-The first line only counts and lists the cars waiting. The second asks the AI (2 per run, 100 per day). The third puts the answers into the copy. An answer that adds a number, phone, link or claim is thrown away and your template text stays.
+The first line only counts and lists the cars waiting. The second asks the AI (2 per run, 100 per day). The third puts the answers into the copy. An answer that adds a number, phone, link or claim, or names the wrong fuel or gearbox in the title, is thrown away and your template text stays.
 
 How the AI writes is set in `tt-titl-rewr.txt` (title) and `de-desc-rewr.txt` (description), in the app folder. For one partner only, put a file with the same name in that partner's data folder.
 
