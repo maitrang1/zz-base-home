@@ -1,7 +1,7 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 // Des: cars storage: which car went out, and the saved photos of one car
-// Flo: ledger rows per car code > pool bundles of a code (pm, read-only) > newest bundle's photos (mb, read-only)
+// Flo: ledger rows per car code > pool bundles of a code (pd-prod-data join, read-only) > newest bundle's photos (mb, read-only)
 // I/O: DB paths (caller) > state, photo paths (arena owned); only the ledger is written
 // ===================================================================
 const std = @import("std"); const sqli = @import("st-post-sqli.zig");
@@ -21,8 +21,8 @@ pub fn unsure(self: *Ledg, allo: std.mem.Allocator) !?[]const u8 { var stm = try
 pub const Kind = enum { ready, wait, lost, none };
 pub const Phot = struct { kind: Kind, paths: []const []const u8 = &.{} };
 // newest bundle of the car that has photos: all saved = ready, some not yet = wait, saved then deleted = lost
-pub fn photos(allo: std.mem.Allocator, iozz: std.Io, pmdb: [:0]const u8, mbdb: [:0]const u8, mbdir: []const u8, code: []const u8, busy: u32) !Phot { var pm = sqli.Dbzz.open(pmdb, true, busy, CF.sync) catch return error.NoSource; defer pm.close(); var mb = sqli.Dbzz.open(mbdb, true, busy, CF.sync) catch return error.NoSource; defer mb.close();
-var bunds = pm.prep("SELECT s.bund_iden FROM prod p JOIN sigh s ON s.prod_priv=p.prod_priv WHERE p.prod_publ=? ORDER BY s.time_last DESC;") catch return error.NoSource; defer bunds.fini(); try bunds.bindText(1, code);
+pub fn photos(allo: std.mem.Allocator, iozz: std.Io, dbin: [:0]const u8, mbdb: [:0]const u8, mbdir: []const u8, code: []const u8, busy: u32) !Phot { var join = sqli.Dbzz.open(dbin, true, busy, CF.sync) catch return error.NoSource; defer join.close(); var mb = sqli.Dbzz.open(mbdb, true, busy, CF.sync) catch return error.NoSource; defer mb.close();
+var bunds = join.prep("SELECT s.bund_iden FROM pm_prod p JOIN pm_sigh s ON s.prod_priv=p.prod_priv WHERE p.prod_publ=? ORDER BY s.time_last DESC;") catch return error.NoSource; defer bunds.fini(); try bunds.bindText(1, code);
 while (try bunds.step()) { var rows = mb.prep("SELECT stat, file, time_dele FROM medi WHERE bund_iden=? AND kind='phot' AND memb=1 ORDER BY time_sent, mess_iden, seqn;") catch return error.NoSource; defer rows.fini(); try rows.bindText(1, bunds.colzText(0)); var paths: std.ArrayList([]const u8) = .empty; var any = false; var wait = false; var lost = false; while (try rows.step()) { any = true; const stat = rows.colzText(0); if (std.mem.eql(u8, stat, "gone")) continue; if (rows.colzIntz(2) > 0) { lost = true; continue; } if (!std.mem.eql(u8, stat, "done") or rows.colzText(1).len == 0) { wait = true; continue; } const path = try std.fs.path.join(allo, &.{ mbdir, rows.colzText(1) }); _ = std.Io.Dir.cwd().statFile(iozz, path, .{}) catch { lost = true; continue; }; try paths.append(allo, path); }
 if (!any) continue; if (wait) return .{ .kind = .wait }; if (lost) return .{ .kind = .lost }; if (paths.items.len > 0) return .{ .kind = .ready, .paths = paths.items }; }
 return .{ .kind = .none }; }

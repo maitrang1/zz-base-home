@@ -12,7 +12,7 @@ Commands below use `za-zalo-post` for `E:\zz-base-home\as-apps\ch-chat\za-zalo-p
 Save the text in a `.txt` file (UTF-8). To vary the wording between groups, put `---` alone on a line between versions.
 
 ## Send new cars to your own chat
-Needs: the car text files (`pp-prod-part raw`), saved photos (`mb-medi-bund`), and `cars_pool_iden` + `cars_pool_fold` on your `part_list` entry.
+Needs: the car text files (`pp-prod-part raw`), the pool's joined database (`pd-prod-data`), saved photos (`mb-medi-bund`), and `cars_pool_iden` + `cars_pool_fold` on your `part_list` entry.
 1. Preview: `za-zalo-post cars --part <paID>`
 2. Send one car you pick: `za-zalo-post cars --part <paID> --code <car> --live`
 3. Automatic: `cars --live` sends the next new car. The first run marks the cars you already have as old.

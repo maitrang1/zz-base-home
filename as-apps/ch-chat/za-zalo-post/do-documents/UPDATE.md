@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-15
+### Changed
+- 0.4.0: `cars` finds a car's photos through the pool's `pd-prod-data` database, no longer through `pm-prod-mast`.
+
 ## 2026-12-14
 ### Added
 - `cars` sends each new car once to your cloud chat: all its photos as one album, then its text. Not yet proven on real Zalo.
