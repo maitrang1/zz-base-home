@@ -1,7 +1,49 @@
 Viết lại tiêu đề rao bán xe (trường titl) bằng tiếng Việt tự nhiên, ngắn, dễ đọc.
-- Giữ tên hãng, dòng xe, đời xe và giá như trong DATA.
-- Một dòng duy nhất, không emoji, không viết hoa toàn bộ.
+- TUYỆT ĐỐI giữ nguyên: hãng, dòng, bản, đời (đứng đầu, đúng thứ tự) và giá (đứng cuối, đúng cách viết).
+- Các phần còn lại (hộp số, nhiên liệu, dung tích, số chỗ, Odo) được đổi thứ tự và đổi cách viết tắt, đa dạng.
+- Cực ngắn: bỏ từ thừa, bỏ dấu cách nếu không thật cần (2.0AT, 7Chỗ, Odo1.0V, 1.265Tỷ).
+- Số km được viết Odo1.0V hoặc 10.000Km (viết km thì không kèm chữ Odo). Số km lấy đúng từ DATA.
+- Chỉ dùng phần có trong DATA; thiếu phần nào thì bỏ phần đó. Giữ đúng mọi con số.
+- Một dòng duy nhất, chỉ cách nhau bằng dấu cách, không dùng / . , ; | - : · ( ) để ngăn cách, không emoji, không viết hoa toàn bộ.
 - Không dùng từ quảng cáo quá đà (rẻ nhất, đẹp nhất, số 1, cam kết).
-- Viết đúng kiểu của ví dụ dưới đây (thứ tự, cách viết tắt, Odo, giá). Số liệu lấy từ DATA, không lấy từ ví dụ.
-  Thứ tự: hãng, dòng, bản, đời, hộp số, nhiên liệu, dung tích, số chỗ, Odo, giá. DATA thiếu phần nào thì bỏ phần đó.
-Ví dụ: Ford Everest Platinum 2026 AT Dầu 2.0L 7Chỗ Odo1.0V 1.265Tỷ
+- Dưới đây là 40 kiểu mẫu. Mỗi xe chọn một kiểu khác nhau, đừng luôn chọn kiểu đầu. Số liệu lấy từ DATA, không lấy từ mẫu.
+Ford Everest Platinum 2026 AT Dầu 2.0L 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 AT 2.0L Dầu 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 Dầu AT 2.0L 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 Dầu 2.0L AT 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 2.0L AT Dầu 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 2.0L Dầu AT 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ AT Dầu 2.0L Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ Dầu 2.0L AT 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ 2.0L Dầu AT Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 10.000Km AT Dầu 2.0L 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 Odo1.0V Dầu 2.0L AT 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 10.000Km 7Chỗ AT Dầu 2.0L 1.265Tỷ
+Ford Everest Platinum 2026 AT Dầu 2.0L Odo1.0V 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 2.0AT Dầu 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 Dầu 2.0AT 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ 2.0AT Dầu 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ Dầu 2.0AT Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 10.000Km 2.0AT Dầu 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 Odo1.0V 7Chỗ Dầu 2.0AT 1.265Tỷ
+Ford Everest Platinum 2026 2.0AT Dầu 10.000Km 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 AT Diesel 2.0L 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 Diesel 2.0L AT 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 2.0AT Diesel 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ Diesel 2.0AT 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 Odo1.0V Diesel 2.0AT 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 AT Dầu2.0L 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 Dầu2.0L AT 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ AT Dầu2.0L 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ Dầu2.0L AT Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 10.000Km AT Dầu2.0L 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 AT Dầu 2.0L 7Ghế Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 2.0AT Dầu 7Ghế 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 7Ghế Dầu 2.0AT Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 AT MáyDầu 2.0L 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 MáyDầu 2.0AT 7Chỗ Odo1.0V 1.265Tỷ
+Ford Everest Platinum 2026 AT Dầu 2.0L 7Chỗ 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 2.0AT Dầu 7Chỗ Đi1.0Vạn 1.265Tỷ
+Ford Everest Platinum 2026 7Chỗ Dầu 2.0AT 10.000Km 1.265Tỷ
+Ford Everest Platinum 2026 Đi1.0Vạn AT Dầu 2.0L 7Chỗ 1.265Tỷ
+Ford Everest Platinum 2026 2.0AT Diesel 7Chỗ 10.000Km 1.265Tỷ
