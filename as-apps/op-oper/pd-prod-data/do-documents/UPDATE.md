@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-15 (0.4.0)
+1. New: `car <code>` saves one car's form, description and photo list for a Marketplace listing.
+
 ## 2026-12-15 (0.3.0)
 1. Added: Zalo chats as a source (`zalo_*` tables). The database holds private chats and stays on this device; `sale_fina` is unchanged.
 2. Changed: renamed from `pj-prod-join` to `pd-prod-data` (app, skill, database file, hub step `prod-data`).

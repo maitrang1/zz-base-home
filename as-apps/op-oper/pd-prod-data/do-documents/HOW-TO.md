@@ -12,6 +12,13 @@ Run it again any time. If nothing changed, it says `same` and does nothing.
 pd-prod-data runz --nich cars --pool pa_ID:a000/b000/c000 --live
 ```
 
+## Get one car ready for Facebook Marketplace
+```
+pd-prod-data car cars_QPJ9_WNMY --nich cars
+pd-prod-data car cars_QPJ9_WNMY --nich cars --live
+```
+Build the database first (`runz --live`). The first line shows the car form and what is missing. The second saves `carz.txt`, `desc.txt` and `media.txt` under `car/<CODE>/` in the data folder and prints the `fb-face-post` command; add your `--part`. Fill any blank line in `carz.txt` only after checking the car.
+
 ## Read it from another app
 | Read | You get |
 |---|---|

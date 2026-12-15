@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Our DB schema (pd-prod-desc-<niche>.db), one migration step per entry: 1 = current copy per product and channel, every version kept, events (the outbox), meta · 2 = channel ids renamed · 3 = AI columns dropped
+// Des: Our DB schema (pd-prod-desc-<niche>.db), one migration step per entry: 1 = copy, versions, events (outbox), meta · 2 = channel ids renamed · 3 = old AI columns dropped · 4 = saved AI and edit rows, car form facts
 // Flo: STEP[i] runs once when user_version = i (st-stor-sqli migr); append a STEP, never edit one
 // I/O: none (consts) > used by st-copy-sqli.zig
 // ===================================================================
@@ -17,6 +17,9 @@ pub const STEP = [_][:0]const u8{
 ,
 // step 3: the AI feature is gone: AI history lines and the AI day count removed, the AI columns (sorc, tool, ai_tryz, ai_whyz) dropped, the view made again without sorc
 \\DROP VIEW copy_fina; DELETE FROM hist WHERE sorc = 'ai'; DELETE FROM metz WHERE keyz = 'ai_day'; ALTER TABLE hist DROP COLUMN sorc; ALTER TABLE copy DROP COLUMN sorc; ALTER TABLE copy DROP COLUMN tool; ALTER TABLE copy DROP COLUMN ai_tryz; ALTER TABLE copy DROP COLUMN ai_whyz; CREATE VIEW copy_fina AS SELECT prod_priv, prod_publ, chan, vers, titl, capt, scri, time_updt FROM copy WHERE stat = 'curr';
+,
+// step 4: AI and hand-edit rows (kind ai|edit) and the car form facts prod-data exports
+\\CREATE TABLE aire(prod_priv TEXT NOT NULL, chan TEXT NOT NULL, kind TEXT NOT NULL, inkey TEXT NOT NULL, base TEXT NOT NULL, titl TEXT NOT NULL, capt TEXT NOT NULL, time_made INTEGER NOT NULL, PRIMARY KEY(prod_priv, chan, kind)) WITHOUT ROWID; CREATE TABLE form(prod_priv TEXT NOT NULL PRIMARY KEY, prod_publ TEXT NOT NULL, bran TEXT NOT NULL, modl TEXT NOT NULL, gear TEXT NOT NULL, fuel TEXT NOT NULL, body TEXT NOT NULL, time_updt INTEGER NOT NULL) WITHOUT ROWID;
 ,
 };
 // =======================___THIS_IS_THE_END___=======================

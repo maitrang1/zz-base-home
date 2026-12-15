@@ -241,6 +241,9 @@ call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5
 call :keep 4
 exit /b %ERC%
 :desc-cars
+rem rewr = AI title/desc rewrite, saved for draf; does nothing unless rewr_call.enab is true
+call "%CMDS_MISE%" exec -- "%PDZ%" rewr --nich cars --pool %~1 --live
+call :keep
 call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --pool %~1 --live
 call :keep
 exit /b 0

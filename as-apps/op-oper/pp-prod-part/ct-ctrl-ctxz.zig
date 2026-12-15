@@ -15,7 +15,9 @@ pub fn ctxzMake(init: std.process.Init, args: targ.Args) !Ctxz { const allo = in
 if (own and std.mem.eql(u8, args.cmdz, "desc") and cfgz.partReady(conf)) conf = try cfgz.ownConf(allo, init.io, conf, try dirs.partFile(allo, conf, builtin.os.tag == .windows, home));
 return .{ .init = init, .allo = allo, .iozz = init.io, .conf = conf, .args = args, .home = home }; }
 pub fn dirsGet(ctx2: *const Ctxz, nich: []const u8) !dirs.Dirs { return dirs.dirsOf(ctx2.allo, ctx2.conf, builtin.os.tag == .windows, ctx2.home, nich); }
-pub fn outz(ctx2: *const Ctxz, text: []const u8) !void { const line = try std.fmt.allocPrint(ctx2.allo, "{s}\n", .{text}); if (ctx2.sink) |sink| { try sink.appendSlice(ctx2.allo, line); return; } try std.Io.File.stdout().writeStreamingAll(ctx2.iozz, line); }
+pub fn outz(ctx2: *const Ctxz, text: []const u8) !void { const line = try std.fmt.allocPrint(ctx2.allo, "{s}{s}", .{ text, if (ctx2.args.ters and ctx2.sink == null) "; " else "\n" }); if (ctx2.sink) |sink| { try sink.appendSlice(ctx2.allo, line); return; } try std.Io.File.stdout().writeStreamingAll(ctx2.iozz, line); }
+// --logs-ters: "name field n ..." with the non-zero counts of this run, "name ok" when nothing changed
+pub fn terz(ctx2: *const Ctxz, name: []const u8, valu: anytype) ![]const u8 { var outp: std.ArrayList(u8) = .empty; if (!ctx2.args.live) try outp.appendSlice(ctx2.allo, "dry "); try outp.appendSlice(ctx2.allo, name); const base = outp.items.len; inline for (@typeInfo(@TypeOf(valu)).@"struct".field_names) |key| { const numb = @field(valu, key); if (numb != 0) try outp.print(ctx2.allo, " {s} {d}", .{ key, numb }); } if (outp.items.len == base) try outp.appendSlice(ctx2.allo, " ok"); return outp.items; }
 pub fn jsonOrzz(ctx2: *const Ctxz, valu: anytype, plai: []const u8) ![]const u8 { if (ctx2.args.json) return std.json.Stringify.valueAlloc(ctx2.allo, valu, .{}); return plai; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

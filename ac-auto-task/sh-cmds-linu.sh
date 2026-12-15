@@ -71,6 +71,7 @@ a011_post() {
 exit "$erc"
 }
 desc_cars() {
+"$CMDS_MISE" exec -- "$PDZ" rewr --nich cars --pool "$pool" --live; keep
 "$CMDS_MISE" exec -- "$PDZ" draf --nich cars --pool "$pool" --live; keep
 }
 rank_cars() {

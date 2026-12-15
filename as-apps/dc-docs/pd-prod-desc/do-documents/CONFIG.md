@@ -9,6 +9,19 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | draf_maxz | 500 | products written per run at most (1-100000) |
 | list_maxz | 50 | rows `list` shows by default (1-1000) |
 
+## AI rewrite (`rewr_call`)
+| key | default | meaning |
+|---|---|---|
+| enab | false | turns command `rewr` on |
+| runz / dayz | 2 / 100 | AI calls per run (1-100) / per day (1-10000) |
+| time_secs | 120 | time limit per call (10-600) |
+| tool_list | `["clau","llam"]` | tools tried in order |
+| clau_exec / clau_argz | `claude` + safe-mode flags | Claude Code CLI; the prompt goes on stdin |
+| llam_exec / llam_argz | empty (off) | llama.cpp program and its arguments (`{p}` = prompt) |
+| labe | `Nội dung có hỗ trợ bởi AI.` | line added to AI-written captions; empty = none |
+
+Prompts: `tt-titl-rewr.txt`, `de-desc-rewr.txt` (app folder; the same name in the partner data folder wins). Hand edits: `desc-edit.json` in the partner data folder (see HOW-TO.md).
+
 ## Niche settings
 `nich_list.<id>` (id = 4 lowercase letters, e.g. `cars`).
 | key | default | meaning |

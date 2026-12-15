@@ -14,6 +14,26 @@ pd-prod-desc draf --nich cars --live
 ```
 The first line is a practice run. The second writes. Run it again any time: only products whose facts, post text or templates changed get a new version. `--max 20` writes at most 20 products this run.
 
+## Let AI rewrite the copy
+Off by default. Turn it on with `"enab": true` under `rewr_call` in `aa-conf-main.json`.
+```
+pd-prod-desc rewr --nich cars
+pd-prod-desc rewr --nich cars --live
+pd-prod-desc draf --nich cars --live
+```
+The first line only counts and lists the cars waiting. The second asks the AI (2 per run, 100 per day). The third puts the answers into the copy. An answer that adds a number, phone, link or claim is thrown away and your template text stays.
+
+How the AI writes is set in `tt-titl-rewr.txt` (title) and `de-desc-rewr.txt` (description), in the app folder. For one partner only, put a file with the same name in that partner's data folder.
+
+## Edit one partner's copy
+Create `desc-edit.json` in the partner's `dc-docs/pd-prod-desc/data/` folder (`stat` shows it):
+```
+{"cont_line": "Zalo 09xx", "cars": {
+"cars_QPJ9_WNMY": {"titl": "My title", "capt": "My description"}
+}}
+```
+Every field is optional. Your words beat the AI and the templates. Price, contact and code are added for you. Run `draf --live` to apply. If the car's facts change later, `chek` lists it as `edit`.
+
 ## Read the copy
 ```
 pd-prod-desc list --nich cars --chan shor

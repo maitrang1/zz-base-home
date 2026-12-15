@@ -285,6 +285,7 @@
 "word_bill": "tỷ",
 "word_mill": "triệu"
 }},
+"rewr_call": {"enab": false, "runz": 2, "dayz": 100, "time_secs": 120, "labe": "Nội dung có hỗ trợ bởi AI."},
 "draf_maxz": 500,
 "list_maxz": 50
 }

@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-15 (0.15.0)
+1. New: `rewr` lets AI rewrite titles and descriptions (off until you turn it on), with your own prompt files.
+2. New: edit one partner's titles, descriptions and contact line in `desc-edit.json`.
+
 ## 2026-12-14 (0.14.0)
 - New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
 

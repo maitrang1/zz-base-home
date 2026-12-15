@@ -5,9 +5,9 @@
 // I/O: anyerror (caller) > u8 exit code + Mesg (stderr text)
 // ===================================================================
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
-pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoProd, ProdSchema, OutSchema, NoShow };
+pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoProd, ProdSchema, OutSchema, NoShow, BadEdit, NoProm };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow => CF.usag, error.Locked, error.NoProd, error.ProdSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow, error.BadEdit, error.NoProm => CF.usag, error.Locked, error.NoProd, error.ProdSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag, channel or missing value", .fixz = "run: pd-prod-desc help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" },
@@ -18,6 +18,8 @@ error.NoProd => .{ .what = "pm-prod-mast DB not found", .whyz = "pm-prod-mast-<n
 error.ProdSchema => .{ .what = "pm-prod-mast DB has an unknown shape", .whyz = "view prod_fina, table sigh or a needed column is missing, it is older than schema 2, or it is another niche's DB", .fixz = "update pm-prod-mast and pd-prod-desc to matching versions" },
 error.OutSchema => .{ .what = "output DB is not usable", .whyz = "it is not a pd-prod-desc DB, it is another niche's, or its schema is newer than this app", .fixz = "update pd-prod-desc, or move that file aside by hand" },
 error.NoShow => .{ .what = "product not found", .whyz = "no product with copy in this niche's DB has that code", .fixz = "copy the code from list or pm-prod-mast list" },
+error.BadEdit => .{ .what = "bad desc-edit.json", .whyz = "the partner's hand-edit file cannot be read", .fixz = "fix the file named above (HOW-TO: Edit one partner's copy)" },
+error.NoProm => .{ .what = "prompt file missing", .whyz = "tt-titl-rewr.txt or de-desc-rewr.txt is missing, empty or too big", .fixz = "restore it in the app folder, or turn rewr_call.enab off" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
