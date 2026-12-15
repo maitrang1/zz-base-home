@@ -1,12 +1,13 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: scrb rules: the seller's own text with every trace of the seller cut out (contact and address lines, the seller's name, phones, links, plates, chassis numbers)
+// Des: scrb rules: the seller's own text with every trace of the seller cut out (contact and address lines, the buy-in price line "Giá thu", the seller's name, phones, links, plates, chassis numbers)
 // Flo: drop lines that name a contact or an address > cut the exact seller name > phones, links, plates, VINs (ru-copy-priv) > close double spaces, trim blank lines
 // I/O: text + seller name (caller) > text (arena owned); pure, no disk, no clock; held() = a long digit run is still there
 // ===================================================================
 const std = @import("std"); const priv = @import("ru-copy-priv.zig");
 const CF = .{ .namez = 3, .digz = 9 };
-const LINE = [_][]const u8{ "đ/c", "Đ/c", "Đ/C", "đ/chỉ", "Đ/chỉ", "đc:", "Đc:", "ĐC:", "địa chỉ", "Địa chỉ", "ĐỊA CHỈ", "dia chi", "số nhà", "Số nhà", "SỐ NHÀ", "ngõ ", "Ngõ ", "NGÕ ", "ngách", "Ngách", "phường", "Phường", "PHƯỜNG", "quận", "Quận", "QUẬN", "huyện", "Huyện", "HUYỆN", "liên hệ", "Liên hệ", "LIÊN HỆ", "lien he", "lh:", "lh ", "hotline", "zalo", "sđt", "Sđt", "SĐT", "sdt", "fb:", "facebook", "gọi ", "Gọi ", "GỌI ", "call " };
+pub const VERS = "1";
+const LINE = [_][]const u8{ "đ/c", "Đ/c", "Đ/C", "đ/chỉ", "Đ/chỉ", "đc:", "Đc:", "ĐC:", "địa chỉ", "Địa chỉ", "ĐỊA CHỈ", "dia chi", "số nhà", "Số nhà", "SỐ NHÀ", "ngõ ", "Ngõ ", "NGÕ ", "ngách", "Ngách", "phường", "Phường", "PHƯỜNG", "quận", "Quận", "QUẬN", "huyện", "Huyện", "HUYỆN", "liên hệ", "Liên hệ", "LIÊN HỆ", "lien he", "lh:", "lh ", "hotline", "zalo", "sđt", "Sđt", "SĐT", "sdt", "fb:", "facebook", "gọi ", "Gọi ", "GỌI ", "call ", "inbox", "Inbox", "INBOX", "giá thu", "Giá thu", "GIÁ THU" };
 const LIST = [_][]const u8{ "sell_phon", "list_link", "plat_", "vinz_" };
 fn lowFind(line: []const u8, key: []const u8) bool { if (key.len > line.len) return false; var at: usize = 0; while (at + key.len <= line.len) : (at += 1) { if (std.ascii.eqlIgnoreCase(line[at .. at + key.len], key)) return true; } return false; }
 fn contact(line: []const u8) bool { for (LINE) |key| { if (lowFind(line, key)) return true; } return false; }
