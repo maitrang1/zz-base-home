@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const task = @import("ru-task-runn.zig"); const flow = @import("ru-flow-runz.zig"); const pack = @import("ut-loca-pack.zig");
 // Facebook refuses a price of 1,000,000,000 and over typed in full: sellers drop the last three zeros
-const CF = .{ .big = 1_000_000_000, .kilo = 1000, .form = 1500, .sugg = 1500, .phot = 5000, .next = 3000, .done = 90000 };
+const CF = .{ .big = 1_000_000_000, .kilo = 1000, .form = 1500, .sugg = 1500, .phot = 5000, .cove = 4000, .next = 3000, .done = 90000 };
 pub fn priceTyped(allo: std.mem.Allocator, price: []const u8) ![]const u8 { const num = std.fmt.parseInt(u64, price, 10) catch return error.BadUsage; return if (num >= CF.big) std.fmt.allocPrint(allo, "{d}", .{num / CF.kilo}) else price; }
 // a screenshot is a help, never a reason to fail
 fn shot(ctx: *task.Ctx) void { if (ctx.statd.len == 0) return; shotSave(ctx) catch |err| task.say(ctx, "no screenshot: {s}", .{@errorName(err)}); }
@@ -16,11 +16,13 @@ fn add(self: *Form, stp: flow.Step) !void { try self.list.append(self.ctx.aren, 
 fn labs(self: *Form, key: []const u8) []const []const u8 { return pack.lab(self.ctx.conf, key); }
 fn text(self: *Form, lab: []const []const u8, val: []const u8) !void { try self.add(.{ .op = .typez, .labs = lab, .text = val }); }
 fn pick(self: *Form, key: []const u8, val: []const u8) !void { try self.add(.{ .op = .select, .role = "combobox", .labs = self.labs(key), .text = val }); } };
+pub const Split = struct { cover: []const u8, rest: []const u8 };
+pub fn coverSplit(photo: []const u8) Split { const at = std.mem.findScalar(u8, photo, '|') orelse return .{ .cover = photo, .rest = "" }; return .{ .cover = photo[0..at], .rest = photo[at + 1 ..] }; }
 fn stepsOf(ctx: *task.Ctx, args: task.Args) ![]const flow.Step { var frm: Form = .{ .ctx = ctx };
 try frm.add(task.goStep(ctx.conf.path_mark_cars));
 // the other fields appear only after the vehicle type is chosen
 try frm.add(.{ .op = .click, .role = "combobox", .labs = frm.labs("cars_type") }); try frm.add(.{ .op = .click, .role = "option", .labs = frm.labs("cars_optn") }); try frm.add(.{ .op = .wait, .ms = CF.form });
-try frm.add(.{ .op = .upload, .text = args.photo });
+const sp = coverSplit(args.photo); try frm.add(.{ .op = .upload, .text = sp.cover }); if (sp.rest.len > 0) { try frm.add(.{ .op = .wait, .ms = CF.cove }); try frm.add(.{ .op = .upload, .text = sp.rest }); }
 // the location comes pre-filled: the place step clears it, types the city, takes the first suggestion and checks it took
 if (args.loca.len > 0) try frm.add(.{ .op = .place, .role = "combobox", .labs = frm.labs("mark_loca"), .text = args.loca });
 try frm.pick("cars_year", args.year); try frm.text(frm.labs("cars_make"), args.make); try frm.text(frm.labs("cars_modl"), args.model); try frm.text(frm.labs("cars_mile"), args.km); try frm.text(ctx.conf.labl_mark_pric, try priceTyped(ctx.aren, args.price));
