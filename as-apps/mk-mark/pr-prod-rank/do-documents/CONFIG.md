@@ -36,6 +36,7 @@ File: `aa-conf-main.json`. An unknown key stops the app. Looked for in this orde
 | mute_days / mute_maxz | 14 / 15 | days without a seller post / points taken off |
 | redy_phot_minz | 3 | photos (0-50) a product needs to be flagged ready |
 | redy_spec | false (cars: true) | also needs brand, model and year to be ready |
+| redy_disk | false (cars: true) | count only photos still on disk (read from the mb-medi-bund DB), not the photos pm lists. No mb DB: pm count, and the run says so |
 
 No score has a top limit: points add up and a score can be negative.
 

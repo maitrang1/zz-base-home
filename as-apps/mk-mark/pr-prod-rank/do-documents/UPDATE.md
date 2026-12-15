@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-16 (0.7.1)
+1. Ready now counts photos that are still on disk. It reads mb-medi-bund (read-only) and matches each product's photos to files that were downloaded and not moved to the trash. A car with 5 photos in pm but 1 file left shows `local photos 1`.
+2. New setting `redy_disk` (cars: true), see CONFIG.md. No mb-medi-bund DB = photos are counted from pm, and the run says so.
+
 ## 2026-12-16 (0.7.0)
 1. New: every ranked product is flagged ready or not, with what is missing (price, text, photos; cars also brand, model, year). `list --redy` shows ready products only; `stat` counts them.
 2. Same score now ranks the newest first seen first, then the one with more photos.

@@ -28,7 +28,7 @@ pr-prod-rank list --nich cars --max 200
 ```
 pr-prod-rank list --nich cars --redy
 ```
-Each row ends with `ready` or `not ready: <what is missing>`, for example `not ready: year, photos 2`. Ready = price, text and enough photos (`redy_phot_minz`); cars also need brand, model and year. Photos here are the ones counted in pm-prod-mast, not files on disk: the poster still checks the disk. The flag appears after the next live run.
+Each row ends with `ready` or `not ready: <what is missing>`, for example `not ready: year, photos 2`. Ready = price, text and enough photos (`redy_phot_minz`); cars also need brand, model and year. With `redy_disk` on (cars), photos are the files still on disk, read from the mb-medi-bund DB (`local photos 1` = one file left); without it, the photos pm-prod-mast lists. Channel form fields (fuel, transmission) are still checked by the poster. The flag appears after the next live run.
 
 ## Reading a score
 `price 12% under market +32 · seen 3 days +27 · price down 5% +3 · 9 photos +13 · margin +15 · demand +20 · price range +10 · low km +15 · year +8 · features +6 · slow seller -10 · silent seller -15`: price (40) + newness (30) + price drop (15) + photos (15), then the bonuses and penalties that apply (only non-zero ones are shown). The price is the one buyers see. The margin and feature points are counted from the seller's own price and post; only the points are shown. There is no top score: the best car is the one with the most points.
