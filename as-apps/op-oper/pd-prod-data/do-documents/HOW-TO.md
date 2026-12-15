@@ -23,7 +23,7 @@ Build the database first (`runz --live`). The first line shows the car form and 
 | Read | You get |
 |---|---|
 | `full_fina` | one row per car, everything (private too) |
-| `sale_fina` | cars for sale, public details, best rank first |
+| `sale_fina` | cars for sale, public details, best rank first; `redy` (1 ready, 0 not, empty unknown) and `miss` (what is missing) |
 | `medi_fina` | each car's photos and videos; `here` = 1 means the file is still on disk at `path` |
 
 Photo files are removed after 24 hours by mb-medi-bund. The row stays.

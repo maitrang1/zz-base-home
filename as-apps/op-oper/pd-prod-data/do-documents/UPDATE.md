@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-16 (0.5.0)
+1. New: every car carries pr-prod-rank's ready flag and what is missing (`redy`, `miss`) in `full_fina` and `sale_fina`. A car is ready when it has a price, text, enough photos on disk, and for cars brand, model and year.
+2. New: `list --redy` shows ready cars only. Each `list` row ends with `ready`, `not ready: <what is missing>` or `ready unknown` (no rank yet, or an older rank database); the first line shows how many are ready.
+3. The flag appears after the next rebuild that follows a live pr-prod-rank run.
+
 ## 2026-12-15 (0.4.0)
 1. New: `car <code>` saves one car's form, description and photo list for a Marketplace listing.
 
