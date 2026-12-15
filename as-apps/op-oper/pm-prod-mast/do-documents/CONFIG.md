@@ -28,6 +28,7 @@ Inside `nich_list.<id>`. An unknown key stops the app (exit 2).
 | band_minz | products of one brand + model + year needed for a typical price | 3 | 2-1000 |
 | typo_fact | a price this many times above or below the typical price is a typo | 10 | 2-100 |
 | priv_pcnt | public price when a post has only the seller's price: that price x this percent, rounded up to 1,000,000; 0 = off | 102 | 0-200 |
+| cond_name | condition given to every car that has none (empty = none); a car that already has one keeps it | Very good | up to 60 characters |
 | trim_list | trim names per `"brand|model"` (up to 50), each `"Name|other spelling"`; a car with no list has no trim | empty | text |
 
 ## quot_call

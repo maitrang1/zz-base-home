@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Our DB schema (pm-prod-mast-<niche>.db), one migration step per entry: 1 = products, sightings (posts), price history, status history, photos, price bands, events (the outbox), meta; 2 = each product's pt-prod-temp sheet link + market price; 3 = hist_note (every market-price check of a product, append-only) + view hist_fina (the newest per product)
+// Des: Our DB schema (pm-prod-mast-<niche>.db), one migration step per entry: 1 = products, sightings (posts), price history, status history, photos, price bands, events (the outbox), meta; 2 = each product's pt-prod-temp sheet link + market price; 3 = hist_note (every market-price check of a product, append-only) + view hist_fina (the newest per product); 4 = public price, trim, engine; 5 = photo URL; 6 = each product's odometer in km and in miles + its condition
 // Flo: STEP[i] runs once when user_version = i (st-stor-sqli migr); append a STEP, never edit one
 // I/O: none (consts) > used by st-prod-sqli.zig
 // ===================================================================
@@ -24,6 +24,8 @@ pub const STEP = [_][:0]const u8{
 \\ALTER TABLE prod ADD COLUMN pric_publ INTEGER NOT NULL DEFAULT 0; ALTER TABLE prod ADD COLUMN trim TEXT NOT NULL DEFAULT ''; ALTER TABLE prod ADD COLUMN engn TEXT NOT NULL DEFAULT ''; ALTER TABLE pric ADD COLUMN kind TEXT NOT NULL DEFAULT 'ask';
 ,
 \\ALTER TABLE medi ADD COLUMN urlz TEXT NOT NULL DEFAULT '';
+,
+\\ALTER TABLE prod ADD COLUMN odom_kmet INTEGER NOT NULL DEFAULT 0; ALTER TABLE prod ADD COLUMN odom_mile INTEGER NOT NULL DEFAULT 0; ALTER TABLE prod ADD COLUMN cond_name TEXT NOT NULL DEFAULT '';
 };
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

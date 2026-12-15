@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-15 (0.7.0)
+- Added: each car now has its odometer in both km and miles, and a condition (setting `cond_name`, "Very good" unless you change it). `show` prints them. Cars you already have are filled in on the next run.
+- Changed: photos kept per car went from 12 to 20 in the shipped settings.
+
 ## 2026-12-14 (0.6.0)
 - New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
 
