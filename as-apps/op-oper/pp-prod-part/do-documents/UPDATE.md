@@ -1,5 +1,8 @@
 # Updates
 ## 2026-12-15
+### 0.9.0
+- Removed: the `raw` command and the settings `desc.raw_tail` and `desc.raw_join`. `za-zalo-post cars` now reads its text from `pd-prod-data`. A settings file that still has `raw_tail` or `raw_join` is refused: delete those keys. Old `raw-<niche>` files are no longer used.
+
 ### 0.8.0
 - Changed: everything is now read from the one joined database of `pd-prod-data`. Commands, settings and saved results don't change.
 - Two new error messages replace the old per-app ones: no joined product DB, and a missing table or column.

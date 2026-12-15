@@ -104,25 +104,6 @@ For a text with no blank lines and no last line (price, contact, code), add `"bl
 
 Only new or changed cars are rewritten. The price and car code stay as they were (unless `cont` is false). If the AI changes a number or adds a link, the original wording is kept. Claims are not checked. Read the text before you post it.
 
-## Send the seller's own words
-
-1. In that partner's settings file, add `"raw_tail": "Lh: 0900_000_000"` inside `desc`, with their real number.
-2. Look first (nothing is saved, no AI):
-
-```
-pp raw --nich cars --max 2
-```
-
-3. Write the files (add `--part` and `--fold` for another partner):
-
-```
-pp raw --nich cars --live
-```
-
-4. Open `data\raw-cars\`, edit any file, then send the ones you want. A file is never written over. To make one again, move it elsewhere and run again.
-
-The seller's price stays in the text. Phone numbers and addresses are cut by rules, then checked by AI (`ai_on`). Read each file before you send it, above all `.check.txt` files.
-
 ## Errors
 | Message | Fix |
 |---|---|

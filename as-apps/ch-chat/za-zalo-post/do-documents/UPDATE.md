@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 ### Changed
+- 0.6.0: `cars` takes the car text from pd-prod-data (the caption, or the title when it is empty), not from `pp-prod-part raw` files. Every ready car is eligible, a car with no text is skipped and counted, `--code` also needs a car in pd-prod-data. The hub step `a011-post` now rebuilds the pool rank and pd-prod-data itself.
 - 0.5.0: `cars` sends the best-ranked ready car (rank and ready flag from the pool's `pd-prod-data`), not the oldest new one. A car that is not ready or not for sale is never sent by itself; `--code` still sends any car with a text file. The switch-on "mark old" step is gone: cars that were marked old are eligible again. If the joined DB has no ready flag yet, `cars` holds (exit 4) until pd-prod-data is rebuilt.
 - 0.4.0: `cars` finds a car's photos through the pool's `pd-prod-data` database, no longer through `pm-prod-mast`.
 

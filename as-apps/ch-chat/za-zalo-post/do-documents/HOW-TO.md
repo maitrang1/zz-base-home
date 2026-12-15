@@ -12,10 +12,10 @@ Commands below use `za-zalo-post` for `E:\zz-base-home\as-apps\ch-chat\za-zalo-p
 Save the text in a `.txt` file (UTF-8). To vary the wording between groups, put `---` alone on a line between versions.
 
 ## Send the best car to your own chat
-Needs: the car text files (`pp-prod-part raw`), the pool's joined database (`pd-prod-data`, with its ready flag), saved photos (`mb-medi-bund`), and `cars_pool_iden` + `cars_pool_fold` on your `part_list` entry.
+Needs: the pool's joined database (`pd-prod-data`, with its ready flag and each car's caption), saved photos (`mb-medi-bund`), and `cars_pool_iden` + `cars_pool_fold` on your `part_list` entry.
 1. Preview: `za-zalo-post cars --part <paID>` shows the car it would send.
 2. Send one car you pick: `za-zalo-post cars --part <paID> --code <car> --live`
-3. Automatic: `cars --live` sends the best-ranked ready car that has not gone out yet, one per run. A car that is not ready, or is no longer for sale, waits.
+3. Automatic: `cars --live` sends the best-ranked ready car that has not gone out yet, one per run, with its caption from pd-prod-data. A car that is not ready, or is no longer for sale, waits. A car with no text is skipped and counted.
 4. "pd-prod-data has no ready flag yet": rebuild pd-prod-data, then run again.
 5. Off switch: a file named `stop-cars` in the partner folder. Move it away to turn it on.
 6. If an album is not confirmed, automatic sending holds. Check the chat, then `--code <car> --again --live`.

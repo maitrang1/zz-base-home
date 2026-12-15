@@ -236,11 +236,11 @@ call :keep
 echo.
 exit /b 0
 :a011-post
-rem partner a011 from account a002's cars: sort, clean text, send the next new car to its own cloud chat (exit 4 = hours, caps or switched off)
+rem partner a011 from account a002's cars: rank and join the pool again, send the best ready car to its own cloud chat (exit 4 = hours, caps or switched off)
 set "ERC=0"
-call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
+call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%PPPZ%" raw --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live
+call "%CMDS_MISE%" exec -- "%PJZ%" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live --logs-ters
 call :keep 4

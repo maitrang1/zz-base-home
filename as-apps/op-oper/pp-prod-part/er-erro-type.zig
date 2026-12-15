@@ -6,7 +6,7 @@
 // ===================================================================
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoPartConf, error.NoNich, error.NoCate, error.NoShow, error.NoBuild, error.NoCont, error.NoTail => CF.usag, error.Locked, error.NoData, error.DataSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoPartConf, error.NoNich, error.NoCate, error.NoShow, error.NoBuild, error.NoCont => CF.usag, error.Locked, error.NoData, error.DataSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: pp-prod-part help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json (or --part/--fold) has a bad or unknown value", .fixz = "fix the key named above" },
@@ -21,7 +21,6 @@ error.NoData => .{ .what = "no joined product DB", .whyz = "the pd-prod-data DB 
 error.DataSchema => .{ .what = "the joined product DB lacks a needed table or column", .whyz = "one of its sources was missing at the last join, or the apps do not match", .fixz = "run pd-prod-data stat --nich <id>, fix the missing source, then pd-prod-data runz --nich <id> --live" },
 error.OutSchema => .{ .what = "our DB is not usable", .whyz = "it is not a pp-prod-part DB, or its schema is newer than this app", .fixz = "update pp-prod-part, or move that file aside by hand" },
 error.NoCont => .{ .what = "partner skipped: no contact", .whyz = "desc.contact is empty, and another number must not go on this partner's cars", .fixz = "set desc.contact in this partner's aa-conf-main.json" },
-error.NoTail => .{ .what = "partner skipped: no closing part", .whyz = "desc.raw_tail is empty, so no phone would be added", .fixz = "set desc.raw_tail in this partner settings file" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
