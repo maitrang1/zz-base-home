@@ -7,8 +7,8 @@
 const std = @import("std"); const logz = @import("lo-logz-line.zig");
 const CF = .{ .maxz = 1000, .keym = 16 };
 pub const STAT = [_][]const u8{ "pend", "sent", "fail", "skip" };
-pub const Args = struct { cmdz: []const u8 = "", json: bool = false, live: bool = false, dryz: bool = false, helz: bool = false, conf: []const u8 = "", part: []const u8 = "", text: []const u8 = "", media: []const u8 = "", title: []const u8 = "", price: []const u8 = "", tag: []const u8 = "", url: []const u8 = "", cars: []const u8 = "", rehearse: bool = false, stat: []const u8 = "", keyz: []const u8 = "", maxz: ?u32 = null };
-const VALS = [_][]const u8{ "--conf", "--part", "--text", "--title", "--price", "--tag", "--url", "--cars" };
+pub const Args = struct { cmdz: []const u8 = "", json: bool = false, live: bool = false, dryz: bool = false, helz: bool = false, conf: []const u8 = "", part: []const u8 = "", text: []const u8 = "", media: []const u8 = "", title: []const u8 = "", price: []const u8 = "", tag: []const u8 = "", url: []const u8 = "", cars: []const u8 = "", code: []const u8 = "", nich: []const u8 = "", rehearse: bool = false, stat: []const u8 = "", keyz: []const u8 = "", maxz: ?u32 = null };
+const VALS = [_][]const u8{ "--conf", "--part", "--text", "--title", "--price", "--tag", "--url", "--cars", "--code", "--nich" };
 fn badz(what: []const u8, toke: []const u8) error{BadUsage} { logz.logz("args", .erro, what, toke, "run: fb-face-post help"); return error.BadUsage; }
 fn takz(argv: []const []const u8, indx: *usize) ![]const u8 { const nowz = argv[indx.*]; indx.* += 1; if (indx.* >= argv.len or argv[indx.*].len == 0) return badz("missing value after", nowz); return argv[indx.*]; }
 pub fn statOk(text: []const u8) bool { for (STAT) |one| { if (std.mem.eql(u8, one, text)) return true; } return false; }

@@ -1,6 +1,6 @@
 .{
 .name = .fbpo,
-.version = "0.2.0",
+.version = "0.3.0",
 .fingerprint = 0x86686db2978bdd2a,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},
