@@ -44,12 +44,26 @@ The market price (`pric_mark`) comes from the AI with web search (the Claude Cod
 | hour_chek | hours a good answer (high or mid) stays fresh | 24 | 1-8760 |
 | hour_retr | hours before a weak or failed answer is asked again | 3 | 1-8760 |
 
+## cove_call
+The cover photo of each ready car comes from the AI (the Claude Code CLI): it opens the photo files itself and picks the best one. It is off until `enab` is true. An unknown key stops the app (exit 2). A hand pin (`cove <code> --pin <hash>`) needs no AI.
+| name | does | default | allowed |
+|---|---|---|---|
+| enab | turn the AI cover pick on | false | true, false |
+| clau_exec | the Claude Code CLI | claude | up to 300 characters |
+| clau_argz | its arguments (the prompt goes on stdin; `{p}` puts it in an argument); must allow the Read tool | none | up to 30 |
+| time_secs | longest wait for one answer | 240 | 5-3600 |
+| call_dayz | most AI calls a day (an ask the AI tool never answered does not count) | 40 | 0-10000 |
+| call_runz | most products asked in one run | 4 | 1-1000 |
+| hour_retr | hours before a product whose pick failed is asked again (a product is otherwise asked again only when its photo set changes) | 3 | 1-8760 |
+| photo_maxz | most photos the AI sees for one product (the oldest first) | 12 | 2-40 |
+| hour_chek | not used by cove | 24 | 1-8760 |
+
 ## Files
 | what | where |
 |---|---|
 | our database | `<data root>\pn-part-data\<part_fold>\<part_iden>\APPs-zzOWN.com\op-oper\pm-prod-mast\data\pm-prod-mast-<niche>.db` |
 | photos | no files here: the DB keeps each photo's Zalo URL, hash and path under mb-medi-bund's photo folder |
-| lock | same folder: `run-prod.lock` (impo, mark) · `run-quot.lock` (quot) |
+| lock | same folder: `run-prod.lock` (impo, mark) · `run-quot.lock` (quot) · `run-cove.lock` (cove) |
 | groups (read-only) | dd-dupe-find `dd-dupe-find-<niche>.db` |
 | text, seller, fields (read-only) | pb-prod-bund `pb-prod-bund-<niche>.db` |
 | photos (read-only) | mb-medi-bund `mb-medi-bund-<niche>.db` (links only) |

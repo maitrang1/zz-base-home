@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-16 (0.6.0)
+1. New: a car's cover photo (picked by pm-prod-mast `cove`) now comes first in `medi_fina` (new column `cove`) and in `car/<CODE>/media.txt`, so fb-face-post posts it as the first photo.
+2. Nothing changes for a car with no cover pick, or when pm-prod-mast has no `cove` table yet: the old order stays.
+3. The new order appears after the next rebuild that follows a pm-prod-mast `cove` run.
+
 ## 2026-12-16 (0.5.0)
 1. New: every car carries pr-prod-rank's ready flag and what is missing (`redy`, `miss`) in `full_fina` and `sale_fina`. A car is ready when it has a price, text, enough photos on disk, and for cars brand, model and year.
 2. New: `list --redy` shows ready cars only. Each `list` row ends with `ready`, `not ready: <what is missing>` or `ready unknown` (no rank yet, or an older rank database); the first line shows how many are ready.

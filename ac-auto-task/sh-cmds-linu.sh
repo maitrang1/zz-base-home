@@ -59,6 +59,7 @@ exit "$erc"
 prod_cars() {
 "$CMDS_MISE" exec -- "$PMZ" impo --nich cars --pool "$pool" --live; keep
 "$CMDS_MISE" exec -- "$PMZ" quot --nich cars --pool "$pool" --live; keep 4
+"$CMDS_MISE" exec -- "$PMZ" cove --nich cars --pool "$pool" --live; keep 4
 }
 prod_part() {
 "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --pool "$pool" --live; keep

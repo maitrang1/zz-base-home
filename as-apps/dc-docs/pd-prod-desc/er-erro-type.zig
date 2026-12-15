@@ -5,9 +5,9 @@
 // I/O: anyerror (caller) > u8 exit code + Mesg (stderr text)
 // ===================================================================
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
-pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoProd, ProdSchema, OutSchema, NoShow, BadEdit, NoProm };
+pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoProd, ProdSchema, OutSchema, NoShow, BadEdit, NoProm, NoJoin };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow, error.BadEdit, error.NoProm => CF.usag, error.Locked, error.NoProd, error.ProdSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow, error.BadEdit, error.NoProm => CF.usag, error.Locked, error.NoProd, error.ProdSchema, error.OutSchema, error.NoJoin => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag, channel or missing value", .fixz = "run: pd-prod-desc help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" },
@@ -20,6 +20,7 @@ error.OutSchema => .{ .what = "output DB is not usable", .whyz = "it is not a pd
 error.NoShow => .{ .what = "product not found", .whyz = "no product with copy in this niche's DB has that code", .fixz = "copy the code from list or pm-prod-mast list" },
 error.BadEdit => .{ .what = "bad desc-edit.json", .whyz = "the partner's hand-edit file cannot be read", .fixz = "fix the file named above (HOW-TO: Edit one partner's copy)" },
 error.NoProm => .{ .what = "prompt file missing", .whyz = "tt-titl-rewr.txt or de-desc-rewr.txt is missing, empty or too big", .fixz = "restore it in the app folder, or turn rewr_call.enab off" },
+error.NoJoin => .{ .what = "joined product DB not found", .whyz = "pd-prod-data-<niche>.db (table full_fina) is missing in scrb.pool's partner folder, or it is not readable", .fixz = "run: pd-prod-data, or fix scrb.pool in the partner file" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

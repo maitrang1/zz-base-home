@@ -13,6 +13,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | key | default | meaning |
 |---|---|---|
 | enab | false | turns command `rewr` on |
+| scrb_enab | false | turns the AI check of command `scrb` on (same tools below; needs `ai_chek` in the partner file too) |
 | runz / dayz | 2 / 100 | AI calls per run (1-100) / per day (1-10000) |
 | time_secs | 120 | time limit per call (10-600) |
 | tool_list | `["clau","llam"]` | tools tried in order |
@@ -26,6 +27,12 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | rewr_call.enab | false | this partner gets AI rewrites (needs the app `enab` too) |
 | rewr_call.runz | app value | AI calls per run for this partner (1-100) |
 | rewr_call.dayz | app value | AI calls per day for this partner (1-10000) |
+| cont_line | none | this partner's contact line (one line, up to 120 bytes). It replaces the niche `cont_line` of the app file, so keep phone numbers here and out of the app file. `desc-edit.json` still beats it |
+| scrb.enab | false | command `scrb` runs for this partner |
+| scrb.ai_chek | false | one AI yes/no check per car (needs `rewr_call.scrb_enab` in the app file, or `scrb` stops with a config error) |
+| scrb.pool | the partner itself | `pa_..:a000/b000/c000`: whose `pd-prod-data` joined DB `scrb` reads |
+
+`scrb` saves into `pd-prod-desc-scrb-<niche>.db` in the partner data folder (table `scrb`: code, state ok or held, why, text). Private: never copy it into a public place.
 
 Prompts: `tt-titl-rewr.txt`, `de-desc-rewr.txt` (app folder; the same name in the partner data folder wins). Hand edits: `desc-edit.json` in the partner data folder (see HOW-TO.md).
 

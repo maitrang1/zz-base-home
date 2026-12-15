@@ -38,6 +38,14 @@ Create `desc-edit.json` in the partner's `dc-docs/pd-prod-desc/data/` folder (`s
 ```
 Every field is optional. Your words beat the AI and the templates. Price, contact and code are added for you. Run `draf --live` to apply. If the car's facts change later, `chek` lists it as `edit`.
 
+## Scrub the seller's own text (one partner)
+Off by default. In that partner's `data/aa-conf-main.json` put `"cont_line"` (their own contact line) and `"scrb": {"enab": true, "ai_chek": true, "pool": "pa_..:a000/b000/c000"}`; for the AI check also set `"scrb_enab": true` under `rewr_call` in the app file.
+```
+pd-prod-desc scrb --nich cars --pool pa_..:a000/b000/c000
+pd-prod-desc scrb --nich cars --pool pa_..:a000/b000/c000 --max 20 --live
+```
+The first only lists the cars waiting. The second takes each ready car's own seller text, drops contact and address lines, the seller's name, phones, links, plates and chassis numbers, asks the AI once whether a person, phone or place is left (it never rewrites), and adds the partner's `cont_line`. A car that is empty after the rules, still holds a long number, or fails the AI check is `held`: it is saved with the reason and must not be posted. Nothing posts the result yet.
+
 ## Read the copy
 ```
 pd-prod-desc list --nich cars --chan shor

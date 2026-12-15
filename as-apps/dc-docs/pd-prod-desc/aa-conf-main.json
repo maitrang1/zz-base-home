@@ -270,7 +270,7 @@
 ["good", "tiết kiệm nhiên liệu", "tiết kiệm nhiên liệu"],
 ["good", "không gian rộng rãi", "không gian rộng"]
 ],
-"cont_line": "Zalo: 0834_017_147",
+"cont_line": "",
 "cont_pick": true,
 "titl_none": "Liên_Hệ",
 "trim_none": "Base",
@@ -286,7 +286,7 @@
 "word_bill": "tỷ",
 "word_mill": "triệu"
 }},
-"rewr_call": {"enab": true, "runz": 1, "dayz": 800, "time_secs": 120},
+"rewr_call": {"enab": true, "scrb_enab": true, "runz": 1, "dayz": 800, "time_secs": 120},
 "draf_maxz": 500,
 "list_maxz": 50
 }

@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-15 (0.17.0)
+1. New: command `scrb`. For one partner it turns each ready car's own seller text into a private, scrubbed copy: contact and address lines, the seller's name, phones, links, plates and chassis numbers are cut, one AI yes/no check looks for what is left, and the partner's own contact line is added. Off unless the partner file turns it on. Saved in `pd-prod-desc-scrb-<niche>.db`.
+2. New: the partner file can hold `cont_line`. It replaces the niche contact line, so no phone number has to live in the app settings. Move yours there before you clear the app one.
+3. New: app setting `rewr_call.scrb_enab` (off) for the `scrb` AI check.
+
 ## 2026-12-15 (0.16.0)
 1. New: the AI rewrite is switched on per partner. It runs only when `rewr_call.enab` is true in the app settings and in the partner's own `data/aa-conf-main.json`. That file can also set its own `runz` and `dayz`.
 2. Changed: a partner with no such file gets no AI rewrite, even when the app switch is on. A partner that already had AI copies needs the file.
@@ -99,7 +104,7 @@
 4. Changed captions queue again at the back.
 
 ## 2026-12-10 (config)
-1. The caption contact line is now "Zalo: 0834_017_147" (no "Gọi/").
+1. The caption contact line is now "Zalo: 0900_000_000" (no "Gọi/").
 
 ## 2026-12-10 (0.5.1)
 1. Titles are in Title Case: `7Chỗ Odo4.0V 959Triệu`, `Xăng`, `Dầu`, `Own`, `Rent`.
@@ -142,7 +147,7 @@
 ## 2026-12-09 (0.3.0)
 1. New caption (ICE and EV): full Vietnamese sentences from the spec sheet (body, origin, gearbox, fuel, engine size, drive, seats, km), then price, code and contact. A fact we do not have is left out; a caption never repeats its title.
 2. The app writes a title and a caption only. The video script and the channel `long` are gone (the old `long` rows are marked dropped, kept). One channel, `shor`, serves every small post.
-3. New conf: `capt_elec`, the word maps `gear_capz` `body_capz` `orig_capz` `driv_capz` `driv_4wdz` `pino_capz`; VinFast names without a space (VF3, VF8, VFe34); contact line `Gọi/Zalo: 0834_017_147`.
+3. New conf: `capt_elec`, the word maps `gear_capz` `body_capz` `orig_capz` `driv_capz` `driv_4wdz` `pino_capz`; VinFast names without a space (VF3, VF8, VFe34); contact line `Gọi/Zalo: 0900_000_000`.
 4. `chek` has a new finding kind `dupl`.
 
 ## 2026-12-09 (0.3.1)

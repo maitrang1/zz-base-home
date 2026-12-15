@@ -46,6 +46,19 @@ E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe quot -
 2. Real run: add `--live` (and `--max 2` to try a few). The hub already runs it after `impo`, a few products per run, each product once a day. Exit 1 = the AI tool did not answer (paused 1 hour).
 3. `show <code>` prints the newest checks: market price, range, listings seen, your asking price and the gap in percent, sources. A `low` answer is saved but never becomes the market price. A price more than 40% off your asking price, from pages that never name the model, is dropped.
 
+## Pick a cover photo (AI)
+Turn it on first: `cove_call.enab` = true in `aa-conf-main.json` (see CONFIG.md). A car is asked when it is `redy` or `live` and has 2 or more photos on disk.
+1. Practice run: lists the cars that would be asked. It asks nothing.
+```
+E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe cove --nich cars
+```
+2. Real run: add `--live` (and `--max 2` to try a few, or a car code to do one car). The AI opens the photo files and picks the best cover. Exit 1 = the AI tool did not answer (paused 1 hour).
+3. Pick by hand instead (no AI, never changed later): find the photo hash in `show`, then:
+```
+E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe cove cars_K3M9_QXH7 --pin PASTE_HASH --nich cars --live
+```
+4. Your pd-prod-data copy lists the cover first after its next rebuild; fb-face-post then posts it as the first photo.
+
 ## Set a product's status
 1. Practice run:
 ```
