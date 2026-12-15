@@ -58,6 +58,7 @@
 "pm-prod-mast":"pm-prod-mast|as-apps/op-oper/pm-prod-mast",
 "pd-prod-data":"pd-prod-data|as-apps/op-oper/pd-prod-data",
 "pp-prod-part":"pp-prod-part|as-apps/op-oper/pp-prod-part",
+"pi-prod-imgs":"pi-prod-imgs|as-apps/op-oper/pi-prod-imgs",
 "pt-prod-temp":"pt-prod-temp|as-apps/op-oper/pt-prod-temp",
 "pd-prod-desc":"pd-prod-desc|as-apps/dc-docs/pd-prod-desc",
 "pq-prod-queu":"pq-prod-queu|as-apps/mk-mark/pq-prod-queu",

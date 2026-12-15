@@ -108,8 +108,6 @@ findstr /x /c:"mise exec -- \"%PMX%\" impo --nich cars --pool pa_two:a000/b000/c
 findstr /x /c:"mise exec -- \"%PMX%\" impo --nich cars --pool pa_off:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :bad "prod-cars: impo skips an off account" || call :ok "prod-cars: impo skips an off account"
 findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --pool pa_one:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "prod-cars: quot for account 1" || call :bad "prod-cars: quot for account 1"
 findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --pool pa_two:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "prod-cars: quot for account 2" || call :bad "prod-cars: quot for account 2"
-findstr /x /c:"mise exec -- \"%PMX%\" cove --nich cars --pool pa_one:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "prod-cars: cove for account 1" || call :bad "prod-cars: cove for account 1"
-findstr /x /c:"mise exec -- \"%PMX%\" cove --nich cars --pool pa_two:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "prod-cars: cove for account 2" || call :bad "prod-cars: cove for account 2"
 findstr /x /c:"mise exec -- \"%PMX%\" quot --nich cars --pool pa_off:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :bad "prod-cars: quot skips an off account" || call :ok "prod-cars: quot skips an off account"
 set "FAKE_RC=5" & type nul > "%LOGZ%"
 call "%DISP%" prod-cars

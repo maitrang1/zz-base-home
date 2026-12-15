@@ -223,12 +223,10 @@ exit /b %ERC%
 set "POOLS=%POOLS% --pool %~1"
 exit /b 0
 :prod-cars
-rem pm impo = products, pm quot = AI market price, pm cove = AI cover photo (exit 4 = AI off, not a failure)
+rem pm impo = products, pm quot = AI market price (exit 4 = AI off, not a failure)
 call "%CMDS_MISE%" exec -- "%PMZ%" impo --nich cars --pool %~1 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --pool %~1 --live --logs-ters
-call :keep 4
-call "%CMDS_MISE%" exec -- "%PMZ%" cove --nich cars --pool %~1 --live --logs-ters
 call :keep 4
 echo.
 exit /b 0

@@ -5,7 +5,6 @@
 // I/O: SQLite file (caller path) > Row / Look rows (arena owned); OutSchema when it is not ours or newer
 // ===================================================================
 const std = @import("std"); const sq = @import("st-stor-sqli.zig");
-// append only, never edit a step. phot = one verdict per photo hash (no row = pending); stat ok | doc | hold; fing = the settings fingerprint it was judged with ('cap' = left out by photo_maxz); look = the latest car summary; views phot_fina and look_fina are the contract for other apps
 pub const STEP = [_][:0]const u8{
 \\CREATE TABLE phot(hash TEXT NOT NULL PRIMARY KEY, kind TEXT NOT NULL, doc INTEGER NOT NULL, over INTEGER NOT NULL, scor INTEGER NOT NULL, bran TEXT NOT NULL, modl TEXT NOT NULL, conf INTEGER NOT NULL, mcon INTEGER NOT NULL, evid TEXT NOT NULL, stat TEXT NOT NULL, fing TEXT NOT NULL, time_made INTEGER NOT NULL) WITHOUT ROWID;
 \\CREATE TABLE look(prod_priv TEXT NOT NULL PRIMARY KEY, prod_publ TEXT NOT NULL, bran TEXT NOT NULL, modl TEXT NOT NULL, bran_conf INTEGER NOT NULL, modl_conf INTEGER NOT NULL, bdif INTEGER NOT NULL, mdif INTEGER NOT NULL, mixd INTEGER NOT NULL, cov1 TEXT NOT NULL, cov2 TEXT NOT NULL, cov3 TEXT NOT NULL, nphot INTEGER NOT NULL, time_made INTEGER NOT NULL) WITHOUT ROWID;

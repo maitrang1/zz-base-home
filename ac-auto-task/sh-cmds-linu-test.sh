@@ -70,8 +70,6 @@ chk "prod-cars: impo for account 1" grep -q -x "mise exec -- $pmx impo --nich ca
 chk "prod-cars: impo for account 2" grep -q -x "mise exec -- $pmx impo --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
 chk "prod-cars: quot for account 1" grep -q -x "mise exec -- $pmx quot --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
 chk "prod-cars: quot for account 2" grep -q -x "mise exec -- $pmx quot --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
-chk "prod-cars: cove for account 1" grep -q -x "mise exec -- $pmx cove --nich cars --pool pa_one:a000/b000/c000 --live" "$logz"
-chk "prod-cars: cove for account 2" grep -q -x "mise exec -- $pmx cove --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
 chk "prod-cars skips an off account" test "$(grep -c pa_off "$logz")" = 0
 FAKE_RC=5 run prod-cars; chk "prod-cars exits with the first failure" test $? -eq 5; chk "prod-cars still runs the last account after a failure" grep -q -x "mise exec -- $pmx quot --nich cars --pool pa_two:a000/b000/c000 --live" "$logz"
 run prod-part
