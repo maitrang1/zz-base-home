@@ -137,8 +137,8 @@ call "%DISP%" prod-part
 findstr /c:" --part " "%LOGZ%" >nul && call :bad "prod-part no longer feeds a011" || call :ok "prod-part no longer feeds a011"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" a011-post
-findstr /x /c:"mise exec -- \"%RFX%\" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post ranks the account pool before it sends" || call :bad "a011-post ranks the account pool before it sends"
-findstr /x /c:"mise exec -- \"%PJX%\" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post joins the account pool before it sends" || call :bad "a011-post joins the account pool before it sends"
+findstr /x /c:"mise exec -- \"%RFX%\" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post ranks the pool" || call :bad "a011-post ranks the pool"
+findstr /x /c:"mise exec -- \"%PJX%\" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post joins the pool" || call :bad "a011-post joins the pool"
 findstr /x /c:"mise exec -- \"%ZPX%\" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post sends" || call :bad "a011-post sends"
 set "FAKE_RC=4" & type nul > "%LOGZ%"
 call "%DISP%" a011-post
