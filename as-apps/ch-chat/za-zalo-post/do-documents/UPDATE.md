@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-15 (0.7.0)
+### Added
+- Partner setting `cars_scrb` (off). With it on, `cars` posts the partner's own scrubbed copy from `pd-prod-desc scrb`, never the pool's sale text, and only for cars the partner's `pp-prod-part` sort kept. A car with no ok copy is skipped. A missing copy or sort database stops the run (exit 4).
 ## 2026-12-15
 ### Changed
 - 0.6.0: `cars` takes the car text from pd-prod-data (the caption, or the title when it is empty), not from `pp-prod-part raw` files. Every ready car is eligible, a car with no text is skipped and counted, `--code` also needs a car in pd-prod-data. The hub step `a011-post` now rebuilds the pool rank and pd-prod-data itself.

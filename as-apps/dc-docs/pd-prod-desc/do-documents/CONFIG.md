@@ -31,6 +31,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | scrb.enab | false | command `scrb` runs for this partner |
 | scrb.ai_chek | false | one AI yes/no check per car (needs `rewr_call.scrb_enab` in the app file, or `scrb` stops with a config error) |
 | scrb.pool | the partner itself | `pa_..:a000/b000/c000`: whose `pd-prod-data` joined DB `scrb` reads |
+| scrb.sort | false | only the cars the partner's own `pp-prod-part` sort kept (view `memb_fina` in `pp-prod-part-<nich>.db`); no sort DB = `scrb` stops (exit 4) |
 
 `scrb` saves into `pd-prod-desc-scrb-<niche>.db` in the partner data folder (table `scrb`: code, state ok or held, why, text). Private: never copy it into a public place.
 

@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const priv = @import("ru-copy-priv.zig");
 const CF = .{ .namez = 3, .digz = 9, .parz = 3 };
-pub const VERS = "2";
+pub const VERS = "3";
 const LINE = [_][]const u8{ "đ/c", "Đ/c", "Đ/C", "đ/chỉ", "Đ/chỉ", "đc:", "Đc:", "ĐC:", "địa chỉ", "Địa chỉ", "ĐỊA CHỈ", "dia chi", "số nhà", "Số nhà", "SỐ NHÀ", "ngõ ", "Ngõ ", "NGÕ ", "ngách", "Ngách", "phường", "Phường", "PHƯỜNG", "quận", "Quận", "QUẬN", "huyện", "Huyện", "HUYỆN", "liên hệ", "Liên hệ", "LIÊN HỆ", "lien he", "lh:", "lh ", "hotline", "zalo", "sđt", "Sđt", "SĐT", "sdt", "fb:", "facebook", "gọi ", "Gọi ", "GỌI ", "call ", "inbox", "Inbox", "INBOX", "bks", "biển số", "Biển số", "BIỂN SỐ", "bien so" };
 const LIST = [_][]const u8{ "sell_phon", "list_link", "plat_", "vinz_" };
 fn lowFind(line: []const u8, key: []const u8) bool { if (key.len > line.len) return false; var at: usize = 0; while (at + key.len <= line.len) : (at += 1) { if (std.ascii.eqlIgnoreCase(line[at .. at + key.len], key)) return true; } return false; }

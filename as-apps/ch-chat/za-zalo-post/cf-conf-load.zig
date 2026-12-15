@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin");
 const CF = .{ .maxz = 262144 };
-pub const Part = struct { part_iden: []const u8 = "", part_fold: []const u8 = "", zalo_acct: []const u8 = "main", self_chat: []const u8 = "My Documents", zaoa_auth: []const u8 = "", phone_iden: []const u8 = "", cars_pool_iden: []const u8 = "", cars_pool_fold: []const u8 = "", cars_nich: []const u8 = "cars" };
+pub const Part = struct { part_iden: []const u8 = "", part_fold: []const u8 = "", zalo_acct: []const u8 = "main", self_chat: []const u8 = "My Documents", zaoa_auth: []const u8 = "", phone_iden: []const u8 = "", cars_pool_iden: []const u8 = "", cars_pool_fold: []const u8 = "", cars_nich: []const u8 = "cars", cars_scrb: bool = false };
 // one screen step of the diary post: tap · text · pick (one per media file) · post (publishes, always last)
 pub const Step = struct { act: []const u8, find: []const []const u8 = &.{}, need: []const u8 = "", last: bool = false };
 const STEPS = [_]Step{ .{ .act = "tap", .find = &.{"Nhật ký"}, .last = true }, .{ .act = "tap", .find = &.{ "Hôm nay bạn thế nào?", "Bạn đang nghĩ gì?" } }, .{ .act = "text", .need = "text" }, .{ .act = "tap", .find = &.{ "Ảnh", "Ảnh/Video" }, .need = "medi" }, .{ .act = "pick", .find = &.{"id:chk_select"}, .need = "medi" }, .{ .act = "tap", .find = &.{ "Xong", "Tiếp" }, .need = "medi" }, .{ .act = "post", .find = &.{"Đăng"} } };

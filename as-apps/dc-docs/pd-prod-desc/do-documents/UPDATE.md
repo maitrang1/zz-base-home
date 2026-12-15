@@ -1,5 +1,12 @@
 # UPDATE
 
+## 2026-12-15 (0.18.1)
+1. Changed: `scrb` adds the partner's `cont_line` as the last line of the last paragraph, never as a new paragraph. Saved copies are redone on the next `scrb --live`.
+
+## 2026-12-15 (0.18.0)
+1. Changed: scrub rules. Plate lines (`BKS`, `biển số`) are cut. Prices are never touched, the `Giá thu` line stays. At most 3 paragraphs stay, then the partner line. Saved copies are redone (rule version 2).
+2. New: partner file key `scrb.sort`. `scrb` works only on the cars the partner's own `pp-prod-part` sort kept. No sort result = it stops with exit 4.
+
 ## 2026-12-15 (0.17.0)
 1. New: command `scrb`. For one partner it turns each ready car's own seller text into a private, scrubbed copy: contact and address lines, the seller's name, phones, links, plates and chassis numbers are cut, one AI yes/no check looks for what is left, and the partner's own contact line is added. Off unless the partner file turns it on. Saved in `pd-prod-desc-scrb-<niche>.db`.
 2. New: the partner file can hold `cont_line`. It replaces the niche contact line, so no phone number has to live in the app settings. Move yours there before you clear the app one.
