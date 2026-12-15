@@ -44,7 +44,7 @@ Off by default. In that partner's `data/aa-conf-main.json` put `"cont_line"` (th
 pd-prod-desc scrb --nich cars --pool pa_..:a000/b000/c000
 pd-prod-desc scrb --nich cars --pool pa_..:a000/b000/c000 --max 20 --live
 ```
-The first only lists the cars waiting. The second takes each ready car's own seller text, drops contact and address lines, the buy-in price line (`Giá thu`), the seller's name, phones, links, plates and chassis numbers, asks the AI once whether a person, phone or place is left (it never rewrites), and adds the partner's `cont_line`. A car that is empty after the rules, still holds a long number, or fails the AI check is `held`: it is saved with the reason and must not be posted. Nothing posts the result yet.
+The first only lists the cars waiting. The second takes each ready car's own seller text, drops contact, address and plate lines, the seller's name, phones, links, plates and chassis numbers, keeps at most 3 paragraphs, asks the AI once whether a person, phone or place is left (it never rewrites), and adds the partner's `cont_line`. A car that is empty after the rules, still holds a long number, or fails the AI check is `held`: it is saved with the reason and must not be posted. Nothing posts the result yet.
 
 ## Read the copy
 ```
