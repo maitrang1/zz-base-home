@@ -18,7 +18,6 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | tool_list | `["clau","llam"]` | tools tried in order |
 | clau_exec / clau_argz | `claude` + safe-mode flags | Claude Code CLI; the prompt goes on stdin |
 | llam_exec / llam_argz | empty (off) | llama.cpp program and its arguments (`{p}` = prompt) |
-| labe | `Nội dung có hỗ trợ bởi AI.` | line added to AI-written captions; empty = none |
 
 Prompts: `tt-titl-rewr.txt`, `de-desc-rewr.txt` (app folder; the same name in the partner data folder wins). Hand edits: `desc-edit.json` in the partner data folder (see HOW-TO.md).
 
@@ -30,7 +29,7 @@ Prompts: `tt-titl-rewr.txt`, `de-desc-rewr.txt` (app folder; the same name in th
 | chan_list | none (1-20 needed) | channels, see below |
 | name_map | empty | lowercase word → shown text (brand, model), e.g. `"cx5": "CX-5"`, `"vfe34": "VFe34"` (letters + digits not listed = upper case: `vf8` = `VF8`) |
 | cont_line | empty | the shop's contact line, slot `{cont}` |
-| cont_pick | `false` | `true` = the last caption line (price, contact, code) is one of 80 built-in patterns (`ru-cont-mauz.zig`), one per car, filled by the app, no AI. A `cont_line` written as `label: number` also gets one of 6 labels per car (`Zalo/Gọi` `Gọi/Zalo` `Zalo/Call` `Call/Zalo` `Zalo/Phone` `Gọi/Phone`). Turning it on writes a new version of every car's copy. `pp-prod-part` only reads the default line, so it skips cars with other patterns |
+| cont_pick | `false` | `true` = the last caption line (price, contact, code) is one of 80 built-in patterns (`ru-cont-mauz.zig`), one per car, filled by the app, no AI. A `cont_line` written as `label: number` also gets one of 6 labels per car (`Zalo/Gọi` `Gọi/Zalo` `Zalo/Call` `Call/Zalo` `Zalo/Phone` `Gọi/Phone`). Turning it on writes a new version of every car's copy. `pp-prod-part desc` reads any line that holds the car code and a price |
 | pric_none | `Liên hệ` | shown in captions and scripts when there is no asking price |
 | titl_none | `Liên_Hệ` | the same for titles (no space, so it stays one word) |
 | trim_none | `Base` | the title word when a real sheet's trim cannot be written (Vietnamese, or only gear and engine words) |
