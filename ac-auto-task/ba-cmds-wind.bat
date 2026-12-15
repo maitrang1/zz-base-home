@@ -233,7 +233,17 @@ call :keep 4
 echo.
 exit /b 0
 :prod-part
+if /i "%~2"=="a011" goto :prod-part-a011
 call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --pool %~1 --live --logs-ters
+call :keep
+echo.
+exit /b 0
+:prod-part-a011
+rem a011 sorts by its own rules (its partner conf), over the cars of account a002
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
+call :keep
+rem then the scrubbed copy of each new sorted car (saved cars are skipped; AI only for new ones)
+call "%CMDS_MISE%" exec -- "%PDZ%" scrb --nich cars --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live --logs-ters
 call :keep
 echo.
 exit /b 0
