@@ -50,7 +50,7 @@ Your own partner folder may hold the same file with `desc` only. `desc` reads it
 Removing a category hides it at once. Old rows stay in the database, switched off, and are not in `memb_fina`.
 
 ## Input
-pm-prod-mast and za-zalo-mess databases of the pool partner, and the shared pt-prod-temp database, read only.
+`pd-prod-data-<niche>.db` of the pool partner, read only. Nothing else is read from other apps. It is as fresh as the last `pd-prod-data runz`.
 
 ## Output
 `pp-prod-part-<niche>.db`, view `memb_fina` (private code, public code, category, value).

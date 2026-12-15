@@ -1,4 +1,9 @@
 # Updates
+## 2026-12-15
+### 0.8.0
+- Changed: everything is now read from the one joined database of `pd-prod-data`. Commands, settings and saved results don't change.
+- Two new error messages replace the old per-app ones: no joined product DB, and a missing table or column.
+
 ## 2026-12-14
 ### 0.7.0
 - New command `raw`: the seller's own words, phone and address removed, on one line with your closing part, one editable file per car in `raw-cars`. Files are never written over.

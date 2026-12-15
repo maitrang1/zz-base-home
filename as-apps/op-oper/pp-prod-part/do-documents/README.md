@@ -7,7 +7,7 @@ It reads the product list, applies the partner's rules in the settings file and 
 It can also write each partner their own sale title and description (`desc`), with AI, ready to copy and paste.
 
 ## Requirements
-Windows, Linux or macOS. Product list (pm-prod-mast), Zalo messages (za-zalo-mess) and spec sheets (pt-prod-temp) on the same machine. For `desc`: sale copy (pd-prod-desc), plus Claude Code or llama.cpp when AI is on.
+Windows, Linux or macOS. The joined product database (pd-prod-data) on the same machine; it holds the products, Zalo messages, spec sheets and sale copy. For `desc`: Claude Code or llama.cpp when AI is on.
 
 ## Quick start
 ```

@@ -6,7 +6,7 @@
 pp runz --nich cars
 pp runz --nich cars --live
 ```
-Run it again whenever the product list changes.
+Run it again whenever the product list changes. The products come from the last `pd-prod-data` join.
 
 ## See the values of a category
 ```
@@ -129,13 +129,11 @@ The seller's price stays in the text. Phone numbers and addresses are cut by rul
 | nothing saved yet | run `runz --live` first |
 | unknown category | check the name in `cate_list` |
 | product not found | check the code, then run `runz --live` |
-| no product list | run pm-prod-mast first, or check `pool_iden` and `pool_fold` |
+| no joined product DB | run `pd-prod-data runz --nich cars --live`, or check `pool_iden` and `pool_fold` |
+| the joined product DB lacks a needed table or column | run `pd-prod-data stat --nich cars`, fix the missing source, then `pd-prod-data runz --nich cars --live` |
 | this partner has no settings file | create the file named in the message |
-| no Zalo message DB | run za-zalo-mess first, or remove the group line |
-| no spec sheet DB | run pt-prod-temp first, or remove the `spec:` lines |
 | another run is active | wait, then run again |
 | partner skipped: no contact | fill in `desc.contact` for that partner |
-| no sale copy | run pd-prod-desc first |
 | "AI silent" above 0 | check that `claude` runs in a terminal, then run again |
 
 ## Automatic updates

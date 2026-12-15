@@ -19,10 +19,10 @@ pub fn run(job: Job) !Sum { const desc = job.conf.desc; if (desc.raw_tail.len ==
 _ = std.Io.Dir.cwd().statFile(job.iozz, job.dirz.outz, .{}) catch return error.NoBuild;
 const fold = job.dirz.rawz; var sum: Sum = .{ .live = job.live, .ai = desc.ai_on, .fold = fold };
 var cars: std.StringHashMapUnmanaged(void) = .empty; for (try part.shown(job.allo, job.iozz, job.dirz, job.nich, try st.load(job.allo, job.dirz.outz))) |row| try cars.put(job.allo, row.priv, {});
-var prod: std.StringHashMapUnmanaged(src.Prod) = .empty; for (try src.prodList(job.allo, job.iozz, job.dirz.pmdb)) |one| { if (sale(one.stat) and cars.contains(one.priv)) try prod.put(job.allo, one.priv, one); } sum.cars = prod.count();
-var chat = try rsrc.Chat.open(job.iozz, job.dirz.pbdb, job.dirz.zadb); defer chat.close();
+var prod: std.StringHashMapUnmanaged(src.Prod) = .empty; for (try src.prodList(job.allo, job.iozz, job.dirz.dbin)) |one| { if (sale(one.stat) and cars.contains(one.priv)) try prod.put(job.allo, one.priv, one); } sum.cars = prod.count();
+var chat = try rsrc.Chat.open(job.iozz, job.dirz.dbin); defer chat.close();
 var list: std.ArrayList(Item) = .empty; var miss: usize = 0; var took: usize = 0; var seen: usize = 0;
-for (try rsrc.postList(job.allo, job.iozz, job.dirz.pmdb)) |post| { const one = prod.get(post.priv) orelse continue; seen += 1; const path = try leaf(job, fold, one.publ, ".txt"); const hold = try leaf(job, fold, one.publ, ".check.txt"); if (exists(job, path) or exists(job, hold)) { sum.have += 1; continue; }
+for (try rsrc.postList(job.allo, job.iozz, job.dirz.dbin)) |post| { const one = prod.get(post.priv) orelse continue; seen += 1; const path = try leaf(job, fold, one.publ, ".txt"); const hold = try leaf(job, fold, one.publ, ".check.txt"); if (exists(job, path) or exists(job, hold)) { sum.have += 1; continue; }
 const clean = try clea.oneLine(job.allo, try chat.texts(job.allo, post.bund), desc.raw_join); if (clean.text.len == 0) { sum.none += 1; continue; } sum.todo += 1; if (took >= job.maxz or miss >= CF.stop) { sum.left += 1; continue; } took += 1;
 if (!job.live) { try list.append(job.allo, .{ .code = one.publ, .text = try clea.withTail(job.allo, clean.text, desc.raw_tail, desc.raw_join), .check = clean.check }); continue; }
 const done = (try aiPass(job, clean)) orelse { logz.logz("raw", .warn, "AI check gave no answer, car not saved", "tried again next run", one.publ); sum.fail += 1; miss += 1; continue; }; miss = 0;
