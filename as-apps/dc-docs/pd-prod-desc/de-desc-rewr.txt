@@ -1,5 +1,285 @@
-Viết lại mô tả xe (trường capt) bằng tiếng Việt tự nhiên, thân thiện, cho người mua xe.
-- Chỉ nói những gì DATA có, không thêm trang bị hay tình trạng xe.
-- Câu ngắn, chia đoạn gọn, không emoji.
-- Không lặp lại tiêu đề. Không nhắc giá, liên hệ hay mã xe (hệ thống tự thêm).
-- Không dùng từ quảng cáo quá đà (rẻ nhất, đẹp nhất, số 1, cam kết).
+Viết lại mô tả xe (capt): chọn ngẫu nhiên MỘT mẫu bên dưới, viết đúng theo mẫu đó; không ghi chữ "Mẫu".
+Luật bắt buộc:
+- KHÔNG BAO GIỜ tạo thêm dữ liệu: chỉ dùng DATA, không thêm trang bị, tình trạng hay lời khen.
+- Giữ ĐỦ mọi thông tin trong DATA và đúng mọi con số; DATA thiếu phần nào thì bỏ phần đó.
+- {...} là chỗ điền chữ thật của xe này trong DATA; không để lại dấu { }; phần thiếu thì bỏ cả chữ và nhãn đi kèm.
+- Ngắn gọn, câu rõ, không emoji, không từ quảng cáo.
+- Không lặp lại tiêu đề; không nhắc giá, liên hệ, mã xe (hệ thống tự thêm).
+Ký hiệu: {xe}=hãng dòng, {xứ}=xuất xứ, {số}=hộp số, {máy}=nhiên liệu, {dt}=dung tích, {dđ}=dẫn động, {tb}=trang bị, {thêm}=mọi thông tin còn lại. Ô nào đã có sẵn chữ thì không lặp (không viết "số số sàn", "km km").
+
+Mẫu_01:
+{xe} {bản} {đời}, {dáng}, {xứ}.
+Hộp số {số}, máy {máy} {dt}, {dđ}, {chỗ} chỗ.
+Đã chạy {km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_02:
+{xe} {bản} {đời}, đã chạy {km}.
+{dáng} {chỗ} chỗ, {xứ}. Máy {máy} {dt}, hộp số {số}, {dđ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_03:
+{dáng} {chỗ} chỗ: {xe} {bản} {đời}, {xứ}.
+Vận hành: máy {máy} {dt}, số {số}, {dđ}.
+Odo {km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_04:
+{xe} {đời} bản {bản}.
+- {dáng}, {chỗ} chỗ, {xứ}
+- Máy {máy} {dt}
+- Hộp số {số}, {dđ}
+- Đã chạy {km}
+- {thêm}
+- Trang bị: {tb}
+
+Mẫu_05:
+Đã lăn bánh {km}: {xe} {bản} {đời}.
+{xứ}, {dáng} {chỗ} chỗ, máy {máy} {dt}, số {số}, {dđ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_06:
+{xe} {bản} đời {đời}.
+Máy: {máy} {dt}. Số: {số}. Dẫn động: {dđ}.
+Kiểu: {dáng}, {chỗ} chỗ, {xứ}. Đã chạy: {km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_07:
+Cần xe {chỗ} chỗ, mời xem {xe} {bản} {đời}.
+{dáng} {xứ}, máy {máy} {dt}, số {số}, {dđ}, đã chạy {km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_08:
+{xe} {bản}, đời {đời}, {xứ}.
+{dáng} {chỗ} chỗ dùng máy {máy} {dt}, hộp số {số}, {dđ}.
+Xe đã đi {km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_09:
+{xe} {bản} {đời}
+Trang bị: {tb}.
+Máy {máy} {dt}, số {số}, {dđ}, {chỗ} chỗ, {dáng}, {xứ}.
+Đã chạy {km}. {thêm}
+
+Mẫu_10:
+Thông tin xe: {xe} {bản} {đời}.
+{xứ}. {dáng}. {chỗ} chỗ.
+{máy} {dt}. {số}. {dđ}.
+{km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_11:
+{xe} {bản} {đời} | {dáng} | {chỗ} chỗ
+{máy} {dt} | {số} | {dđ}
+{xứ} | {km}
+{thêm}
+Trang bị: {tb}
+
+Mẫu_12:
+Đời: {đời}
+Xe: {xe} {bản}
+Đã chạy: {km}
+Máy: {máy} {dt}
+Số: {số}
+Dẫn động: {dđ}
+Chỗ: {chỗ}
+Dáng: {dáng}, {xứ}
+{thêm}
+Trang bị: {tb}
+
+Mẫu_13:
+{xe} {bản} {đời}.
+- {km}
+- {máy} {dt}, {số}
+- {chỗ} chỗ, {dáng}
+- {dđ}, {xứ}
+- {thêm}
+- {tb}
+
+Mẫu_14:
+Tóm tắt: {xe} {bản} {đời}, {km}, {máy}, {số}.
+Chi tiết: {dáng} {chỗ} chỗ, {dt}, {dđ}, {xứ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_15:
+{dáng} {xứ} đời {đời}: {xe} bản {bản}.
+{chỗ} chỗ. Máy {máy} {dt} đi cùng số {số}, {dđ}.
+Đã đi: {km}. {thêm}
+Có: {tb}.
+
+Mẫu_16:
+{xe} {bản} {đời} dùng máy {máy} {dt}, hộp số {số}.
+Xe {chỗ} chỗ, {dáng}, {dđ}, {xứ}.
+Đồng hồ {km}. {thêm}
+Trang bị thêm: {tb}.
+
+Mẫu_17:
+Đã chạy {km}, đời {đời}.
+{xe} {bản}, {dáng} {chỗ} chỗ, {xứ}.
+{máy} {dt}, {số}, {dđ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_18:
+{xe} {bản}.
+Đời {đời}, {xứ}, đã đi {km}.
+Cấu hình: {máy} {dt}, {số}, {dđ}, {chỗ} chỗ, {dáng}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_19:
+Xe {xứ}: {xe} {bản} {đời}.
+{dáng}, {chỗ} chỗ, {dđ}.
+Máy {máy} {dt}, số {số}, chạy {km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_20:
+{chỗ} chỗ, {số}, máy {máy}: {xe} {bản} {đời}.
+Dung tích {dt}, {dđ}, {dáng}, {xứ}.
+Đã chạy {km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_21:
+{xe} {bản} {đời}. {dáng}. {xứ}.
+{chỗ} chỗ ngồi.
+Máy {máy}, dung tích {dt}.
+Hộp số {số}, {dđ}.
+Đã chạy {km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_22:
+{xe} {bản} {đời} {xứ}, {dáng} {chỗ} chỗ, máy {máy} {dt}, số {số}, {dđ}, đã chạy {km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_23:
+Thông tin thêm: {thêm}.
+Xe: {xe} {bản} {đời}, {dáng}, {xứ}.
+Kỹ thuật: {máy} {dt}, {số}, {dđ}, {chỗ} chỗ, {km}.
+Trang bị: {tb}.
+
+Mẫu_24:
+{xe} {bản} {đời}.
+Về máy: {máy} {dt}, số {số}, {dđ}.
+Về xe: {dáng}, {chỗ} chỗ, {xứ}, {km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_25:
+Đang bán {xe} {bản} {đời}.
+{dáng} {chỗ} chỗ, {xứ}, đã chạy {km}.
+{máy} {dt}, {số}, {dđ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_26:
+Mời xem {xe} {bản}, đời {đời}.
+{máy} {dt}, {số}, {dđ}.
+{chỗ} chỗ, {dáng}, {xứ}.
+Odo {km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_27:
+{xe} {bản} {đời}, {chỗ} chỗ.
+Hộp số {số}.
+Máy {máy} {dt}.
+{dđ}.
+{dáng}, {xứ}.
+Chạy {km}.
+{thêm}
+{tb}.
+
+Mẫu_28:
+{đời} {xe} {bản}.
+{km}, {số}, {máy} {dt}.
+{dáng} {chỗ} chỗ, {dđ}, {xứ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_29:
+{xe} {bản} {đời}, {xứ}.
+Động cơ {máy} {dt}, truyền động {số}, {dđ}.
+Khoang xe {chỗ} chỗ, kiểu {dáng}.
+Lăn bánh {km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_30:
+{xe} {bản} đời {đời} đã đi {km}.
+Điểm chính: {số}, máy {máy} {dt}, {chỗ} chỗ.
+Thêm: {dáng}, {dđ}, {xứ}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_31:
+Trang bị sẵn: {tb}.
+{xe} {bản} {đời}, {dáng} {chỗ} chỗ, {xứ}.
+{máy} {dt}, {số}, {dđ}, {km}.
+{thêm}
+
+Mẫu_32:
+{xe} {bản} {đời}
+{xứ} / {dáng} / {chỗ} chỗ
+{máy} {dt} / {số} / {dđ}
+Đã chạy {km}
+{thêm}
+Trang bị: {tb}
+
+Mẫu_33:
+{dáng}: {xe} {bản} {đời}.
+Số chỗ {chỗ}. Nhiên liệu {máy}. Dung tích {dt}.
+Hộp số {số}. Dẫn động {dđ}. Xuất xứ {xứ}.
+Đã chạy {km}. {thêm}
+Trang bị: {tb}.
+
+Mẫu_34:
+{xe} {bản} {đời}, máy {máy}.
+{dt}, số {số}, {dđ}.
+{dáng} {chỗ} chỗ {xứ}.
+{km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_35:
+{xe} {bản} {đời}.
+Xe đã chạy {km}, {thêm}.
+{dáng} {xứ}, {chỗ} chỗ, {máy} {dt}, {số}, {dđ}.
+Trang bị: {tb}.
+
+Mẫu_36:
+{xe} {bản}, {dáng} đời {đời}.
+Gồm {chỗ} chỗ, máy {máy} {dt}, số {số}, {dđ}.
+Nguồn gốc {xứ}, công tơ mét {km}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_37:
+{km} đã lăn bánh: {xe} {bản} {đời}.
+{dáng} {chỗ} chỗ, {xứ}, {máy} {dt}, {số}, {dđ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_38:
+{xe} {bản} {đời}.
+{số} · {máy} {dt} · {dđ}
+{chỗ} chỗ · {dáng} · {xứ}
+{km}
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_39:
+{xứ}, {đời}, {km}.
+{xe} {bản} {dáng} {chỗ} chỗ.
+{máy} {dt}, {số}, {dđ}.
+{thêm}
+Trang bị: {tb}.
+
+Mẫu_40:
+{xe} {bản} {đời}: {dáng} {chỗ} chỗ, {số}, {máy} {dt}, {km}.
+{dđ}, {xứ}. {thêm}
+Trang bị: {tb}.
