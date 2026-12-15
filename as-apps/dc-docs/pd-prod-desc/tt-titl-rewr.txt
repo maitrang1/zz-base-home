@@ -1,0 +1,4 @@
+Viết lại tiêu đề rao bán xe (trường titl) bằng tiếng Việt tự nhiên, ngắn, dễ đọc.
+- Giữ tên hãng, dòng xe, đời xe và giá như trong DATA.
+- Một dòng duy nhất, không emoji, không viết hoa toàn bộ.
+- Không dùng từ quảng cáo quá đà (rẻ nhất, đẹp nhất, số 1, cam kết).

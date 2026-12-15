@@ -1,0 +1,5 @@
+Viết lại mô tả xe (trường capt) bằng tiếng Việt tự nhiên, thân thiện, cho người mua xe.
+- Chỉ nói những gì DATA có, không thêm trang bị hay tình trạng xe.
+- Câu ngắn, chia đoạn gọn, không emoji.
+- Không lặp lại tiêu đề. Không nhắc giá, liên hệ hay mã xe (hệ thống tự thêm).
+- Không dùng từ quảng cáo quá đà (rẻ nhất, đẹp nhất, số 1, cam kết).
