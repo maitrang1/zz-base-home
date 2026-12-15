@@ -1,11 +1,7 @@
 # UPDATE
 
-## 2026-12-16 (0.9.0)
-1. New: `cove` picks each ready car's cover photo with the AI (the Claude Code CLI opens the photo files and chooses). The pick (photo hash + Zalo URL + why) is kept per car in a new table `cove` (schema step 8). Off until `cove_call.enab` is true.
-2. A car is asked again only when its photo set changes; a failed pick comes back after `hour_retr` hours and never replaces an older good cover.
-3. `cove <code> --pin <hash> --live` sets a cover by hand. It needs no AI and is never re-picked.
-4. `chek` now reports a cover that is not one of the car's photos.
-5. Your pd-prod-data copy follows on its next rebuild (pd-prod-data 0.6.0 lists the cover photo first).
+## 2026-12-16 (0.9.1)
+- Removed: the AI cover photo pick (`cove`, `--pin`, `cove_call`, the cover line in `show` and `chek`). A separate app will do that job. Your database keeps its old `cove` table and the `cove_day` and `cove_down` settings, unused. You can delete `cove_call` from your own settings file; it is ignored.
 
 ## 2026-12-15 (0.8.0)
 - Added: each car now has a location, taken from the Zalo group it was posted in (`loca-list.json`, see CONFIG.md). No default: unlisted groups leave it empty. `show` prints it.

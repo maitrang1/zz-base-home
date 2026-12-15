@@ -46,6 +46,5 @@
 "volvo|s90l": ["Ultimate"]
 }}},
 "list_maxz": 50,
-"quot_call": {"enab": true, "clau_exec": "claude", "clau_argz": ["-p", "--output-format", "json", "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch", "--strict-mcp-config", "--no-session-persistence"], "time_secs": 300, "call_dayz": 80, "call_runz": 2, "hour_chek": 168, "hour_retr": 72},
-"cove_call": {"enab": false, "clau_exec": "claude", "clau_argz": ["-p", "--output-format", "json", "--tools", "Read", "--allowedTools", "Read", "--strict-mcp-config", "--no-session-persistence"], "time_secs": 240, "call_dayz": 40, "call_runz": 4, "hour_retr": 3, "photo_maxz": 12}
+"quot_call": {"enab": true, "clau_exec": "claude", "clau_argz": ["-p", "--output-format", "json", "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch", "--strict-mcp-config", "--no-session-persistence"], "time_secs": 300, "call_dayz": 80, "call_runz": 2, "hour_chek": 168, "hour_retr": 72}
 }

@@ -5,7 +5,7 @@
 // I/O: Args (caller) > Chek; never writes
 // ===================================================================
 const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const sr = @import("st-srcz-read.zig"); const id = @import("id-prod-keyz.zig"); const mk = @import("ru-mark-main.zig");
-const CF = .{ .list = 20, .cove = 8 };
+const CF = .{ .list = 20 };
 pub const Args = struct { allo: std.mem.Allocator, iozz: std.Io, dirs: dirs.Dirs, conf: cfgz.Conf, nich: []const u8 };
 pub const Find = struct { kind: []const u8, iden: []const u8 };
 pub const Chek = struct { nich: []const u8, built: bool = false, list: u32 = 0, prod: u32 = 0, sigh: u32 = 0, medi: u32 = 0, spec: u32 = 0, spec_read: bool = false, miss: u32 = 0, find: []const Find = &.{} };
@@ -22,7 +22,7 @@ for (prod) |one| { var part = std.mem.splitScalar(u8, one[1], '|'); const publ =
 if (std.mem.eql(u8, sttz, "mrgd")) { const tost = stat.get(into) orelse ""; if (tost.len == 0 or std.mem.eql(u8, tost, "mrgd")) try add(c, "into", one[0]); } else { if (!mk.statOk(sttz)) try add(c, "stat", one[0]); if (std.mem.eql(u8, sigz, "0")) try add(c, "empt", one[0]); } }
 const sigh = try rows(aa, &db, "SELECT bund_iden, prod_priv FROM sigh;"); chk.sigh = @intCast(sigh.len); var have: std.StringHashMapUnmanaged(void) = .empty; for (sigh) |one| { try have.put(aa, one[0], {}); const sttz = stat.get(one[1]) orelse ""; if (sttz.len == 0) try add(c, "orph", one[0]) else if (std.mem.eql(u8, sttz, "mrgd")) try add(c, "mrgd", one[0]); }
 for (clus) |one| { if (real.contains(one.clus) and !have.contains(one.iden)) try add(c, "miss", one.iden); }
-const medi = try rows(aa, &db, "SELECT urlz, file FROM medi;"); chk.medi = @intCast(medi.len); for (medi) |one| { if (one[0].len == 0) try add(c, "url", one[1]); } if ((try db.verGet()) >= CF.cove) { for (try rows(aa, &db, "SELECT c.prod_priv, c.hash FROM cove c WHERE c.hash<>'' AND NOT EXISTS (SELECT 1 FROM medi m WHERE m.prod_priv=c.prod_priv AND m.hash=c.hash);")) |one| try add(c, "cove", one[0]); }
+const medi = try rows(aa, &db, "SELECT urlz, file FROM medi;"); chk.medi = @intCast(medi.len); for (medi) |one| { if (one[0].len == 0) try add(c, "url", one[1]); }
 var ptdb = sr.specOpen(aa, a.iozz, a.dirs.spcz, a.nich); chk.spec_read = ptdb != null; if (ptdb) |*pdb| { defer pdb.close(); const live = try sr.specLive(aa, pdb); const link = try rows(aa, &db, "SELECT prod_priv, spec_iden FROM prod WHERE spec_iden<>'' AND stat<>'mrgd';"); chk.spec = @intCast(link.len); for (link) |one| { if (!live.contains(one[1])) try add(c, "spec", one[0]); } } chk.find = list.items; return chk; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

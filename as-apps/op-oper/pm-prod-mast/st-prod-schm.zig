@@ -1,6 +1,6 @@
 // ===================================================================
 // Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
-// Des: Our DB schema (pm-prod-mast-<niche>.db), one migration step per entry: 1 = products, sightings (posts), price history, status history, photos, price bands, events (the outbox), meta; 2 = each product's pt-prod-temp sheet link + market price; 3 = hist_note (every market-price check of a product, append-only) + view hist_fina (the newest per product); 4 = public price, trim, engine; 5 = photo URL; 6 = each product's odometer in km and in miles + its condition; 7 = each product's city (from loca-list.json); 8 = cove (one cover photo per product: its hash, Zalo URL, the photo set it was picked from, why, pinned by hand or AI-picked; hash '' = the AI gave no usable pick)
+// Des: Our DB schema (pm-prod-mast-<niche>.db), one migration step per entry: 1 = products, sightings (posts), price history, status history, photos, price bands, events (the outbox), meta; 2 = each product's pt-prod-temp sheet link + market price; 3 = hist_note (every market-price check of a product, append-only) + view hist_fina (the newest per product); 4 = public price, trim, engine; 5 = photo URL; 6 = each product's odometer in km and in miles + its condition; 7 = each product's city (from loca-list.json); 8 = reserved, does nothing (the removed cove feature used it; a DB that is already at 8 keeps its unused cove table)
 // Flo: STEP[i] runs once when user_version = i (st-stor-sqli migr); append a STEP, never edit one
 // I/O: none (consts) > used by st-prod-sqli.zig
 // ===================================================================
@@ -29,7 +29,7 @@ pub const STEP = [_][:0]const u8{
 ,
 \\ALTER TABLE prod ADD COLUMN loca_name TEXT NOT NULL DEFAULT '';
 ,
-\\CREATE TABLE cove(prod_priv TEXT NOT NULL PRIMARY KEY, hash TEXT NOT NULL, urlz TEXT NOT NULL, setz TEXT NOT NULL, whyz TEXT NOT NULL, pinz INTEGER NOT NULL, chai_used TEXT NOT NULL, cost_micr INTEGER NOT NULL, time_made INTEGER NOT NULL) WITHOUT ROWID;
+\\SELECT 1;
 };
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

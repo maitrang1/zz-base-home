@@ -1,0 +1,31 @@
+// ===================================================================
+// Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
+// Des: Tests of the car summary: bars, mixed cars, text-vs-photo flags, covers, nothing judged, a list that changed
+// Flo: car + photo rows in > Look out; asserts on exact values
+// I/O: none (arena only)
+// Run: zig build test -Dfile=ru-imgs-vote-test.zig
+// ===================================================================
+const std = @import("std"); const vote = @import("ru-imgs-vote.zig"); const rule = @import("ru-imgs-rule.zig"); const src = @import("st-srcz-read.zig"); const st = @import("st-imgs-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
+const tt = std.testing; const eq = tt.expectEqual; const eqs = tt.expectEqualStrings;
+const SPEC = [_]src.Spec{ .{ .bran = "honda", .modl = "city" }, .{ .bran = "mazda", .modl = "cx-5" }, .{ .bran = "toyota", .modl = "vios" } };
+fn rowm(hash: []const u8, kind: []const u8, bran: []const u8, modl: []const u8, conf: i64, mcon: i64, scor: i64) st.Row { return .{ .hash = hash, .kind = kind, .bran = bran, .modl = modl, .conf = conf, .mcon = mcon, .scor = scor, .stat = "ok", .fing = "f" }; }
+fn row(hash: []const u8, kind: []const u8, bran: []const u8, modl: []const u8, conf: i64, scor: i64) st.Row { return rowm(hash, kind, bran, modl, conf, conf, scor); }
+const CAR = src.Car{ .priv = "pr_1", .publ = "cars_AAAA_AAAA", .stat = "draf", .bran = "toyota", .modl = "vios" };
+fn look(aa: std.mem.Allocator, car: src.Car, rows: []const st.Row) !?st.Look { return vote.lookOf(aa, car, rows, try rule.closedMake(aa, &SPEC), .{}); }
+test "nothing judged = no summary" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); try eq(true, (try look(ar.allocator(), CAR, &.{})) == null); }
+test "brand and model are saved only at or above their bars" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator();
+const one = (try look(aa, CAR, &.{ row("a", "exterior", "toyota", "vios", 80, 50), row("b", "interior", "", "", 0, 0) })).?; try eqs("toyota", one.bran); try eqs("vios", one.modl); try eq(@as(i64, 80), one.bran_conf); try eq(false, one.bdif);
+const two = (try look(aa, CAR, &.{row("a", "exterior", "toyota", "vios", 79, 50)})).?; try eqs("", two.bran); try eqs("", two.modl); const tri = (try look(aa, CAR, &.{rowm("a", "exterior", "toyota", "vios", 85, 60, 50)})).?; try eqs("toyota", tri.bran); try eqs("", tri.modl); try eq(@as(i64, 0), tri.modl_conf); }
+test "the best conf of each brand wins; a second strong brand means mixed cars and no guess" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator();
+const one = (try look(aa, CAR, &.{ row("a", "exterior", "toyota", "vios", 90, 50), row("b", "exterior", "honda", "city", 40, 50), row("c", "exterior", "toyota", "", 85, 50) })).?; try eqs("toyota", one.bran); try eq(false, one.mixd); try eq(@as(i64, 90), one.bran_conf);
+const two = (try look(aa, CAR, &.{ row("a", "exterior", "toyota", "vios", 90, 50), row("b", "exterior", "honda", "city", 85, 50) })).?; try eq(true, two.mixd); try eqs("", two.bran); try eqs("", two.modl); }
+test "a model only counts with the winning brand" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); const one = (try look(aa, CAR, &.{ row("a", "exterior", "mazda", "", 90, 50), row("b", "exterior", "honda", "city", 60, 50) })).?; try eqs("mazda", one.bran); try eqs("", one.modl); }
+test "text vs photo: a different brand or model sets a flag, an empty text sets none, the text is never changed" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); var car = CAR; car.bran = "Honda"; car.modl = "civic";
+const one = (try look(aa, car, &.{row("a", "exterior", "honda", "city", 90, 50)})).?; try eq(false, one.bdif); try eqs("honda", one.bran); try eq(true, one.mdif); car.bran = "mazda"; const two = (try look(aa, car, &.{row("a", "exterior", "honda", "city", 90, 50)})).?; try eq(true, two.bdif); car.bran = ""; car.modl = ""; const tri = (try look(aa, car, &.{row("a", "exterior", "honda", "city", 90, 50)})).?; try eq(false, tri.bdif); try eq(false, tri.mdif); }
+test "covers: top 3 exterior ok photos without an overlay, best score first, ties keep photo order" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); var over = row("o", "exterior", "", "", 0, 99); over.over = true; var docz = row("d", "exterior", "", "", 0, 99); docz.stat = "doc"; var hold = row("h", "exterior", "", "", 0, 99); hold.stat = "hold";
+const one = (try look(aa, CAR, &.{ row("a", "exterior", "", "", 0, 40), over, row("b", "exterior", "", "", 0, 70), docz, row("i", "interior", "", "", 0, 95), hold, row("c", "exterior", "", "", 0, 70), row("e", "exterior", "", "", 0, 10) })).?; try eqs("b", one.cov1); try eqs("c", one.cov2); try eqs("a", one.cov3); try eq(@as(i64, 8), one.nphot);
+const two = (try look(aa, CAR, &.{row("i", "interior", "", "", 0, 95)})).?; try eqs("", two.cov1); const tri = (try look(aa, CAR, &.{ row("a", "exterior", "", "", 0, 5), row("b", "exterior", "", "", 0, 6) })).?; try eqs("b", tri.cov1); try eqs("a", tri.cov2); try eqs("", tri.cov3); }
+test "a doc photo's old guess never counts; a guess that left the list is dropped" { var ar = std.heap.ArenaAllocator.init(tt.allocator); defer ar.deinit(); const aa = ar.allocator(); var docz = row("d", "doc", "honda", "city", 99, 0); docz.stat = "doc"; const one = (try look(aa, CAR, &.{ docz, row("a", "exterior", "toyota", "vios", 90, 1) })).?; try eqs("toyota", one.bran); const two = (try look(aa, CAR, &.{row("a", "exterior", "ferrari", "f40", 99, 1)})).?; try eqs("", two.bran); }
+test "sameLook sees any field" { var one: st.Look = .{ .priv = "p", .publ = "q" }; var two = one; try eq(true, vote.sameLook(one, two)); two.cov2 = "x"; try eq(false, vote.sameLook(one, two)); one.mixd = true; two = one; try eq(true, vote.sameLook(one, two)); two.nphot = 1; try eq(false, vote.sameLook(one, two)); }
+// =======================___THIS_IS_THE_END___=======================
+// ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============
