@@ -66,6 +66,7 @@ if [ "$acct" = a011 ]; then "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --part
 }
 # partner a011 from account a002's cars: rank and join the pool again, send the best ready car to its own cloud chat (exit 4 = hours, caps or switched off)
 a011_post() {
+erc=0
 "$CMDS_MISE" exec -- "$RFZ" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live; keep
 "$CMDS_MISE" exec -- "$PJZ" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live; keep
 "$CMDS_MISE" exec -- "$ZPOZ" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live; keep 4
