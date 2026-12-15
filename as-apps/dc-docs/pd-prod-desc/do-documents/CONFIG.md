@@ -19,6 +19,14 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | clau_exec / clau_argz | `claude` + safe-mode flags | Claude Code CLI; the prompt goes on stdin |
 | llam_exec / llam_argz | empty (off) | llama.cpp program and its arguments (`{p}` = prompt) |
 
+### Partner file
+`<partner>/dc-docs/pd-prod-desc/data/aa-conf-main.json`, per partner. `rewr` (and `draf` and `chek`, which read saved AI answers) use the AI only when `enab` is true here **and** in the app file above. No file = off. Unknown keys and other settings are refused.
+| key | default | meaning |
+|---|---|---|
+| rewr_call.enab | false | this partner gets AI rewrites (needs the app `enab` too) |
+| rewr_call.runz | app value | AI calls per run for this partner (1-100) |
+| rewr_call.dayz | app value | AI calls per day for this partner (1-10000) |
+
 Prompts: `tt-titl-rewr.txt`, `de-desc-rewr.txt` (app folder; the same name in the partner data folder wins). Hand edits: `desc-edit.json` in the partner data folder (see HOW-TO.md).
 
 ## Niche settings

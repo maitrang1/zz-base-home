@@ -15,13 +15,17 @@ pd-prod-desc draf --nich cars --live
 The first line is a practice run. The second writes. Run it again any time: only products whose facts, post text or templates changed get a new version. `--max 20` writes at most 20 products this run.
 
 ## Let AI rewrite the copy
-Off by default. Turn it on with `"enab": true` under `rewr_call` in `aa-conf-main.json`.
+Off by default, and on per partner. Two switches must both be on: `"enab": true` under `rewr_call` in the app's `aa-conf-main.json`, and the same in the partner's own file `<partner>/dc-docs/pd-prod-desc/data/aa-conf-main.json`:
+```
+{"rewr_call": {"enab": true, "runz": 5, "dayz": 200}}
+```
+`runz` (calls per run) and `dayz` (calls per day) are optional there; leave them out to use the app's numbers. No partner file = no AI for that partner.
 ```
 pd-prod-desc rewr --nich cars
 pd-prod-desc rewr --nich cars --live
 pd-prod-desc draf --nich cars --live
 ```
-The first line only counts and lists the cars waiting. The second asks the AI (2 per run, 100 per day). The third puts the answers into the copy. An answer that adds a number, phone, link or claim, or names the wrong fuel or gearbox in the title, is thrown away and your template text stays.
+The first line only counts and lists the cars waiting. The second asks the AI (the run and day caps in force for this partner). The third puts the answers into the copy. An answer that adds a number, phone, link or claim, or names the wrong fuel or gearbox in the title, is thrown away and your template text stays.
 
 How the AI writes is set in `tt-titl-rewr.txt` (title) and `de-desc-rewr.txt` (description), in the app folder. For one partner only, put a file with the same name in that partner's data folder.
 

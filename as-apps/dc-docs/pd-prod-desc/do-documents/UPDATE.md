@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-15 (0.16.0)
+1. New: the AI rewrite is switched on per partner. It runs only when `rewr_call.enab` is true in the app settings and in the partner's own `data/aa-conf-main.json`. That file can also set its own `runz` and `dayz`.
+2. Changed: a partner with no such file gets no AI rewrite, even when the app switch is on. A partner that already had AI copies needs the file.
+
 ## 2026-12-15 (0.15.0)
 1. New: `rewr` lets AI rewrite titles and descriptions (off until you turn it on), with your own prompt files.
 2. New: edit one partner's titles, descriptions and contact line in `desc-edit.json`.
