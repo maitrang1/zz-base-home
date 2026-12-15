@@ -19,6 +19,6 @@ E:\zz-base-home\as-apps\ch-chat\za-zalo-post\zig-out\bin\za-zalo-post.exe status
 - `mess` is for replies and for people who asked you to get in touch, never for cold outreach.
 - Zalo on a computer cannot post to your profile page, so `prof` needs an Android phone on a USB cable.
 - `clou` sends a post to your own cloud chat.
-- `cars` sends each new car (photos, then text) to your own cloud chat.
+- `cars` sends the best-ranked ready car (photos, then text) to your own cloud chat, once per car.
 
 Next: [HOW-TO](HOW-TO.md) · [CONFIG](CONFIG.md) · [UPDATE](UPDATE.md)

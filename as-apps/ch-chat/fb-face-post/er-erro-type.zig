@@ -5,7 +5,7 @@
 // I/O: anyerror (caller) > u8 exit code + Mesg (stderr text)
 // ===================================================================
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
-pub const Erro = error{ BadUsage, BadConfig, NoPart, BadText, BadMedia, BadList, NoGrou, NoPage, BadCar, Locked, OutSchema, Unsure, NoShow, PickTool, BadPick };
+pub const Erro = error{ BadUsage, BadConfig, NoPart, BadText, BadMedia, BadList, NoGrou, NoPage, BadCar, Locked, OutSchema, Unsure, NoShow, CarsTool, CarsJson };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.BadText, error.BadMedia, error.BadList, error.NoGrou, error.NoPage, error.NoShow, error.BadCar => CF.usag, error.Locked, error.OutSchema, error.Unsure => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
@@ -22,7 +22,7 @@ error.Locked => .{ .what = "another run is active", .whyz = "run-post.lock is he
 error.OutSchema => .{ .what = "post ledger is not usable", .whyz = "it is not a fb-face-post DB, or newer than this app", .fixz = "update fb-face-post, or move that file aside by hand" },
 error.Unsure => .{ .what = "a post is unsure", .whyz = "a post started and its result is unknown; posting again could double-post", .fixz = "check Facebook, then: fb-face-post settle <key> --part <id> --stat sent|fail --live" },
 error.NoShow => .{ .what = "no unsure post with that key", .whyz = "settle only works on a pend row", .fixz = "run: fb-face-post list --part <id> --stat pend" },
-error.PickTool, error.BadPick => .{ .what = "pick could not read pd-prod-data", .whyz = "it did not start, failed, or gave output this app cannot read", .fixz = "build pd-prod-data or fix pdzz_exez_*; run it with --json to see its answer" },
+error.CarsTool, error.CarsJson => .{ .what = "cars could not read pd-prod-data", .whyz = "it did not start, failed, or gave output this app cannot read", .fixz = "build pd-prod-data or fix pdzz_exez_*; run it with --json to see its answer" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check status" } }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

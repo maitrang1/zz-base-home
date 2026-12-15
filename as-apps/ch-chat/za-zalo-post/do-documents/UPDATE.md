@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 ### Changed
+- 0.5.0: `cars` sends the best-ranked ready car (rank and ready flag from the pool's `pd-prod-data`), not the oldest new one. A car that is not ready or not for sale is never sent by itself; `--code` still sends any car with a text file. The switch-on "mark old" step is gone: cars that were marked old are eligible again. If the joined DB has no ready flag yet, `cars` holds (exit 4) until pd-prod-data is rebuilt.
 - 0.4.0: `cars` finds a car's photos through the pool's `pd-prod-data` database, no longer through `pm-prod-mast`.
 
 ## 2026-12-14

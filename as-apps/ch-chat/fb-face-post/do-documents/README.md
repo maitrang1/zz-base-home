@@ -15,6 +15,7 @@ You see a preview that starts with "dry-run (nothing posted, nothing saved)". Ad
 
 ## Good to know
 - A car goes on the vehicle form (`--cars`), and can be rehearsed first (`--rehearse`).
+- `cars` picks the best ready car for you, then rehearses or posts it.
 - Posts go out slowly: a few per run, with pauses between.
 - The first block, error or unclear result stops the run.
 - A record of what was sent stays in the partner's data folder.

@@ -4,7 +4,7 @@
 // Flo: open + migrate (or read-only) > find, add, set, list
 // I/O: ledger path + rows > SQLite file; OutSchema for a foreign or newer DB
 // ===================================================================
-const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const schm = @import("st-send-schm.zig"); const pars = @import("ru-pick-pars.zig");
+const std = @import("std"); const sq = @import("st-stor-sqli.zig"); const schm = @import("st-send-schm.zig"); const pars = @import("ru-cars-pars.zig");
 pub const Row = struct { keyz: []const u8, chan: []const u8, name: []const u8, url: []const u8, stat: []const u8, note: []const u8, made: i64, updt: i64, code: []const u8 = "" };pub const Brief = struct { sent: i64 = 0, fail: i64 = 0, pend: i64 = 0, skip: i64 = 0, last: i64 = 0 };
 const COLS = "keyz, chan, name, url, stat, note, time_made, time_updt";
 const COLX = "keyz, chan, name, url, stat, note, time_made, time_updt, code";

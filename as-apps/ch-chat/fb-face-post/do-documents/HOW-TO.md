@@ -36,16 +36,20 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe mpla -
 ```
 `--tag` also ticks those groups in the listing. The location comes from your settings.
 
-## Pick the next car
-Read-only: posts nothing, saves nothing. It checks the cars best rank first and names the first one that is ready.
+## Post the best car
+`cars` takes the ready cars best rank first and uses the first one that passes. Without `--rehearse` or `--live` it only previews: posts nothing, saves nothing.
+1. Preview:
 ```
-E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe pick --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze
+E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe cars --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze
 ```
-1. Each skipped car shows why: `miss: ...` (blank form lines or no photos), `photos N (need M)`, `sent N days ago`, or `unsure: settle it first`.
-2. `PICK` shows the car. Run the `next:` command: it saves that car's files and prints the `mpla` line for "List a car", below.
-3. Add `--code <car code>` to that `mpla` line so the next `pick` knows this car went out.
-4. A car posted without `--code` is not known to `pick`.
-5. Exit 4 means no car is ready. Blank lines such as `FUEL_TYPE` are filled in the car file by hand.
+2. Each skipped car shows why: `miss: ...` (blank form lines such as `FUEL_TYPE`), `sent N days ago`, or `unsure: settle it first`. `PICK` shows the car it would post.
+3. Rehearse: saves the car's files, fills the real form and stops before **Publish**.
+```
+E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe cars --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze --rehearse
+```
+4. Happy with it? Add `--live` instead of `--rehearse` to post. The car code goes into the ledger by itself, so the next `cars` knows this car went out.
+5. `--code <car code>` posts one car you choose. It still skips a car that is unsure, was sent lately or has blank form lines.
+6. Exit 4 means no car is ready. A blank line such as `FUEL_TYPE` is filled in the car file by hand ("The car file"), or the car stays skipped.
 
 ## List a car
 Cars use Facebook's vehicle form. `--cars` takes one car per file.
@@ -108,7 +112,7 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe settle
 | bad car file | Fix the line it names ("The car file") |
 | rehearsal failed | Read the lines under it and open the screenshot; nothing was published |
 | a post is unsure | "Fix an unsure post", above |
-| pick could not read pd-prod-data | Build pd-prod-data, or fix `pdzz_exez_*`; run it with `--json` to see its answer |
+| cars could not read pd-prod-data | Build pd-prod-data, or fix `pdzz_exez_*`; run it with `--json` to see its answer |
 | fb-face-webs did not start | Build fb-face-webs, or fix `fbzz_exez_*`; then run again |
 | fb-face-webs is blocked | Run `fb-face-webs status`; wait, log in, or give consent |
 | had posted it earlier | Same text and file names as before: rename the file or change the text |
