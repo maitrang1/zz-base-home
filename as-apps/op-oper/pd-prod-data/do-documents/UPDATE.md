@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-15 (0.3.0)
+1. Added: Zalo chats as a source (`zalo_*` tables). The database holds private chats and stays on this device; `sale_fina` is unchanged.
+2. Changed: renamed from `pj-prod-join` to `pd-prod-data` (app, skill, database file, hub step `prod-data`).
+
 ## 2026-12-14 (0.2.0)
 1. Removed: `pp-prod-part` as a source, and with it the `body` and `pric_rang` columns and the `part_*` tables.
 2. Fixed: `list` shows how many cars are for sale, not only how many rows it prints.

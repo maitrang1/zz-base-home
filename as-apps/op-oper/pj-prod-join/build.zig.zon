@@ -1,8 +1,0 @@
-.{
-.name = .pj_prod_join,
-.version = "0.2.0",
-.fingerprint = 0xe6d02f4b4c516565,
-.minimum_zig_version = "0.17.0",
-.dependencies = .{},
-.paths = .{""},
-}

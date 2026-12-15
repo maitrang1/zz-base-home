@@ -1,15 +1,15 @@
-# How to use pj-prod-join
+# How to use pd-prod-data
 Every command works the same on Windows, Linux and macOS.
 
 ## Build the joined database
 ```
-pj-prod-join runz --nich cars --live
+pd-prod-data runz --nich cars --live
 ```
 Run it again any time. If nothing changed, it says `same` and does nothing.
 
 ## Use another account
 ```
-pj-prod-join runz --nich cars --pool pa_ID:a000/b000/c000 --live
+pd-prod-data runz --nich cars --pool pa_ID:a000/b000/c000 --live
 ```
 
 ## Read it from another app

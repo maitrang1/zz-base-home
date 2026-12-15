@@ -9,15 +9,15 @@ pub const Erro = error{ BadUsage, BadConfig, NoPart, NoNich, Locked, NoSorc, Sor
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
 pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoPart, error.NoNich => CF.usag, error.Locked, error.NoSorc, error.PmSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
-error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: pj-prod-join help" },
+error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag or missing value", .fixz = "run: pd-prod-data help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" },
 error.NoPart => .{ .what = "partner folder not set", .whyz = "part_iden and part_fold are empty or bad in aa-conf-main.json", .fixz = "copy both values from the pm-prod-mast config" },
-error.NoNich => .{ .what = "unknown niche", .whyz = "--nich is missing or not in nich_list", .fixz = "run: pj-prod-join stat (it lists the niches)" },
+error.NoNich => .{ .what = "unknown niche", .whyz = "--nich is missing or not in nich_list", .fixz = "run: pd-prod-data stat (it lists the niches)" },
 error.Locked => .{ .what = "another run is active", .whyz = "run-join.lock in the data folder is held by a live process", .fixz = "wait for that run to end, then run again" },
 error.NoSorc => .{ .what = "the car database is missing", .whyz = "the pm source in sorc_list was not found", .fixz = "run pm-prod-mast impo for this partner first" },
 error.SorcRead => .{ .what = "a source database cannot be read", .whyz = "it is damaged or in use for too long; the last joined copy is kept", .fixz = "run again; if it stays, check that app" },
-error.PmSchema => .{ .what = "the pm-prod-mast DB has an unknown shape", .whyz = "view prod_fina or table medi is missing", .fixz = "update pm-prod-mast and pj-prod-join to matching versions" },
-error.OutSchema => .{ .what = "joined DB is not usable", .whyz = "the file is not a pj-prod-join DB", .fixz = "move that file aside by hand" },
+error.PmSchema => .{ .what = "the pm-prod-mast DB has an unknown shape", .whyz = "view prod_fina or table medi is missing", .fixz = "update pm-prod-mast and pd-prod-data to matching versions" },
+error.OutSchema => .{ .what = "joined DB is not usable", .whyz = "the file is not a pd-prod-data DB", .fixz = "move that file aside by hand" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

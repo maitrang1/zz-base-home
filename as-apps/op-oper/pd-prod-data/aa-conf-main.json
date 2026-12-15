@@ -12,7 +12,8 @@
 { "name": "pt", "base": "data", "path": "as-apps/op-oper/pt-prod-temp/pt-prod-temp-{nich}.db" },
 { "name": "pm", "base": "part", "path": "op-oper/pm-prod-mast/data/pm-prod-mast-{nich}.db" },
 { "name": "rank", "base": "part", "path": "mk-mark/pr-prod-rank/data/pr-prod-rank-{nich}.db" },
-{ "name": "desc", "base": "part", "path": "dc-docs/pd-prod-desc/data/pd-prod-desc-{nich}.db" }
+{ "name": "desc", "base": "part", "path": "dc-docs/pd-prod-desc/data/pd-prod-desc-{nich}.db" },
+{ "name": "zalo", "base": "part", "path": "ch-chat/za-zalo-mess/data/st-mess-rawz.db" }
 ],
 "sale_stat": ["draf", "redy", "live"],
 "list_maxz": 50

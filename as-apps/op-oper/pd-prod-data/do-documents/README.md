@@ -1,4 +1,4 @@
-# pj-prod-join
+# pd-prod-data
 Puts everything about each car in one database.
 
 ## What it does
@@ -9,10 +9,10 @@ Windows, Linux or macOS. The product master (pm-prod-mast) data on the same mach
 
 ## Quick start
 ```
-pj-prod-join stat --nich cars
-pj-prod-join runz --nich cars
-pj-prod-join runz --nich cars --live
-pj-prod-join list --nich cars
+pd-prod-data stat --nich cars
+pd-prod-data runz --nich cars
+pd-prod-data runz --nich cars --live
+pd-prod-data list --nich cars
 ```
 `runz` alone is a practice run: it counts and saves nothing.
 

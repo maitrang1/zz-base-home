@@ -5,7 +5,7 @@
 // I/O: Opts (paths, statuses, live) > Resu; a failed run rolls back, so the last good copy stays
 // ===================================================================
 const std = @import("std"); const sqli = @import("st-stor-sqli.zig"); const st = @import("st-join-sqli.zig"); const dirs = @import("cf-dirs-main.zig"); const logz = @import("lo-logz-line.zig");
-const CF = .{ .prof = "pj-prod-join" };
+const CF = .{ .prof = "pd-prod-data" };
 pub const Opts = struct { allo: std.mem.Allocator, iozz: std.Io, dirs: dirs.Dirs, stat: []const []const u8, vers: []const u8, live: bool };
 pub const Resu = struct { live: bool, same: bool = false, tabs: i64 = 0, cars: i64 = 0, sale: i64 = 0, medi: i64 = 0, here: i64 = 0, used: []const []const u8 = &.{}, skip: []const []const u8 = &.{}, out: []const u8 };
 fn sign(o: Opts, list: *std.ArrayList(u8), path: []const u8) !bool { const info = std.Io.Dir.cwd().statFile(o.iozz, path, .{}) catch |err3| { if (err3 == error.FileNotFound) return false; return err3; }; if (info.size > 0) try list.appendSlice(o.allo, try std.fmt.allocPrint(o.allo, "|{d}:{d}", .{ info.size, info.mtime.toNanoseconds() })); return true; }

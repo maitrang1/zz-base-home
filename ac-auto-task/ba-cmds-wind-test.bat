@@ -42,7 +42,7 @@ set "PBX=%T%\as-apps\op-oper\pb-prod-bund\zig-out\bin\pb-prod-bund.exe"
 set "PDX=%T%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
 set "PMX=%T%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
 set "PPX=%T%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
-set "PJX=%T%\as-apps\op-oper\pj-prod-join\zig-out\bin\pj-prod-join.exe"
+set "PJX=%T%\as-apps\op-oper\pd-prod-data\zig-out\bin\pd-prod-data.exe"
 set "RFX=%T%\as-apps\mk-mark\pr-prod-rank\zig-out\bin\pr-prod-rank.exe"
 set "PTX=%T%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "VCX=%T%\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe"
@@ -169,7 +169,7 @@ call :runapp data-back "%T%\as-apps\da-data\db-data-back\zig-out\bin\db-data-bac
 call :runapp reti-poli "%T%\as-apps\da-data\rv-reti-poli\zig-out\bin\rv-reti-poli.exe" "runz --live"
 call :runapp repo-week "%T%\as-apps\mn-moni\wr-repo-week\zig-out\bin\wr-repo-week.exe" "make --live"
 call :runapp post-cars "%T%\as-apps\mk-mark\pp-post-send\zig-out\bin\pp-post-send.exe" "runz --nich cars"
-for %%S in ("rank-cars|%RFX%" "prod-join|%PJX%") do for /f "tokens=1,2 delims=|" %%a in (%%S) do (
+for %%S in ("rank-cars|%RFX%" "prod-data|%PJX%") do for /f "tokens=1,2 delims=|" %%a in (%%S) do (
 type nul > "%LOGZ%"
 call "%DISP%" %%a
 findstr /x /c:"mise exec -- \"%%b\" runz --nich cars --pool pa_one:a000/b000/c000 --live" "%LOGZ%" >nul && call :ok "%%a: account 1" || call :bad "%%a: account 1"

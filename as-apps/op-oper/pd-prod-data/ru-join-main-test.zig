@@ -11,7 +11,8 @@ fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, tex
 test "dry-run counts and writes nothing; live holds every table, one full row per car, a public sale view, media files" { var f: fx.Fx = undefined; try f.init(); defer f.deinit(); try f.seed();
 const dry = try f.run(false); try eq(@as(i64, 3), dry.cars); try eq(@as(i64, 2), dry.sale); try eq(false, f.has(f.dirz.outz)); try eq(false, f.has(f.dirz.data));
 const res = try f.run(true); try eq(@as(i64, 3), res.cars); try eq(@as(i64, 2), res.sale); try eq(@as(i64, 3), res.medi); try eq(@as(i64, 2), res.here); try eq(@as(usize, 0), res.skip.len);
-try eqs("desc_copy_fina;mb_medi;pm_medi;pm_prod;prod_full;prod_medi;pt_spec;rank_rank_fina", try f.read("SELECT name FROM sqlite_master WHERE type='table' AND name<>'metz' ORDER BY name;"));
+try eqs("desc_copy_fina;mb_medi;pm_medi;pm_prod;prod_full;prod_medi;pt_spec;rank_rank_fina;zalo_mess;zalo_thre", try f.read("SELECT name FROM sqlite_master WHERE type='table' AND name<>'metz' ORDER BY name;"));
+try eqs("Secret chat", try f.read("SELECT body FROM zalo_mess;")); try eqs("Secret Group", try f.read("SELECT name FROM zalo_thre;"));
 try eqs("Secret Seller;Secret Two;Secret Three", try f.read("SELECT from_name FROM full_fina ORDER BY prod_publ;")); try eqs("C_2;C_1", try f.read("SELECT prod_publ FROM sale_fina;"));
 const cols = try f.read("SELECT name FROM pragma_table_info('sale_fina');"); try eqs("prod_publ;stat;bran;modl;trim;engn;year;kmzz;pric_publ;rank;scor;titl;capt", cols); try tt.expect(!has(try f.read("SELECT prod_publ||'|'||COALESCE(titl,'')||'|'||COALESCE(capt,'') FROM sale_fina;"), "Secret"));
 try eqs("Kia Morning", try f.read("SELECT titl FROM sale_fina WHERE prod_publ='C_1';")); try eqs("-", try f.read("SELECT titl FROM full_fina WHERE prod_publ='C_2';"));

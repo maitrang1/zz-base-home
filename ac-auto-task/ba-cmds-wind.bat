@@ -41,7 +41,7 @@ set "PTZ=%R%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "PMZ=%R%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
 set "PPPZ=%R%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
 set "ZPOZ=%R%\as-apps\ch-chat\za-zalo-post\zig-out\bin\za-zalo-post.exe"
-set "PJZ=%R%\as-apps\op-oper\pj-prod-join\zig-out\bin\pj-prod-join.exe"
+set "PJZ=%R%\as-apps\op-oper\pd-prod-data\zig-out\bin\pd-prod-data.exe"
 set "PDZ=%R%\as-apps\dc-docs\pd-prod-desc\zig-out\bin\pd-prod-desc.exe"
 set "PQZ=%R%\as-apps\mk-mark\pq-prod-queu\zig-out\bin\pq-prod-queu.exe"
 set "DAZ=%R%\as-apps\da-data\da-loca-clou\zig-out\bin\da-loca-clou.exe"
@@ -149,7 +149,7 @@ if "%~1"=="reti-poli" call "%CMDS_MISE%" exec -- "%RVZ%" runz --live & call exit
 if "%~1"=="repo-week" call "%CMDS_MISE%" exec -- "%WRZ%" make --live & call exit /b %%errorlevel%%
 if "%~1"=="post-cars" call "%CMDS_MISE%" exec -- "%PPZ%" runz --nich cars & call exit /b %%errorlevel%%
 if "%~1"=="rank-cars" call :each cars rank-cars & call exit /b %%errorlevel%%
-if "%~1"=="prod-join" call :each cars prod-join & call exit /b %%errorlevel%%
+if "%~1"=="prod-data" call :each cars prod-data & call exit /b %%errorlevel%%
 if "%~1"=="seoz-cars" call "%CMDS_MISE%" exec -- "%YTZ%" runz --nich cars --live & call exit /b %%errorlevel%%
 if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
 if "%~1"=="skil-copy" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
@@ -248,7 +248,7 @@ exit /b 0
 call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --pool %~1 --live
 call :keep
 exit /b 0
-:prod-join
+:prod-data
 rem pj = one database per account with everything about each car (read by other apps); unchanged sources = nothing to do
 call "%CMDS_MISE%" exec -- "%PJZ%" runz --nich cars --pool %~1 --live
 call :keep
