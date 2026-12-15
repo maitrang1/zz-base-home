@@ -36,5 +36,18 @@ defer buff.deinit();
 try fcts.rendJson(&buff.writer, &.{.{ .name = "hook", .stat = .drif, .note = "a\"b" }});
 try std.testing.expectEqualStrings("{\"code\":3,\"facts\":[{\"name\":\"hook\",\"stat\":\"drif\",\"note\":\"a\\\"b\"}]}\n", buff.written());
 }
+test "ters: ok line, else problems only, 2 lines max" {
+var buff: std.Io.Writer.Allocating = .init(std.testing.allocator);
+defer buff.deinit();
+try fcts.rendTers(&buff.writer, &.{ .{ .name = "add", .stat = .okay, .note = "" }, .{ .name = "sync", .stat = .okay, .note = "1 to commit" } });
+try std.testing.expectEqualStrings("ok: 1 to commit\n", buff.written());
+buff.clearRetainingCapacity();
+try fcts.rendTers(&buff.writer, &.{ .{ .name = "gith", .stat = .okay, .note = "x" }, .{ .name = "gitl", .stat = .bloc, .note = "no minutes" } });
+try std.testing.expectEqualStrings("bloc gitl: no minutes\n", buff.written());
+buff.clearRetainingCapacity();
+const bad: fcts.Fact = .{ .name = "n", .stat = .fail, .note = "w" };
+try fcts.rendTers(&buff.writer, &.{ bad, bad, bad });
+try std.testing.expectEqualStrings("fail n: w\nfail n: w (+1 more)\n", buff.written());
+}
 // =======================___THIS_IS_THE_END___=======================
 // ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

@@ -25,6 +25,31 @@ for (fact.note) |chr| try wrtr.writeByte(if (chr == '\n' or chr == '\r' or chr =
 try wrtr.writeByte('\n');
 }
 }
+// --logs-ters: only the problem facts (2 lines max), else one "ok" line with the last note
+pub fn rendTers(wrtr: *std.Io.Writer, facts: []const Fact) !void {
+var bads: usize = 0;
+var note: []const u8 = "";
+for (facts) |fact| {
+if (fact.note.len > 0) note = fact.note;
+if (fact.stat == .okay or fact.stat == .skip) continue;
+bads += 1;
+if (bads > 2) continue;
+try wrtr.print("{s} {s}: ", .{ statName(fact.stat), fact.name });
+try flat(wrtr, fact.note, 150);
+if (bads == 1) try wrtr.writeByte('\n');
+}
+if (bads == 0) {
+try wrtr.writeAll(if (note.len > 0) "ok: " else "ok");
+try flat(wrtr, note, 90);
+}
+if (bads > 2) try wrtr.print(" (+{d} more)", .{bads - 2});
+if (bads != 1) try wrtr.writeByte('\n');
+}
+fn flat(wrtr: *std.Io.Writer, text: []const u8, maxz: usize) !void {
+var cut = @min(text.len, maxz);
+while (cut > 0 and cut < text.len and text[cut] & 0xC0 == 0x80) cut -= 1;
+for (text[0..cut]) |chr| try wrtr.writeByte(if (chr == '\n' or chr == '\r' or chr == '\t') ' ' else chr);
+}
 pub fn rendJson(wrtr: *std.Io.Writer, facts: []const Fact) !void {
 try std.json.Stringify.value(Rept{ .code = @intFromEnum(codeOf(facts)), .facts = facts }, .{}, wrtr);
 try wrtr.writeAll("\n");

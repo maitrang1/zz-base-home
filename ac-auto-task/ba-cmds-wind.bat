@@ -65,30 +65,30 @@ if /i "%%a"=="WO_DEVI_NAME" if not defined WO_DEVI_NAME set "WO_DEVI_NAME=%%b"
 )
 if not defined CMDS_MISE set "CMDS_MISE=mise"
 cd /d "%R%"
-if "%~1"=="wipz-sync" call "%CMDS_MISE%" exec -- "%WOZ%" wipz --live & call exit /b %%errorlevel%%
-if "%~1"=="docs-sync" call "%CMDS_MISE%" exec -- "%WOZ%" docs sync --live & call exit /b %%errorlevel%%
-if "%~1"=="secr-sync" call "%CMDS_MISE%" exec -- "%WOZ%" secr sync --live & call exit /b %%errorlevel%%
-if "%~1"=="part-sync" call "%CMDS_MISE%" exec -- "%WOZ%" part sync --live & call exit /b %%errorlevel%%
-if "%~1"=="code-sync" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live & call exit /b %%errorlevel%%
-if "%~1"=="sync-doct" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live & call exit /b %%errorlevel%%
-if "%~1"=="home-beat" call "%CMDS_MISE%" exec -- "%WOZ%" beat --live & call exit /b %%errorlevel%%
-if "%~1"=="home-bkup-stat" call "%CMDS_MISE%" exec -- "%WOZ%" bkup stat --live & call exit /b %%errorlevel%%
-if "%~1"=="home-bkup-nigh" call "%CMDS_MISE%" exec -- "%WOZ%" bkup nigh --live & call exit /b %%errorlevel%%
-if "%~1"=="home-doct" call "%CMDS_MISE%" exec -- "%WOZ%" doct & call exit /b %%errorlevel%%
-if "%~1"=="home-dril" call "%CMDS_MISE%" exec -- "%WOZ%" dril --live & call exit /b %%errorlevel%%
-if "%~1"=="cicd-stat" call "%CMDS_MISE%" exec -- "%WOZ%" ci stat & call exit /b %%errorlevel%%
-if "%~1"=="cicd-rele" call "%CMDS_MISE%" exec -- "%WOZ%" ci rele & call exit /b %%errorlevel%%
-if "%~1"=="cicd-test" call "%CMDS_MISE%" exec -- "%WOZ%" ci test & call exit /b %%errorlevel%%
-if "%~1"=="cicd-leak" call "%CMDS_MISE%" exec -- "%WOZ%" ci leak & call exit /b %%errorlevel%%
-if "%~1"=="cicd-lock" call "%CMDS_MISE%" exec -- "%WOZ%" ci lock & call exit /b %%errorlevel%%
-if "%~1"=="cicd-repr" call "%CMDS_MISE%" exec -- "%WOZ%" ci repr & call exit /b %%errorlevel%%
-if "%~1"=="cicd-deps" call "%CMDS_MISE%" exec -- "%WOZ%" ci deps & call exit /b %%errorlevel%%
-if "%~1"=="scra-raws" call "%CMDS_MISE%" exec -- "%SCRA%" run --seed-file "%SEED%" --follow 800 --live & call exit /b %%errorlevel%%
-if "%~1"=="scra-cars" call "%CMDS_MISE%" exec -- "%SCRA%" cars --live & call exit /b %%errorlevel%%
-if "%~1"=="scra-inge" call "%CMDS_MISE%" exec -- "%SCRA%" ingest --live & call exit /b %%errorlevel%%
-if "%~1"=="scra-cont" call "%CMDS_MISE%" exec -- "%SCRA%" cont --live & call exit /b %%errorlevel%%
-if "%~1"=="scra-sync" call "%CMDS_MISE%" exec -- "%SCRA%" sync --live & call exit /b %%errorlevel%%
-if "%~1"=="face-watc" call "%CMDS_MISE%" exec -- "%FBZ%" alive --acct all & call exit /b %%errorlevel%%
+if "%~1"=="wipz-sync" call "%CMDS_MISE%" exec -- "%WOZ%" wipz --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="docs-sync" call "%CMDS_MISE%" exec -- "%WOZ%" docs sync --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="secr-sync" call "%CMDS_MISE%" exec -- "%WOZ%" secr sync --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="part-sync" call "%CMDS_MISE%" exec -- "%WOZ%" part sync --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="code-sync" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="sync-doct" call "%CMDS_MISE%" exec -- "%WOZ%" sync --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="home-beat" call "%CMDS_MISE%" exec -- "%WOZ%" beat --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="home-bkup-stat" call "%CMDS_MISE%" exec -- "%WOZ%" bkup stat --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="home-bkup-nigh" call "%CMDS_MISE%" exec -- "%WOZ%" bkup nigh --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="home-doct" call "%CMDS_MISE%" exec -- "%WOZ%" doct --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="home-dril" call "%CMDS_MISE%" exec -- "%WOZ%" dril --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="cicd-stat" call "%CMDS_MISE%" exec -- "%WOZ%" ci stat --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="cicd-rele" call "%CMDS_MISE%" exec -- "%WOZ%" ci rele --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="cicd-test" call "%CMDS_MISE%" exec -- "%WOZ%" ci test --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="cicd-leak" call "%CMDS_MISE%" exec -- "%WOZ%" ci leak --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="cicd-lock" call "%CMDS_MISE%" exec -- "%WOZ%" ci lock --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="cicd-repr" call "%CMDS_MISE%" exec -- "%WOZ%" ci repr --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="cicd-deps" call "%CMDS_MISE%" exec -- "%WOZ%" ci deps --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="scra-raws" call "%CMDS_MISE%" exec -- "%SCRA%" run --seed-file "%SEED%" --follow 800 --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="scra-cars" call "%CMDS_MISE%" exec -- "%SCRA%" cars --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="scra-inge" call "%CMDS_MISE%" exec -- "%SCRA%" ingest --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="scra-cont" call "%CMDS_MISE%" exec -- "%SCRA%" cont --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="scra-sync" call "%CMDS_MISE%" exec -- "%SCRA%" sync --live --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="face-watc" call "%CMDS_MISE%" exec -- "%FBZ%" alive --acct all --logs-ters & call exit /b %%errorlevel%%
 if "%~1"=="gl-watc" call "%CMDS_MISE%" exec -- "%GLZ%" alive & call exit /b %%errorlevel%%
 if "%~1"=="gl-doct" call "%CMDS_MISE%" exec -- "%GLZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="gh-watc" call "%CMDS_MISE%" exec -- "%GHZ%" alive --live & call exit /b %%errorlevel%%
@@ -125,7 +125,7 @@ if "%~1"=="or-watc" call "%CMDS_MISE%" exec -- "%ORZ%" alive --live & call exit 
 if "%~1"=="or-doct" call "%CMDS_MISE%" exec -- "%ORZ%" doctor & call exit /b %%errorlevel%%
 if "%~1"=="ad-watc" call "%CMDS_MISE%" exec -- "%ADZ%" alive --live & call exit /b %%errorlevel%%
 if "%~1"=="ad-doct" call "%CMDS_MISE%" exec -- "%ADZ%" doctor & call exit /b %%errorlevel%%
-if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all & call exit /b %%errorlevel%%
+if "%~1"=="zalo-watc" call "%CMDS_MISE%" exec -- "%ZAZ%" alive --acct all --logs-ters & call exit /b %%errorlevel%%
 rem car chain: one run per account line of aa-conf-accts.txt (column 2 = read chats, column 3 = car records); all run even if one fails; the exit code is the first failure
 if "%~1"=="zalo-mess" call :each read zalo-mess & call exit /b %%errorlevel%%
 if "%~1"=="text-cars" call :each cars text-cars & call exit /b %%errorlevel%%
@@ -135,9 +135,9 @@ if "%~1"=="prod-cars" call :each cars prod-cars & call exit /b %%errorlevel%%
 if "%~1"=="prod-part" call :each cars prod-part & call exit /b %%errorlevel%%
 if "%~1"=="a011-post" goto :a011-post
 if "%~1"=="desc-cars" call :each cars desc-cars & call exit /b %%errorlevel%%
-if "%~1"=="bund-chek" call "%CMDS_MISE%" exec -- "%PBZ%" chek --nich cars & call exit /b %%errorlevel%%
+if "%~1"=="bund-chek" call "%CMDS_MISE%" exec -- "%PBZ%" chek --nich cars --logs-ters & call echo. & call exit /b %%errorlevel%%
 if "%~1"=="queu-cars" call "%CMDS_MISE%" exec -- "%PQZ%" runz --nich cars --live & call exit /b %%errorlevel%%
-if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live & call exit /b %%errorlevel%%
+if "%~1"=="loca-clou" call "%CMDS_MISE%" exec -- "%DAZ%" sync --live --logs-ters & call exit /b %%errorlevel%%
 if "%~1"=="loca-driv" call "%CMDS_MISE%" exec -- "%DRZ%" sync --live & call exit /b %%errorlevel%%
 if "%~1"=="tick-scan" call "%CMDS_MISE%" exec -- "%SLZ%" scan --live & call exit /b %%errorlevel%%
 if "%~1"=="heal-boar" call "%CMDS_MISE%" exec -- "%HBZ%" runz --live & call exit /b %%errorlevel%%
@@ -151,14 +151,14 @@ if "%~1"=="post-cars" call "%CMDS_MISE%" exec -- "%PPZ%" runz --nich cars & call
 if "%~1"=="rank-cars" call :each cars rank-cars & call exit /b %%errorlevel%%
 if "%~1"=="prod-data" call :each cars prod-data & call exit /b %%errorlevel%%
 if "%~1"=="seoz-cars" call "%CMDS_MISE%" exec -- "%YTZ%" runz --nich cars --live & call exit /b %%errorlevel%%
-if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all & call exit /b %%errorlevel%%
+if "%~1"=="face-scra" call "%CMDS_MISE%" exec -- "%FBZ%" read feed --live --acct all --logs-ters & call exit /b %%errorlevel%%
 if "%~1"=="skil-copy" powershell -NoProfile -ExecutionPolicy Bypass -File "%R%\as-apps\ai-mind\sk-skil-tool\ps-bins-inst.ps1" & call exit /b %%errorlevel%%
 if "%~1"=="zalo-scra" (
 rem the feed step runs even when one account failed to read; the exit code is the first failure; feed exit 3 = nothing new, not a failure
 setlocal EnableDelayedExpansion
-call "%CMDS_MISE%" exec -- "%ZAZ%" run read --live --acct all
+call "%CMDS_MISE%" exec -- "%ZAZ%" run read --live --acct all --logs-ters
 set "RC1=!errorlevel!"
-call "%CMDS_MISE%" exec -- "%ZAZ%" feed --live --acct all
+call "%CMDS_MISE%" exec -- "%ZAZ%" feed --live --acct all --logs-ters
 set "RC2=!errorlevel!"
 if "!RC2!"=="3" set "RC2=0"
 if not "!RC1!"=="0" exit /b !RC1!
@@ -183,25 +183,27 @@ call :keep
 exit /b 0
 :text-cars
 rem revi is a no-op while revi_enab is false (exit 2 = off, not a failure)
-call "%CMDS_MISE%" exec -- "%VCZ%" sync --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%VCZ%" sync --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%VCZ%" revi --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%VCZ%" revi --nich cars --pool %~1 --live --logs-ters
 call :keep 2
+echo.
 exit /b 0
 :bund-cars
 rem pb bund, mb link = DB only, mb copy = downloads, mb dele = media over 24h old deleted for good, dd hash = photo dHashes, dd find = duplicate groups + pric_lowe
-call "%CMDS_MISE%" exec -- "%PBZ%" bund --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PBZ%" bund --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%MBZ%" link --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%MBZ%" link --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%DDZ%" hash --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%DDZ%" hash --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%DDZ%" find --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%DDZ%" find --nich cars --pool %~1 --live --logs-ters
 call :keep
+echo.
 exit /b 0
 :spec-cars
 rem one run for all accounts (the spec DB is shared). spec sync = link dd groups to spec sheets, spec find = AI for misses (exit 4 = AI off), sync again = link the new sheets
@@ -209,35 +211,38 @@ set "POOLS="
 call :each cars gather
 if errorlevel 1 call exit /b %%errorlevel%%
 if not defined POOLS exit /b 0
-call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars%POOLS% --live
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars%POOLS% --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%PTZ%" spec find --nich cars%POOLS% --live
+call "%CMDS_MISE%" exec -- "%PTZ%" spec find --nich cars%POOLS% --live --logs-ters
 call :keep 4
-call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars%POOLS% --live
+call "%CMDS_MISE%" exec -- "%PTZ%" spec sync --nich cars%POOLS% --live --logs-ters
 call :keep
+echo.
 exit /b %ERC%
 :gather
 set "POOLS=%POOLS% --pool %~1"
 exit /b 0
 :prod-cars
 rem pm impo = products, pm quot = AI market price (exit 4 = AI off, not a failure)
-call "%CMDS_MISE%" exec -- "%PMZ%" impo --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PMZ%" impo --nich cars --pool %~1 --live --logs-ters
 call :keep
-call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --pool %~1 --live --logs-ters
 call :keep 4
+echo.
 exit /b 0
 :prod-part
-call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --pool %~1 --live --logs-ters
 call :keep
+echo.
 exit /b 0
 :a011-post
 rem partner a011 from account a002's cars: sort, clean text, send the next new car to its own cloud chat (exit 4 = hours, caps or switched off)
 set "ERC=0"
-call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%PPPZ%" raw --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live
 call :keep
-call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live
+call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live --logs-ters
 call :keep 4
 exit /b %ERC%
 :desc-cars
@@ -248,13 +253,15 @@ call "%CMDS_MISE%" exec -- "%PDZ%" draf --nich cars --pool %~1 --live
 call :keep
 exit /b 0
 :rank-cars
-call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --pool %~1 --live --logs-ters
 call :keep
+echo.
 exit /b 0
 :prod-data
 rem pj = one database per account with everything about each car (read by other apps); unchanged sources = nothing to do
-call "%CMDS_MISE%" exec -- "%PJZ%" runz --nich cars --pool %~1 --live
+call "%CMDS_MISE%" exec -- "%PJZ%" runz --nich cars --pool %~1 --live --logs-ters
 call :keep
+echo.
 exit /b 0
 @rem =======================___THIS_IS_THE_END___=======================
 @rem ==============___HOLD_YOUR_BREATH_AND_COUNT_TO_TEN___==============

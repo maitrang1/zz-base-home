@@ -34,7 +34,7 @@ pub fn pathStat(self: *const Ctxz, name: []const u8) ![]u8 { return stat.pathOf(
 pub fn stamGet(self: *const Ctxz, name: []const u8) ?stat.Stam { const path = self.pathStat(name) catch return null; return stat.stamRead(self.allo, self.iozz, path); }
 pub fn stamPut(self: *const Ctxz, name: []const u8, stam: stat.Stam) !void { try stat.stamWrit(self.allo, self.iozz, try self.dirzData(), try self.pathStat(name), stam); }
 pub fn emit(self: *const Ctxz, facts: []const fcts.Fact) !exit.Code {
-if (self.ladd.json) try fcts.rendJson(self.outw, facts) else try fcts.rendText(self.outw, facts);
+if (self.ladd.json) try fcts.rendJson(self.outw, facts) else if (self.ladd.ters) try fcts.rendTers(self.outw, facts) else try fcts.rendText(self.outw, facts);
 return fcts.codeOf(facts);
 }
 pub fn tool(self: *const Ctxz, argv: []const []const u8, envp: []const runm.Envp) !?runm.Outp { return self.runn.exec(self.allo, argv, envp) catch |err| switch (err) { runm.Erro.ToolAbsent => return null, else => return err }; }
