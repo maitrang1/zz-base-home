@@ -35,7 +35,7 @@ E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe list -
 ```
 E:\zz-base-home\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe show cars_K3M9_QXH7 --nich cars
 ```
-Shows its snapshot (with the odometer in km and miles, and the condition), the typical price and the market price for its brand + model + year, its spec sheet from pt-prod-temp (`sheet none` if pt has not linked it yet; `(other trim)` = the nearest sheet of the same brand, model and year) with the sheet's values, and its timeline: posts, prices, status changes, photos. Type the code any way you like: `cars-k3m9 qxh7` works too. A typo in the code is refused, never matched to the wrong product. A joined code leads to the product it joined.
+Shows its snapshot (with the odometer in km and miles, the condition and the location), the typical price and the market price for its brand + model + year, its spec sheet from pt-prod-temp (`sheet none` if pt has not linked it yet; `(other trim)` = the nearest sheet of the same brand, model and year) with the sheet's values, and its timeline: posts, prices, status changes, photos. Type the code any way you like: `cars-k3m9 qxh7` works too. A typo in the code is refused, never matched to the wrong product. A joined code leads to the product it joined.
 
 ## Get the market price (AI)
 Turn it on first: `quot_call.enab` = true in `aa-conf-main.json` (see CONFIG.md).

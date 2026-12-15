@@ -5,12 +5,13 @@
 // I/O: anyerror (caller) > u8 exit code + Mesg (stderr text)
 // ===================================================================
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
-pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoDupe, DupeSchema, NoBund, BundSchema, NoMedi, MediSchema, OutSchema, NoShow, PublFull, AiOff };
+pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoDupe, DupeSchema, NoBund, BundSchema, NoMedi, MediSchema, OutSchema, NoShow, PublFull, AiOff, BadLoca };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow => CF.usag, error.Locked, error.AiOff, error.NoDupe, error.DupeSchema, error.NoBund, error.BundSchema, error.NoMedi, error.MediSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow, error.BadLoca => CF.usag, error.Locked, error.AiOff, error.NoDupe, error.DupeSchema, error.NoBund, error.BundSchema, error.NoMedi, error.MediSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag, status or missing value", .fixz = "run: pm-prod-mast help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" },
+error.BadLoca => .{ .what = "bad location list", .whyz = "loca-list.json in the partner's data folder is not {group id: {name, loca}}", .fixz = "fix the file (see CONFIG.md)" },
 error.NoNich => .{ .what = "niche not in the config", .whyz = "--nich names a niche that nich_list in aa-conf-main.json does not have", .fixz = "add the niche to nich_list, or fix the id" },
 error.NoPart => .{ .what = "partner folder not set", .whyz = "part_iden and part_fold are empty or bad in aa-conf-main.json", .fixz = "copy both values from the dd-dupe-find config" },
 error.Locked => .{ .what = "another run is active", .whyz = "run-prod.lock in the data folder is held by a live process", .fixz = "wait for that run to end, then run again" },

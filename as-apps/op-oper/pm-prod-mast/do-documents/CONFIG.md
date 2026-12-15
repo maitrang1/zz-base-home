@@ -53,3 +53,17 @@ The market price (`pric_mark`) comes from the AI with web search (the Claude Cod
 | groups (read-only) | dd-dupe-find `dd-dupe-find-<niche>.db` |
 | text, seller, fields (read-only) | pb-prod-bund `pb-prod-bund-<niche>.db` |
 | photos (read-only) | mb-medi-bund `mb-medi-bund-<niche>.db` (links only) |
+
+## loca-list.json
+Each car's location comes from the Zalo group it was posted in. The file is in the partner's data folder (next to the database):
+
+```
+{
+"g1234567890": { "name": "Group name", "loca": "Cầu Giấy, Hà Nội" }
+}
+```
+
+- The key is the group id; `name` is only a label for you.
+- A car posted in several groups takes the newest post's group that has a `loca`.
+- There is no default: no file, or no listed group, leaves the location empty.
+- Edits apply to every car on the next run. A broken file stops the run.

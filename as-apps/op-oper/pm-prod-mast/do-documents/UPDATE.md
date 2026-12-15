@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-15 (0.8.0)
+- Added: each car now has a location, taken from the Zalo group it was posted in (`loca-list.json`, see CONFIG.md). No default: unlisted groups leave it empty. `show` prints it.
+
 ## 2026-12-15 (0.7.0)
 - Added: each car now has its odometer in both km and miles, and a condition (setting `cond_name`, "Very good" unless you change it). `show` prints them. Cars you already have are filled in on the next run.
 - Changed: photos kept per car went from 12 to 20 in the shipped settings.
