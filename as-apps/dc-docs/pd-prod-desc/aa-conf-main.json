@@ -271,7 +271,7 @@
 ["good", "không gian rộng rãi", "không gian rộng"]
 ],
 "cont_line": "Zalo: 0834_017_147",
-"cont_pick": false,
+"cont_pick": true,
 "titl_none": "Liên_Hệ",
 "trim_none": "Base",
 "gear_mapz": {"auto": "AT", "manu": "MT", "cvt": "CVT", "dct": "DCT", "amt": "AMT"},
