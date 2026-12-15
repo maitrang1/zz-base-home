@@ -1,6 +1,6 @@
 # Own: zzOWN.com - Own Fast. Work Faster.  | Ema: zzown.com@gmail.com
 # Accounts of the car chain (puls-04mi): one line each. New account = add a line, then log in once (za-zalo-mess --pool .. --acct .. login).
 # acct  read(Zalo chats)  cars(make car records)  partner:folder
-a001 on on pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze:a000/b000/c000
+a001 off off pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze:a000/b000/c000
 a002 off off pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000
-a011 off off pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000
+a011 on on pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000
