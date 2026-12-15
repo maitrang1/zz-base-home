@@ -5,9 +5,9 @@
 // I/O: anyerror (caller) > u8 exit code + Mesg (stderr text)
 // ===================================================================
 const CF = .{ .fail = 1, .usag = 2, .bloc = 4 };
-pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoDupe, DupeSchema, NoBund, BundSchema, NoMedi, MediSchema, OutSchema, NoShow, PublFull, AiOff, BadLoca };
+pub const Erro = error{ BadUsage, BadConfig, NoNich, NoPart, Locked, NoDupe, DupeSchema, NoBund, BundSchema, NoMedi, MediSchema, OutSchema, NoShow, PublFull, AiOff, CoveOff, BadLoca };
 pub const Mesg = struct { what: []const u8, whyz: []const u8, fixz: []const u8 };
-pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow, error.BadLoca => CF.usag, error.Locked, error.AiOff, error.NoDupe, error.DupeSchema, error.NoBund, error.BundSchema, error.NoMedi, error.MediSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
+pub fn exitCode(erro: anyerror) u8 { return switch (erro) { error.BadUsage, error.BadConfig, error.NoNich, error.NoPart, error.NoShow, error.BadLoca => CF.usag, error.Locked, error.AiOff, error.CoveOff, error.NoDupe, error.DupeSchema, error.NoBund, error.BundSchema, error.NoMedi, error.MediSchema, error.OutSchema => CF.bloc, else => CF.fail }; }
 pub fn mesg(erro: anyerror) Mesg { return switch (erro) {
 error.BadUsage => .{ .what = "bad usage", .whyz = "unknown command, flag, status or missing value", .fixz = "run: pm-prod-mast help" },
 error.BadConfig => .{ .what = "bad config", .whyz = "aa-conf-main.json has a bad or unknown value", .fixz = "fix the key named above or remove the file for defaults" },
@@ -24,6 +24,7 @@ error.MediSchema => .{ .what = "mb-medi-bund DB has an unknown shape", .whyz = "
 error.OutSchema => .{ .what = "output DB is not usable", .whyz = "it is not a pm-prod-mast DB, it is another niche's, or its schema is older or newer than this app", .fixz = "older (after an update): run impo --nich <niche> --live once to upgrade it; otherwise move that file aside by hand" },
 error.NoShow => .{ .what = "product not found", .whyz = "no product in this niche's DB has that code, or the code has a typo (its check letter does not match)", .fixz = "copy the code from list or show --json" },
 error.AiOff => .{ .what = "AI market price is off", .whyz = "quot_call.enab is false in aa-conf-main.json", .fixz = "set quot_call.enab to true (the AI uses the Claude Code CLI with web search)" },
+error.CoveOff => .{ .what = "AI cover pick is off", .whyz = "cove_call.enab is false in aa-conf-main.json", .fixz = "set cove_call.enab to true (the AI uses the Claude Code CLI and reads the photo files); --pin needs no AI" },
 error.PublFull => .{ .what = "no free public code", .whyz = "100 random public codes in a row were taken", .fixz = "report it: the niche has too many products for 8-letter codes" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }
 // =======================___THIS_IS_THE_END___=======================
