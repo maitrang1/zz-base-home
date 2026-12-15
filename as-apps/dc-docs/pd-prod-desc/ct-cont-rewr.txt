@@ -1,0 +1,47 @@
+Viết dòng liên hệ cuối bài: chọn ngẫu nhiên MỘT mẫu bên dưới, viết đúng theo mẫu đó; không ghi chữ "Mẫu".
+Luật bắt buộc:
+- KHÔNG BAO GIỜ tạo thêm dữ liệu: không thêm số, giá, đường link, ưu đãi, thương lượng hay lời hứa.
+- {giá}, {cont}, {code} giữ nguyên từng ký tự; không để lại dấu { }.
+- Đủ cả ba phần, một dòng duy nhất, cực ngắn, không emoji, không từ quảng cáo.
+Ký hiệu: {giá}=giá bán, {cont}=liên hệ (đã có chữ Zalo), {code}=mã xe.
+
+Mẫu_01: Sale: {giá} - {cont} - Code: {code}.
+Mẫu_02: Giá {giá} - {cont} - Mã {code}
+Mẫu_03: {giá} | {cont} | {code}
+Mẫu_04: {cont} | Giá {giá} | Mã {code}
+Mẫu_05: Mã {code} | {giá} | {cont}
+Mẫu_06: {giá} · {code} · {cont}
+Mẫu_07: {code} · {giá} · {cont}
+Mẫu_08: {cont} · {giá} · {code}
+Mẫu_09: Giá: {giá}. {cont}. Mã: {code}.
+Mẫu_10: Mã xe: {code}. Giá: {giá}. {cont}.
+Mẫu_11: {cont}. Mã {code}, giá {giá}.
+Mẫu_12: [{code}] {giá} - {cont}
+Mẫu_13: [{giá}] {cont} - {code}
+Mẫu_14: {giá} ({code}) {cont}
+Mẫu_15: {code}: {giá} - {cont}
+Mẫu_16: {giá}: {cont} ({code})
+Mẫu_17: Xem xe {code}: {cont}. Giá {giá}.
+Mẫu_18: Hỏi xe: {cont}. Mã {code}. Giá {giá}.
+Mẫu_19: Liên hệ {cont} - {code} - {giá}
+Mẫu_20: LH {cont} | {giá} | {code}
+Mẫu_21: Nhắn {cont}, gửi mã {code}. Giá {giá}.
+Mẫu_22: Quan tâm xe {code}, nhắn {cont}. Giá {giá}.
+Mẫu_23: Cần xem xe, nhắn {cont}. {code} - {giá}
+Mẫu_24: Gửi mã {code} qua {cont}. Giá {giá}.
+Mẫu_25: Hẹn xem xe qua {cont}. Mã {code}, giá {giá}.
+Mẫu_26: Giá xe {giá}, mã tin {code}, {cont}.
+Mẫu_27: Giá bán {giá}. Liên hệ {cont}. Code {code}.
+Mẫu_28: Sale {giá} / {cont} / {code}
+Mẫu_29: Code {code} / {cont} / {giá}
+Mẫu_30: {giá} → {cont} → {code}
+Mẫu_31: {code} → {giá} → {cont}
+Mẫu_32: Xe {code} giá {giá}. {cont}
+Mẫu_33: Mã {code} giá {giá}, hỏi {cont}
+Mẫu_34: Price: {giá} - {cont} - ID: {code}
+Mẫu_35: Ref {code} - {giá} - {cont}
+Mẫu_36: {cont} để xem xe {code}, giá {giá}
+Mẫu_37: Thông tin liên hệ: {cont}. Giá {giá}. Mã {code}.
+Mẫu_38: Giá {giá} | Mã {code} | Liên hệ {cont}
+Mẫu_39: {giá} - mã {code} - {cont}
+Mẫu_40: {cont} - {code} - {giá}
