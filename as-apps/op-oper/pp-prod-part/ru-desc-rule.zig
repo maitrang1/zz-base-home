@@ -5,12 +5,15 @@
 // I/O: strings (caller) > strings (arena owned) or the reason an answer is refused; no files, no network
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig");
-const CF = .{ .tail = " - ", .code = "Code: ", .ask = "Rewrite this Vietnamese used-car listing (title and description) in natural Vietnamese for a sales post. Title in plain words.", .links = [_][]const u8{ "http", "www.", "@" } };
-// body = the description without the last line; pric = the tail up to the first " - " (the price as pd-prod-desc wrote it)
+const CF = .{ .tail = " - ", .code = "Code: ", .unit = [_][]const u8{ "triệu", "Triệu", "tỷ", "Tỷ", "tỉ" }, .none = "Liên hệ", .pref = "Sale: ", .ask = "Rewrite this Vietnamese used-car listing (title and description) in natural Vietnamese for a sales post. Title in plain words.", .links = [_][]const u8{ "http", "www.", "@" } };
+// body = the description without the last line; pric = the price part of that line, written as "Sale: <price>" when the line is not the default shape
 pub const Parts = struct { body: []const u8, pric: []const u8 };
 pub const Ans = struct { title: []const u8, desc: []const u8 };
-// null = the caption does not end in "<price> - <contact> - Code: <code>."
-pub fn split(capt: []const u8, publ: []const u8) ?Parts { const text = std.mem.trim(u8, capt, " \r\n\t"); const at = std.mem.lastIndexOfScalar(u8, text, '\n') orelse return null; const tail = text[at + 1 ..]; const code = std.mem.indexOf(u8, tail, CF.code) orelse return null; if (!std.mem.startsWith(u8, tail[code + CF.code.len ..], publ)) return null; const cut = std.mem.indexOf(u8, tail, CF.tail) orelse return null; return .{ .body = std.mem.trim(u8, text[0..at], " \r\n\t"), .pric = tail[0..cut] }; }
+fn money(line: []const u8) ?[]const u8 { for (CF.unit) |unit| { var from: usize = 0; while (std.mem.indexOfPos(u8, line, from, unit)) |at| : (from = at + 1) { var end = at; while (end > 0 and line[end - 1] == ' ') end -= 1; var beg = end; while (beg > 0 and (std.ascii.isDigit(line[beg - 1]) or line[beg - 1] == '.' or line[beg - 1] == ',')) beg -= 1; while (beg < end and !std.ascii.isDigit(line[beg])) beg += 1; if (beg < end) return line[beg .. at + unit.len]; } } return null; }
+// null = the last line holds no code of this car, or no price can be read from it
+pub fn split(allo: std.mem.Allocator, capt: []const u8, publ: []const u8) !?Parts { const text = std.mem.trim(u8, capt, " \r\n\t"); const at = std.mem.lastIndexOfScalar(u8, text, '\n') orelse return null; const tail = text[at + 1 ..]; if (std.mem.indexOf(u8, tail, publ) == null) return null; const body = std.mem.trim(u8, text[0..at], " \r\n\t");
+if (std.mem.indexOf(u8, tail, CF.code)) |code| { if (std.mem.startsWith(u8, tail[code + CF.code.len ..], publ)) { if (std.mem.indexOf(u8, tail, CF.tail)) |cut| { if (std.mem.startsWith(u8, tail, CF.pref)) return .{ .body = body, .pric = tail[0..cut] }; } } }
+const pric = money(tail) orelse if (std.mem.indexOf(u8, tail, CF.none) != null) CF.none else return null; return .{ .body = body, .pric = try std.mem.concat(allo, u8, &.{ CF.pref, pric }) }; }
 // opening, description, price - contact - code (cont), closing; empty parts are left out
 pub fn layout(allo: std.mem.Allocator, desc: cfgz.Desc, body: []const u8, pric: []const u8, publ: []const u8) ![]const u8 { const tail: []const u8 = if (desc.cont) try std.fmt.allocPrint(allo, "{s} - {s} - {s}{s}.", .{ pric, desc.contact, CF.code, publ }) else ""; var outp: std.ArrayList(u8) = .empty; for ([_][]const u8{ desc.opening, body, tail, desc.closing }) |one| { if (one.len == 0) continue; if (outp.items.len > 0) try outp.appendSlice(allo, "\n\n"); try outp.appendSlice(allo, one); } return if (desc.blan) outp.items else noBlan(allo, outp.items); }
 // every empty or space-only line is dropped

@@ -30,7 +30,7 @@ Prompts: `tt-titl-rewr.txt`, `de-desc-rewr.txt` (app folder; the same name in th
 | chan_list | none (1-20 needed) | channels, see below |
 | name_map | empty | lowercase word → shown text (brand, model), e.g. `"cx5": "CX-5"`, `"vfe34": "VFe34"` (letters + digits not listed = upper case: `vf8` = `VF8`) |
 | cont_line | empty | the shop's contact line, slot `{cont}` |
-| cont_pick | `false` | `true` = the last caption line (price, contact, code) is one of 80 built-in patterns (`ru-cont-mauz.zig`), one per car, filled by the app, no AI. Turning it on writes a new version of every car's copy. `pp-prod-part` only reads the default line, so it skips cars with other patterns |
+| cont_pick | `false` | `true` = the last caption line (price, contact, code) is one of 80 built-in patterns (`ru-cont-mauz.zig`), one per car, filled by the app, no AI. A `cont_line` written as `label: number` also gets one of 6 labels per car (`Zalo/Gọi` `Gọi/Zalo` `Zalo/Call` `Call/Zalo` `Zalo/Phone` `Gọi/Phone`). Turning it on writes a new version of every car's copy. `pp-prod-part` only reads the default line, so it skips cars with other patterns |
 | pric_none | `Liên hệ` | shown in captions and scripts when there is no asking price |
 | titl_none | `Liên_Hệ` | the same for titles (no space, so it stays one word) |
 | trim_none | `Base` | the title word when a real sheet's trim cannot be written (Vietnamese, or only gear and engine words) |
