@@ -1,5 +1,9 @@
 # UPDATE
 
+## 2026-12-16 (0.21.0)
+1. Changed: when an AI call fails, the same tool is asked once more after `gap_secs` (15 s) in the same run (`tryz`, 2 calls). Before, the car waited for the next hub pass (about 9 minutes).
+2. Changed: the shipped `aa-conf-main.json` sets `rewr_call.runz` to 3 (was 1): a burst of cars no longer waits one pass per car.
+
 ## 2026-12-16 (0.20.0)
 1. Changed: `scrb` no longer cuts a car's text to 3 paragraphs; the whole text stays. Saved copies are redone (rule version 4).
 

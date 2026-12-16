@@ -32,6 +32,8 @@
 | grou_wait_secs · grou_jitr_secs | pause between groups, plus random | 90 · 60 | 0 to 3600 |
 | run_grou_maxz | groups per run | 5 | 1 or more |
 | fail_strk_maxz | failures in a row before stopping | 2 | 1 or more |
+| text_tryz_maxz | `cars`: calls to send a car's text in one run when the text did not go (the first failed one inside the post call is not counted) | 3 | 1-10 |
+| text_gap_secs | `cars`: wait between those calls | 20 | 0-600 |
 | runz_secs_maxz | time limit per tool call | 600 | 1 or more |
 | text_byte_maxz | longest text | 3000 | 1 to 4000 |
 | medi_maxz · medi_byte_maxz | files per post · size each | 10 · 104857600 | 1 or more |

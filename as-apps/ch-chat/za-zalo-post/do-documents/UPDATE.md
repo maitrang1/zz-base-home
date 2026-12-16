@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-16 (0.9.4)
+### Changed
+- `cars`: when the photos went and the text did not, the text is sent again in the same run, up to `text_tryz_maxz` (3) times with `text_gap_secs` (20 s) between. Before, it waited for the next hub pass (about 9 minutes each time). A block or cap (exit 4) stops at once.
+
 ## 2026-12-16 (0.9.3)
 ### Changed
 - `cars` sends a car with one `run post` call (photos, then text, one open Zalo session). Before, two calls opened Zalo twice and the second open could hit the "open in another tab" overlay, so the text failed. Config: `album_argz` is now `post_argz`. If only the text fails, the car stays at "photos" and the next run sends the text.

@@ -286,7 +286,7 @@
 "word_bill": "tỷ",
 "word_mill": "triệu"
 }},
-"rewr_call": {"enab": true, "scrb_enab": true, "runz": 1, "dayz": 800, "time_secs": 120},
+"rewr_call": {"enab": true, "scrb_enab": true, "runz": 3, "dayz": 800, "time_secs": 120, "tryz": 2, "gap_secs": 15},
 "draf_maxz": 500,
 "list_maxz": 50
 }

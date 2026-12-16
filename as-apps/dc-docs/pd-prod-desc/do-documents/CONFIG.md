@@ -16,6 +16,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | scrb_enab | false | turns the AI check of command `scrb` on (same tools below; needs `ai_chek` in the partner file too) |
 | runz / dayz | 2 / 100 | AI calls per run (1-100) / per day (1-10000) |
 | time_secs | 120 | time limit per call (10-600) |
+| tryz / gap_secs | 2 / 15 | calls per tool when one fails (1-5) / wait between them in seconds (0-120) |
 | tool_list | `["clau","llam"]` | tools tried in order |
 | clau_exec / clau_argz | `claude` + safe-mode flags | Claude Code CLI; the prompt goes on stdin |
 | llam_exec / llam_argz | empty (off) | llama.cpp program and its arguments (`{p}` = prompt) |

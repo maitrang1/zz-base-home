@@ -28,6 +28,8 @@
 "grou_jitr_secs": 60,
 "run_grou_maxz": 5,
 "fail_strk_maxz": 2,
+"text_tryz_maxz": 3,
+"text_gap_secs": 20,
 "runz_secs_maxz": 600,
 "text_byte_maxz": 3000,
 "medi_maxz": 10,

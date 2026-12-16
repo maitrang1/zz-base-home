@@ -133,6 +133,7 @@ if "%~1"=="text-cars" call :each cars text-cars & call exit /b %%errorlevel%%
 if "%~1"=="bund-cars" call :each cars bund-cars & call exit /b %%errorlevel%%
 if "%~1"=="spec-cars" goto :spec-cars
 if "%~1"=="prod-cars" call :each cars prod-cars & call exit /b %%errorlevel%%
+if "%~1"=="slow-cars" call :each cars slow-cars & call exit /b %%errorlevel%%
 if "%~1"=="prod-part" call :each cars prod-part & call exit /b %%errorlevel%%
 if "%~1"=="a011-post" goto :a011-post
 if "%~1"=="desc-cars" call :each cars desc-cars & call exit /b %%errorlevel%%
@@ -191,18 +192,16 @@ call :keep 2
 echo.
 exit /b 0
 :bund-cars
-rem pb bund, mb link = DB only, mb copy = downloads, mb dele = media over 24h old deleted for good, dd hash = photo dHashes, dd find = duplicate groups + pric_lowe
+rem pb bund, mb link = DB only, mb copy = downloads, pi look = AI photo judge, dd hash = photo dHashes, dd find = duplicate groups + pric_lowe (mb dele moved to slow-cars)
 call "%CMDS_MISE%" exec -- "%PBZ%" bund --nich cars --pool %~1 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%MBZ%" link --nich cars --pool %~1 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --pool %~1 --live --logs-ters
 call :keep
-rem pi look = AI judges new car photos from the local copies (2 AI calls per run; exit 4 = locked or blocked, a skip)
+rem pi look = AI judges new car photos from the local copies (4 AI calls per run; exit 4 = locked or blocked, a skip)
 call "%CMDS_MISE%" exec -- "%PIZ%" look --nich cars --pool %~1 --live --max 4 --logs-ters
 call :keep 4
-call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --pool %~1 --live --logs-ters
-call :keep
 call "%CMDS_MISE%" exec -- "%DDZ%" hash --nich cars --pool %~1 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%DDZ%" find --nich cars --pool %~1 --live --logs-ters
@@ -227,8 +226,14 @@ exit /b %ERC%
 set "POOLS=%POOLS% --pool %~1"
 exit /b 0
 :prod-cars
-rem pm impo = products, pm quot = AI market price (exit 4 = AI off, not a failure)
+rem pm impo = products (pm quot moved to slow-cars)
 call "%CMDS_MISE%" exec -- "%PMZ%" impo --nich cars --pool %~1 --live --logs-ters
+call :keep
+echo.
+exit /b 0
+:slow-cars
+rem not needed to post, so off the fast chain: mb dele = media over 24h old deleted for good, pm quot = AI market price (exit 4 = AI off or locked, not a failure)
+call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --pool %~1 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%PMZ%" quot --nich cars --pool %~1 --live --logs-ters
 call :keep 4
