@@ -54,6 +54,11 @@ const fix = try rig.run(&.{ "--code", "cars_aa", "--again", "--live" }); try T.e
 test "a joined DB without its tables, or no joined DB, fails and sends nothing" { var rig: Rig = undefined; try rig.up(); defer rig.down(); try rig.conf(0); try rig.car("cars_aa", 1, "done");
 try rig.exec(POOL ++ "/pd-prod-data/data/pd-prod-data-cars.db", "DROP TABLE pm_sigh;"); const table = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 1), rcOf(table)); try has(table.stderr, "car data not readable");
 try rig.tmpz.dir.deleteFile(T.io, POOL ++ "/pd-prod-data/data/pd-prod-data-cars.db"); const file = try rig.run(&.{"--live"}); try T.expectEqual(@as(u8, 1), rcOf(file)); try T.expectEqualStrings("", try rig.calls()); }
+test "--pool reads another partner's cars for this run; a bad value is a usage error and sends nothing" { var rig: Rig = undefined; try rig.up(); defer rig.down(); try rig.conf(0); try rig.car("cars_aa", 1, "done");
+const same = try rig.run(&.{ "--pool", "pa_test2:a000/b000/c000" }); try T.expectEqual(@as(u8, 0), rcOf(same)); try has(same.stdout, "\"code\":\"cars_aa\"");
+const other = try rig.run(&.{ "--pool", "pa_test3:a000/b000/c000", "--live" }); try T.expect(rcOf(other) != 0); try T.expectEqualStrings("", try rig.calls());
+for ([_][]const u8{ "pa_test2", "pa_test2:../x", "x:a000/b000/c000" }) |bad| { const res = try rig.run(&.{ "--pool", bad, "--live" }); try T.expectEqual(@as(u8, 2), rcOf(res)); }
+try T.expectEqualStrings("", try rig.calls()); }
 test "cars_scrb: the partner's own copy is posted, only for sorted cars with a copy; the sale text never; a missing copy DB blocks" { var rig: Rig = undefined; try rig.up(); defer rig.down(); rig.scrb = true; try rig.conf(0); try rig.car("cars_aa", 2, "done"); try rig.car("cars_bb", 2, "done"); try rig.car("cars_cc", 2, "done"); try rig.flag("cars_aa", 1, 1); try rig.flag("cars_bb", 2, 1); try rig.flag("cars_cc", 3, 1);
 const blok = try rig.run(&.{"--live"}); try T.expect(rcOf(blok) != 0); try T.expectEqualStrings("", try rig.calls());
 for ([_][]const u8{ OWN ++ "/dc-docs/pd-prod-desc/data", OWN ++ "/op-oper/pp-prod-part/data" }) |dir| try rig.tmpz.dir.createDirPath(T.io, dir);

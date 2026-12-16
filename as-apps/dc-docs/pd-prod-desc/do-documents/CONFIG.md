@@ -30,7 +30,7 @@ File: `aa-conf-main.json` beside the app (or `--conf <file>`). The installed cop
 | cont_line | none | this partner's contact line (one line, up to 120 bytes). It replaces the niche `cont_line` of the app file, so keep phone numbers here and out of the app file. `desc-edit.json` still beats it |
 | scrb.enab | false | command `scrb` runs for this partner |
 | scrb.ai_chek | false | one AI yes/no check per car (needs `rewr_call.scrb_enab` in the app file, or `scrb` stops with a config error) |
-| scrb.pool | the partner itself | `pa_..:a000/b000/c000`: whose `pd-prod-data` joined DB `scrb` reads |
+| scrb.pool | the partner itself | `pa_..:a000/b000/c000`: whose `pd-prod-data` joined DB `scrb` reads (`scrb --from` beats it for one run) |
 | scrb.sort | false | only the cars the partner's own `pp-prod-part` sort kept (view `memb_fina` in `pp-prod-part-<nich>.db`); no sort DB = `scrb` stops (exit 4) |
 
 `scrb` saves into `pd-prod-desc-scrb-<niche>.db` in the partner data folder (table `scrb`: code, state ok or held, why, text). Private: never copy it into a public place.

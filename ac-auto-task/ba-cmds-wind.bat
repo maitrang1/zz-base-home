@@ -237,22 +237,18 @@ call :keep
 echo.
 exit /b 0
 :prod-part-a011
-rem a011 sorts by its own rules (its partner conf), over the cars of account a002
-call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
+rem a011 sorts by its own rules (its partner conf), over its own cars
+call "%CMDS_MISE%" exec -- "%PPPZ%" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live --logs-ters
 call :keep
 rem then the scrubbed copy of each new sorted car (saved cars are skipped; AI only for new ones)
-call "%CMDS_MISE%" exec -- "%PDZ%" scrb --nich cars --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live --logs-ters
+call "%CMDS_MISE%" exec -- "%PDZ%" scrb --nich cars --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --from pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live --logs-ters
 call :keep
 echo.
 exit /b 0
 :a011-post
-rem partner a011 from account a002's cars: rank and join the pool again, send the best ready car to its own cloud chat (exit 4 = hours, caps or switched off)
+rem partner a011: send the best ready car of its own cars to its own cloud chat; rank-cars and prod-data built them earlier in the chain (exit 4 = hours, caps or switched off)
 set "ERC=0"
-call "%CMDS_MISE%" exec -- "%RFZ%" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
-call :keep
-call "%CMDS_MISE%" exec -- "%PJZ%" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters
-call :keep
-call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live --logs-ters
+call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live --logs-ters
 call :keep 4
 exit /b %ERC%
 :desc-cars

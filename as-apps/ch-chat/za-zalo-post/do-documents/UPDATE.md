@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-16 (0.8.0)
+### Added
+- `cars --pool <paID>:aNNN/bNNN/cNNN` picks whose cars are read for this run. It beats `cars_pool_iden` and `cars_pool_fold`.
+
 ## 2026-12-15 (0.7.0)
 ### Added
 - Partner setting `cars_scrb` (off). With it on, `cars` posts the partner's own scrubbed copy from `pd-prod-desc scrb`, never the pool's sale text, and only for cars the partner's `pp-prod-part` sort kept. A car with no ok copy is skipped. A missing copy or sort database stops the run (exit 4).

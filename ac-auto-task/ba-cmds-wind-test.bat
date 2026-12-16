@@ -137,12 +137,11 @@ call "%DISP%" prod-part
 findstr /c:" --part " "%LOGZ%" >nul && call :bad "prod-part no longer feeds a011" || call :ok "prod-part no longer feeds a011"
 set "FAKE_RC=0" & type nul > "%LOGZ%"
 call "%DISP%" a011-post
-findstr /x /c:"mise exec -- \"%RFX%\" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post ranks the pool" || call :bad "a011-post ranks the pool"
-findstr /x /c:"mise exec -- \"%PJX%\" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post joins the pool" || call :bad "a011-post joins the pool"
-findstr /x /c:"mise exec -- \"%ZPX%\" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post sends" || call :bad "a011-post sends"
+findstr /x /c:"mise exec -- \"%ZPX%\" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live --logs-ters" "%LOGZ%" >nul && call :ok "a011-post sends from its own cars" || call :bad "a011-post sends from its own cars"
+findstr /c:"pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p" "%LOGZ%" >nul && call :bad "a011-post leaves account 2 alone" || call :ok "a011-post leaves account 2 alone"
 set "FAKE_RC=4" & type nul > "%LOGZ%"
 call "%DISP%" a011-post
-findstr /c:" cars --part " "%LOGZ%" >nul && call :ok "a011-post runs every step after a failure" || call :bad "a011-post runs every step after a failure"
+if "%errorlevel%"=="0" (call :ok "a011-post: hours or caps is not a failure") else (call :bad "a011-post: hours or caps is not a failure")
 set "FAKE_RC=2" & type nul > "%LOGZ%"
 call "%DISP%" text-cars
 if "%errorlevel%"=="2" (call :ok "text-cars: a sync exit 2 still fails") else (call :bad "text-cars: a sync exit 2 still fails")

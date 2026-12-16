@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-16 (0.19.0)
+1. New: `scrb --from pa_..:aNNN/bNNN/cNNN` picks whose cars `scrb` reads for this run. It beats `scrb.pool` in the partner file.
+
 ## 2026-12-15 (0.18.1)
 1. Changed: `scrb` adds the partner's `cont_line` as the last line of the last paragraph, never as a new paragraph. Saved copies are redone on the next `scrb --live`.
 
