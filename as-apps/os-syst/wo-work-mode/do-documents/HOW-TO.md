@@ -77,6 +77,14 @@ Needs the vault key on the device (see above).
 3. Happy? Turn on the hourly job `puls-part` in the hub.
 It syncs databases and text files of the folders in `part_incl_list` only. Browser logins, queues, logs and backups stay on each device. There is no merging: if two devices change the same database between syncs, the newer one wins and the other copy goes to the trash. A database an app has open is updated on a later run. `wo part stat` shows where you stand.
 
+## Shrink the data repo (its history grows with every sync)
+When `wo part sync` warns "data repo is N MB (over part_repo_maxz)":
+1. Stop the hub step `part-sync` on every device (job `puls-15mi` off), so nothing syncs mid-way.
+2. Device 1: `wo part sync --live`, then `wo part squa` (preview), then `wo part squa --live`. All your history becomes one commit and both remotes are overwritten with it.
+3. Every other device: `wo part squa --live`. It takes the squashed history and drops the old one. Until then its `part sync` stops with "remote ... has a rewritten history": that is the brake, not a fault.
+4. Turn `puls-15mi` back on.
+`squa` refuses unless this device and both remotes are in step and the repo has no uncommitted change. The old history stays on GitHub and GitLab until they clean it up themselves; to free that space at once, recreate the remote repo and run `wo part init --live` again.
+
 ## Get machine-readable output
 Add `--json` to any command: `wo doct --json`
 

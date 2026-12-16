@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std");
 const runm = @import("ru-cmdz-runn.zig");
-pub const Rule = struct { pref: []const []const u8, code: u8 = 0, outz: []const u8 = "", errz: []const u8 = "", absn: bool = false, make: []const u8 = "", mdat: []const u8 = "" };
+pub const Rule = struct { pref: []const []const u8, code: u8 = 0, outz: []const u8 = "", errz: []const u8 = "", absn: bool = false, make: []const u8 = "", mdat: []const u8 = "", wait: []const u8 = "" };
 pub const Mock = struct {
 rule: []const Rule,
 call: std.ArrayList([]const u8) = .empty,
@@ -18,12 +18,17 @@ if (pref.len > argv.len) return false;
 for (pref, 0..) |item, indx| { if (!std.mem.eql(u8, item, argv[indx])) return false; }
 return true;
 }
+fn seenCall(self: *const Mock, part: []const u8) bool {
+for (self.call.items) |call| { if (std.mem.indexOf(u8, call, part) != null) return true; }
+return false;
+}
 fn mockRunz(ctxz: *anyopaque, allo: std.mem.Allocator, argv: []const []const u8, envp: []const runm.Envp) anyerror!runm.Outp {
 const self: *Mock = @ptrCast(@alignCast(ctxz));
 try self.call.append(allo, try std.mem.join(allo, " ", argv));
 for (envp) |pair| try self.envz.append(allo, try std.fmt.allocPrint(allo, "{s}={s}", .{ pair[0], pair[1] }));
 for (self.rule) |item| {
 if (!prefOkay(item.pref, argv)) continue;
+if (item.wait.len > 0 and !seenCall(self, item.wait)) continue;
 if (item.absn) return runm.Erro.ToolAbsent;
 if (item.make.len > 0) try std.Io.Dir.cwd().writeFile(std.testing.io, .{ .sub_path = item.make, .data = item.mdat });
 return .{ .code = item.code, .outz = try allo.dupe(u8, item.outz), .errz = try allo.dupe(u8, item.errz) };

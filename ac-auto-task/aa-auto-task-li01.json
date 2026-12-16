@@ -4,7 +4,7 @@
 
 {"type":"puls","sche":"4m","plus":["h","m",[8]],"id":"puls-04mi","on":false,"tmo":3600,"ids":["zalo-mess","text-cars","bund-cars","spec-cars","prod-cars","rank-cars","desc-cars","prod-data","prod-part","a011-post"]},
 
-{"type":"puls","sche":"15m","plus":["h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"ids":["code-sync","docs-sync","part-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele"]},
+{"type":"puls","sche":"15m","plus":["h","m",[8]],"id":"puls-15mi","on":true,"tmo":900,"ids":["code-sync","docs-sync","part-sync","wipz-sync","secr-sync","cicd-stat","cicd-rele","zigc-purg"]},
 
 {"type":"cron","sche":"[00..59] [07..11],[13..17] * * *","plus":["y","m","d","h","1..2","0..59"],"id":"twic-aday","on":true,"tmo":3600,"catc":1,"ids":["cicd-test","cicd-leak","cicd-lock","sync-doct","home-doct","bund-chek"]},
 

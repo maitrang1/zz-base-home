@@ -41,6 +41,11 @@ if (std.mem.eql(u8, older, newer)) return true;
 const outp = (try git(ctxz, &.{ "merge-base", "--is-ancestor", older, newer })) orelse return false;
 return outp.code == 0;
 }
+pub fn related(ctxz: *const cx.Ctxz, left: []const u8, rigt: []const u8) !bool {
+if (std.mem.eql(u8, left, rigt)) return true;
+const outp = (try git(ctxz, &.{ "merge-base", left, rigt })) orelse return true;
+return outp.code != 1;
+}
 pub fn tipRef(ctxz: *const cx.Ctxz, remo: []const u8) ![]u8 { return std.fmt.allocPrint(ctxz.allo, "refs/remotes/{s}/{s}", .{ remo, ctxz.conf.vaul_bran_main }); }
 pub fn headOkay(ctxz: *const cx.Ctxz, path: []const u8) bool {
 const data = std.Io.Dir.cwd().readFileAlloc(ctxz.iozz, path, ctxz.allo, .limited(CF.maxz)) catch return false;

@@ -15,6 +15,7 @@ const vfar = @import("ru-vaul-farz.zig");
 const disk = @import("ru-part-disk.zig");
 const farx = @import("ru-part-farz.zig");
 const setp = @import("ct-comm-part-init.zig");
+const squa = @import("ct-comm-part-squa.zig");
 const CF = .{ .mani = "part-mani.txt", .tmpd = "part-tmp", .pathz = 8, .floor = 5 };
 // the vault git helpers read vaul_* keys: hand them the data repo instead
 fn view(ctxz: *const cx.Ctxz) cx.Ctxz {
@@ -80,6 +81,7 @@ try vdsk.baseWrit(ctxz.allo, ctxz.iozz, try maniPath(ctxz), base);
 }
 fn syncOnce(ctxz: *const cx.Ctxz, facts: *std.ArrayList(fcts.Fact), mode: plan.Mode, bigz: bool, last: bool) !bool {
 if (ctxz.ladd.live and !(try vfar.fetchAll(ctxz, facts))) return true;
+if (try squa.brake(ctxz, facts)) return true;
 const keys = try keysOf(ctxz);
 const farz = (try farx.farLoad(ctxz, facts, keys)) orelse return true;
 const rule = ruleOf(ctxz);
@@ -120,7 +122,7 @@ var wrot = std.StringHashMap(?[]const u8).init(ctxz.allo);
 try nearApply(ctxz, facts, plnz.acts, &scnz, &farz.bund, &newf, &wrot);
 try baseSave(ctxz, rule, &scnz, &newf, &full, &wrot);
 try facts.append(ctxz.allo, cx.mkfa("sync", .okay, summ));
-if (try gitz.sizeOver(ctxz)) |byts| try facts.append(ctxz.allo, cx.mkfa("size", .drif, try std.fmt.allocPrint(ctxz.allo, "data repo is {d} MB (over part_repo_maxz): sync less often or start a fresh repo", .{byts / (1024 * 1024)})));
+if (try gitz.sizeOver(ctxz)) |byts| try facts.append(ctxz.allo, cx.mkfa("size", .drif, try std.fmt.allocPrint(ctxz.allo, "data repo is {d} MB (over part_repo_maxz): run wo-work-mode part squa --live to squash its history", .{byts / (1024 * 1024)})));
 try ctxz.stamPut("part", .{ .when = ctxz.nowz(), .okay = true, .note = @tagName(mode) });
 return true;
 }
@@ -131,7 +133,7 @@ var bigz = false;
 for (args[1..]) |arg| { if (std.mem.eql(u8, arg, "--bigz")) bigz = true else return exit.Erro.Usag; }
 const ctxz = view(main);
 var facts: std.ArrayList(fcts.Fact) = .empty;
-if (std.mem.eql(u8, subc, "init")) try setp.initRun(&ctxz, main, &facts) else if (std.mem.eql(u8, subc, "stat")) { if (try ready(&ctxz, &facts)) try setp.statRun(&ctxz, &facts); } else {
+if (std.mem.eql(u8, subc, "init")) try setp.initRun(&ctxz, main, &facts) else if (std.mem.eql(u8, subc, "stat")) { if (try ready(&ctxz, &facts)) try setp.statRun(&ctxz, &facts); } else if (std.mem.eql(u8, subc, "squa")) { if (try ready(&ctxz, &facts)) try squa.squaRun(&ctxz, &facts); } else {
 const mode = std.meta.stringToEnum(plan.Mode, subc) orelse return exit.Erro.Usag;
 if (try ready(&ctxz, &facts)) {
 var tryn: u32 = 0;

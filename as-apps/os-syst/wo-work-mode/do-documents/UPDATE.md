@@ -1,5 +1,9 @@
 # What changed
 
+## 2026-12-16
+Added: `wo part squa [--live]` squashes the data repo history into one commit and overwrites both remotes, so the repo stops growing forever. Run it on one device, then on every other device (they adopt the squashed history). See HOW-TO "Shrink the data repo".
+Safety: `wo part sync` now stops (exit 4) when a remote has a rewritten history with no common commit, instead of merging the old history back in.
+
 ## 2026-12-13
 Added: `wo part init|sync|pull|push|stat` syncs your app data (databases and text) between devices through the private repo `zz-base-part` on GitHub and GitLab, encrypted with your vault key.
 

@@ -84,6 +84,7 @@ if "%~1"=="cicd-leak" call "%CMDS_MISE%" exec -- "%WOZ%" ci leak --logs-ters & c
 if "%~1"=="cicd-lock" call "%CMDS_MISE%" exec -- "%WOZ%" ci lock --logs-ters & call exit /b %%errorlevel%%
 if "%~1"=="cicd-repr" call "%CMDS_MISE%" exec -- "%WOZ%" ci repr --logs-ters & call exit /b %%errorlevel%%
 if "%~1"=="cicd-deps" call "%CMDS_MISE%" exec -- "%WOZ%" ci deps --logs-ters & call exit /b %%errorlevel%%
+if "%~1"=="zigc-purg" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ps-zigc-purg.ps1" -Live & call exit /b %%errorlevel%%
 if "%~1"=="scra-raws" call "%CMDS_MISE%" exec -- "%SCRA%" run --seed-file "%SEED%" --follow 800 --live --logs-ters & call exit /b %%errorlevel%%
 if "%~1"=="scra-cars" call "%CMDS_MISE%" exec -- "%SCRA%" cars --live --logs-ters & call exit /b %%errorlevel%%
 if "%~1"=="scra-inge" call "%CMDS_MISE%" exec -- "%SCRA%" ingest --live --logs-ters & call exit /b %%errorlevel%%
