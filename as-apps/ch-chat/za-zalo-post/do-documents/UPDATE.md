@@ -1,5 +1,13 @@
 # Updates
 
+## 2026-12-16 (0.9.2)
+### Added
+- A failed `cars` send now says why (exit code and the sender's last line), also with `--logs-ters`.
+
+## 2026-12-16 (0.9.1)
+### Fixed
+- `cars` finishes a car whose photos went but whose text did not before it sends any other car.
+
 ## 2026-12-16 (0.9.0)
 ### Added
 - `cars_chat` (per partner): `cars` posts to that chat or group. `clou` still uses `self_chat`.
