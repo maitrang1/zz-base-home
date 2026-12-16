@@ -1,6 +1,6 @@
 .{
 .name = .pd_prod_data,
-.version = "0.6.1",
+.version = "0.7.0",
 .fingerprint = 0x31342ff99586e743,
 .minimum_zig_version = "0.17.0",
 .dependencies = .{},

@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-16 (0.7.0)
+1. New: source `pi` (pi-prod-imgs, the AI photo judge). `medi_fina` gets `look` (`ok`, `doc`, `hold` or `pending`), `kind` and `cscr` (cover score) per photo. A photo with no verdict, an unknown verdict or no `pi` database is `pending`, never `ok`.
+2. New: `full_fina` gets the photo guess: `look_bran`, `look_modl`, `look_bcon`, `look_mcon`, `look_bdif`, `look_mdif`, `look_mixd`, `look_cov1`, `look_cov2`, `look_cov3` (empty when there is no guess).
+3. `sale_fina`, `list` and `car` are unchanged: no app skips a photo by its verdict yet. Only `look = 'ok'` may be posted once they do.
+
 ## 2026-12-16 (0.6.1)
 1. Removed: photos are no longer listed cover first. `medi_fina` and `media.txt` are back to the seller order (oldest first). A separate app will pick covers.
 
