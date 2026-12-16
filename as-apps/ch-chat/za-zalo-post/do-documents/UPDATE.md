@@ -2,7 +2,7 @@
 
 ## 2026-12-16 (0.9.2)
 ### Added
-- A failed `cars` send now says why (exit code and the sender's last line), also with `--logs-ters`.
+- A failed or refused (cap) `cars` send now says why (exit code and the sender's last line), also with `--logs-ters`.
 
 ## 2026-12-16 (0.9.1)
 ### Fixed
