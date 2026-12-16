@@ -1,5 +1,8 @@
 # UPDATE
 
+## 2026-12-16 (0.20.0)
+1. Changed: `scrb` no longer cuts a car's text to 3 paragraphs; the whole text stays. Saved copies are redone (rule version 4).
+
 ## 2026-12-16 (0.19.0)
 1. New: `scrb --from pa_..:aNNN/bNNN/cNNN` picks whose cars `scrb` reads for this run. It beats `scrb.pool` in the partner file.
 
