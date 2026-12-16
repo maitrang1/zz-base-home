@@ -1,5 +1,11 @@
 # UPDATE
 
+## 2026-12-16 (0.8.0)
+1. Changed: `car` and `media.txt` use only photos pi-prod-imgs marked `ok`. A `doc`, `hold` or `pending` photo is left out and counted (`dropped doc N hold N pending N`). No pi verdict means `pending`, so an unscanned car has no photos until pi runs.
+2. New: the photo pi picked as cover (`look_cov1`) goes first when it is an `ok` photo of that car (`cover <hash>`). The rest keep seller order.
+3. New: config `phot_mini` (default 2, 1-20). A car with fewer `ok` photos gets `photos` in `miss` and `car` exits 3.
+4. `list`, `sale_fina` and `medi_fina` are unchanged.
+
 ## 2026-12-16 (0.7.0)
 1. New: source `pi` (pi-prod-imgs, the AI photo judge). `medi_fina` gets `look` (`ok`, `doc`, `hold` or `pending`), `kind` and `cscr` (cover score) per photo. A photo with no verdict, an unknown verdict or no `pi` database is `pending`, never `ok`.
 2. New: `full_fina` gets the photo guess: `look_bran`, `look_modl`, `look_bcon`, `look_mcon`, `look_bdif`, `look_mdif`, `look_mixd`, `look_cov1`, `look_cov2`, `look_cov3` (empty when there is no guess).

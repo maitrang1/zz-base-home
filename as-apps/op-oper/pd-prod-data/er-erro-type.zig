@@ -17,7 +17,7 @@ error.Locked => .{ .what = "another run is active", .whyz = "run-join.lock in th
 error.NoSorc => .{ .what = "the car database is missing", .whyz = "the pm source in sorc_list was not found", .fixz = "run pm-prod-mast impo for this partner first" },
 error.SorcRead => .{ .what = "a source database cannot be read", .whyz = "it is damaged or in use for too long; the last joined copy is kept", .fixz = "run again; if it stays, check that app" },
 error.PmSchema => .{ .what = "the pm-prod-mast DB has an unknown shape", .whyz = "view prod_fina or table medi is missing", .fixz = "update pm-prod-mast and pd-prod-data to matching versions" },
-error.OutSchema => .{ .what = "joined DB is not usable", .whyz = "the file is not a pd-prod-data DB", .fixz = "move that file aside by hand" },
+error.OutSchema => .{ .what = "joined DB is not usable", .whyz = "the file is an older pd-prod-data DB (a column is missing) or not one", .fixz = "run: pd-prod-data runz --nich <id> --live; if it stays, move that file aside by hand" },
 error.NoCar => .{ .what = "car not found", .whyz = "no car for sale in the joined DB has that code", .fixz = "copy the code from list" },
 error.NoForm => .{ .what = "no car facts yet", .whyz = "the joined DB is missing, or has no desc_form row for this car", .fixz = "run: pd-prod-desc draf --live, then pd-prod-data runz --live" },
 else => .{ .what = "failed", .whyz = @errorName(erro), .fixz = "re-run with --json and check stat" } }; }

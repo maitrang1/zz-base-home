@@ -199,7 +199,7 @@ call :keep
 call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --pool %~1 --live --logs-ters
 call :keep
 rem pi look = AI judges new car photos from the local copies (2 AI calls per run; exit 4 = locked or blocked, a skip)
-call "%CMDS_MISE%" exec -- "%PIZ%" look --nich cars --pool %~1 --live --max 2 --logs-ters
+call "%CMDS_MISE%" exec -- "%PIZ%" look --nich cars --pool %~1 --live --max 4 --logs-ters
 call :keep 4
 call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --pool %~1 --live --logs-ters
 call :keep

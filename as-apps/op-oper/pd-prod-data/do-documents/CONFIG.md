@@ -14,6 +14,7 @@ Run: `pd-prod-data help`. Built with Zig and SQLite.
 | sorc_list | databases to join: `name`, `base` (`part` = partner folder, `data` = data root), `path` (`{nich}` = niche) | pm, mb, rank, desc (the shipped file also lists text, pb, dd, pt, zalo) | 1-10, must include `pm` |
 | sale_stat | statuses that count as for sale | `["draf","redy","live"]` | lowercase words |
 | list_maxz | rows `list` shows | 50 | 1-1000 |
+| phot_mini | fewest `ok` photos a car needs; fewer = `photos` in `miss` | 2 | 1-20 |
 
 ## Input
 The databases in `sorc_list`, read-only.

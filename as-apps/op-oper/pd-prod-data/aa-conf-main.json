@@ -17,5 +17,6 @@
 { "name": "zalo", "base": "part", "path": "ch-chat/za-zalo-mess/data/st-mess-rawz.db" }
 ],
 "sale_stat": ["draf", "redy", "live"],
-"list_maxz": 50
+"list_maxz": 50,
+"phot_mini": 2
 }

@@ -16,6 +16,6 @@
 "clau_exec": "claude",
 "clau_argz": ["-p", "--safe-mode", "--tools", "Read", "--strict-mcp-config", "--no-session-persistence"],
 "time_secs": 180,
-"call_maxz": 6
+"call_maxz": 4
 }
 }

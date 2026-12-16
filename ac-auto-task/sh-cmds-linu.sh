@@ -43,7 +43,7 @@ bund_cars() {
 "$CMDS_MISE" exec -- "$PBZ" bund --nich cars --pool "$pool" --live; keep
 "$CMDS_MISE" exec -- "$MBZ" link --nich cars --pool "$pool" --live; keep
 "$CMDS_MISE" exec -- "$MBZ" copy --nich cars --pool "$pool" --live; keep
-"$CMDS_MISE" exec -- "$PIZ" look --nich cars --pool "$pool" --live --max 2; keep 4
+"$CMDS_MISE" exec -- "$PIZ" look --nich cars --pool "$pool" --live --max 4; keep 4
 "$CMDS_MISE" exec -- "$MBZ" dele --nich cars --pool "$pool" --live; keep
 "$CMDS_MISE" exec -- "$DDZ" hash --nich cars --pool "$pool" --live; keep
 "$CMDS_MISE" exec -- "$DDZ" find --nich cars --pool "$pool" --live; keep

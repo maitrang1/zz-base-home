@@ -37,7 +37,7 @@ E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe mpla -
 `--tag` also ticks those groups in the listing. The location comes from your settings.
 
 ## Post the best car
-`cars` takes the ready cars best rank first and uses the first one that passes. Without `--rehearse` or `--live` it only previews: posts nothing, saves nothing. The photos go in pd-prod-data's order: the seller's oldest photo first.
+`cars` takes the ready cars best rank first and uses the first one that passes. Without `--rehearse` or `--live` it only previews: posts nothing, saves nothing. The photos are only the ones pi-prod-imgs marked ok, in pd-prod-data's order: pi's cover first, then the seller's oldest first. A car with fewer than 2 ok photos is skipped (`photos` missing).
 1. Preview:
 ```
 E:\zz-base-home\as-apps\ch-chat\fb-face-post\zig-out\bin\fb-face-post.exe cars --part pa_mny9fjkr19baz8b20x20zfdc0b1gyzgze
