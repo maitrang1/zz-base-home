@@ -1,6 +1,9 @@
 # Updates
 What changed, newest first.
 
+## 2026-12-16
+Added: step `zigc-purg` ends the 15-minute chain (`puls-15mi`). When `ZIG_LOCAL_CACHE_DIR` or `ZIG_GLOBAL_CACHE_DIR` grows past 4096 MB (it grew about 13 GB a day and was never cleaned), it empties that whole folder; the next build refills it. It never deletes part of a cache: zig does not recheck its manifests, so a half-deleted cache fails the next build ("lld-link: could not open ... .lib"). It skips while a `zig` process runs, and refuses a folder whose name has no `zig-cache`. Scripts: `ps-zigc-purg.ps1` (Windows), `sh-zigc-purg.sh` (Unix); each has a scratch-cache test.
+
 ## 2026-12-15
 Added: a failed chain step or hand-run step now keeps its last output lines in its log, above the exit code, so you can see why it failed.
 

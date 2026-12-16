@@ -21,6 +21,12 @@ set "LOGZ=%T%\calls.log" & set "WOX=%T%\as-apps\os-syst\wo-work-mode\zig-out\bin
 set "FAKE_RC=0"
 echo -- cmds-wind
 for %%P in ("wipz-sync|wipz --live" "docs-sync|docs sync --live" "secr-sync|secr sync --live" "part-sync|part sync --live" "home-beat|beat --live" "home-bkup-stat|bkup stat --live" "home-bkup-nigh|bkup nigh --live" "home-doct|doct" "home-dril|dril --live" "code-sync|sync --live" "cicd-stat|ci stat" "cicd-rele|ci rele" "cicd-test|ci test" "cicd-leak|ci leak" "cicd-lock|ci lock" "cicd-repr|ci repr" "cicd-deps|ci deps") do for /f "tokens=1,2 delims=|" %%A in ("%%~P") do call :runid "%%A" "%%B"
+copy "%~dp0ps-zigc-purg.ps1" "%T%\ac-auto-task\" >nul
+mkdir "%T%\plain\o\old" >nul
+set "ZIGC_PROC=zig-none-xyz" & set "ZIG_LOCAL_CACHE_DIR=%T%\plain" & set "ZIG_GLOBAL_CACHE_DIR=%T%\plain"
+call "%DISP%" zigc-purg >nul
+if errorlevel 4 (if not errorlevel 5 (call :ok "zigc-purg runs the purge script and passes its exit code (4 for a folder without zig-cache)") else (call :bad "zigc-purg exit code")) else (call :bad "zigc-purg runs the purge script and passes its exit code (4 for a folder without zig-cache)")
+set "ZIGC_PROC=" & set "ZIG_LOCAL_CACHE_DIR=" & set "ZIG_GLOBAL_CACHE_DIR="
 set "SCX=%T%\as-apps\ws-webs\sc-scra-webs\zig-out\bin\sc-scra-webs.exe"
 type nul > "%LOGZ%"
 set "WO_DEVI_NAME=" & set "CMDS_MISE=%T%\fake-mise.bat"

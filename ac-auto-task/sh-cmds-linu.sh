@@ -94,6 +94,7 @@ home-bkup-stat) exec "$CMDS_MISE" exec -- "$WOZ" bkup stat --live ;;
 home-bkup-nigh) exec "$CMDS_MISE" exec -- "$WOZ" bkup nigh --live ;;
 home-doct) exec "$CMDS_MISE" exec -- "$WOZ" doct ;;
 home-dril) exec "$CMDS_MISE" exec -- "$WOZ" dril --live ;;
+zigc-purg) exec bash "$dirz/sh-zigc-purg.sh" 4096 --live ;;
 cicd-stat) exec "$CMDS_MISE" exec -- "$WOZ" ci stat ;;
 cicd-rele) exec "$CMDS_MISE" exec -- "$WOZ" ci rele ;;
 cicd-test) exec "$CMDS_MISE" exec -- "$WOZ" ci test ;;
