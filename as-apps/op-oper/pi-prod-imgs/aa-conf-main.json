@@ -5,7 +5,7 @@
 "part_fold": "a000/b000/c000",
 "nich_list": ["cars"],
 "stat_list": ["draf", "redy", "live"],
-"ai_on": false,
+"ai_on": true,
 "photo_maxz": 20,
 "shot_maxz": 10,
 "bran_bar": 80,

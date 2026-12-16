@@ -56,6 +56,7 @@
 "rtim_boxz": {"role": "textbox", "vi": ["Thời gian"], "en": ["Time"]},
 "prof_butt": {"role": "button", "vi": ["Thông tin tài khoản"], "en": ["Account info"]},
 "clos_butt": {"role": "button", "vi": ["Đóng"], "en": ["Close"]},
+"acti_butt": {"role": "button", "vi": ["Kích hoạt"], "en": ["Activate"]},
 "logo_butt": {"role": "button", "vi": ["Đăng xuất"], "en": ["Log out", "Logout", "Sign out"]},
 "conf_butt": {"role": "button", "vi": ["Xác nhận"], "en": ["Confirm"]},
 "devi_butt": {"role": "button", "vi": ["Thiết bị đăng nhập"], "en": ["Logged-in devices"]},
