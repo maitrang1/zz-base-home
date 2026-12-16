@@ -5,6 +5,7 @@
 // I/O: Dirs + Conf + AskFn (caller) > Sum counts; dry-run calls no AI and writes nothing
 // ===================================================================
 const std = @import("std"); const cfgz = @import("cf-conf-load.zig"); const dirs = @import("cf-dirs-main.zig"); const src = @import("st-srcz-read.zig"); const st = @import("st-imgs-sqli.zig"); const rule = @import("ru-imgs-rule.zig"); const vote = @import("ru-imgs-vote.zig"); const call = @import("ru-imgs-call.zig"); const logz = @import("lo-logz-line.zig");
+pub fn codeOf(sum: Sum) u8 { return if (sum.silent > 0 and sum.silent >= sum.calls) 1 else 0; }
 const CF = .{ .stop = 3, .filez = 64 << 20, .exts = [_][]const u8{ "jpg", "jpeg", "png", "webp", "gif" } };
 pub const Sum = struct { live: bool, ai: bool, cars: usize = 0, phot: usize = 0, done: usize = 0, todo: usize = 0, calls: usize = 0, ok: usize = 0, doc: usize = 0, hold: usize = 0, silent: usize = 0, lost: usize = 0, capd: usize = 0, left: usize = 0, looks: usize = 0 };
 pub const Job = struct { allo: std.mem.Allocator, iozz: std.Io, conf: cfgz.Conf, dirz: dirs.Dirs, live: bool, maxz: usize, nowz: i64, code: []const u8 = "", ask: call.AskFn = call.ask };

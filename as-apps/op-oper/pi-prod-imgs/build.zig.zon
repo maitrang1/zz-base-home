@@ -1,6 +1,6 @@
 .{
     .name = .pi_prod_imgs,
-    .version = "0.1.0",
+    .version = "0.1.1",
     .fingerprint = 0x9386739dc9a149f5,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},

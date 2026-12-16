@@ -8,6 +8,7 @@
 const std = @import("std"); const fx = @import("te-imgs-fixt.zig"); const main = @import("ru-imgs-main.zig"); const st = @import("st-imgs-sqli.zig"); const cfgz = @import("cf-conf-load.zig");
 const tt = std.testing; const eq = tt.expectEqual; const eqs = tt.expectEqualStrings;
 var asks: usize = 0; var seen: usize = 0;
+test "exit code: 1 only when every AI call was silent" { try eq(@as(u8, 0), main.codeOf(.{ .live = true, .ai = true })); try eq(@as(u8, 0), main.codeOf(.{ .live = true, .ai = true, .calls = 2, .silent = 1 })); try eq(@as(u8, 1), main.codeOf(.{ .live = true, .ai = true, .calls = 2, .silent = 2 })); try eq(@as(u8, 1), main.codeOf(.{ .live = true, .ai = true, .calls = 1, .silent = 1 })); }
 fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, text, part) != null; }
 fn kindOf(code: []const u8) []const u8 { if (std.mem.eql(u8, code, "ext")) return "exterior"; if (std.mem.eql(u8, code, "int")) return "interior"; if (std.mem.eql(u8, code, "doc")) return "doc"; return "other"; }
 fn names(allo: std.mem.Allocator, prom: []const u8) ![]const []const u8 { var outp: std.ArrayList([]const u8) = .empty; const at = std.mem.indexOf(u8, prom, "Files in this folder:\n").? + 22; const end = std.mem.indexOf(u8, prom[at..], "Reply with").?; var iter = std.mem.splitScalar(u8, prom[at .. at + end], '\n'); while (iter.next()) |one| { if (one.len > 0) try outp.append(allo, one); } return outp.items; }
