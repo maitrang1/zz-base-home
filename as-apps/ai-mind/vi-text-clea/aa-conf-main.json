@@ -28,7 +28,7 @@
 "revi_enab": true,
 "revi_chai_orde": ["clau", "llam"],
 "revi_clau_exec": "claude",
-"revi_clau_argz": ["-p", "--output-format", "json", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
+"revi_clau_argz": ["--model", "claude-sonnet-5-5", "--effort", "medium", "-p","--output-format", "json", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
 "revi_llam_exec": "llama-cli",
 "revi_llam_argz": ["-p", "{p}", "-n", "1500", "--no-display-prompt"],
 "revi_time_secs": 180,

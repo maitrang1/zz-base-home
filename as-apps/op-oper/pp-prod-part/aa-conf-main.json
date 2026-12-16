@@ -24,7 +24,7 @@
 "smar": {
 "chai_orde": ["clau", "llam"],
 "clau_exec": "claude",
-"clau_argz": ["-p", "--safe-mode", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
+"clau_argz": ["--model", "claude-sonnet-5-5", "--effort", "medium", "-p","--safe-mode", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
 "llam_exec": "llama-cli",
 "llam_argz": ["-p", "{p}", "-n", "900", "--no-display-prompt"],
 "time_secs": 120,

@@ -8,6 +8,6 @@
 "grpz_only": true,
 "word_maxz": 10,
 "ques_maxz": 5,
-"ai_call": { "enab": false, "exec": "claude", "argz": ["-p"], "time_secs": 180, "line_maxz": 300 },
+"ai_call": { "enab": false, "exec": "claude", "argz": ["--model", "claude-sonnet-5-5", "--effort", "medium", "-p"], "time_secs": 180, "line_maxz": 300 },
 "list_maxz": 30
 }

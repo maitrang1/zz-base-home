@@ -17,7 +17,7 @@
 "smar_mode_enab": false,
 "smar_chai_orde": ["clau", "llam"],
 "smar_clau_exec": "claude",
-"smar_clau_argz": ["-p", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
+"smar_clau_argz": ["--model", "claude-sonnet-5-5", "--effort", "medium", "-p","--tools", "", "--strict-mcp-config", "--no-session-persistence"],
 "smar_llam_exec": "llama-cli",
 "smar_llam_argz": ["-p", "{p}", "-n", "300", "--no-display-prompt"],
 "smar_time_secs": 90,
