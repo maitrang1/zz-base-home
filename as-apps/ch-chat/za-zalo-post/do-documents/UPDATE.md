@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-16 (0.9.0)
+### Added
+- `cars_chat` (per partner): `cars` posts to that chat or group. `clou` still uses `self_chat`.
+
 ## 2026-12-16 (0.8.0)
 ### Added
 - `cars --pool <paID>:aNNN/bNNN/cNNN` picks whose cars are read for this run. It beats `cars_pool_iden` and `cars_pool_fold`.

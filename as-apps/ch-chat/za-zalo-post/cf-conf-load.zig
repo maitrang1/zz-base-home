@@ -6,7 +6,7 @@
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin");
 const CF = .{ .maxz = 262144 };
-pub const Part = struct { part_iden: []const u8 = "", part_fold: []const u8 = "", zalo_acct: []const u8 = "main", self_chat: []const u8 = "My Documents", zaoa_auth: []const u8 = "", phone_iden: []const u8 = "", cars_pool_iden: []const u8 = "", cars_pool_fold: []const u8 = "", cars_nich: []const u8 = "cars", cars_scrb: bool = false };
+pub const Part = struct { part_iden: []const u8 = "", part_fold: []const u8 = "", zalo_acct: []const u8 = "main", self_chat: []const u8 = "My Documents", cars_chat: []const u8 = "", zaoa_auth: []const u8 = "", phone_iden: []const u8 = "", cars_pool_iden: []const u8 = "", cars_pool_fold: []const u8 = "", cars_nich: []const u8 = "cars", cars_scrb: bool = false };
 // one screen step of the diary post: tap · text · pick (one per media file) · post (publishes, always last)
 pub const Step = struct { act: []const u8, find: []const []const u8 = &.{}, need: []const u8 = "", last: bool = false };
 const STEPS = [_]Step{ .{ .act = "tap", .find = &.{"Nhật ký"}, .last = true }, .{ .act = "tap", .find = &.{ "Hôm nay bạn thế nào?", "Bạn đang nghĩ gì?" } }, .{ .act = "text", .need = "text" }, .{ .act = "tap", .find = &.{ "Ảnh", "Ảnh/Video" }, .need = "medi" }, .{ .act = "pick", .find = &.{"id:chk_select"}, .need = "medi" }, .{ .act = "tap", .find = &.{ "Xong", "Tiếp" }, .need = "medi" }, .{ .act = "post", .find = &.{"Đăng"} } };
@@ -26,7 +26,7 @@ fn stepsOk(steps: []const Step) bool { const eql = std.mem.eql; var text = false
 fn urlOk(url: []const u8) bool { return std.mem.startsWith(u8, url, "https://") or std.mem.startsWith(u8, url, "http://127.0.0.1:"); }
 fn hasWord(argz: []const []const u8, word: []const u8) bool { for (argz) |item| { if (std.mem.eql(u8, item, word)) return true; } return false; }
 pub fn confChek(conf: Conf) !void {
-for (conf.part_list) |part| { if (!idenOk(part.part_iden) or !foldOk(part.part_fold) or !acctOk(part.zalo_acct) or part.self_chat.len == 0 or part.self_chat[0] == '-' or (part.phone_iden.len > 0 and (part.phone_iden[0] == '-' or std.mem.findScalar(u8, part.phone_iden, ' ') != null))) return error.BadConfig; }
+for (conf.part_list) |part| { if (!idenOk(part.part_iden) or !foldOk(part.part_fold) or !acctOk(part.zalo_acct) or part.self_chat.len == 0 or part.self_chat[0] == '-' or (part.cars_chat.len > 0 and part.cars_chat[0] == '-') or (part.phone_iden.len > 0 and (part.phone_iden[0] == '-' or std.mem.findScalar(u8, part.phone_iden, ' ') != null))) return error.BadConfig; }
 for (conf.part_list) |part| { if (part.cars_pool_iden.len > 0 and (!idenOk(part.cars_pool_iden) or !foldOk(part.cars_pool_fold) or !acctOk(part.cars_nich))) return error.BadConfig; }
 if (!hasWord(conf.album_argz, "{name}")) return error.BadConfig;
 if (conf.andr_exec.len == 0 or !safe(conf.andr_pkg) or !safe(conf.andr_dirz) or !std.mem.startsWith(u8, conf.andr_dirz, "/sdcard/") or conf.andr_wait_msec > 60000 or conf.andr_find_secs > 600 or conf.prof_cap_dayz == 0 or !stepsOk(conf.diar_steps)) return error.BadConfig;

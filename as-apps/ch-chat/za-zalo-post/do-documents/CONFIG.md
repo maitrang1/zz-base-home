@@ -14,6 +14,7 @@
 | secr_dirz | secrets folder | ~/.zz-base-secr/as-apps/ch-chat/za-zalo-post | folder |
 | part_list | partners: part_iden, part_fold, zalo_acct, self_chat, zaoa_auth, phone_iden | account `main`, chat `My Documents` | list |
 | part_list cars_pool_iden · cars_pool_fold · cars_nich | whose `pd-prod-data` database and photos `cars` reads | empty · empty · `cars` | partner id, folder |
+| part_list cars_chat | chat or group `cars` posts to, by its exact Zalo name; empty = `self_chat` | empty | a chat name |
 | part_list cars_scrb | `cars` posts the partner's scrubbed copy (`pd-prod-desc-scrb-<nich>.db`, stat ok) for sorted cars only (`pp-prod-part-<nich>.db`, view `memb_fina`) | false | true or false |
 | album_argz | how `cars` calls the Zalo agent for an album | see file | list with `{name}` |
 | zalo_exec | Zalo app to call | za-zalo-webs | program |

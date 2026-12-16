@@ -61,15 +61,13 @@ prod_cars() {
 "$CMDS_MISE" exec -- "$PMZ" quot --nich cars --pool "$pool" --live; keep 4
 }
 prod_part() {
-if [ "$acct" = a011 ]; then "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live; keep; "$CMDS_MISE" exec -- "$PDZ" scrb --nich cars --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live; keep; return 0; fi
+if [ "$acct" = a011 ]; then "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --fold a000/b000/c000 --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live; keep; "$CMDS_MISE" exec -- "$PDZ" scrb --nich cars --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --from pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live; keep; return 0; fi
 "$CMDS_MISE" exec -- "$PPPZ" runz --nich cars --pool "$pool" --live; keep
 }
-# partner a011 from account a002's cars: rank and join the pool again, send the best ready car to its own cloud chat (exit 4 = hours, caps or switched off)
+# partner a011: send the best ready car of its own cars to its cars_chat (else its own cloud chat); rank-cars and prod-data built them earlier in the chain (exit 4 = hours, caps or switched off)
 a011_post() {
 erc=0
-"$CMDS_MISE" exec -- "$RFZ" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live; keep
-"$CMDS_MISE" exec -- "$PJZ" runz --nich cars --pool pa_he3d5e5mr3bbbc02a85vdfwsaw7ddxt7p:a000/b000/c000 --live; keep
-"$CMDS_MISE" exec -- "$ZPOZ" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --live; keep 4
+"$CMDS_MISE" exec -- "$ZPOZ" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live; keep 4
 exit "$erc"
 }
 desc_cars() {

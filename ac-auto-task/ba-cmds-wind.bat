@@ -246,7 +246,7 @@ call :keep
 echo.
 exit /b 0
 :a011-post
-rem partner a011: send the best ready car of its own cars to its own cloud chat; rank-cars and prod-data built them earlier in the chain (exit 4 = hours, caps or switched off)
+rem partner a011: send the best ready car of its own cars to its cars_chat (else its own cloud chat); rank-cars and prod-data built them earlier in the chain (exit 4 = hours, caps or switched off)
 set "ERC=0"
 call "%CMDS_MISE%" exec -- "%ZPOZ%" cars --part pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa --pool pa_0t24ksgt7xxs17m0qmjywkwga25q5v4qa:a000/b000/c000 --live --logs-ters
 call :keep 4

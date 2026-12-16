@@ -1,6 +1,6 @@
 .{
     .name = .pp_prod_part,
-    .version = "0.9.0",
+    .version = "0.9.1",
     .fingerprint = 0xcbe71b15dd3058f9,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},

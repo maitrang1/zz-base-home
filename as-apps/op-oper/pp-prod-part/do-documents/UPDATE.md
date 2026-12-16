@@ -1,4 +1,8 @@
 # Updates
+## 2026-12-16
+### 0.9.1
+- Fixed: `--part` together with `--pool` for the same partner now reads that partner's settings file. Before, its rules were skipped and every car passed.
+
 ## 2026-12-15
 ### 0.9.0
 - Removed: the `raw` command and the settings `desc.raw_tail` and `desc.raw_join`. `za-zalo-post cars` now reads its text from `pd-prod-data`. A settings file that still has `raw_tail` or `raw_join` is refused: delete those keys. Old `raw-<niche>` files are no longer used.
