@@ -1,5 +1,10 @@
 # UPDATE
 
+## 2026-12-16 (0.6.0)
+- Changed: `copy` finishes the oldest waiting bundle first, then the next one, so a car's photos arrive together. Before, the newest photos of every bundle went first and a car could wait 40 minutes.
+- New: setting `copy_aged_hour` (24): photos older than this are not downloaded.
+- Changed: the shipped `aa-conf-main.json` has shorter waits between downloads (1200 ms, long 8000 ms, 10% long), `copy_runz_maxz` 80, `runz_maxz_secs` 150.
+
 ## 2026-12-14 (0.5.0)
 - New: `--pool pa_..:aNNN/bNNN/cNNN` runs on that partner's data; every other setting stays the same.
 

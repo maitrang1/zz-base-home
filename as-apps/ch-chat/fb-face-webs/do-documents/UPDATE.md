@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-16 (location fallback)
+Fixed: `list-cars` stopped with `a picked location suggestion` when Facebook offered no suggestion for a street + city location (for example `Cầu Giấy, Hà Nội`). After the normal tries it now retries once with the last part after the final comma (`Hà Nội`).
+
 ## 2026-12-16 (cover photo first)
 Fixed: `list-cars` sent all photos to Facebook in one batch, so Facebook ordered them by upload finish and the first photo was not always the cover. It now uploads the first photo of `--photo` alone, waits 4 seconds, then sends the rest in one batch. Put the cover first in `--photo`.
 

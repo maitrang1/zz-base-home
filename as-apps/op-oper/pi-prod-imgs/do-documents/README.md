@@ -6,7 +6,7 @@ For each car for sale, the app looks at its photos and saves a short verdict for
 
 ## Requirements
 - The product list from `pd-prod-data` is built (it holds the cars and their photos).
-- The Claude Code app is installed and logged in (the AI looks at the photos). AI is off until you turn it on.
+- A local llama.cpp vision server (port 4008) and/or the Claude Code app, installed and logged in (the AI looks at the photos; the server is asked first). AI is off until you turn it on.
 
 ## Quick start
 1. Check the setup. This reads only:

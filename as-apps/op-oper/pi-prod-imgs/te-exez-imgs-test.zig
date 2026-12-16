@@ -7,7 +7,7 @@
 // ===================================================================
 const std = @import("std"); const builtin = @import("builtin"); const fx = @import("te-imgs-fixt.zig"); const st = @import("st-imgs-sqli.zig"); const rule = @import("ru-imgs-rule.zig");
 const tt = std.testing; const eq = tt.expectEqual;
-const DEAD = ",\"smar\":{\"clau_exec\":\"no-such-ai-program-zz\"}";
+const DEAD = ",\"smar\":{\"clau_exec\":\"no-such-ai-program-zz\",\"chai_orde\":[\"clau\"]}";
 const Resu = struct { code: u8, outp: []const u8 };
 fn has(text: []const u8, part: []const u8) bool { return std.mem.indexOf(u8, text, part) != null; }
 fn exec(f: *fx.Fx, args: []const []const u8) !Resu { const aa = f.ar.allocator(); const cwdz = try std.process.currentPathAlloc(tt.io, aa); var argv: std.ArrayList([]const u8) = .empty; try argv.append(aa, try std.fs.path.join(aa, &.{ cwdz, "zig-out", "bin", if (builtin.os.tag == .windows) "pi-prod-imgs.exe" else "pi-prod-imgs" })); try argv.appendSlice(aa, args); try argv.append(aa, "--conf"); try argv.append(aa, try f.confPath()); const res = try std.process.run(aa, tt.io, .{ .argv = argv.items }); return .{ .code = switch (res.term) { .exited => |cc| cc, else => 255 }, .outp = res.stdout }; }

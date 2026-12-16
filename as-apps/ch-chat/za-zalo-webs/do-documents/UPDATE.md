@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-16 (send log)
+Added: when a text send stops because the chat or the text box was not found, the log now says which step and the error (`send stopped at open chat: NoElem`). Before, the failure left no line. Nothing else changed.
+
 ## 2026-12-16 (0.2.0, post)
 Added: `run post <chat> <text> <photo> ...` sends the album and then the text in one open Zalo session. If the text fails after the photos went, it stops with `text_only` (exit 3) and a rerun sends only the text.
 

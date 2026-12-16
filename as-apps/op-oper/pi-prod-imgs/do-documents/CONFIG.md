@@ -27,6 +27,10 @@
 | `smar.clau_argz` | Its arguments (the prompt goes in on stdin) | `["-p","--safe-mode","--tools","Read","--strict-mcp-config","--no-session-persistence"]` | up to 20 |
 | `smar.time_secs` | Seconds to wait for one AI call | `180` | 5-900 |
 | `smar.call_maxz` | AI calls per run (`--max` overrides) | `6` | 1-1000 |
+| `smar.chai_orde` | Which AI to try, in order. `llam` = the local llama.cpp vision server, `clau` = the Claude Code app. The next one is tried when the first gives no usable answer | `["llam","clau"]` | 1 or 2 of `llam`, `clau`, no repeats |
+| `smar.llam_url` | Where the local vision server listens (this computer only) | `http://127.0.0.1:4008` | `http://127.0.0.1:<port>` or `http://localhost:<port>` |
+| `smar.llam_secs` | Seconds to wait for one llama call | `300` | 5-1800 |
+| `smar.llam_shot` | Photos sent in one call when `llam` is first (replaces `shot_maxz` then) | `4` | 1-20 |
 
 ## Input
 The joined product DB of `pd-prod-data` (read-only): cars, their photos on disk, and the spec sheet brands and models.

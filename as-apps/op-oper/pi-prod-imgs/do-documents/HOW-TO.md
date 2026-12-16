@@ -8,7 +8,7 @@ Shows how many photos still have no verdict. Exit 3 means some are waiting.
 ## Turn AI on
 1. Open `E:\zz-base-home\as-apps\op-oper\pi-prod-imgs\aa-conf-main.json`.
 2. Change `"ai_on": false` to `"ai_on": true`. Save.
-3. Make sure the Claude Code app is logged in.
+3. Start the local vision server (llama.cpp on port 4008) or make sure the Claude Code app is logged in. The server is asked first; Claude is the backup. To use Claude only, set `"chai_orde": ["clau"]` under `smar`.
 
 ## Try one car first
 1. Pick a car code from `list` or from your product list, like `cars_AAAA_BBBB`.

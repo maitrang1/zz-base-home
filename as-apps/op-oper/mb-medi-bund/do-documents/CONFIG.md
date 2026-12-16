@@ -24,6 +24,7 @@ File `aa-conf-main.json` beside the app folder (or `--conf <file>`). A missing f
 | file_maxz_mebi | biggest file kept (MiB) | 300 | 1-4096 |
 | copy_runz_maxz | most files per run | 60 | 1-1000 |
 | copy_dayz_maxz | most downloads per 24 hours | 1500 | 1-20000 |
+| copy_aged_hour | new and failed photos older than this many hours are not downloaded (they would be deleted anyway); 0 = no limit | 24 | 0-8760 |
 | copy_tryz | tries before a failed file stops | 4 | 1-20 |
 | back_base_secs | wait after the first fail (doubles each try, at most 1 day) | 600 | 60-86400 |
 | runz_maxz_secs | longest run (the shipped file sets 120) | 600 | 30-3600 |
