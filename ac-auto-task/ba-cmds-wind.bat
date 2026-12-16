@@ -37,6 +37,7 @@ set "VCZ=%R%\as-apps\ai-mind\vi-text-clea\zig-out\bin\vi-text-clea.exe"
 set "PBZ=%R%\as-apps\op-oper\pb-prod-bund\zig-out\bin\pb-prod-bund.exe"
 set "MBZ=%R%\as-apps\op-oper\mb-medi-bund\zig-out\bin\mb-medi-bund.exe"
 set "DDZ=%R%\as-apps\op-oper\dd-dupe-find\zig-out\bin\dd-dupe-find.exe"
+set "PIZ=%R%\as-apps\op-oper\pi-prod-imgs\zig-out\bin\pi-prod-imgs.exe"
 set "PTZ=%R%\as-apps\op-oper\pt-prod-temp\zig-out\bin\pt-prod-temp.exe"
 set "PMZ=%R%\as-apps\op-oper\pm-prod-mast\zig-out\bin\pm-prod-mast.exe"
 set "PPPZ=%R%\as-apps\op-oper\pp-prod-part\zig-out\bin\pp-prod-part.exe"
@@ -197,6 +198,9 @@ call "%CMDS_MISE%" exec -- "%MBZ%" link --nich cars --pool %~1 --live --logs-ter
 call :keep
 call "%CMDS_MISE%" exec -- "%MBZ%" copy --nich cars --pool %~1 --live --logs-ters
 call :keep
+rem pi look = AI judges new car photos from the local copies (2 AI calls per run; exit 4 = locked or blocked, a skip)
+call "%CMDS_MISE%" exec -- "%PIZ%" look --nich cars --pool %~1 --live --max 2 --logs-ters
+call :keep 4
 call "%CMDS_MISE%" exec -- "%MBZ%" dele --nich cars --pool %~1 --live --logs-ters
 call :keep
 call "%CMDS_MISE%" exec -- "%DDZ%" hash --nich cars --pool %~1 --live --logs-ters

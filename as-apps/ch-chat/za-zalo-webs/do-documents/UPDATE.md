@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-16 (0.2.0, post)
+Added: `run post <chat> <text> <photo> ...` sends the album and then the text in one open Zalo session. If the text fails after the photos went, it stops with `text_only` (exit 3) and a rerun sends only the text.
+
+## 2026-12-16 (activate)
+Fixed: when Zalo Web says it is open in another tab ("Kích hoạt"), the app clicks Activate before it goes on. Before, the text box was not found and the send failed.
+
 ## 2026-12-14 (album)
 Added: `run album <chat> <photo> ...` sends many photos as one album and counts as one upload. Proven on real Zalo (17 photos).
 Fixed: the photo button on real Zalo is found by its icon.

@@ -9,7 +9,7 @@
 "zalo_data_wind": "E:\\.zz-base-part\\as-apps\\ch-chat\\za-zalo-webs",
 "zalo_data_unix": "~/.zz-base-part/as-apps/ch-chat/za-zalo-webs",
 "send_argz": ["run", "send", "{name}", "{text}", "--acct", "{acct}", "--live", "--json"],
-"album_argz": ["run", "album", "{name}", "--acct", "{acct}", "--live", "--json"],
+"post_argz": ["run", "post", "{name}", "{text}", "--acct", "{acct}", "--live", "--json"],
 "file_argz": ["run", "file", "{name}", "{file}", "--acct", "{acct}", "--live", "--json"],
 "agai_argz": ["--again"],
 "chek_exec": "lw-clai-chec",

@@ -23,6 +23,7 @@ List the accounts you own in `user-acct.json` in your secrets folder (`~/.zz-bas
 - Text: `za-zalo-webs run send Mom "See you at 7"` (preview) then add `--live`. Same text or file to the same chat twice is skipped; add `--again` to send it once more on purpose.
 - Mention: `za-zalo-webs run send "Team A#group" "hello @Mom please call" --live`.
 - File or image: put it in the `outb` folder (see CONFIG), then `za-zalo-webs run file Mom report.pdf --live`.
+- Photos and text in one go: `za-zalo-webs run post Mom "the text" a.jpg b.jpg --live` (one open session, album first, then the text). If the text fails it says `text_only`: the photos are out, run `send` for the text.
 - Many photos as one album: put them in `outb`, then `za-zalo-webs run album Mom a.jpg b.jpg --live` (photos only, up to 100, counts as one upload). If it says "not confirmed", look at the chat first; add `--again` only if the album is not there.
 - Sticker: `za-zalo-webs run sticker Mom "Cười" --live`. Note to yourself: `za-zalo-webs run cloud "buy milk" --live`.
 

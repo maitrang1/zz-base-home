@@ -16,7 +16,7 @@
 | part_list cars_pool_iden · cars_pool_fold · cars_nich | whose `pd-prod-data` database and photos `cars` reads | empty · empty · `cars` | partner id, folder |
 | part_list cars_chat | chat or group `cars` posts to, by its exact Zalo name; empty = `self_chat` | empty | a chat name |
 | part_list cars_scrb | `cars` posts the partner's scrubbed copy (`pd-prod-desc-scrb-<nich>.db`, stat ok) for sorted cars only (`pp-prod-part-<nich>.db`, view `memb_fina`) | false | true or false |
-| album_argz | how `cars` calls the Zalo agent for an album | see file | list with `{name}` |
+| post_argz | how `cars` calls the Zalo agent for photos and text in one session | see file | list with `{name}` and `{text}` |
 | zalo_exec | Zalo app to call | za-zalo-webs | program |
 | zalo_data_wind · zalo_data_unix | its data folder (holds `outb`) | under the data root | folder |
 | send_argz · file_argz · agai_argz | words passed to it | see file | list with {name} {text} {file} {acct} |

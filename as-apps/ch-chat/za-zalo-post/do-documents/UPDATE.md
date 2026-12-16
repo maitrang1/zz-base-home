@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-16 (0.9.3)
+### Changed
+- `cars` sends a car with one `run post` call (photos, then text, one open Zalo session). Before, two calls opened Zalo twice and the second open could hit the "open in another tab" overlay, so the text failed. Config: `album_argz` is now `post_argz`. If only the text fails, the car stays at "photos" and the next run sends the text.
+
 ## 2026-12-16 (0.9.2)
 ### Added
 - A failed or refused (cap) `cars` send now says why (exit code and the sender's last line), also with `--logs-ters`.
