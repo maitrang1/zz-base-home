@@ -28,7 +28,7 @@ jobs:
               working-directory: as-apps/ws-webs/sc-scra-webs
               run: mise exec -- zig build dist-dev --prefix "$RUNNER_TEMP/out"
             - id: auth
-              uses: google-github-actions/auth@v3.0.0
+              uses: google-github-actions/auth@v3.1.0
               with:
                   project_id: ac-auto-task
                   workload_identity_provider: projects/405649496249/locations/global/workloadIdentityPools/github-pool/providers/github-provider
